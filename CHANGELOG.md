@@ -4,6 +4,17 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v0.0.26 — 2026-12-22
+
+MSTE batch six: fifteen new draft items on subtopics that had none. MSTE is at 56 of the 75 needed for
+one full mock; the bank is at 98 problem types.
+
+- Mathematics: conical stockpile growth, free vibration, sample standard deviation, confidence
+  interval, second-degree interpolation, Euler method. Physics: flywheel, series-parallel circuit.
+- Economics: capitalized cost. Surveying: reciprocal levelling. Materials: tension coupon.
+  Highway: rational method. Transportation: crash rate. Quantity surveying: hollow blocks.
+  Construction management: progress billing.
+
 ## v0.0.25 — 2026-12-22
 
 Five new draft PSAD situations with figures. PSAD now has 25 problem types, enough for one full mock
