@@ -23,6 +23,20 @@ export function poolFor(subject, templates) {
   return templates.filter((t) => t.subject === subject && t.format === UNIT_FORMAT[subject]);
 }
 
+// The subject's topics that have problem types, by name, with how many each has.
+export function topicsFor(subject, templates) {
+  const topics = new Map();
+  for (const t of poolFor(subject, templates)) {
+    const row = topics.get(t.topic_id) || { id: t.topic_id, name: t.topic, types: 0 };
+    row.types++;
+    topics.set(t.topic_id, row);
+  }
+  return [...topics.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+// The subject's templates in the chosen topics (a Set of topic ids).
+export const topicTemplates = (subject, templates, topicIds) => poolFor(subject, templates).filter((t) => topicIds.has(t.topic_id));
+
 const seedFrom = (rng) => Math.floor(rng() * 4294967296) >>> 0;
 
 function shuffled(list, rng) {

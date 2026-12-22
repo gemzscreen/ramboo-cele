@@ -137,6 +137,25 @@ function practiceFlow(doc, handle) {
     // Avoid-repeat: every problem shown so far was recorded as seen.
     if (handle.store.getSeen().size < 8) problems.push(`avoid-repeat: only ${handle.store.getSeen().size} problems recorded as seen`);
 
+    // ---- By topic: nothing to start until a topic is ticked; then only that topic is drawn ----
+    click('input[name="practice-subject"][value="MSTE"]');
+    source('topics').click();
+    if (!$('[data-role="start"]').disabled) problems.push('topics: Start should be disabled until a topic is chosen');
+    const boxes = () => [...root.querySelectorAll('input[name="practice-topic"]')];
+    const wanted = [boxes()[0].value, boxes()[1].value];
+    for (const id of wanted) click(`input[name="practice-topic"][value="${id}"]`);
+    if (boxes().filter((b) => b.checked).length !== 2) problems.push('topics: ticks were not kept');
+    click('[data-role="start"]');
+    const byTopic = handle.getState().set;
+    if (byTopic.units.length !== 10 || byTopic.units.some((u) => !wanted.includes(u.topicId))) problems.push('topics: the set drew from outside the chosen topics');
+    click('[data-role="end"]');
+    click('[data-role="discard"]');
+    click('input[name="practice-subject"][value="HGE"]');
+    if (!$('[data-role="start"]').disabled) problems.push('topics: ticks from another subject should not count');
+    click('input[name="practice-subject"][value="PSAD"]'); // nothing to fix here: By topic must stay chosen
+    if (toFix() !== 0 || !source('topics').checked) problems.push('topics: the choice was lost on a subject with no mistakes');
+    source('all').click();
+
     click('input[name="practice-drill"][value="quick"]');
     click('input[name="practice-mode"][value="practice"]');
   } catch (err) {
