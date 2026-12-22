@@ -4,6 +4,17 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v0.0.27 — 2026-12-22
+
+MSTE batch seven: nineteen new draft items. MSTE reaches the 75 needed for one full mock, so all three
+subjects now meet their targets; the bank is at 117 problem types.
+
+- Mathematics: slope of an ellipse, mean discharge, brine tank, Laplace transform, Gauss–Seidel,
+  reliability of a pumping station. Physics: Doppler effect. Economics: arithmetic gradient.
+- Surveying: deflection angle. Materials: wood moisture, asphalt VMA. Highway: air voids in a core.
+  Transportation: gravity model, density from headway. Safety: sloped trench, severity rate.
+  Quantity surveying: bid price. Construction management: formwork pressure, earned value.
+
 ## v0.0.26 — 2026-12-22
 
 MSTE batch six: fifteen new draft items on subtopics that had none. MSTE is at 56 of the 75 needed for

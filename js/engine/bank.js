@@ -100,6 +100,25 @@ import msteHwyRunoff001 from '../../content/templates/mste/MSTE-HWY-RUNOFF-001.j
 import msteTransCrash001 from '../../content/templates/mste/MSTE-TRANS-CRASH-001.js';
 import msteQsMasonry001 from '../../content/templates/mste/MSTE-QS-MASONRY-001.js';
 import msteCmBilling001 from '../../content/templates/mste/MSTE-CM-BILLING-001.js';
+import msteCalcSlope001 from '../../content/templates/mste/MSTE-CALC-SLOPE-001.js';
+import msteCalcMean001 from '../../content/templates/mste/MSTE-CALC-MEAN-001.js';
+import msteDeLinear001 from '../../content/templates/mste/MSTE-DE-LINEAR-001.js';
+import msteDeLaplace001 from '../../content/templates/mste/MSTE-DE-LAPLACE-001.js';
+import msteNmSeidel001 from '../../content/templates/mste/MSTE-NM-SEIDEL-001.js';
+import mstePhysDoppler001 from '../../content/templates/mste/MSTE-PHYS-DOPPLER-001.js';
+import msteSurvDeflect001 from '../../content/templates/mste/MSTE-SURV-DEFLECT-001.js';
+import msteMatTimber001 from '../../content/templates/mste/MSTE-MAT-TIMBER-001.js';
+import msteMatVma001 from '../../content/templates/mste/MSTE-MAT-VMA-001.js';
+import msteHwyVoids001 from '../../content/templates/mste/MSTE-HWY-VOIDS-001.js';
+import msteSafeTrench001 from '../../content/templates/mste/MSTE-SAFE-TRENCH-001.js';
+import msteSafeSeverity001 from '../../content/templates/mste/MSTE-SAFE-SEVERITY-001.js';
+import msteTransGravity001 from '../../content/templates/mste/MSTE-TRANS-GRAVITY-001.js';
+import msteTransDensity001 from '../../content/templates/mste/MSTE-TRANS-DENSITY-001.js';
+import msteQsBidprice001 from '../../content/templates/mste/MSTE-QS-BIDPRICE-001.js';
+import msteCmFormwork001 from '../../content/templates/mste/MSTE-CM-FORMWORK-001.js';
+import msteCmEvm001 from '../../content/templates/mste/MSTE-CM-EVM-001.js';
+import msteEconGradient001 from '../../content/templates/mste/MSTE-ECON-GRADIENT-001.js';
+import msteEdaRely001 from '../../content/templates/mste/MSTE-EDA-RELY-001.js';
 
 export const TEMPLATES = [
   psadBeamSs001, psadBeamSs002, psadTosPropped001, psadSteelCol001, psadSomTorsion001, psadRcBeam001,
@@ -120,6 +139,10 @@ export const TEMPLATES = [
   msteCalcPartial001, msteDeShm001, msteEdaStdev001, msteEdaConf001, msteNmInterp001,
   msteNmEuler001, mstePhysRotor001, mstePhysCircuit001, msteEconCapcost001, msteSurvRecip001,
   msteMatCoupon001, msteHwyRunoff001, msteTransCrash001, msteQsMasonry001, msteCmBilling001,
+  msteCalcSlope001, msteCalcMean001, msteDeLinear001, msteDeLaplace001, msteNmSeidel001,
+  mstePhysDoppler001, msteSurvDeflect001, msteMatTimber001, msteMatVma001, msteHwyVoids001,
+  msteSafeTrench001, msteSafeSeverity001, msteTransGravity001, msteTransDensity001, msteQsBidprice001,
+  msteCmFormwork001, msteCmEvm001, msteEconGradient001, msteEdaRely001,
   hgeHydroGate001, hgeFlowPipe001, hgeSoilTriax001, hgeSoilPhase001,
   hgeSoilStress001, hgeBuoyBarge001, hgeConsolNc001,
   hgeRelRotate001, hgePermLayer001, hgeBearTerz001, hgeCompBorrow001,
