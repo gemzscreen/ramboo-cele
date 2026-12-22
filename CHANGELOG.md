@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v0.0.24 — 2026-12-22
+
+Practice by topic.
+
+- The setup screen has a new choice, "By topic". Tick one or more PRC topics and the set draws only
+  from them, in Practice and in Exam mode. Each topic shows how many problem types it has.
+- Ticks are kept per subject while the page is open.
+
 ## v0.0.23 — 2026-12-22
 
 Six new draft PSAD situations with figures. Every PRC topic now has at least one problem type.

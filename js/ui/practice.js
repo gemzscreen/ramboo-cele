@@ -4,7 +4,7 @@
 //   Exam     — move freely between items and change answers; nothing is checked
 //              until the set is submitted; key and solutions at the end.
 // Board pacing sets the timer in both.
-import { assembleSet, gradeSet, poolFor, mistakeTemplates, outstandingMistakes, unitKey, secondsPerItem, DRILLS, SUBJECTS, UNIT_FORMAT } from '../engine/exam.js';
+import { assembleSet, gradeSet, poolFor, topicsFor, topicTemplates, mistakeTemplates, outstandingMistakes, unitKey, secondsPerItem, DRILLS, SUBJECTS, UNIT_FORMAT } from '../engine/exam.js';
 import { createTimer, formatClock } from '../engine/timer.js';
 import { withUnit } from '../engine/format.js';
 import { randomSeed } from '../engine/rng.js';
@@ -23,7 +23,7 @@ const duration = (sec) => {
 };
 
 export function mountPractice(root, { templates, store, win, onSaved = () => {} }) {
-  const state = { view: 'setup', subject: 'PSAD', drill: 'quick', mode: 'practice', source: 'all' };
+  const state = { view: 'setup', subject: 'PSAD', drill: 'quick', mode: 'practice', source: 'all', topics: new Set() };
   let set; let answers; let checked; let q; let selected; let timer; let tick; let paused; let confirming; let timeUp;
 
   const sizeLabel = (subject, drill) => {
@@ -41,17 +41,23 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
     if (el) el.focus();
   };
 
-  // The templates a set draws from: the whole subject, or only the problem
-  // types with outstanding mistakes.
-  const currentPool = () => (state.source === 'mistakes'
-    ? mistakeTemplates(state.subject, templates, store.getMistakes())
-    : poolFor(state.subject, templates));
+  // The templates a set draws from: the whole subject, the chosen topics, or
+  // only the problem types with outstanding mistakes. Topic ids carry their
+  // subject, so the ticks of the other subjects are kept but do not count.
+  const currentPool = () => {
+    if (state.source === 'mistakes') return mistakeTemplates(state.subject, templates, store.getMistakes());
+    if (state.source === 'topics') return topicTemplates(state.subject, templates, state.topics);
+    return poolFor(state.subject, templates);
+  };
 
   // ---------- Setup ----------
   function renderSetup() {
     const toFix = outstandingMistakes(state.subject, templates, store.getMistakes());
-    if (toFix === 0) state.source = 'all';
+    if (toFix === 0 && state.source === 'mistakes') state.source = 'all';
     const pool = currentPool();
+    const topics = topicsFor(state.subject, templates);
+    const picked = topics.filter((t) => state.topics.has(t.id)).length;
+    const types = (count) => `${count} problem type${count === 1 ? '' : 's'}`;
     const history = store.getHistory();
     const last = history.at(-1);
     const n = itemCount(state.subject, state.drill);
@@ -75,16 +81,22 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
         <fieldset class="segmented">
           <legend>Problems</legend>
           ${radios('practice-source', [
-            ['all', 'All', `${poolFor(state.subject, templates).length} problem type${poolFor(state.subject, templates).length === 1 ? '' : 's'}`],
+            ['all', 'All', types(poolFor(state.subject, templates).length)],
+            ['topics', 'By topic', picked ? `${picked} of ${topics.length} chosen` : 'choose topics'],
             ['mistakes', 'My mistakes', toFix ? `${toFix} item${toFix === 1 ? '' : 's'} to fix` : 'none to fix', toFix === 0],
           ], state.source)}
         </fieldset>
+        ${state.source === 'topics' ? `<fieldset class="topic-picker">
+          <legend>Topics</legend>
+          ${topics.map((t) => `<label><input type="checkbox" name="practice-topic" value="${t.id}"${state.topics.has(t.id) ? ' checked' : ''}><span>${t.name} <small>${types(t.types)}</small></span></label>`).join('')}
+        </fieldset>` : ''}
         <p class="practice-info">Board pace for ${state.subject}: ${(secondsPerItem(state.subject) / 60).toFixed(1)} min per item, so this set allows <strong>${duration(n * secondsPerItem(state.subject))}</strong>. ${isExam()
           ? 'You can move between items and change answers; the key and solutions appear after you submit.'
           : 'Each answer is checked as you go.'}</p>
         ${state.source === 'mistakes'
           ? '<p class="practice-info">Draws the problem types you missed, with new values. An item leaves your mistakes once you answer it correctly.</p>'
-          : (pool.length < DRILLS[state.drill].units[state.subject] ? `<p class="practice-info">The ${state.subject} bank has ${pool.length} problem type${pool.length === 1 ? '' : 's'} so far, so this set repeats ${pool.length === 1 ? 'it' : 'them'} with new values.</p>` : '')}
+          : pool.length === 0 ? '<p class="practice-info" data-role="topic-note">Choose at least one topic to start.</p>'
+          : (pool.length < DRILLS[state.drill].units[state.subject] ? `<p class="practice-info" data-role="topic-note">${state.source === 'topics' ? 'Your choice' : `The ${state.subject} bank`} has ${types(pool.length)} so far, so this set repeats ${pool.length === 1 ? 'it' : 'them'} with new values.</p>` : '')}
         <div class="live-actions practice-start">
           <button type="button" class="btn btn-primary" data-role="start"${pool.length ? '' : ' disabled'}>Start ${MODES[state.mode].label.toLowerCase()}</button>
           ${history.length ? `<span class="practice-history">${history.length} set${history.length === 1 ? '' : 's'} done on this device. Last: ${last.subject} ${last.correct}/${last.total}.</span>` : ''}
@@ -96,6 +108,13 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
         state[fields[input.name]] = input.value;
         renderSetup();
         root.querySelector(`input[name="${input.name}"]:checked`).focus();
+      });
+    }
+    for (const box of root.querySelectorAll('input[name="practice-topic"]')) {
+      box.addEventListener('change', () => {
+        if (box.checked) state.topics.add(box.value); else state.topics.delete(box.value);
+        renderSetup();
+        root.querySelector(`input[name="practice-topic"][value="${box.value}"]`).focus();
       });
     }
     on('start', start);
