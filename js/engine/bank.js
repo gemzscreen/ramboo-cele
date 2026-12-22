@@ -74,11 +74,19 @@ import hgeWsDemand001 from '../../content/templates/hge/HGE-WS-DEMAND-001.js';
 import hgeClassGi001 from '../../content/templates/hge/HGE-CLASS-GI-001.js';
 import hgeLepRankine001 from '../../content/templates/hge/HGE-LEP-RANKINE-001.js';
 import hgeSlopeInf001 from '../../content/templates/hge/HGE-SLOPE-INF-001.js';
+import psadCmtCyl001 from '../../content/templates/psad/PSAD-CMT-CYL-001.js';
+import psadCodeComb001 from '../../content/templates/psad/PSAD-CODE-COMB-001.js';
+import psadCodeSeis001 from '../../content/templates/psad/PSAD-CODE-SEIS-001.js';
+import psadTosTruss001 from '../../content/templates/psad/PSAD-TOS-TRUSS-001.js';
+import psadSteelBolt001 from '../../content/templates/psad/PSAD-STEEL-BOLT-001.js';
+import psadRcShear001 from '../../content/templates/psad/PSAD-RC-SHEAR-001.js';
 
 export const TEMPLATES = [
   psadBeamSs001, psadBeamSs002, psadTosPropped001, psadSteelCol001, psadSomTorsion001, psadRcBeam001,
   psadEmFriction001, psadFtgShear001, psadPscStress001,
   psadTosFixed001, psadSteelTension001, psadSomMohr001, psadSomVessel001, psadRcColumn001,
+  psadCmtCyl001, psadCodeComb001, psadCodeSeis001, psadTosTruss001, psadSteelBolt001,
+  psadRcShear001,
   msteSurvCurve001, msteEconLoan001, mstePhysProj001, msteCalcBox001,
   msteCmPert001, msteTransGreen001, msteEdaBinom001, msteHwySsd001,
   msteDeCool001, msteNmSimpson001, msteEconSyd001,
