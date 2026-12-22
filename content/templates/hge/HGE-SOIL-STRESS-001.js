@@ -1,6 +1,7 @@
 // HGE-SOIL-STRESS-001 — total, pore and effective stress in a two-layer profile.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { soilEffectiveStress } from '../../../js/models/soilEffectiveStress.js';
+import { figSoilStress } from '../../../js/figures/soilProfile.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -33,7 +34,7 @@ export default {
     + 'below it; the clay has a saturated unit weight of {gammaSat2} kN/m³. Consider a point {z2} m below the top of '
     + 'the clay, and take the unit weight of water as 9.81 kN/m³.',
 
-  figure: null,
+  figure: figSoilStress,
   model: soilEffectiveStress,
   live: null,
 

@@ -1,6 +1,7 @@
 // HGE-BEAR-TERZ-001 — Terzaghi bearing capacity of a square footing.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { terzaghiSquare } from '../../../js/models/terzaghiSquare.js';
+import { figFootingBearing } from '../../../js/figures/footing.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -34,7 +35,7 @@ export default {
     + 'For φ = 30°, take Terzaghi’s bearing capacity factors as N<sub>c</sub> = 37.2, N<sub>q</sub> = 22.5 and '
     + 'N<sub>γ</sub> = 19.7. Assume general shear failure and apply a factor of safety of {FS} to the ultimate bearing capacity.',
 
-  figure: null,
+  figure: figFootingBearing,
   model,
   live: null,
 

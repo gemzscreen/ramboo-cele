@@ -1,6 +1,7 @@
 // PSAD-TOS-FIXED-001 — fixed-ended beam, uniform load plus a midspan point load.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { beamFixedUdlPoint } from '../../../js/models/beamFixedUdlPoint.js';
+import { figBeamFixedUdlPoint } from '../../../js/figures/beamFixed.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -28,7 +29,7 @@ export default {
     + 'fixed against rotation. The clear span is {L} m. The girder carries a uniformly distributed load of {w} kN/m over '
     + 'its whole length, self-weight included, and a column load of {P} kN at midspan. EI is constant.',
 
-  figure: null,
+  figure: figBeamFixedUdlPoint,
   model: beamFixedUdlPoint,
   live: null,
 

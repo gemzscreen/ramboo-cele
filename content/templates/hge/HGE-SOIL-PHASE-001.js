@@ -1,6 +1,7 @@
 // HGE-SOIL-PHASE-001 — phase relations from Gs, void ratio and water content.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { soilPhase } from '../../../js/models/soilPhase.js';
+import { figSoilPhase } from '../../../js/figures/soilTests.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -31,7 +32,7 @@ export default {
     + 'tests give a void ratio of {e}, a water content of {w}% and a specific gravity of solids of {Gs}. '
     + 'Take the unit weight of water as 9.81 kN/m³.',
 
-  figure: null,
+  figure: figSoilPhase,
   model: soilPhase,
   live: null,
 

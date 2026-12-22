@@ -1,6 +1,7 @@
 // PSAD-TOS-PROPPED-001 — propped cantilever under a full-span uniform load.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { beamProppedUdl } from '../../../js/models/beamProppedUdl.js';
+import { figBeamPropped } from '../../../js/figures/beamFixed.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -26,7 +27,7 @@ export default {
     + 'fully fixed. Its other end B, {L} m from the wall, sits on a steel post that acts as a roller. The beam carries a '
     + 'uniformly distributed load of {w} kN/m over its whole length, self-weight included. EI is constant and the post does not settle.',
 
-  figure: null,
+  figure: figBeamPropped,
   model: beamProppedUdl,
   live: null,
 

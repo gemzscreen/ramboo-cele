@@ -49,10 +49,10 @@ export default {
   ],
 
   solution: (v, r) => [
-    `Force down the slope after friction: a = mg(sinθ − μcosθ) = ${v.m}(9.81)(sin ${v.theta}° − ${v.mu} cos ${v.theta}°) = ${f(r.a)} N.`,
-    `The block moves ${v.d} m plus the compression x before it stops, so the net work done on it is a(${v.d} + x). It ends at rest with the spring holding ½kx².`,
-    `Work-energy: a(${v.d} + x) = ½(${v.k})x², i.e. ${v.k / 2}x² − ${f(r.a)}x − ${f(r.a * v.d)} = 0.`,
-    `Positive root: x = [a + √(a² + 2kad)]/k = ${f(r.x)} m = ${f(r.xMm)} mm.`,
+    `Net force down the slope after friction: F = mg(sinθ − μcosθ) = ${v.m}(9.81)(sin ${v.theta}° − ${v.mu} cos ${v.theta}°) = ${f(r.a)} N.`,
+    `The block moves ${v.d} m plus the compression x before it stops, so the net work done on it is F(${v.d} + x). It ends at rest with the spring holding ½kx².`,
+    `Work-energy: F(${v.d} + x) = ½(${v.k})x², i.e. ${v.k / 2}x² − ${f(r.a)}x − ${f(r.a * v.d)} = 0.`,
+    `Positive root: x = [F + √(F² + 2kFd)]/k = ${f(r.x)} m = ${f(r.xMm)} mm.`,
   ],
 
   refs: ['Physics: work-energy theorem; kinetic friction F = μN; spring energy ½kx²'],

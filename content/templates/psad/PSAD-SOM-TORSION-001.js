@@ -1,6 +1,7 @@
 // PSAD-SOM-TORSION-001 — solid circular shaft: stress, twist and power.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { shaftTorsion } from '../../../js/models/shaftTorsion.js';
+import { figShaftTorsion } from '../../../js/figures/solids.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -33,7 +34,7 @@ export default {
     + 'the driven pulley. It carries a steady torque of {T} kN·m while turning at {N} rev/min. The shear modulus of the '
     + 'steel is {G} GPa.',
 
-  figure: null,
+  figure: figShaftTorsion,
   model: shaftTorsion,
   live: null,
 

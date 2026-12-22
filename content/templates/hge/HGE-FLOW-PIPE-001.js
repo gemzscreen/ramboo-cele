@@ -1,6 +1,7 @@
 // HGE-FLOW-PIPE-001 — friction loss in a pipeline, Darcy-Weisbach.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { pipeDarcy } from '../../../js/models/pipeDarcy.js';
+import { figPipeline } from '../../../js/figures/water.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -31,7 +32,7 @@ export default {
     + 'station to a subdivision reservoir. The Darcy friction factor is {f}. Neglect minor losses and take the unit '
     + 'weight of water as 9.81 kN/m³.',
 
-  figure: null,
+  figure: figPipeline,
   model: pipeDarcy,
   live: null,
 

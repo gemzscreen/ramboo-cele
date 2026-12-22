@@ -53,6 +53,27 @@ import msteHwySuper001 from '../../content/templates/mste/MSTE-HWY-SUPER-001.js'
 import msteTransPhf001 from '../../content/templates/mste/MSTE-TRANS-PHF-001.js';
 import msteSurvVcurve001 from '../../content/templates/mste/MSTE-SURV-VCURVE-001.js';
 import msteSurvStadia001 from '../../content/templates/mste/MSTE-SURV-STADIA-001.js';
+import msteSafeRate001 from '../../content/templates/mste/MSTE-SAFE-RATE-001.js';
+import msteMatMix001 from '../../content/templates/mste/MSTE-MAT-MIX-001.js';
+import msteMatMoist001 from '../../content/templates/mste/MSTE-MAT-MOIST-001.js';
+import msteSurvTape001 from '../../content/templates/mste/MSTE-SURV-TAPE-001.js';
+import msteSurvClose001 from '../../content/templates/mste/MSTE-SURV-CLOSE-001.js';
+import msteHwyOlder001 from '../../content/templates/mste/MSTE-HWY-OLDER-001.js';
+import msteTransSms001 from '../../content/templates/mste/MSTE-TRANS-SMS-001.js';
+import msteDeTank001 from '../../content/templates/mste/MSTE-DE-TANK-001.js';
+import msteNmNewton001 from '../../content/templates/mste/MSTE-NM-NEWTON-001.js';
+import msteCalcCurv001 from '../../content/templates/mste/MSTE-CALC-CURV-001.js';
+import msteEdaReg001 from '../../content/templates/mste/MSTE-EDA-REG-001.js';
+import msteEdaBayes001 from '../../content/templates/mste/MSTE-EDA-BAYES-001.js';
+import mstePhysQuench001 from '../../content/templates/mste/MSTE-PHYS-QUENCH-001.js';
+import msteQsTies001 from '../../content/templates/mste/MSTE-QS-TIES-001.js';
+import msteCmFloat001 from '../../content/templates/mste/MSTE-CM-FLOAT-001.js';
+import hgeFpFilm001 from '../../content/templates/hge/HGE-FP-FILM-001.js';
+import hgeDynJet001 from '../../content/templates/hge/HGE-DYN-JET-001.js';
+import hgeWsDemand001 from '../../content/templates/hge/HGE-WS-DEMAND-001.js';
+import hgeClassGi001 from '../../content/templates/hge/HGE-CLASS-GI-001.js';
+import hgeLepRankine001 from '../../content/templates/hge/HGE-LEP-RANKINE-001.js';
+import hgeSlopeInf001 from '../../content/templates/hge/HGE-SLOPE-INF-001.js';
 
 export const TEMPLATES = [
   psadBeamSs001, psadBeamSs002, psadTosPropped001, psadSteelCol001, psadSomTorsion001, psadRcBeam001,
@@ -64,9 +85,14 @@ export const TEMPLATES = [
   msteCmProd001, msteCmCrash001, msteEconEuac001, msteEconBe001, msteQsEarth001,
   mstePhysExpan001, mstePhysSpring001, msteCalcRev001, msteCalcRate001, msteEdaNormal001,
   msteTransWebster001, msteHwySuper001, msteTransPhf001, msteSurvVcurve001, msteSurvStadia001,
+  msteSafeRate001, msteMatMix001, msteMatMoist001, msteSurvTape001, msteSurvClose001,
+  msteHwyOlder001, msteTransSms001, msteDeTank001, msteNmNewton001, msteCalcCurv001,
+  msteEdaReg001, msteEdaBayes001, mstePhysQuench001, msteQsTies001, msteCmFloat001,
   hgeHydroGate001, hgeFlowPipe001, hgeSoilTriax001, hgeSoilPhase001,
   hgeSoilStress001, hgeBuoyBarge001, hgeConsolNc001,
   hgeRelRotate001, hgePermLayer001, hgeBearTerz001, hgeCompBorrow001,
+  hgeFpFilm001, hgeDynJet001, hgeWsDemand001, hgeClassGi001, hgeLepRankine001,
+  hgeSlopeInf001,
 ];
 
 export const templateById = (id) => TEMPLATES.find((t) => t.id === id);

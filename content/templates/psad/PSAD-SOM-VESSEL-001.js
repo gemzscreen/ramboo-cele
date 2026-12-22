@@ -1,6 +1,7 @@
 // PSAD-SOM-VESSEL-001 — thin-walled cylindrical pressure vessel.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { pressureVessel } from '../../../js/models/pressureVessel.js';
+import { figPressureVessel } from '../../../js/figures/solids.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -33,7 +34,7 @@ export default {
     + 'diameter with a wall {t} mm thick. Its working gauge pressure is {p} MPa. Treat it as a thin-walled vessel. '
     + 'A review of the design proposes limiting the tensile stress in the wall to {allow} MPa at the same pressure and diameter.',
 
-  figure: null,
+  figure: figPressureVessel,
   model: pressureVessel,
   live: null,
 

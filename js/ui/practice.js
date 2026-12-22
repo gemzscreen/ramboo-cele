@@ -6,6 +6,7 @@
 // Board pacing sets the timer in both.
 import { assembleSet, gradeSet, poolFor, mistakeTemplates, outstandingMistakes, unitKey, secondsPerItem, DRILLS, SUBJECTS, UNIT_FORMAT } from '../engine/exam.js';
 import { createTimer, formatClock } from '../engine/timer.js';
+import { withUnit } from '../engine/format.js';
 import { randomSeed } from '../engine/rng.js';
 import { templateById } from '../engine/bank.js';
 
@@ -162,13 +163,13 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
       else if (!isChecked && j === chosen) cls.push('is-selected');
       return `<label class="${cls.join(' ')}">
           <input type="radio" name="practice-choice" value="${j}"${j === chosen ? ' checked' : ''}${isChecked ? ' disabled' : ''}>
-          <span class="choice-letter">${LETTERS[j]}</span><span class="choice-text">${c.text} ${it.unit}</span>${mark}
+          <span class="choice-letter">${LETTERS[j]}</span><span class="choice-text">${withUnit(c.text, it.unit)}</span>${mark}
         </label>`;
     }).join('');
 
     let feedback = '';
     if (isChecked) {
-      const key = `${LETTERS[it.answerIndex]}, ${it.answerText} ${it.unit}`;
+      const key = `${LETTERS[it.answerIndex]}, ${withUnit(it.answerText, it.unit)}`;
       feedback = answers[q] === it.answerIndex ? 'Correct.' : `Not quite. The answer is ${key}.`;
     }
 
@@ -275,11 +276,11 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
 
     const review = result.perItem.map((p, i) => {
       const it = set.units[p.unit].instance.items[p.item];
-      const yours = p.chosen === null ? 'not answered' : `${LETTERS[p.chosen]}, ${it.choices[p.chosen].text} ${it.unit}`;
+      const yours = p.chosen === null ? 'not answered' : `${LETTERS[p.chosen]}, ${withUnit(it.choices[p.chosen].text, it.unit)}`;
       return `<li class="${p.isCorrect ? 'is-correct' : 'is-wrong'}">
           <span class="review-mark">${p.isCorrect ? '✓' : '✗'}</span>
           <span class="review-ask">${i + 1}. ${it.ask}</span>
-          <span class="review-ans">${p.isCorrect ? `${it.answerText} ${it.unit}` : `Yours: ${yours}. Answer: ${LETTERS[p.answerIndex]}, ${it.answerText} ${it.unit}`}</span>
+          <span class="review-ans">${p.isCorrect ? `${withUnit(it.answerText, it.unit)}` : `Yours: ${yours}. Answer: ${LETTERS[p.answerIndex]}, ${withUnit(it.answerText, it.unit)}`}</span>
         </li>`;
     }).join('');
 

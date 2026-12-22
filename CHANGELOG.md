@@ -4,6 +4,52 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v0.0.22 — 2026-12-22
+
+Six new draft HGE situations, one for each topic that had none. HGE now has 17 situations, enough
+problem types for one full mock without repeating.
+
+- Fluid properties: plate on an oil film. Hydrodynamics: jet on a fixed and a moving plate.
+  Water supply: population, demand and reservoir size.
+- Soils classification: liquidity index, A-line and AASHTO group index. Lateral earth pressure:
+  Rankine wall with a surcharge. Slope stability: infinite slope, dry and after rain.
+- Each has a figure showing givens only.
+
+## v0.0.21 — 2026-12-22
+
+MSTE batch five: fifteen new draft items, so every MSTE topic now has at least one. The bank is at 66
+problem types (4 verified, 62 draft).
+
+- Safety: disabling-injury frequency rate. Materials: sand by absolute volume, batch water corrected for moisture.
+- Surveying: tape corrections, closing side of a traverse. Highway: slab thickness by the Older formula.
+  Transportation: space mean speed.
+- Mathematics: tank flushing, Newton–Raphson step, radius of curvature, least-squares line, Bayes' theorem.
+  Physics: quenching.
+- Quantity surveying: mass of column ties. Construction management: total float.
+
+## v0.0.20 — 2026-12-22
+
+Figures for the ten situations that were still text only. Every PSAD and HGE problem type now has one.
+
+- PSAD: braced steel column, shaft in torsion, plane-stress element, pressure vessel.
+- HGE: barge, pipeline, rotating drum, soil phase diagram, triaxial specimen, borrow pit to fill.
+- Givens only. The rotating drum is drawn at rest and the phase diagram is not to scale, because
+  the water surface and the saturation are part of the questions.
+
+## v0.0.19 — 2026-12-22
+
+First figures for the text-only situations, and two wording fixes.
+
+- Figures on twelve draft situations. PSAD: propped cantilever, fixed-ended beam, footing shear
+  (elevation and plan), RC beam section, tied column section, prestressed beam, tension bar, crate
+  on a ramp. HGE: Terzaghi footing, effective stress profile, layered permeability, consolidation
+  under a silo. All show givens only; nothing in a figure gives away a critical section or a key.
+- Loan item: the peso sign now goes in front of the amount, everywhere a value is shown.
+- Spring item: the solution calls the net force F instead of a.
+- Review page: adding or redrawing a figure keeps an earlier decision and asks for a look at the
+  drawing. Decisions saved by v0.0.18 carry over.
+- Stage 3 draws every figure on 25 value sets and requires a text alternative.
+
 ## v0.0.18 — 2026-12-22
 
 Draft review page, `review.html`. It is not linked from the app and asks search engines to skip it.

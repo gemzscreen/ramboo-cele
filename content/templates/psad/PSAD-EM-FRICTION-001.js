@@ -1,6 +1,7 @@
 // PSAD-EM-FRICTION-001 — crate on a rough ramp, force parallel to the ramp.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { frictionIncline } from '../../../js/models/frictionIncline.js';
+import { figCrateIncline } from '../../../js/figures/crateIncline.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -33,7 +34,7 @@ export default {
     + 'It is controlled by a winch cable that pulls parallel to the ramp, up the slope. The coefficient of static friction '
     + 'between the crate and the ramp is {mu}.',
 
-  figure: null,
+  figure: figCrateIncline,
   model: frictionIncline,
   live: null,
 

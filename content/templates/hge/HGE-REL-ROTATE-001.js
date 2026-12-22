@@ -1,6 +1,7 @@
 // HGE-REL-ROTATE-001 — open cylinder of liquid rotating about its axis.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { rotatingCylinder } from '../../../js/models/rotatingCylinder.js';
+import { figRotatingDrum } from '../../../js/figures/water.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -36,7 +37,7 @@ export default {
     + 'depth of {d} m. It is spun about its vertical axis at a steady {N} rev/min until the water turns with it as a '
     + 'rigid body. Take g = 9.81 m/s².',
 
-  figure: null,
+  figure: figRotatingDrum,
   model: rotatingCylinder,
   live: null,
 

@@ -1,6 +1,7 @@
 // HGE-SOIL-TRIAX-001 — drained triaxial test on a cohesionless soil.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { triaxialCohesionless } from '../../../js/models/triaxialCohesionless.js';
+import { figTriaxial } from '../../../js/figures/soilTests.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -31,7 +32,7 @@ export default {
     + 'abutment site. The cell pressure is held at {sigma3} kPa, and the specimen fails when the deviator stress reaches '
     + '{deviator} kPa. Treat the sand as cohesionless.',
 
-  figure: null,
+  figure: figTriaxial,
   model: triaxialCohesionless,
   live: null,
 
