@@ -303,15 +303,10 @@ function shellFlow(doc, handles, root) {
   return problems;
 }
 
-export async function run(root) {
+// One HTML page as delivered: unique ids, resolving references, nothing remote.
+function staticChecks(doc, root) {
   const failures = [];
   let checked = 0;
-
-  const htmlPath = path.join(root, 'index.html');
-  if (!fs.existsSync(htmlPath)) return { checked, failures: ['index.html is missing'] };
-  const dom = new JSDOM(fs.readFileSync(htmlPath, 'utf8'), { url: 'https://localhost/' });
-  const doc = dom.window.document;
-
   // IDs unique
   const seen = new Map();
   for (const el of doc.querySelectorAll('[id]')) {
@@ -352,6 +347,87 @@ export async function run(root) {
       if (!fs.existsSync(file)) failures.push(`${attr}="${ref}" does not exist`);
     }
   }
+  return { checked, failures };
+}
+
+// Draft review page: every draft renders with its key and a hand-check that
+// agrees; decisions are saved, exported, and dropped when the draft changes.
+async function reviewFlow(root) {
+  const dom = new JSDOM(fs.readFileSync(path.join(root, 'review.html'), 'utf8'), { url: 'https://localhost/review.html' });
+  const doc = dom.window.document;
+  const win = dom.window;
+  const { checked, failures: problems } = staticChecks(doc, root);
+  try {
+    if (!/noindex/.test(doc.querySelector('meta[name="robots"]')?.content || '')) problems.push('review: the page must be noindex');
+    if (/review\.html/.test(fs.readFileSync(path.join(root, 'index.html'), 'utf8'))) problems.push('review: the app must not link to the review page');
+    const load = (file) => import(pathToFileURL(path.join(root, file)).href);
+    const { bootReview } = await load('js/review-main.js');
+    const { TEMPLATES } = await load('js/engine/bank.js');
+    const { createReviewStore } = await load('js/engine/review.js');
+    const drafts = TEMPLATES.filter((t) => t.status === 'draft');
+    const { review, store } = bootReview(doc);
+    const el = doc.getElementById('review');
+    if (drafts.length === 0) return { checked, failures: problems }; // nothing left to review
+    const $ = (sel) => el.querySelector(sel);
+    const click = (role) => { const b = $(`[data-role="${role}"]`); if (!b) throw new Error(`no ${role} button`); b.click(); };
+    const pick = (id) => { const s = $('#review-draft'); s.value = id; s.dispatchEvent(new win.Event('change')); };
+    const note = (text) => { const n = $('#review-note'); n.value = text; n.dispatchEvent(new win.Event('input')); };
+    if ($('#review-draft').options.length !== drafts.length) problems.push(`review: lists ${$('#review-draft').options.length} drafts, the bank has ${drafts.length}`);
+
+    for (const t of drafts) {
+      pick(t.id);
+      if (review.getCurrent() !== t) { problems.push(`review: could not open ${t.id}`); continue; }
+      if (/NaN|undefined|\[object/.test(el.textContent)) problems.push(`review: ${t.id} did not render cleanly`);
+      if (el.querySelectorAll('.choice.is-correct').length !== t.items.length) problems.push(`review: ${t.id} should mark one key per item`);
+      const rows = [...el.querySelectorAll('[data-role="hand-check"] tbody tr')];
+      if (rows.length !== t.items.length || rows.some((r) => !r.textContent.includes('✓'))) problems.push(`review: ${t.id} hand-check does not agree`);
+    }
+    click('new');
+    if (!$('[data-role="reference"]')) problems.push('review: no way back to the hand-solved values');
+
+    // Approve moves on; Needs fix stays for the note; both are exported.
+    const [first, second] = drafts;
+    pick(first.id);
+    click('approve');
+    if (drafts.length > 1) {
+      if (review.getCurrent() !== second) problems.push('review: Approve should open the next undecided draft');
+      note('check <b>units</b>');
+      click('fix');
+      if (review.getCurrent() !== second || $('#review-note').value !== 'check <b>units</b>') problems.push('review: Needs fix should stay on the draft and keep the note');
+      const out = JSON.parse(review.exportText());
+      const got = out.decisions.map((d) => `${d.id}:${d.decision}:${d.note}`).join('|');
+      if (got !== `${first.id}:approve:|${second.id}:fix:check <b>units</b>`) problems.push(`review: export holds "${got}"`);
+      if (out.not_reviewed.length !== drafts.length - 2) problems.push('review: export should list the drafts not reviewed yet');
+      const again = createReviewStore(win.localStorage, TEMPLATES, 'x').counts();
+      if (again.approve !== 1 || again.fix !== 1) problems.push('review: decisions were not saved in the browser');
+    }
+    const edited = { ...first, stem: `${first.stem} Edited.` };
+    const later = createReviewStore(win.localStorage, [edited], 'x').get(first.id);
+    if (later.decision !== null || !later.stale) problems.push('review: a decision must not carry over to a changed draft');
+    if (store.counts().total !== drafts.length) problems.push('review: the counter total is wrong');
+
+    // Clipboard refused (jsdom has none): the text is offered to copy by hand.
+    click('copy');
+    await new Promise((r) => setTimeout(r, 0));
+    if (JSON.parse($('#review-text')?.value || '{}').decisions?.length !== Math.min(2, drafts.length)) problems.push('review: no text to copy by hand when the clipboard is refused');
+  } catch (err) {
+    problems.push(`review flow broke: ${err.message}`);
+  }
+  return { checked: checked + 1, failures: problems };
+}
+
+export async function run(root) {
+  const failures = [];
+  let checked = 0;
+
+  const htmlPath = path.join(root, 'index.html');
+  if (!fs.existsSync(htmlPath)) return { checked, failures: ['index.html is missing'] };
+  const dom = new JSDOM(fs.readFileSync(htmlPath, 'utf8'), { url: 'https://localhost/' });
+  const doc = dom.window.document;
+
+  const page = staticChecks(doc, root);
+  checked += page.checked;
+  failures.push(...page.failures);
 
   // Boot the app against this document; no console errors or warnings allowed
   const captured = [];
@@ -380,6 +456,9 @@ export async function run(root) {
       checked++;
       failures.push(...shellFlow(doc, handles, root));
       checked++;
+      const reviewed = await reviewFlow(root);
+      failures.push(...reviewed.failures);
+      checked += reviewed.checked;
 
       const { APP_VERSION } = await import(pathToFileURL(path.join(root, 'js/version.js')).href);
       const shown = doc.getElementById('app-version')?.textContent;
