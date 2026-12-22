@@ -109,7 +109,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
         </div>` : lost ? '<p class="practice-info" data-role="lost">An unfinished mock set could not be brought back, because the app was updated or the saved copy was damaged.</p>' : ''}
         <fieldset class="segmented">
           <legend>Subject</legend>
-          ${radios('practice-subject', [...SUBJECTS.map((s) => [s, s]), ['TERMS', 'TERMS', 'later', true]], state.subject)}
+          ${radios('practice-subject', SUBJECTS.map((s) => [s, s]), state.subject)}
         </fieldset>
         <fieldset class="segmented">
           <legend>Size</legend>

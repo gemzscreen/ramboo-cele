@@ -17,6 +17,43 @@ const REF_ATTRS = [
 
 // Plays practice sets through the real UI: every subject to the end, plus the
 // pause and end-early paths.
+// Terms: a round from start to results, one wrong answer, then a round of the
+// missed term only.
+function termsFlow(doc, handles) {
+  const problems = [];
+  const root = doc.getElementById('terms');
+  const win = doc.defaultView;
+  const $ = (s) => root.querySelector(s);
+  const press = (role) => $(`[data-role="${role}"]`).click();
+  const pick = (name, value) => { const el = $(`input[name="${name}"][value="${value}"]`); el.checked = true; el.dispatchEvent(new win.Event('change', { bubbles: true })); };
+  try {
+    if (!$('input[name="terms-source"][value="missed"]').disabled) problems.push('terms: nothing is missed yet, so that choice should be off');
+    pick('terms-subject', 'HGE');
+    press('start');
+    let missed;
+    for (let i = 0; i < 10; i++) {
+      const item = handles.terms.getItem();
+      if (item.term.subject !== 'HGE') problems.push('terms: a term from another subject');
+      if (!$('[data-role="check"]').disabled) problems.push('terms: Check should wait for a choice');
+      if (i === 3) missed = item.term;
+      pick('terms-choice', i === 3 ? (item.answerIndex + 1) % 4 : item.answerIndex);
+      press('check');
+      if (root.querySelectorAll('.choice.is-correct').length !== 1 || root.querySelectorAll('.choice.is-wrong').length !== (i === 3 ? 1 : 0)) problems.push(`terms: marks are wrong on item ${i + 1}`);
+      if (root.querySelectorAll('.term-list dt').length !== 3) problems.push('terms: the other three meanings should be shown');
+      press('next');
+    }
+    if (!/9 \/ 10/.test(root.textContent) || !root.textContent.includes(missed.def)) problems.push('terms: results should show 9 / 10 and the missed term');
+    press('again');
+    pick('terms-source', 'missed');
+    press('start');
+    if (handles.terms.getItem().term !== missed) problems.push('terms: the missed round should bring back the missed term');
+    pick('terms-choice', handles.terms.getItem().answerIndex); press('check'); press('next');
+    if (!/1 \/ 1/.test(root.textContent) || handles.terms.store.missed().size) problems.push('terms: a right answer should clear the missed term');
+    press('again');
+  } catch (err) { problems.push(`terms flow: ${err.message}`); }
+  return problems;
+}
+
 function practiceFlow(doc, handle, remount) {
   const problems = [];
   const root = doc.getElementById('practice');
@@ -289,7 +326,7 @@ function shellFlow(doc, handles, root) {
     const views = [...doc.querySelectorAll('[data-view]')];
     const shown = () => views.filter((v) => !v.hidden).map((v) => v.dataset.view).join(',');
     const link = (name) => doc.querySelector(`[data-view-link="${name}"]`);
-    if (views.length !== 4) problems.push(`shell: ${views.length} views, expected 4`);
+    if (views.length !== 5) problems.push(`shell: ${views.length} views, expected 5`);
     if (shown() !== 'practice' || link('practice').getAttribute('aria-current') !== 'page') problems.push(`shell: should open on Practice, shows "${shown()}"`);
     for (const v of views) {
       const a = link(v.dataset.view);
@@ -351,9 +388,7 @@ function shellFlow(doc, handles, root) {
     for (const file of ['base.css', 'components.css', 'figures.css']) for (const m of fs.readFileSync(path.join(root, 'css', file), 'utf8').matchAll(/font-weight:\s*(\d+)/g)) used.add(m[1]);
     for (const w of used) if (!['400', '600', '700'].includes(w)) problems.push(`fonts: the CSS uses weight ${w}, which has no self-hosted face`);
 
-    // TERMS is listed but cannot be picked yet.
-    const terms = doc.querySelector('#practice input[name="practice-subject"][value="TERMS"]');
-    if (!terms || !terms.disabled) problems.push('shell: TERMS should be listed in Practice and disabled');
+    if (!/^Good (morning|afternoon|evening)\. \S+, .+\d:\d\d/.test(text('greeting') || '')) problems.push(`shell: greeting reads "${text('greeting')}"`);
 
     // Manifest: relative start and scope (GitHub Pages sub-path), icons exist at their stated size.
     const href = doc.querySelector('link[rel="manifest"]')?.getAttribute('href');
@@ -543,6 +578,8 @@ export async function run(root) {
       const { TEMPLATES } = await import(pathToFileURL(path.join(root, 'js/engine/bank.js')).href);
       const remount = (el) => mountPractice(el, { templates: TEMPLATES, store: handles.practice.store, win: doc.defaultView });
       failures.push(...practiceFlow(doc, handles && handles.practice, remount));
+      checked++;
+      failures.push(...termsFlow(doc, handles));
       checked++;
       failures.push(...progressFlow(doc, handles));
       checked++;
