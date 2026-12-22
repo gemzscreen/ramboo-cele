@@ -85,6 +85,21 @@ import psadSteelWeld001 from '../../content/templates/psad/PSAD-STEEL-WELD-001.j
 import psadFtgEcc001 from '../../content/templates/psad/PSAD-FTG-ECC-001.js';
 import psadSomBeam001 from '../../content/templates/psad/PSAD-SOM-BEAM-001.js';
 import psadTosCable001 from '../../content/templates/psad/PSAD-TOS-CABLE-001.js';
+import msteCalcPartial001 from '../../content/templates/mste/MSTE-CALC-PARTIAL-001.js';
+import msteDeShm001 from '../../content/templates/mste/MSTE-DE-SHM-001.js';
+import msteEdaStdev001 from '../../content/templates/mste/MSTE-EDA-STDEV-001.js';
+import msteEdaConf001 from '../../content/templates/mste/MSTE-EDA-CONF-001.js';
+import msteNmInterp001 from '../../content/templates/mste/MSTE-NM-INTERP-001.js';
+import msteNmEuler001 from '../../content/templates/mste/MSTE-NM-EULER-001.js';
+import mstePhysRotor001 from '../../content/templates/mste/MSTE-PHYS-ROTOR-001.js';
+import mstePhysCircuit001 from '../../content/templates/mste/MSTE-PHYS-CIRCUIT-001.js';
+import msteEconCapcost001 from '../../content/templates/mste/MSTE-ECON-CAPCOST-001.js';
+import msteSurvRecip001 from '../../content/templates/mste/MSTE-SURV-RECIP-001.js';
+import msteMatCoupon001 from '../../content/templates/mste/MSTE-MAT-COUPON-001.js';
+import msteHwyRunoff001 from '../../content/templates/mste/MSTE-HWY-RUNOFF-001.js';
+import msteTransCrash001 from '../../content/templates/mste/MSTE-TRANS-CRASH-001.js';
+import msteQsMasonry001 from '../../content/templates/mste/MSTE-QS-MASONRY-001.js';
+import msteCmBilling001 from '../../content/templates/mste/MSTE-CM-BILLING-001.js';
 
 export const TEMPLATES = [
   psadBeamSs001, psadBeamSs002, psadTosPropped001, psadSteelCol001, psadSomTorsion001, psadRcBeam001,
@@ -102,6 +117,9 @@ export const TEMPLATES = [
   msteSafeRate001, msteMatMix001, msteMatMoist001, msteSurvTape001, msteSurvClose001,
   msteHwyOlder001, msteTransSms001, msteDeTank001, msteNmNewton001, msteCalcCurv001,
   msteEdaReg001, msteEdaBayes001, mstePhysQuench001, msteQsTies001, msteCmFloat001,
+  msteCalcPartial001, msteDeShm001, msteEdaStdev001, msteEdaConf001, msteNmInterp001,
+  msteNmEuler001, mstePhysRotor001, mstePhysCircuit001, msteEconCapcost001, msteSurvRecip001,
+  msteMatCoupon001, msteHwyRunoff001, msteTransCrash001, msteQsMasonry001, msteCmBilling001,
   hgeHydroGate001, hgeFlowPipe001, hgeSoilTriax001, hgeSoilPhase001,
   hgeSoilStress001, hgeBuoyBarge001, hgeConsolNc001,
   hgeRelRotate001, hgePermLayer001, hgeBearTerz001, hgeCompBorrow001,
