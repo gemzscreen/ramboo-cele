@@ -3,9 +3,12 @@ import { mountBeamLive } from './live/beamSimplePointLive.js';
 import { mountSampleProblem } from './ui/sampleProblem.js';
 import { mountPractice } from './ui/practice.js';
 import { mountProgress } from './ui/progress.js';
+import { mountGreeting } from './ui/greeting.js';
+import { mountTerms } from './ui/terms.js';
 import { mountViews } from './ui/views.js';
 import { mountTheme } from './ui/theme.js';
 import { TEMPLATES } from './engine/bank.js';
+import { TERMS } from '../content/terms/index.js';
 import { createStore, browserStorage } from './engine/storage.js';
 
 // Wires the shell to a document. Takes the document as an argument so the
@@ -25,6 +28,8 @@ export function boot(doc) {
   const store = createStore(storage); // one store, shared by every screen
   handles.theme = mountTheme(doc, storage);
   handles.views = mountViews(doc);
+  const greeting = doc.getElementById('greeting');
+  if (greeting) handles.greeting = mountGreeting(greeting, win);
   const practice = doc.getElementById('practice');
   if (practice) {
     handles.practice = mountPractice(practice, { templates: TEMPLATES, store, win, onSaved: () => handles.progress?.refresh() });
@@ -33,6 +38,9 @@ export function boot(doc) {
   if (progress) {
     handles.progress = mountProgress(progress, { templates: TEMPLATES, store, win, onChange: () => handles.practice?.refresh() });
   }
+
+  const terms = doc.getElementById('terms');
+  if (terms) handles.terms = mountTerms(terms, { terms: TERMS, storage });
 
   const live = doc.getElementById('live-beam');
   if (live) mountBeamLive(live);

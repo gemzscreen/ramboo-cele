@@ -4,7 +4,7 @@
 // that stored copy. Nothing else is stored and nothing is sent.
 // The version and the list are written by `npm run offline-list`; Stage 2
 // fails when they are out of date.
-const VERSION = '0.0.31';
+const VERSION = '0.1.0';
 const FILES = [
   './',
   'content/templates/hge/HGE-BEAR-TERZ-001.js',
@@ -124,6 +124,10 @@ const FILES = [
   'content/templates/psad/PSAD-TOS-FIXED-001.js',
   'content/templates/psad/PSAD-TOS-PROPPED-001.js',
   'content/templates/psad/PSAD-TOS-TRUSS-001.js',
+  'content/terms/hge.js',
+  'content/terms/index.js',
+  'content/terms/mste.js',
+  'content/terms/psad.js',
   'css/base.css',
   'css/components.css',
   'css/figures.css',
@@ -146,6 +150,7 @@ const FILES = [
   'js/engine/kpi.js',
   'js/engine/rng.js',
   'js/engine/storage.js',
+  'js/engine/terms.js',
   'js/engine/timer.js',
   'js/engine/trend.js',
   'js/figures/beamFixed.js',
@@ -288,9 +293,11 @@ const FILES = [
   'js/models/websterCycle.js',
   'js/models/woodMoisture.js',
   'js/theme-init.js',
+  'js/ui/greeting.js',
   'js/ui/practice.js',
   'js/ui/progress.js',
   'js/ui/sampleProblem.js',
+  'js/ui/terms.js',
   'js/ui/theme.js',
   'js/ui/views.js',
   'js/version.js',

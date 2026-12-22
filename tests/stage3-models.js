@@ -259,6 +259,36 @@ export async function run(root) {
   notes.push(...freq.notes);
   checked++;
 
+  // ---- Terms ----
+  const { TERMS } = await load(root, 'content/terms/index.js');
+  const { termRound, termPool, ROUND, TERM_CHOICES } = await load(root, 'js/engine/terms.js');
+  checked++;
+  {
+    const bad = (msg) => failures.push(`terms: ${msg}`);
+    const once = (key) => { const seen = new Set(); for (const t of TERMS) { if (seen.has(key(t))) bad(`${t.id}: repeated ${key(t)}`); seen.add(key(t)); } };
+    once((t) => t.id); once((t) => t.def); once((t) => `${t.subject} ${t.term}`);
+    for (const t of TERMS) {
+      if (!tax.topics.has(t.topic_id) || tax.topics.get(t.topic_id).subject !== t.subject) bad(`${t.id}: topic ${t.topic_id} is not in the taxonomy of ${t.subject}`);
+      if (TERMS.filter((o) => o.group === t.group).length < TERM_CHOICES) bad(`${t.id}: its group has fewer than ${TERM_CHOICES} terms`);
+      if (t.def.toLowerCase().includes(t.term.toLowerCase())) bad(`${t.id}: the definition contains the term`);
+      if (!/^[A-Z].{20,170}\.$/.test(t.def)) bad(`${t.id}: the definition should be one sentence of 20 to 170 characters`);
+    }
+    const spots = new Array(TERM_CHOICES).fill(0);
+    for (let seed = 1; seed <= 400; seed++) {
+      const subject = ['ALL', 'PSAD', 'MSTE', 'HGE'][seed % 4];
+      const round = termRound({ terms: TERMS, subject, seed });
+      if (round.length !== ROUND || new Set(round.map((x) => x.term.id)).size !== ROUND) bad(`seed ${seed}: a round needs ${ROUND} different terms`);
+      for (const x of round) {
+        if (x.choices[x.answerIndex] !== x.term || new Set(x.choices.map((c) => c.term)).size !== TERM_CHOICES || x.choices.some((c) => c.group !== x.term.group)) bad(`seed ${seed}: ${x.term.id} has a wrong set of choices`);
+        spots[x.answerIndex]++;
+      }
+    }
+    if (spots.some((n) => n < 800 || n > 1200)) bad(`correct letters are uneven: ${spots.join('/')}`);
+    const avoid = new Set(termPool(TERMS, 'HGE').slice(0, 40).map((t) => t.id));
+    if (termRound({ terms: TERMS, subject: 'HGE', seed: 7, avoid }).some((x) => avoid.has(x.term.id))) bad('terms shown lately should come last');
+  }
+  notes.push(`terms: ${TERMS.length} in ${new Set(TERMS.map((t) => t.group)).size} groups`);
+
   // ---- Templates ----
   const ids = new Set();
   for (const file of walk(root, 'content/templates', /\.js$/)) {

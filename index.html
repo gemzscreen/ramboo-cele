@@ -35,6 +35,7 @@
     </div>
     <nav class="tabs" aria-label="Sections">
       <a href="#view-practice" data-view-link="practice">Practice</a>
+      <a href="#view-terms" data-view-link="terms">Terms</a>
       <a href="#view-progress" data-view-link="progress">Progress</a>
       <a href="#view-explore" data-view-link="explore">Explore</a>
       <a href="#view-about" data-view-link="about">About</a>
@@ -44,9 +45,18 @@
   <main id="app">
     <div id="view-practice" class="view" data-view="practice">
       <section class="section" aria-labelledby="practice-title">
+        <p id="greeting" class="greeting"></p>
         <h1 id="practice-title" class="section-title">Practice and exam</h1>
         <p class="section-note">Board-style problems with new values every time. Early preview.</p>
         <div id="practice" class="card"></div>
+      </section>
+    </div>
+
+    <div id="view-terms" class="view" data-view="terms">
+      <section class="section" aria-labelledby="terms-title">
+        <h1 id="terms-title" class="section-title">Terms</h1>
+        <p class="section-note">Definitions for the three subjects, written for this app. The choices are terms that are easily mixed up.</p>
+        <div id="terms" class="card"></div>
       </section>
     </div>
 
@@ -69,6 +79,16 @@
         <h2 id="sample-title" class="section-title">Template preview</h2>
         <p class="section-note">For reviewing each problem type in the bank: pick a type, try new values, and reveal the key and solution.</p>
         <div id="sample-problem" class="card"></div>
+      </section>
+      <section class="section" aria-labelledby="lectures-title">
+        <h2 id="lectures-title" class="section-title">Lectures</h2>
+        <div class="card prose">
+          <p>
+            Lectures for PSAD, MSTE and HGE are planned for the next version:
+            theory, formulas, code references and worked examples for each topic.
+            Until then, the worked solution after every problem shows the method.
+          </p>
+        </div>
       </section>
     </div>
 

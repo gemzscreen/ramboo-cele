@@ -4,6 +4,17 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v0.1.0 — 2026-12-23
+
+Terms: a new tab with 281 definitions, written for this app.
+
+- Rounds of ten. The wrong choices are terms that are easily mixed up with the right one, and after each
+  answer the meaning of all of them is shown. Missed terms can be practised again.
+- Every definition was answered blind by an independent AI auditor (281 of 281 matched) and eight were made
+  more exact. No wording shared with past papers.
+- Greeting and clock on the Practice tab, and a note on the planned lectures under Explore.
+- Terms are kept on the device but are not yet part of the backup file or the Progress figures.
+
 ## v0.0.31 — 2026-12-23
 
 Independent audit of the whole bank. All 117 problem types are now verified.
