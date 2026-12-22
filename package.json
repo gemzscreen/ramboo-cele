@@ -1,10 +1,11 @@
 {
   "name": "ramboo-cele",
-  "version": "0.0.29",
+  "version": "0.0.30",
   "private": true,
   "description": "Ramboo CELE App — original board-style CELE practice. The app itself has no build step; this file only serves the test harness.",
   "type": "module",
   "scripts": {
+    "offline-list": "node tools/offline-list.js",
     "test": "node tests/run.js",
     "test:syntax": "node tests/run.js 1",
     "test:dom": "node tests/run.js 2",

@@ -417,3 +417,5 @@ input[type="range"]::-moz-range-thumb {
   .review-top, .review-decide, .review-send { padding-left: var(--s4); padding-right: var(--s4); }
   .review-heading, .review-meta, .review-details { padding-left: var(--s4); padding-right: var(--s4); }
 }
+
+.prose a { color: var(--shear); }

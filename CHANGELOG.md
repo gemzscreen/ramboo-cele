@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v0.0.30 — 2026-12-22
+
+Offline use, support link and contact address.
+
+- After one visit the app opens and runs without a connection (`sw.js`). Online it always loads the
+  newest version. The list of files is written by `npm run offline-list` and checked by Stage 2.
+- About page: Ko-fi link, contact address, and install note updated. The privacy notice draft has the
+  contact address and mentions the offline copy.
+
 ## v0.0.29 — 2026-12-22
 
 Board trend: a new choice under Problems, for every set size and mode.
