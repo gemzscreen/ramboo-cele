@@ -2,7 +2,7 @@
 
 Board-style practice for the Civil Engineering Licensure Examination, built on
 original parametric problems whose answers are computed and verified by code.
-Part of the Darkwiz Lab family. In development — see [`ROADMAP.md`](ROADMAP.md).
+Part of the Darkwiz Lab family. See [`ROADMAP.md`](ROADMAP.md).
 
 ## Run it
 

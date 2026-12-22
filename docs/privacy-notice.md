@@ -1,12 +1,11 @@
 # Privacy Notice — Ramboo CELE App
 
-**v0.1, wording approved by Gemz 2026-11-15. Not yet published in the app.** To be published
-with the first public release (v1.0.0).
-Square-bracketed text is a placeholder or a paragraph not yet in force.
+**v1.0. Wording approved by Gemz 2026-11-15.** Published in the app as `privacy.html`; change both
+together. The square-bracketed paragraph is not in force: no visit counter is installed.
 
 ---
 
-**Last updated:** [date of publication]
+**Last updated:** 23 December 2026
 
 Ramboo CELE App is a free practice tool for the Civil Engineering Licensure
 Examination, made by Darkwiz Lab in the Philippines. This notice explains what
@@ -67,8 +66,9 @@ erasure of personal information held about you, to receive a copy of it, and
 to lodge a complaint with the National Privacy Commission.
 
 Since the app holds your practice data only on your own device, you exercise
-most of these directly: view it in the app, export it with the backup feature,
-or erase it with "Reset" or by clearing the site's data in your browser.
+most of these directly: view it in the app, export it with the backup feature
+(missed and seen terms are not in the backup yet), erase your results with "Reset KPIs", or erase
+everything by clearing the site's data in your browser.
 
 ## Changes to this notice
 

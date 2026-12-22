@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.0.0 — 2026-12-23
+
+First public release.
+
+- The privacy notice is published in the app, linked from the About tab.
+- "Early preview" and "in development" wording removed; the two Explore sections are renamed Live Figure and
+  Problem types.
+- No visit counter is installed, so the notice says nothing about one. It will be updated first if one is added.
+- Known gaps: no lectures yet, no GCash or Maya QR code, and terms are not part of the backup file.
+
 ## v0.1.0 — 2026-12-23
 
 Terms: a new tab with 281 definitions, written for this app.

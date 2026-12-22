@@ -4,7 +4,7 @@
 // that stored copy. Nothing else is stored and nothing is sent.
 // The version and the list are written by `npm run offline-list`; Stage 2
 // fails when they are out of date.
-const VERSION = '0.1.0';
+const VERSION = '1.0.0';
 const FILES = [
   './',
   'content/templates/hge/HGE-BEAR-TERZ-001.js',
@@ -302,6 +302,7 @@ const FILES = [
   'js/ui/views.js',
   'js/version.js',
   'manifest.webmanifest',
+  'privacy.html',
 ];
 
 const PREFIX = 'ramboo-cele-app-';

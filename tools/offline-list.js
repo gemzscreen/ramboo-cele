@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 // every module reached from js/main.js.
 export function offlineFiles(root) {
   const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
-  const files = new Set(['./', 'index.html']);
+  const files = new Set(['./', 'index.html', 'privacy.html']);
   const follow = (file) => {
     if (files.has(file)) return;
     files.add(file);
