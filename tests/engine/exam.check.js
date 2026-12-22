@@ -2,6 +2,7 @@
 import { assembleSet, gradeSet, poolFor, mistakeTemplates, outstandingMistakes, unitKey, packSet, unpackSet, drillItems, secondsPerItem, PACING, DRILLS, SUBJECTS, UNIT_FORMAT } from '../../js/engine/exam.js';
 import { createTimer, formatClock } from '../../js/engine/timer.js';
 import { createStore } from '../../js/engine/storage.js';
+import { TREND_SHARE } from '../../js/engine/trend.js';
 import { TEMPLATES } from '../../js/engine/bank.js';
 
 export function check(rng, runs) {
@@ -63,6 +64,29 @@ export function check(rng, runs) {
     if (!threw) fail(`assembleSet accepted ${JSON.stringify(bad)}`);
   }
   if (PACING.PSAD.items !== 75 || PACING.MSTE.items !== 75 || PACING.HGE.items !== 50) fail('mock lengths must be 75/75/50');
+
+  // ---- Board trend: topics come up in proportion to their share ----
+  for (const subject of SUBJECTS) {
+    const pool = poolFor(subject, TEMPLATES);
+    const total = [...new Set(pool.map((t) => t.topic_id))].reduce((a, id) => a + TREND_SHARE[id], 0);
+    const seen = {};
+    let units = 0;
+    for (let i = 0; i < 40; i++) {
+      const set = assembleSet({ subject, drill: 'mock', seed: 5000 + i, templates: TEMPLATES, shares: TREND_SHARE });
+      const perType = {};
+      for (const u of set.units) { seen[u.topicId] = (seen[u.topicId] || 0) + 1; units++; ((perType[u.topicId] ||= {})[u.templateId] ||= 0); perType[u.topicId][u.templateId]++; }
+      if (new Set(set.units.map(unitKey)).size !== set.units.length) fail(`${subject} trend: the same problem appears twice`);
+      for (const [topic, uses] of Object.entries(perType)) {
+        const counts = pool.filter((t) => t.topic_id === topic).map((t) => uses[t.id] || 0);
+        if (Math.max(...counts) - Math.min(...counts) > 1) fail(`${subject} trend: ${topic} repeats a problem type before using the others`);
+      }
+    }
+    for (const id of new Set(pool.map((t) => t.topic_id))) {
+      const p = TREND_SHARE[id] / total;
+      const spread = 4.5 * Math.sqrt((p * (1 - p)) / units);
+      if (Math.abs((seen[id] || 0) / units - p) > spread) fail(`${subject} trend: ${id} came up ${(100 * (seen[id] || 0) / units).toFixed(1)}% of the time, expected ${(100 * p).toFixed(1)}%`);
+    }
+  }
 
   // ---- Saving and resuming a running set ----
   for (const subject of SUBJECTS) {

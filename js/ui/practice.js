@@ -9,6 +9,7 @@ import { assembleSet, gradeSet, poolFor, topicsFor, topicTemplates, mistakeTempl
 import { createTimer, formatClock } from '../engine/timer.js';
 import { withUnit } from '../engine/format.js';
 import { randomSeed } from '../engine/rng.js';
+import { TREND_SHARE, TREND_SITTINGS } from '../engine/trend.js';
 import { templateById } from '../engine/bank.js';
 
 const SAVE_EVERY_MS = 5000;
@@ -49,10 +50,10 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
   // The templates a set draws from: the whole subject, the chosen topics, or
   // only the problem types with outstanding mistakes. Topic ids carry their
   // subject, so the ticks of the other subjects are kept but do not count.
+  const source = () => (state.drill === 'mock' && state.source !== 'trend' ? 'all' : state.source); // a mock covers the whole subject
   const currentPool = () => {
-    if (state.drill === 'mock') return poolFor(state.subject, templates); // a mock covers the whole subject
-    if (state.source === 'mistakes') return mistakeTemplates(state.subject, templates, store.getMistakes());
-    if (state.source === 'topics') return topicTemplates(state.subject, templates, state.topics);
+    if (source() === 'mistakes') return mistakeTemplates(state.subject, templates, store.getMistakes());
+    if (source() === 'topics') return topicTemplates(state.subject, templates, state.topics);
     return poolFor(state.subject, templates);
   };
 
@@ -118,27 +119,29 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
           <legend>Mode</legend>
           ${radios('practice-mode', Object.keys(MODES).map((m) => [m, MODES[m].label, MODES[m].hint]), state.mode)}
         </fieldset>
-        ${mock ? '' : `<fieldset class="segmented">
+        <fieldset class="segmented">
           <legend>Problems</legend>
           ${radios('practice-source', [
             ['all', 'All', types(poolFor(state.subject, templates).length)],
-            ['topics', 'By topic', picked ? `${picked} of ${topics.length} chosen` : 'choose topics'],
-            ['mistakes', 'My mistakes', toFix ? `${toFix} item${toFix === 1 ? '' : 's'} to fix` : 'none to fix', toFix === 0],
-          ], state.source)}
-        </fieldset>`}
-        ${!mock && state.source === 'topics' ? `<fieldset class="topic-picker">
+            ['trend', 'Board trend', 'by past frequency'],
+            ...(mock ? [] : [['topics', 'By topic', picked ? `${picked} of ${topics.length} chosen` : 'choose topics'],
+            ['mistakes', 'My mistakes', toFix ? `${toFix} item${toFix === 1 ? '' : 's'} to fix` : 'none to fix', toFix === 0]]),
+          ], source())}
+        </fieldset>
+        ${source() === 'topics' ? `<fieldset class="topic-picker">
           <legend>Topics</legend>
           ${topics.map((t) => `<label><input type="checkbox" name="practice-topic" value="${t.id}"${state.topics.has(t.id) ? ' checked' : ''}><span>${t.name} <small>${types(t.types)}</small></span></label>`).join('')}
         </fieldset>` : ''}
         <p class="practice-info">Board pace for ${state.subject}: ${(secondsPerItem(state.subject) / 60).toFixed(1)} min per item, so this set allows <strong>${duration(n * secondsPerItem(state.subject))}</strong>. ${isExam()
           ? 'You can move between items and change answers; the key and solutions appear after you submit.'
           : 'Each answer is checked as you go.'}</p>
+        ${source() === 'trend' ? `<p class="practice-info" data-role="trend-note">Topics come up about as often as they did in ${TREND_SITTINGS.count} past sittings, ${TREND_SITTINGS.from} to ${TREND_SITTINGS.to}, by our own count. The problems are our own, and this does not predict the next board exam.</p>` : ''}
         ${mock
-          ? `<p class="practice-info" data-role="mock-note">A full board-length set drawn from every ${state.subject} topic. It is saved on this device as you go. If you close the page, the timer stops and you can resume later.${blocked ? ' Resume or discard your unfinished mock set before you start another.' : ''}</p>`
+          ? `<p class="practice-info" data-role="mock-note">A full board-length set drawn from the whole of ${state.subject}. It is saved on this device as you go. If you close the page, the timer stops and you can resume later.${blocked ? ' Resume or discard your unfinished mock set before you start another.' : ''}</p>`
           : state.source === 'mistakes'
           ? '<p class="practice-info">Draws the problem types you missed, with new values. An item leaves your mistakes once you answer it correctly.</p>'
           : pool.length === 0 ? '<p class="practice-info" data-role="topic-note">Choose at least one topic to start.</p>'
-          : (pool.length < DRILLS[state.drill].units[state.subject] ? `<p class="practice-info" data-role="topic-note">${state.source === 'topics' ? 'Your choice' : `The ${state.subject} bank`} has ${types(pool.length)} so far, so this set repeats ${pool.length === 1 ? 'it' : 'them'} with new values.</p>` : '')}
+          : (source() !== 'trend' && pool.length < DRILLS[state.drill].units[state.subject] ? `<p class="practice-info" data-role="topic-note">${state.source === 'topics' ? 'Your choice' : `The ${state.subject} bank`} has ${types(pool.length)} so far, so this set repeats ${pool.length === 1 ? 'it' : 'them'} with new values.</p>` : '')}
         <div class="live-actions practice-start">
           <button type="button" class="btn btn-primary" data-role="start"${pool.length && !blocked ? '' : ' disabled'}>Start ${MODES[state.mode].label.toLowerCase()}</button>
           ${history.length ? `<span class="practice-history">${history.length} set${history.length === 1 ? '' : 's'} done on this device. Last: ${last.subject} ${last.correct}/${last.total}.</span>` : ''}
@@ -169,8 +172,8 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
 
   // ---------- Running a set ----------
   function start() {
-    set = assembleSet({ subject: state.subject, drill: state.drill, seed: randomSeed(), templates: currentPool(), avoid: store.getSeen() });
-    set.source = state.drill === 'mock' ? 'all' : state.source;
+    set = assembleSet({ subject: state.subject, drill: state.drill, seed: randomSeed(), templates: currentPool(), avoid: store.getSeen(), shares: source() === 'trend' ? TREND_SHARE : null });
+    set.source = source();
     store.addSeen(set.units.map(unitKey));
     answers = set.questions.map(() => null);
     checked = set.questions.map(() => false);
@@ -380,7 +383,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
 
     root.innerHTML = `
       <div class="practice-results">
-        <p class="practice-unit">${set.subject} · ${DRILLS[set.drill].label} · ${MODES[state.mode].label}${set.source === 'mistakes' ? ' · my mistakes' : ''}${timeUp ? ' · time ran out' : ''}</p>
+        <p class="practice-unit">${set.subject} · ${DRILLS[set.drill].label} · ${MODES[state.mode].label}${set.source === 'mistakes' ? ' · my mistakes' : set.source === 'trend' ? ' · board trend' : ''}${timeUp ? ' · time ran out' : ''}</p>
         <dl class="stat-row stat-row-3">
           <div class="stat"><dt>Score</dt><dd>${result.correct} / ${result.total}</dd></div>
           <div class="stat"><dt>Percent</dt><dd>${pct}%</dd></div>
