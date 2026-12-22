@@ -3,13 +3,16 @@
 //              solution shown once a situation is finished.
 //   Exam     — move freely between items and change answers; nothing is checked
 //              until the set is submitted; key and solutions at the end.
-// Board pacing sets the timer in both.
-import { assembleSet, gradeSet, poolFor, topicsFor, topicTemplates, mistakeTemplates, outstandingMistakes, unitKey, secondsPerItem, DRILLS, SUBJECTS, UNIT_FORMAT } from '../engine/exam.js';
+// Board pacing sets the timer in both. A mock set runs for hours, so it is
+// saved on the device as it goes and can be resumed after the page is closed.
+import { assembleSet, gradeSet, poolFor, topicsFor, topicTemplates, mistakeTemplates, outstandingMistakes, unitKey, secondsPerItem, drillItems, packSet, unpackSet, DRILLS, SUBJECTS, UNIT_FORMAT } from '../engine/exam.js';
 import { createTimer, formatClock } from '../engine/timer.js';
 import { withUnit } from '../engine/format.js';
 import { randomSeed } from '../engine/rng.js';
 import { templateById } from '../engine/bank.js';
 
+const SAVE_EVERY_MS = 5000;
+const LONG_SET = 15; // items; above this the exam navigator folds away
 const LETTERS = ['A', 'B', 'C', 'D'];
 const MODES = {
   practice: { label: 'Practice', hint: 'check each answer' },
@@ -24,15 +27,17 @@ const duration = (sec) => {
 
 export function mountPractice(root, { templates, store, win, onSaved = () => {} }) {
   const state = { view: 'setup', subject: 'PSAD', drill: 'quick', mode: 'practice', source: 'all', topics: new Set() };
-  let set; let answers; let checked; let q; let selected; let timer; let tick; let paused; let confirming; let timeUp;
+  let set; let answers; let checked; let q; let selected; let timer; let tick; let paused; let confirming; let timeUp; let navOpen; let savedAt;
+  let dropping = false; // the setup screen is asking whether to discard the unfinished mock
+  let lost = false; // a saved mock was found but could not be brought back
 
   const sizeLabel = (subject, drill) => {
+    if (DRILLS[drill].boardLength) return `${drillItems(subject, drill)} items`;
     const n = DRILLS[drill].units[subject];
     return UNIT_FORMAT[subject] === 'situation'
       ? `${n} situation${n > 1 ? 's' : ''} (${n * 3} items)`
       : `${n} items`;
   };
-  const itemCount = (subject, drill) => DRILLS[drill].units[subject] * (UNIT_FORMAT[subject] === 'situation' ? 3 : 1);
   const isExam = () => state.mode === 'exam';
   const on = (role, fn) => { for (const el of root.querySelectorAll(`[data-role="${role}"]`)) el.addEventListener('click', fn); };
   const focusRole = (role) => { const el = root.querySelector(`[data-role="${role}"]`); if (el) el.focus(); };
@@ -45,10 +50,33 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
   // only the problem types with outstanding mistakes. Topic ids carry their
   // subject, so the ticks of the other subjects are kept but do not count.
   const currentPool = () => {
+    if (state.drill === 'mock') return poolFor(state.subject, templates); // a mock covers the whole subject
     if (state.source === 'mistakes') return mistakeTemplates(state.subject, templates, store.getMistakes());
     if (state.source === 'topics') return topicTemplates(state.subject, templates, state.topics);
     return poolFor(state.subject, templates);
   };
+
+  // ---------- The unfinished mock ----------
+  const isMock = () => set.drill === 'mock';
+  function keep() {
+    if (state.view !== 'question' || !isMock()) return;
+    savedAt = win.Date.now();
+    store.saveRunning(packSet(set, { mode: state.mode, answers, checked, q, usedSec: timer.elapsedSec(), at: savedAt }));
+  }
+  function unfinished() {
+    const saved = store.getRunning();
+    if (!saved) return null;
+    const run = unpackSet(saved, templates);
+    if (!run) { store.clearRunning(); lost = true; }
+    return run;
+  }
+  function resume() {
+    const run = unfinished();
+    if (!run) { renderSetup(); return; }
+    ({ set, answers, checked, q } = run);
+    Object.assign(state, { subject: set.subject, drill: set.drill, mode: run.mode });
+    begin(run.usedSec);
+  }
 
   // ---------- Setup ----------
   function renderSetup() {
@@ -60,12 +88,24 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
     const types = (count) => `${count} problem type${count === 1 ? '' : 's'}`;
     const history = store.getHistory();
     const last = history.at(-1);
-    const n = itemCount(state.subject, state.drill);
+    const n = drillItems(state.subject, state.drill);
+    const mock = state.drill === 'mock';
+    const run = unfinished();
+    const blocked = mock && run !== null;
     const radios = (name, options, current) => options.map(([value, label, hint, disabled]) =>
       `<label${disabled ? ' class="is-disabled"' : ''}><input type="radio" name="${name}" value="${value}"${value === current ? ' checked' : ''}${disabled ? ' disabled' : ''}><span>${label}${hint ? `<small>${hint}</small>` : ''}</span></label>`).join('');
 
     root.innerHTML = `
       <div class="practice-setup">
+        ${run ? `<div class="practice-confirm" data-role="unfinished">
+          <p>${dropping ? 'Discard this mock set? Its answers will be lost.' : `You have an unfinished ${run.set.subject} mock set: ${run.answers.filter((a) => a !== null).length} of ${run.set.questions.length} items answered, ${duration(run.set.timeLimitSec - run.usedSec)} left.`}</p>
+          <div class="live-actions">${dropping ? `
+            <button type="button" class="btn btn-danger" data-role="drop-yes">Discard</button>
+            <button type="button" class="btn" data-role="drop-no">Keep it</button>` : `
+            <button type="button" class="btn btn-primary" data-role="resume">Resume</button>
+            <button type="button" class="btn btn-quiet" data-role="drop">Discard</button>`}
+          </div>
+        </div>` : lost ? '<p class="practice-info" data-role="lost">An unfinished mock set could not be brought back, because the app was updated or the saved copy was damaged.</p>' : ''}
         <fieldset class="segmented">
           <legend>Subject</legend>
           ${radios('practice-subject', [...SUBJECTS.map((s) => [s, s]), ['TERMS', 'TERMS', 'later', true]], state.subject)}
@@ -78,27 +118,29 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
           <legend>Mode</legend>
           ${radios('practice-mode', Object.keys(MODES).map((m) => [m, MODES[m].label, MODES[m].hint]), state.mode)}
         </fieldset>
-        <fieldset class="segmented">
+        ${mock ? '' : `<fieldset class="segmented">
           <legend>Problems</legend>
           ${radios('practice-source', [
             ['all', 'All', types(poolFor(state.subject, templates).length)],
             ['topics', 'By topic', picked ? `${picked} of ${topics.length} chosen` : 'choose topics'],
             ['mistakes', 'My mistakes', toFix ? `${toFix} item${toFix === 1 ? '' : 's'} to fix` : 'none to fix', toFix === 0],
           ], state.source)}
-        </fieldset>
-        ${state.source === 'topics' ? `<fieldset class="topic-picker">
+        </fieldset>`}
+        ${!mock && state.source === 'topics' ? `<fieldset class="topic-picker">
           <legend>Topics</legend>
           ${topics.map((t) => `<label><input type="checkbox" name="practice-topic" value="${t.id}"${state.topics.has(t.id) ? ' checked' : ''}><span>${t.name} <small>${types(t.types)}</small></span></label>`).join('')}
         </fieldset>` : ''}
         <p class="practice-info">Board pace for ${state.subject}: ${(secondsPerItem(state.subject) / 60).toFixed(1)} min per item, so this set allows <strong>${duration(n * secondsPerItem(state.subject))}</strong>. ${isExam()
           ? 'You can move between items and change answers; the key and solutions appear after you submit.'
           : 'Each answer is checked as you go.'}</p>
-        ${state.source === 'mistakes'
+        ${mock
+          ? `<p class="practice-info" data-role="mock-note">A full board-length set drawn from every ${state.subject} topic. It is saved on this device as you go. If you close the page, the timer stops and you can resume later.${blocked ? ' Resume or discard your unfinished mock set before you start another.' : ''}</p>`
+          : state.source === 'mistakes'
           ? '<p class="practice-info">Draws the problem types you missed, with new values. An item leaves your mistakes once you answer it correctly.</p>'
           : pool.length === 0 ? '<p class="practice-info" data-role="topic-note">Choose at least one topic to start.</p>'
           : (pool.length < DRILLS[state.drill].units[state.subject] ? `<p class="practice-info" data-role="topic-note">${state.source === 'topics' ? 'Your choice' : `The ${state.subject} bank`} has ${types(pool.length)} so far, so this set repeats ${pool.length === 1 ? 'it' : 'them'} with new values.</p>` : '')}
         <div class="live-actions practice-start">
-          <button type="button" class="btn btn-primary" data-role="start"${pool.length ? '' : ' disabled'}>Start ${MODES[state.mode].label.toLowerCase()}</button>
+          <button type="button" class="btn btn-primary" data-role="start"${pool.length && !blocked ? '' : ' disabled'}>Start ${MODES[state.mode].label.toLowerCase()}</button>
           ${history.length ? `<span class="practice-history">${history.length} set${history.length === 1 ? '' : 's'} done on this device. Last: ${last.subject} ${last.correct}/${last.total}.</span>` : ''}
         </div>
       </div>`;
@@ -106,6 +148,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
     for (const input of root.querySelectorAll('input[type="radio"]')) {
       input.addEventListener('change', () => {
         state[fields[input.name]] = input.value;
+        if (input.name === 'practice-drill' && input.value === 'mock') state.mode = 'exam'; // a mock is an exam unless changed
         renderSetup();
         root.querySelector(`input[name="${input.name}"]:checked`).focus();
       });
@@ -118,17 +161,26 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
       });
     }
     on('start', start);
+    on('resume', resume);
+    on('drop', () => { dropping = true; renderSetup(); focusRole('drop-no'); });
+    on('drop-no', () => { dropping = false; renderSetup(); focusRole('resume'); });
+    on('drop-yes', () => { dropping = false; store.clearRunning(); renderSetup(); focusRole('start'); });
   }
 
   // ---------- Running a set ----------
   function start() {
     set = assembleSet({ subject: state.subject, drill: state.drill, seed: randomSeed(), templates: currentPool(), avoid: store.getSeen() });
-    set.source = state.source;
+    set.source = state.drill === 'mock' ? 'all' : state.source;
     store.addSeen(set.units.map(unitKey));
     answers = set.questions.map(() => null);
     checked = set.questions.map(() => false);
-    q = 0; selected = null; paused = false; confirming = false; timeUp = false;
-    timer = createTimer({ limitSec: set.timeLimitSec, now: () => win.Date.now() });
+    q = 0;
+    begin(0);
+  }
+
+  function begin(usedSec) {
+    selected = null; paused = false; confirming = false; timeUp = false; navOpen = false; dropping = false; lost = false;
+    timer = createTimer({ limitSec: set.timeLimitSec, usedSec, now: () => win.Date.now() });
     timer.start();
     tick = win.setInterval(onTick, 250);
     state.view = 'question';
@@ -141,6 +193,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
     if (timer.expired()) { timeUp = true; finish(); return; }
     const clock = root.querySelector('[data-role="clock"]');
     if (clock) paintClock(clock);
+    if (!paused && win.Date.now() - savedAt >= SAVE_EVERY_MS) keep();
   }
 
   function paintClock(clock) {
@@ -162,6 +215,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
   }
 
   function renderQuestion() {
+    keep();
     const exam = isExam();
     const { unit, item } = set.questions[q];
     const u = set.units[unit];
@@ -170,6 +224,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
     const isSituation = u.instance.items.length > 1;
     const isChecked = checked[q]; // always false in Exam mode until submitted
     const chosen = exam || isChecked ? answers[q] : selected;
+    const unitItems = set.questions.filter((x) => x.unit === unit).length;
     const unitDone = set.questions.every((x, i) => x.unit !== unit || checked[i]);
     const last = q === set.questions.length - 1;
     const unanswered = answers.filter((a) => a === null).length;
@@ -192,10 +247,12 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
       feedback = answers[q] === it.answerIndex ? 'Correct.' : `Not quite. The answer is ${key}.`;
     }
 
+    const long = set.questions.length > LONG_SET;
     const navigator = exam ? `
+        ${long ? `<details class="item-nav-fold"${navOpen ? ' open' : ''}><summary>All items: ${set.questions.length - unanswered} of ${set.questions.length} answered</summary>` : ''}
         <nav class="item-nav" aria-label="Items">
           ${set.questions.map((_, i) => `<button type="button" class="item-nav-btn${i === q ? ' is-current' : ''}${answers[i] !== null ? ' is-answered' : ''}" data-goto="${i}" aria-label="Item ${i + 1}, ${answers[i] !== null ? 'answered' : 'not answered'}"${i === q ? ' aria-current="true"' : ''}>${i + 1}</button>`).join('')}
-        </nav>` : '';
+        </nav>${long ? '</details>' : ''}` : '';
 
     const endWord = exam ? 'Submit' : 'End set';
     const actions = exam ? `
@@ -220,7 +277,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
           <div class="live-actions"><button type="button" class="btn btn-primary" data-role="pause">Resume</button></div>
         </div>` : `
         ${navigator}
-        ${isSituation ? `<p class="practice-unit">Situation ${unit + 1} · item ${item + 1} of ${u.instance.items.length}</p>` : ''}
+        ${isSituation ? `<p class="practice-unit">Situation ${unit + 1} · item ${item + 1} of ${unitItems}</p>` : ''}
         <p class="stem">${u.instance.stem}</p>
         ${template.figure ? `<div class="sample-figure paper">${template.figure(u.instance.vars)}</div>` : ''}
         <fieldset class="practice-item">
@@ -252,6 +309,8 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
     on('end-no', () => { confirming = false; renderQuestion(); focusRole('end'); });
     on('end-yes', finish);
     on('discard', discard);
+    const fold = root.querySelector('.item-nav-fold');
+    if (fold) fold.addEventListener('toggle', () => { navOpen = fold.open; });
     for (const btn of root.querySelectorAll('[data-goto]')) btn.addEventListener('click', () => goTo(Number(btn.dataset.goto)));
     for (const input of root.querySelectorAll('input[name="practice-choice"]')) {
       input.addEventListener('change', () => {
@@ -264,6 +323,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
 
   function discard() {
     win.clearInterval(tick);
+    if (isMock()) store.clearRunning();
     state.view = 'setup';
     renderSetup();
     focusRole('start');
@@ -273,6 +333,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
   function finish() {
     win.clearInterval(tick);
     timer.pause();
+    if (isMock()) store.clearRunning();
     // Practice: only checked answers were submitted. Exam: every selection counts.
     const submitted = isExam() ? answers : answers.map((a, i) => (checked[i] ? a : null));
     const result = gradeSet(set, submitted);
@@ -305,7 +366,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
 
     let first = 1;
     const solutions = set.units.map((u, k) => {
-      const count = u.instance.items.length;
+      const count = set.questions.filter((x) => x.unit === k).length;
       const range = count > 1 ? `Situation ${k + 1} (items ${first}–${first + count - 1})` : `Item ${first}`;
       first += count;
       const template = templateById(u.templateId);
@@ -342,6 +403,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
     focusRole('again');
   }
 
+  win.addEventListener('pagehide', keep);
   renderSetup();
   return {
     getState: () => ({ ...state, set, q }),

@@ -1,5 +1,5 @@
 // Stage 3 checks for the exam engine: set assembly, grading, timer, storage.
-import { assembleSet, gradeSet, poolFor, mistakeTemplates, outstandingMistakes, unitKey, secondsPerItem, PACING, DRILLS, SUBJECTS, UNIT_FORMAT } from '../../js/engine/exam.js';
+import { assembleSet, gradeSet, poolFor, mistakeTemplates, outstandingMistakes, unitKey, packSet, unpackSet, drillItems, secondsPerItem, PACING, DRILLS, SUBJECTS, UNIT_FORMAT } from '../../js/engine/exam.js';
 import { createTimer, formatClock } from '../../js/engine/timer.js';
 import { createStore } from '../../js/engine/storage.js';
 import { TEMPLATES } from '../../js/engine/bank.js';
@@ -17,15 +17,15 @@ export function check(rng, runs) {
     const pool = poolFor(subject, TEMPLATES);
     if (pool.length === 0) { fail(`${subject}: no templates of format ${UNIT_FORMAT[subject]} in the bank`); continue; }
     for (const drill of Object.keys(DRILLS)) {
-      for (let i = 0; i < Math.max(50, runs / 10); i++) {
+      for (let i = 0; i < (drill === 'mock' ? 50 : Math.max(50, runs / 10)); i++) {
         const seed = Math.floor(rng() * 4294967296) >>> 0;
         const where = `${subject}/${drill}/seed ${seed}`;
         const set = assembleSet({ subject, drill, seed, templates: TEMPLATES });
         const wantUnits = DRILLS[drill].units[subject];
-        const perUnit = UNIT_FORMAT[subject] === 'situation' ? 3 : 1;
+        const wantItems = drill === 'mock' ? { PSAD: 75, MSTE: 75, HGE: 50 }[subject] : wantUnits * (UNIT_FORMAT[subject] === 'situation' ? 3 : 1);
 
         if (set.units.length !== wantUnits) fail(`${where}: ${set.units.length} units, expected ${wantUnits}`);
-        if (set.questions.length !== wantUnits * perUnit) fail(`${where}: ${set.questions.length} questions, expected ${wantUnits * perUnit}`);
+        if (set.questions.length !== wantItems || drillItems(subject, drill) !== wantItems) fail(`${where}: ${set.questions.length} questions, expected ${wantItems}`);
         if (set.timeLimitSec !== Math.round(set.questions.length * secondsPerItem(subject))) fail(`${where}: time limit is not items x board pace`);
         if (set.units.some((u) => !pool.some((t) => t.id === u.templateId))) fail(`${where}: a unit came from outside the subject pool`);
         if (set.distinctTemplates !== Math.min(pool.length, wantUnits)) fail(`${where}: uses ${set.distinctTemplates} templates; should use each once before repeating`);
@@ -57,14 +57,40 @@ export function check(rng, runs) {
       }
     }
   }
-  for (const bad of [{ subject: 'TERMS', drill: 'quick' }, { subject: 'PSAD', drill: 'mock' }]) {
+  for (const bad of [{ subject: 'TERMS', drill: 'quick' }, { subject: 'PSAD', drill: 'nope' }]) {
     let threw = false;
     try { assembleSet({ ...bad, seed: 1, templates: TEMPLATES }); } catch { threw = true; }
     if (!threw) fail(`assembleSet accepted ${JSON.stringify(bad)}`);
   }
   if (PACING.PSAD.items !== 75 || PACING.MSTE.items !== 75 || PACING.HGE.items !== 50) fail('mock lengths must be 75/75/50');
 
+  // ---- Saving and resuming a running set ----
+  for (const subject of SUBJECTS) {
+    const set = assembleSet({ subject, drill: 'mock', seed: 77, templates: TEMPLATES });
+    set.source = 'all';
+    const n = set.questions.length;
+    if (new Set(set.units.map((u) => u.templateId)).size !== set.units.length) fail(`${subject} mock: a problem type is repeated`);
+    const progress = { mode: 'exam', answers: set.questions.map((_, i) => (i % 3 ? i % 4 : null)), checked: set.questions.map(() => false), q: 7, usedSec: 1234.5, at: 1 };
+    const saved = () => JSON.parse(JSON.stringify(packSet(set, progress)));
+    const back = unpackSet(saved(), TEMPLATES);
+    if (!back) { fail(`${subject} mock: a saved set could not be read back`); continue; }
+    if (JSON.stringify(back.set) !== JSON.stringify(set) || JSON.stringify(back.answers) !== JSON.stringify(progress.answers) || back.q !== 7 || back.usedSec !== 1234.5) fail(`${subject} mock: the resumed set differs from the saved one`);
+    const spoil = {
+      'a changed fingerprint': (s) => { s.fingerprint = 'x'; }, 'a changed seed': (s) => { s.units[0][1]++; }, 'an unknown problem type': (s) => { s.units[0][0] = 'NOPE'; },
+      'a missing answer': (s) => { s.answers.pop(); }, 'an impossible answer': (s) => { s.answers[0] = 9; }, 'a position past the end': (s) => { s.q = n; },
+      'an unknown mode': (s) => { s.mode = 'x'; }, 'an unknown size': (s) => { s.drill = 'toString'; }, 'no time': (s) => { s.usedSec = null; },
+    };
+    for (const [what, change] of Object.entries(spoil)) { const s = saved(); change(s); if (unpackSet(s, TEMPLATES) !== null) fail(`${subject} mock: a saved set with ${what} was accepted`); }
+    if (unpackSet(null, TEMPLATES) !== null) fail('an empty record was accepted as a saved set');
+  }
+
   // ---- Timer, on a fake clock ----
+  {
+    let clock = 0;
+    const resumed = createTimer({ limitSec: 60, usedSec: 45, now: () => clock });
+    resumed.start(); clock += 5000;
+    if (resumed.elapsedSec() !== 50 || resumed.remainingSec() !== 10) fail('timer: a resumed set should carry on from the time already used');
+  }
   let t = 1000;
   const timer = createTimer({ limitSec: 60, now: () => t });
   if (timer.elapsedSec() !== 0 || timer.running) fail('timer should start stopped at zero');

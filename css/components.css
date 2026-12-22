@@ -280,6 +280,7 @@ input[type="range"]::-moz-range-thumb {
 .practice-confirm { border-top: var(--border); background: var(--moment-fill); }
 .practice-confirm p { margin: 0; padding: var(--s3) var(--s5) 0; font-weight: 600; }
 .practice-confirm .live-actions { border-top: 0; }
+.practice-setup > .practice-confirm { margin-bottom: var(--s4); border-top: 0; }
 
 .practice-results .stat-row { border-top: var(--border); margin-top: var(--s3); }
 .stat-row-3 { grid-template-columns: repeat(3, 1fr); }
@@ -322,6 +323,12 @@ input[type="range"]::-moz-range-thumb {
 }
 .item-nav-btn.is-answered { border-color: var(--shear); background: var(--shear-fill); color: var(--ink); }
 .item-nav-btn.is-current { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); }
+.item-nav-fold { border-bottom: var(--border); }
+.item-nav-fold summary {
+  min-height: var(--touch); padding: var(--s3) var(--s5);
+  font-family: var(--font-display); font-weight: 600; cursor: pointer;
+}
+.item-nav-fold .item-nav { padding-top: 0; padding-bottom: var(--s3); }
 .btn-end { margin-left: auto; }
 
 .solution-folds { margin-bottom: var(--s4); }
@@ -335,7 +342,7 @@ input[type="range"]::-moz-range-thumb {
 .solution-fold .solution { border-top: 0; }
 
 @media (max-width: 520px) {
-  .item-nav, .solution-fold summary { padding-left: var(--s4); padding-right: var(--s4); }
+  .item-nav, .item-nav-fold summary, .solution-fold summary { padding-left: var(--s4); padding-right: var(--s4); }
 }
 
 .segmented .is-disabled span { opacity: 0.45; }

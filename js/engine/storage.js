@@ -2,6 +2,9 @@
 // user's browser (docs/privacy-notice.md). The backend is injected so the
 // harness can test this without a browser; the app passes window.localStorage.
 const KEY = 'ramboo-cele.v1';
+// The unfinished mock set has its own key, so saving it every few seconds does
+// not rewrite the rest, and it stays out of backups.
+const RUNNING_KEY = 'ramboo-cele.running';
 const MAX_HISTORY = 200;
 const MAX_MISTAKES = 500;
 const MAX_SEEN = 400;
@@ -34,6 +37,7 @@ export function backupProblem(obj) {
 }
 
 export function createStore(backend) {
+  let running = null; // the unfinished set, when the backend refuses it
   let memory = null; // used when the backend is missing or refuses writes
 
   function read() {
@@ -96,6 +100,17 @@ export function createStore(backend) {
     getSeen: () => new Set(read().seen),
     getHistory: () => read().history.slice(),
     getMistakes: () => read().mistakes.slice(),
+    saveRunning(record) {
+      try { backend.setItem(RUNNING_KEY, JSON.stringify(record)); running = null; return true; } catch { running = record; return false; }
+    },
+    getRunning() {
+      if (running) return running;
+      try { return JSON.parse(backend.getItem(RUNNING_KEY)); } catch { return null; }
+    },
+    clearRunning() {
+      running = null;
+      try { backend.removeItem(RUNNING_KEY); } catch { /* nothing was stored */ }
+    },
     clear: () => write(empty()),
     // Reset KPIs: forgets the finished sets; mistakes and seen problems stay.
     clearHistory() { const data = read(); data.history = []; return write(data); },
