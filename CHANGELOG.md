@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v0.0.29 — 2026-12-22
+
+Board trend: a new choice under Problems, for every set size and mode.
+
+- Topics come up about as often as they did in seven past sittings (Apr 2023 to Mar 2026), from the counts
+  in `content/frequency.json`. The screen says that the problems are our own and that this does not
+  predict the next exam.
+- Within a topic, every problem type is used before one repeats, and a repeat has new values.
+
 ## v0.0.28 — 2026-12-22
 
 Mock set: a third size, at full board length.

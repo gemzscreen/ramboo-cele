@@ -77,9 +77,25 @@ export function outstandingMistakes(subject, templates, mistakes) {
   return mistakes.filter((m) => ids.has(m.templateId)).length;
 }
 
-// A set is determined by (subject, drill, seed, bank, avoid). `avoid` is a set
-// of unitKeys already seen; the assembler steers away from them when it can.
-export function assembleSet({ subject, drill, seed, templates, avoid = new Set() }) {
+// Picks a topic with a chance in proportion to its share, then the problem type
+// of that topic used least so far (at random among equals). A topic with no
+// share is never picked.
+function pickByShare(pool, shares, used, rng) {
+  const topics = [...new Set(pool.map((t) => t.topic_id))].filter((id) => shares[id] > 0);
+  if (topics.length === 0) throw new Error('no topic in this pool has a share');
+  let left = rng() * topics.reduce((sum, id) => sum + shares[id], 0);
+  const topic = topics.find((id) => (left -= shares[id]) < 0) || topics.at(-1);
+  const types = shuffled(pool.filter((t) => t.topic_id === topic), rng);
+  const least = Math.min(...types.map((t) => used.get(t.id) || 0));
+  const template = types.find((t) => (used.get(t.id) || 0) === least);
+  used.set(template.id, least + 1);
+  return template;
+}
+
+// A set is determined by (subject, drill, seed, bank, avoid, shares). `avoid` is a set
+// of unitKeys already seen; the assembler steers away from them when it can. With `shares`
+// (topic id -> weight) topics come up in proportion to it instead of evenly.
+export function assembleSet({ subject, drill, seed, templates, avoid = new Set(), shares = null }) {
   if (!PACING[subject]) throw new Error(`unknown subject "${subject}"`);
   if (!DRILLS[drill]) throw new Error(`unknown drill "${drill}"`);
   const pool = poolFor(subject, templates);
@@ -89,11 +105,12 @@ export function assembleSet({ subject, drill, seed, templates, avoid = new Set()
   const wanted = DRILLS[drill].units[subject];
   const units = [];
   let order = [];
+  const used = new Map();
   while (units.length < wanted) {
     // Go through every template once before any repeats; when the bank is
     // smaller than the set, a template comes back with different values.
-    if (order.length === 0) order = shuffled(pool, rng);
-    const template = order.shift();
+    if (!shares && order.length === 0) order = shuffled(pool, rng);
+    const template = shares ? pickByShare(pool, shares, used, rng) : order.shift();
     let unit;
     for (let attempt = 0; attempt < 50; attempt++) {
       unit = buildUnit(template, seedFrom(rng));

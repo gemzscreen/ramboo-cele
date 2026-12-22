@@ -161,7 +161,9 @@ function practiceFlow(doc, handle, remount) {
     click('input[name="practice-subject"][value="HGE"]');
     click('input[name="practice-drill"][value="mock"]');
     if (!$('input[name="practice-mode"][value="exam"]').checked) problems.push('mock: Exam mode should be selected');
-    if ($('input[name="practice-source"]')) problems.push('mock: the problem source should not be offered');
+    if (source('topics') || source('mistakes') || !source('trend')) problems.push('mock: only All and Board trend should be offered');
+    source('trend').click();
+    if (!/7 past sittings/.test($('[data-role="trend-note"]').textContent)) problems.push('trend: the note on where the frequencies come from is missing');
     click('[data-role="start"]');
     const mock = handle.getState().set;
     if (mock.questions.length !== 50 || root.querySelectorAll('[data-goto]').length !== 50) problems.push(`mock: HGE has ${mock.questions.length} items, expected 50`);
@@ -188,7 +190,7 @@ function practiceFlow(doc, handle, remount) {
     if (!/ \/ 50$/.test($('.stat dd').textContent) || root.querySelectorAll('.solution-fold').length !== 17) problems.push('mock: results should cover 50 items in 17 situations');
     if (!/items 49–50/.test(root.querySelectorAll('.solution-fold summary')[16].textContent)) problems.push('mock: the last situation is numbered wrongly');
     if (handle.store.getRunning()) problems.push('mock: a submitted set should no longer be offered for resuming');
-    if (handle.store.getHistory().length !== setsSaved + 1) problems.push('mock: the result was not saved');
+    if (handle.store.getHistory().length !== setsSaved + 1 || handle.store.getHistory().at(-1).source !== 'trend') problems.push('mock: the result was not saved');
     click('[data-role="again"]');
 
     // Dropping it from the setup screen asks first; a damaged copy is explained.
@@ -209,6 +211,7 @@ function practiceFlow(doc, handle, remount) {
     click('[data-role="discard"]');
 
     click('input[name="practice-drill"][value="quick"]');
+    source('all').click();
     click('input[name="practice-mode"][value="practice"]');
   } catch (err) {
     problems.push(`practice flow broke: ${err.message}`);

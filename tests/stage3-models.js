@@ -249,6 +249,12 @@ export async function run(root) {
   const tax = loadTaxonomy(root);
   failures.push(...tax.problems);
   const freq = frequencyCheck(root, tax);
+  // The app's copy of the shares (js/engine/trend.js) must match the table.
+  const { TREND_SHARE, TREND_SITTINGS } = await import(pathToFileURL(path.join(root, 'js/engine/trend.js')).href);
+  const table = JSON.parse(fs.readFileSync(path.join(root, 'content/frequency.json'), 'utf8'));
+  const shares = Object.fromEntries(Object.values(table.subjects).flatMap((s) => s.topics.map((t) => [t.id, t.mean_share_percent])));
+  if (JSON.stringify(shares) !== JSON.stringify(TREND_SHARE)) freq.problems.push('js/engine/trend.js: shares differ from content/frequency.json');
+  if (TREND_SITTINGS.count !== table.sittings.length || TREND_SITTINGS.from !== table.sittings[0].label || TREND_SITTINGS.to !== table.sittings.at(-1).label) freq.problems.push('js/engine/trend.js: sittings differ from content/frequency.json');
   failures.push(...freq.problems);
   notes.push(...freq.notes);
   checked++;
