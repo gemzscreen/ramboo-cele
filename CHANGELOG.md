@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v0.0.25 — 2026-12-22
+
+Five new draft PSAD situations with figures. PSAD now has 25 problem types, enough for one full mock
+without repeating.
+
+- Steel: laterally braced beam (design moment, factored load, live-load deflection) and a
+  fillet-welded lap connection.
+- Footings: soil pressure under axial load and moment. Strength of materials: timber beam stresses
+  and deflection. Theory of structures: parabolic cable.
+
 ## v0.0.24 — 2026-12-22
 
 Practice by topic.
