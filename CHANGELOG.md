@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v0.0.23 — 2026-12-22
+
+Six new draft PSAD situations with figures. Every PRC topic now has at least one problem type.
+
+- Materials testing: compression and splitting tests on cylinders.
+- Governing codes: NSCP 2015 strength load combinations, and the static earthquake force procedure.
+- Theory of structures: four-panel Pratt truss by sections. Steel: bolted lap connection (bolt shear,
+  bearing with tear-out, block shear). Concrete: stirrup spacing.
+
 ## v0.0.22 — 2026-12-22
 
 Six new draft HGE situations, one for each topic that had none. HGE now has 17 situations, enough
