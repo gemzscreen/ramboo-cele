@@ -17,7 +17,13 @@ export const UNIT_FORMAT = { PSAD: 'situation', HGE: 'situation', MSTE: 'single'
 export const DRILLS = {
   quick: { label: 'Quick drill', units: { PSAD: 1, HGE: 1, MSTE: 5 } },
   full: { label: 'Full set', units: { PSAD: 3, HGE: 3, MSTE: 10 } },
+  // Board length. HGE has 50 items, so its 17th situation asks only two of its three.
+  mock: { label: 'Mock set', units: { PSAD: 25, HGE: 17, MSTE: 75 }, boardLength: true },
 };
+// How many items a set of this size has.
+export const drillItems = (subject, drill) => (DRILLS[drill].boardLength
+  ? PACING[subject].items
+  : DRILLS[drill].units[subject] * (UNIT_FORMAT[subject] === 'situation' ? 3 : 1));
 
 export function poolFor(subject, templates) {
   return templates.filter((t) => t.subject === subject && t.format === UNIT_FORMAT[subject]);
@@ -100,14 +106,58 @@ export function assembleSet({ subject, drill, seed, templates, avoid = new Set()
     units.push(unit);
   }
 
-  const questions = [];
+  return completeSet({ subject, drill, seed, units });
+}
+
+function completeSet({ subject, drill, seed, units }) {
+  let questions = [];
   units.forEach((unit, u) => unit.instance.items.forEach((_, i) => questions.push({ unit: u, item: i })));
+  if (DRILLS[drill].boardLength) questions = questions.slice(0, PACING[subject].items);
 
   return {
     subject, drill, seed, units, questions,
     timeLimitSec: Math.round(questions.length * secondsPerItem(subject)),
     distinctTemplates: new Set(units.map((u) => u.templateId)).size,
   };
+}
+
+// ---------- Saving a running set ----------
+// Short fingerprint (FNV-1a) of what the examinee sees: values and choices in
+// order. A saved set is resumed only if it still builds exactly the same
+// problems, because an app update can change what a seed produces.
+export function setFingerprint(set) {
+  const text = JSON.stringify(set.units.map((u) => [u.templateId, u.instance.vars, u.instance.items.map((it) => [it.ask, it.answerIndex, it.choices.map((c) => c.text)])]));
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+  return (h >>> 0).toString(16);
+}
+
+export function packSet(set, progress) {
+  return {
+    version: 1, subject: set.subject, drill: set.drill, seed: set.seed, source: set.source,
+    units: set.units.map((u) => [u.templateId, u.seed]), fingerprint: setFingerprint(set), ...progress,
+  };
+}
+
+// The set and progress held in a saved record, or null when it is damaged or no
+// longer matches the bank.
+export function unpackSet(saved, templates) {
+  try {
+    if (saved.version !== 1 || !PACING[saved.subject] || !Object.hasOwn(DRILLS, saved.drill)) return null;
+    const units = saved.units.map(([id, seed]) => buildUnit(poolFor(saved.subject, templates).find((t) => t.id === id), seed));
+    const set = completeSet({ subject: saved.subject, drill: saved.drill, seed: saved.seed, units });
+    set.source = saved.source;
+    const n = set.questions.length;
+    const { answers, checked, q, usedSec, mode } = saved;
+    const sound = setFingerprint(set) === saved.fingerprint
+      && ['practice', 'exam'].includes(mode)
+      && Array.isArray(answers) && answers.length === n && answers.every((a) => a === null || [0, 1, 2, 3].includes(a))
+      && Array.isArray(checked) && checked.length === n && checked.every((c) => typeof c === 'boolean')
+      && Number.isInteger(q) && q >= 0 && q < n && Number.isFinite(usedSec) && usedSec >= 0;
+    return sound ? { set, answers, checked, q, usedSec, mode } : null;
+  } catch {
+    return null;
+  }
 }
 
 // `answers[q]` is the chosen choice index for question q, or null if unanswered.

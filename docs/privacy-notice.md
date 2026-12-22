@@ -19,6 +19,7 @@ information.**
 The app keeps the following in your browser's own storage, on your device:
 
 - your answers, scores and timing;
+- an unfinished mock set, until you submit or discard it;
 - your mistake bank and the list of problems you have already seen;
 - your settings, such as theme.
 

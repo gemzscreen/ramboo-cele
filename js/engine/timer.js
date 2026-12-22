@@ -1,9 +1,9 @@
 // Countdown with pause. The clock is injected (`now` returns milliseconds) so
 // the harness can drive it; the app passes Date.now. Time spent paused does
-// not count.
-export function createTimer({ limitSec, now = () => Date.now() }) {
+// not count. `usedSec` is the time already spent on a set that is being resumed.
+export function createTimer({ limitSec, usedSec = 0, now = () => Date.now() }) {
   let startedAt = null;   // start of the current running stretch
-  let banked = 0;         // ms accumulated in earlier stretches
+  let banked = usedSec * 1000; // ms accumulated in earlier stretches
 
   const elapsedMs = () => banked + (startedAt === null ? 0 : now() - startedAt);
 

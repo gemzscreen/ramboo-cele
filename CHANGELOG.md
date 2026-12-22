@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v0.0.28 — 2026-12-22
+
+Mock set: a third size, at full board length.
+
+- PSAD 75 items in 6 hours, MSTE 75 in 5 hours, HGE 50 in 4 hours, from the whole subject. Each problem
+  type appears once. The last HGE situation asks two items, so that the set has exactly 50.
+- An unfinished mock is saved on the device. After a reload or a closed page the timer stops, and the
+  Practice tab offers to resume it at the same item, or to discard it.
+- In long exams the list of item numbers folds away.
+
 ## v0.0.27 — 2026-12-22
 
 MSTE batch seven: nineteen new draft items. MSTE reaches the 75 needed for one full mock, so all three

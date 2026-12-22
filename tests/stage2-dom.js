@@ -16,7 +16,7 @@ const REF_ATTRS = [
 
 // Plays practice sets through the real UI: every subject to the end, plus the
 // pause and end-early paths.
-function practiceFlow(doc, handle) {
+function practiceFlow(doc, handle, remount) {
   const problems = [];
   const root = doc.getElementById('practice');
   if (!root) return ['#practice is missing'];
@@ -155,6 +155,58 @@ function practiceFlow(doc, handle) {
     click('input[name="practice-subject"][value="PSAD"]'); // nothing to fix here: By topic must stay chosen
     if (toFix() !== 0 || !source('topics').checked) problems.push('topics: the choice was lost on a subject with no mistakes');
     source('all').click();
+
+    // ---- Mock set: board length, saved as it goes, resumed by a fresh page ----
+    const setsSaved = handle.store.getHistory().length;
+    click('input[name="practice-subject"][value="HGE"]');
+    click('input[name="practice-drill"][value="mock"]');
+    if (!$('input[name="practice-mode"][value="exam"]').checked) problems.push('mock: Exam mode should be selected');
+    if ($('input[name="practice-source"]')) problems.push('mock: the problem source should not be offered');
+    click('[data-role="start"]');
+    const mock = handle.getState().set;
+    if (mock.questions.length !== 50 || root.querySelectorAll('[data-goto]').length !== 50) problems.push(`mock: HGE has ${mock.questions.length} items, expected 50`);
+    root.querySelectorAll('input[name="practice-choice"]')[2].click();
+    click('[data-goto="49"]');
+    if (!/item 2 of 2/.test($('.practice-unit').textContent)) problems.push('mock: the last HGE situation should have 2 items');
+    root.querySelectorAll('input[name="practice-choice"]')[1].click();
+
+    const newPage = () => doc.implementation.createHTMLDocument('').body; // stands in for the page after a reload
+    const page = newPage();
+    const later = remount(page);
+    if (!/HGE mock set: 2 of 50 items answered/.test(page.textContent)) problems.push('mock: the unfinished set is not offered after a reload');
+    page.querySelector('input[name="practice-drill"][value="mock"]').click();
+    if (!page.querySelector('[data-role="start"]').disabled) problems.push('mock: a second mock must not replace the unfinished one');
+    page.querySelector('[data-role="resume"]').click();
+    if (!/Item 50 of 50/.test(page.querySelector('.practice-progress').textContent) || !page.querySelectorAll('input[name="practice-choice"]')[1].checked) problems.push('mock: resume did not return to the same item and answer');
+    if (JSON.stringify(later.getState().set.units) !== JSON.stringify(mock.units)) problems.push('mock: the resumed set has different problems');
+    page.querySelector('[data-role="end"]').click();
+    page.querySelector('[data-role="discard"]').click();
+    if (page.querySelector('[data-role="unfinished"]') || handle.store.getRunning()) problems.push('mock: discard left the saved set behind');
+
+    click('[data-role="end"]');
+    click('[data-role="end-yes"]');
+    if (!/ \/ 50$/.test($('.stat dd').textContent) || root.querySelectorAll('.solution-fold').length !== 17) problems.push('mock: results should cover 50 items in 17 situations');
+    if (!/items 49–50/.test(root.querySelectorAll('.solution-fold summary')[16].textContent)) problems.push('mock: the last situation is numbered wrongly');
+    if (handle.store.getRunning()) problems.push('mock: a submitted set should no longer be offered for resuming');
+    if (handle.store.getHistory().length !== setsSaved + 1) problems.push('mock: the result was not saved');
+    click('[data-role="again"]');
+
+    // Dropping it from the setup screen asks first; a damaged copy is explained.
+    click('[data-role="start"]');
+    const other = newPage();
+    remount(other);
+    other.querySelector('[data-role="drop"]').click();
+    if (!handle.store.getRunning()) problems.push('mock: dropping must ask for confirmation first');
+    other.querySelector('[data-role="drop-no"]').click();
+    other.querySelector('[data-role="drop"]').click();
+    other.querySelector('[data-role="drop-yes"]').click();
+    if (handle.store.getRunning() || other.querySelector('[data-role="unfinished"]')) problems.push('mock: dropping did not remove the saved set');
+    handle.store.saveRunning({ version: 1, subject: 'PSAD' });
+    const damaged = newPage();
+    remount(damaged);
+    if (!damaged.querySelector('[data-role="lost"]') || handle.store.getRunning()) problems.push('mock: a damaged saved set should be explained and removed');
+    click('[data-role="end"]');
+    click('[data-role="discard"]');
 
     click('input[name="practice-drill"][value="quick"]');
     click('input[name="practice-mode"][value="practice"]');
@@ -478,7 +530,10 @@ export async function run(root) {
         checked++;
         if (!after.has(el.getAttribute('for'))) failures.push(`after boot: for="${el.getAttribute('for')}" points at a missing id`);
       }
-      failures.push(...practiceFlow(doc, handles && handles.practice));
+      const { mountPractice } = await import(pathToFileURL(path.join(root, 'js/ui/practice.js')).href);
+      const { TEMPLATES } = await import(pathToFileURL(path.join(root, 'js/engine/bank.js')).href);
+      const remount = (el) => mountPractice(el, { templates: TEMPLATES, store: handles.practice.store, win: doc.defaultView });
+      failures.push(...practiceFlow(doc, handles && handles.practice, remount));
       checked++;
       failures.push(...progressFlow(doc, handles));
       checked++;
