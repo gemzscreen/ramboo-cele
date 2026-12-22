@@ -22,14 +22,14 @@ export default {
     C: { min: 20, max: 120, step: 5, unit: 'million pesos' },
     p0: { min: 10, max: 40, step: 5, unit: '%' },
     p1: { min: 20, max: 80, step: 5, unit: '%' },
-    adv: { min: 10, max: 20, step: 5, unit: '%' },
+    adv: { min: 10, max: 15, step: 5, unit: '%' },
   },
   constraints: [
     { rule: 'this billing covers 10% to 30% of the work', test: (v) => v.p1 - v.p0 >= 10 && v.p1 - v.p0 <= 30 },
   ],
 
-  stem: 'A contract for a two-storey health center is priced at {C} million pesos. The contractor received an advance payment of {adv}% of the contract price at the start. The contract says that the advance is recouped from each billing at the same {adv}%, and that 10% of the value of the work in each billing is kept as retention. '
-    + 'Work billed earlier stands at {p0}% and the work done to date is {p1}%. Neglect taxes.',
+  stem: 'A contract for a two-storey health center is priced at {C} million pesos. The contractor received an advance payment of {adv}% of the contract price at the start. The contract says that the advance is recouped from each billing at the same {adv}%, and that 10% of the value of the work in each billing is kept as retention until the project is complete. '
+    + 'Work billed earlier stands at {p0}% of the contract price and the work done to date at {p1}% of it. Neglect taxes.',
 
   figure: null,
   model: model,
@@ -61,6 +61,6 @@ export default {
   // Hand-solved: 20% of 40 = 8; less 1.2 and 0.8 = 6.00.
   reference_instance: { vars: { C: 40, p0: 15, p1: 35, adv: 15 }, answers: ['6.00'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

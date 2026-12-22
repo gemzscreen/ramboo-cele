@@ -2,7 +2,7 @@
 // Situation. Original scenario and wording (ROADMAP §3).
 import { waterDemand } from '../../../js/models/waterDemand.js';
 import { figPopulation } from '../../../js/figures/fluids.js';
-import { formatSig } from '../../../js/engine/format.js';
+import { formatSig, say } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
 const g = (x) => formatSig(x, 5);
@@ -75,10 +75,10 @@ export default {
 
   solution: (v, r) => [
     `In geometric growth the population is multiplied by the same factor every year. Over ten years the factor is ${v.P2}/${v.P1} = ${g(r.ratio)}, so the yearly factor is ${g(r.ratio)}<sup>1/10</sup> = ${g(1 + r.rate)}.`,
-    `Design population: P = ${v.P2}(${g(r.ratio)})<sup>${v.n}/10</sup> = ${f(r.P)} people.`,
-    `Average daily demand: ${g(r.P)}(${v.q})/1000 = ${f(r.avg)} m³/day.`,
+    `Design population: P = ${v.P2}(${g(r.ratio)})<sup>${v.n}/10</sup> = ${say(r.P)} people.`,
+    `Average daily demand: ${g(r.P)}(${v.q})/1000 = ${say(r.avg)} m³/day.`,
     `Maximum-day demand: ${v.kd}(${g(r.avg)}) = ${g(r.maxDay)} m³/day.`,
-    `Reservoir volume: ${v.s / 100}(${g(r.maxDay)}) = ${f(r.storage)} m³.`,
+    `Reservoir volume: ${v.s / 100}(${g(r.maxDay)}) = ${say(r.storage)} m³.`,
   ],
 
   refs: ['Water supply: geometric growth, P = P₀(1 + r)ⁿ', 'Average daily demand = population × use per person'],
@@ -86,6 +86,6 @@ export default {
   // Hand-solved: 1.25^1.5 = 1.397542; x 25000 = 34938.6; x 0.15 = 5240.8 m3/day; x 1.3 = 6813.0; x 0.25 = 1703.3 m3.
   reference_instance: { vars: { P1: 20000, P2: 25000, n: 15, q: 150, kd: 1.3, s: 25 }, answers: ['34900', '5240', '1700'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

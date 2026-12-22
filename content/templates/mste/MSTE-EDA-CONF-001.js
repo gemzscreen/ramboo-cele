@@ -59,6 +59,6 @@ export default {
   // Hand-solved: se = 15/6 = 2.5; 1.96(2.5) = 4.9; 60 - 4.9 = 55.1.
   reference_instance: { vars: { m: 60, s: 15, n: 36 }, answers: ['55.1'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

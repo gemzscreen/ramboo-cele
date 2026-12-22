@@ -81,7 +81,7 @@ export default {
     `Angular speed: ω = 2πN/60 = 2π(${v.N})/60 = ${g(r.omega)} rad/s. Radius: r = ${v.D}/2 = ${g(r.r)} m.`,
     `In rigid-body rotation the free surface is a paraboloid. Its height from the axis to the wall is h = ω²r²/(2g) = (${g(r.omega)})²(${g(r.r)})²/[2(9.81)] = ${f(r.h)} m.`,
     `A paraboloid holds half the volume of the cylinder around it, so with no water lost the surface drops h/2 on the axis and rises h/2 at the wall. Depth on the axis = ${v.d} − ${g(r.h)}/2 = ${f(r.depthAtAxis)} m; at the wall, ${v.d} + ${g(r.h)}/2 = ${f(r.depthAtWall)} m, below the ${v.H} m rim.`,
-    `Water reaches the rim when h/2 equals the freeboard at rest: h = 2(${v.H} − ${v.d}) = ${g(2 * (v.H - v.d))} m.`,
+    `Water reaches the rim when h/2 equals the freeboard at rest: h = 2(${v.H} − ${v.d}) = ${g(2 * (v.H - v.d))} m. The depth on the axis is then ${g(v.d)} − ${g(v.H - v.d)} = ${g(2 * v.d - v.H)} m, more than zero, so the bottom is not exposed and the relation holds.`,
     `Then ω = √(2gh)/r = √[2(9.81)(${g(2 * (v.H - v.d))})]/${g(r.r)} = ${g(r.omegaSpill)} rad/s, and N = 60ω/(2π) = ${f(r.Nspill)} rev/min.`,
   ],
 
@@ -94,6 +94,6 @@ export default {
     answers: ['0.724', '1.14', '70.5'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

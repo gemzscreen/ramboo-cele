@@ -83,6 +83,6 @@ export default {
   // Hand-solved: A = 0.00196350; F = 1000(0.0019635)(900) = 1767.1; F' = 1000(0.0019635)(400) = 785.40; P = 785.4(10)/1000 = 7.854.
   reference_instance: { vars: { d: 50, V: 30, u: 10 }, answers: ['1770', '785', '7.85'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

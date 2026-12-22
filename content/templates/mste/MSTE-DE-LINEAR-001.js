@@ -58,6 +58,6 @@ export default {
   // Hand-solved: x = 12(40)/600 = 0.8; 600(50)/1000 = 30; 30(1 - 0.449329) = 16.520.
   reference_instance: { vars: { V: 600, r: 12, c: 50, t: 40 }, answers: ['16.5'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

@@ -21,7 +21,9 @@ export default {
     e: { min: 0.04, max: 0.10, step: 0.01, unit: 'm/m' },
     f: { min: 0.08, max: 0.16, step: 0.01, unit: '' },
   },
-  constraints: [],
+  constraints: [
+    { rule: 'side friction falls with speed: within 0.01 of 0.22 − 0.001V', test: (v) => Math.abs(v.f - (0.22 - 0.001 * v.V)) <= 0.0101 },
+  ],
 
   stem: 'A horizontal curve on a two-lane rural highway is to be designed for {V} km/h. The pavement is superelevated at {e} m/m and the '
     + 'design side-friction factor is {f}. Use e + f = V²/(127R), with V in km/h and R in metres.',
@@ -51,12 +53,12 @@ export default {
 
   refs: ['Highway geometric design: point-mass curve equation, e + f = V²/(127R)'],
 
-  // Hand-solved: 80² = 6400; 127(0.20) = 25.4; R = 6400/25.4 = 251.97 m.
+  // Hand-solved: 80² = 6400; 127(0.22) = 27.94; R = 6400/27.94 = 229.06 m.
   reference_instance: {
-    vars: { V: 80, e: 0.08, f: 0.12 },
-    answers: ['252'],
+    vars: { V: 80, e: 0.08, f: 0.14 },
+    answers: ['229'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

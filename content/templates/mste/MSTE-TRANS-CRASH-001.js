@@ -58,6 +58,6 @@ export default {
   // Hand-solved: 8000(365)(3)(5) = 43.8 million; 2400/43.8 = 54.79.
   reference_instance: { vars: { n: 24, Q: 8000, L: 5, y: 3 }, answers: ['54.8'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

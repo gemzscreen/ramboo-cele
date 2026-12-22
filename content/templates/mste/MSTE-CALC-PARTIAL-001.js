@@ -59,6 +59,6 @@ export default {
   // Hand-solved: (pi/3)(2(4)(3)(0.1) + 16(0.06)) = (pi/3)(3.36) = 3.5186.
   reference_instance: { vars: { r: 4, h: 3, dr: 0.1, dh: 0.06 }, answers: ['3.52'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

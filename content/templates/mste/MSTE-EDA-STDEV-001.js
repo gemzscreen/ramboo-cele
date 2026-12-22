@@ -61,6 +61,6 @@ export default {
   // Hand-solved: mean 29.6; squares 6.76 + 0.36 + 1.96 + 2.56 + 11.56 = 23.2; sqrt(5.8) = 2.408.
   reference_instance: { vars: { x1: 27, x2: 29, x3: 31, x4: 28, x5: 33 }, answers: ['2.41'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

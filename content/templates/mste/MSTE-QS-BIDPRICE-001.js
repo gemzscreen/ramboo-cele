@@ -56,6 +56,6 @@ export default {
   // Hand-solved: 10(1 + 0.12 + 0.10) = 12.2; x 1.12 = 13.664.
   reference_instance: { vars: { DC: 10, o: 12, p: 10 }, answers: ['13.66'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

@@ -58,6 +58,6 @@ export default {
   // Hand-solved: 0.9(2) + 0.3(6) = 3.6 ha; 3.6(80)/360 = 0.800.
   reference_instance: { vars: { A1: 2, c1: 0.9, A2: 6, c2: 0.3, i: 80 }, answers: ['0.800'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

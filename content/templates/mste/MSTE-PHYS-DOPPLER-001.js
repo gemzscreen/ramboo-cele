@@ -54,6 +54,6 @@ export default {
   // Hand-solved: 90/3.6 = 25; 600(343)/318 = 647.17.
   reference_instance: { vars: { f: 600, u: 90 }, answers: ['647'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

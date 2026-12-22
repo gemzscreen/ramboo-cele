@@ -15,17 +15,17 @@ export function figCylinderTests({ d, Pc, Ps }) {
   return svgFigure({ height: bot + 74, label: `Two concrete cylinders ${d} mm in diameter and ${2 * d} mm long. The first stands upright and fails under an axial load of ${Pc} kN. The second lies on its side and splits under a load of ${Ps} kN along its length.`, body: out.join('') });
 }
 
-export function figBoltedPlate({ db, t, s, Le, gage }) {
-  const k = 1.5; const x0 = 150; const cy = 150; const half = (gage / 2) * k; const edge = 38;
+export function figBoltedPlate({ db, t, s, Le, gage, edge: side }) {
+  const k = 1.2; const x0 = 150; const cy = 150; const half = (gage / 2) * k; const edge = side * k;
   const xb = [x0 + Le * k, x0 + (Le + s) * k]; const x1 = 480; const y0 = cy - half - edge; const y1 = cy + half + edge;
   const out = [rect('fig-wall', 40, y0 - 12, xb[1] + 40 - 40, y1 - y0 + 24), rect('fig-member', x0, y0, x1 - x0, y1 - y0)];
   for (const x of xb) for (const y of [cy - half, cy + half]) out.push(`<circle class="fig-hole" cx="${x}" cy="${y}" r="${(db * k) / 2}"/>`, line('fig-thin', x - 20, y, x + 20, y), line('fig-thin', x, y - 20, x, y + 20));
   out.push(loadArrow(x1, cy, x1 + 70, cy, sub('P', 'u'), x1 + 78, cy + 6), inkText(50, cy + 6, 'gusset'));
-  out.push(verticalDimension({ x: xb[1] + 52, ys: [cy - half, cy + half], labels: [`${gage} mm`] }));
+  out.push(verticalDimension({ x: xb[1] + 52, ys: [y0, cy - half, cy + half, y1], labels: [`${side} mm`, `${gage} mm`, `${side} mm`] }));
   const dy = y1 + 36;
   out.push(line('fig-dim', x0, dy, xb[1], dy), ...[x0, ...xb].map((x) => line('fig-dim', x - 5, dy + 5, x + 5, dy - 5)), dimText((x0 + xb[0]) / 2, dy + 26, `${Le}`, 'middle'), dimText((xb[0] + xb[1]) / 2, dy + 26, `${s} mm`, 'middle'));
   out.push(inkText(40, dy + 62, `plate ${t} mm thick, four ${db} mm bolts, single shear`));
-  return svgFigure({ height: dy + 76, label: `Tension plate ${t} mm thick lapped on a gusset with four ${db} mm bolts, two along the load by two across. End distance ${Le} mm, pitch ${s} mm, distance between bolt lines ${gage} mm.`, body: out.join('') });
+  return svgFigure({ height: dy + 76, label: `Tension plate ${t} mm thick lapped on a gusset with four ${db} mm bolts, two along the load by two across. End distance ${Le} mm, pitch ${s} mm, distance between bolt lines ${gage} mm, from each line to the side of the plate ${side} mm.`, body: out.join('') });
 }
 
 export function figStirrupBeam({ b, d, fc, fyt, Vu }) {

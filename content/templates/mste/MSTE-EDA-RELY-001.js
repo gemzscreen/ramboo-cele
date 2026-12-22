@@ -23,7 +23,7 @@ export default {
   },
   constraints: [],
 
-  stem: 'A flood-control station has two pumps, and either one alone can handle the flow. On a stormy day the chance that a pump runs when it is called on is {p}% for each pump, and the chance that electric power is available is {g}%. All three events are independent, and no pump runs without power.',
+  stem: 'A flood-control station has two pumps, and either one alone can handle the flow. On a stormy day electric power is available with probability {g}%. When there is power, each pump starts with probability {p}%, independently of the other. Neither pump can run without power.',
 
   figure: null,
   model: pumpReliability,
@@ -54,6 +54,6 @@ export default {
   // Hand-solved: 1 - 0.2^2 = 0.96; x 0.9 = 0.864.
   reference_instance: { vars: { g: 90, p: 80 }, answers: ['0.864'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

@@ -59,6 +59,6 @@ export default {
   // Hand-solved: Rp = 6(12)/18 = 4; total 8; 24/8 = 3 A; 12 V across the lamps; 12/6 = 2.00 A.
   reference_instance: { vars: { V: 24, R1: 4, R2: 6, R3: 12 }, answers: ['2.00'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

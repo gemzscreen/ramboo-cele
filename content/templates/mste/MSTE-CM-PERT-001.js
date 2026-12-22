@@ -58,7 +58,7 @@ export default {
     `PERT weights the most likely time four times as heavily as the two extremes: t<sub>e</sub> = (a + 4m + b)/6.`,
     ...acts(v).map((x, i) => `Activity ${i + 1}: t<sub>e</sub> = [${x.a} + 4(${x.m}) + ${x.b}]/6 = ${g(r.rows[i].te)} days.`),
     `The activities follow one another, so the expected durations add: T<sub>e</sub> = ${r.rows.map((x) => g(x.te)).join(' + ')} = ${f(r.T)} working days.`,
-    `For comparison, the most likely times alone add up to ${v.m1 + v.m2 + v.m3} days; the expected duration is longer because each pessimistic estimate lies farther from the most likely time than the optimistic one does. The standard deviation of the path is √Σ[(b − a)/6]² = ${f(r.sd)} days.`,
+    `For comparison, the most likely times alone add up to ${v.m1 + v.m2 + v.m3} days; the expected duration is longer because the pessimistic estimates lie, on the whole, farther from the most likely times than the optimistic ones do. The standard deviation of the path is √Σ[(b − a)/6]² = ${f(r.sd)} days.`,
   ],
 
   refs: ['PERT: expected activity time te = (a + 4m + b)/6; variance = [(b − a)/6]²'],
@@ -69,6 +69,6 @@ export default {
     answers: ['32.5'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

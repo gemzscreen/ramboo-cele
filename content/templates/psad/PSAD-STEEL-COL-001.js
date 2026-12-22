@@ -2,7 +2,7 @@
 // the weak axis. Situation. Original scenario and wording (ROADMAP §3).
 import { steelColumnAxial } from '../../../js/models/steelColumnAxial.js';
 import { figSteelColumnBraced } from '../../../js/figures/steelColumn.js';
-import { formatSig } from '../../../js/engine/format.js';
+import { formatSig, say } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
 const g = (x) => formatSig(x, 5);
@@ -35,7 +35,7 @@ export default {
   ],
 
   stem: 'A wide-flange steel column in a warehouse frame is {L} m long and pin-connected at both ends for buckling '
-    + 'about either axis (K = 1.0). A horizontal girt at mid-height prevents movement in the weak (y–y) direction only. '
+    + 'about either axis (K = 1.0). A horizontal girt at mid-height braces the column against buckling about its weak y–y axis and against twisting, but not against buckling about the strong x–x axis. '
     + 'Section properties: A = {A} mm², r<sub>x</sub> = {rx} mm, r<sub>y</sub> = {ry} mm. Steel: F<sub>y</sub> = {Fy} MPa, '
     + 'E = 200 000 MPa. The section has no slender elements. Use NSCP 2015, LRFD.',
 
@@ -88,7 +88,7 @@ export default {
     r.inelastic
       ? `F<sub>cr</sub> = [0.658^(F<sub>y</sub>/F<sub>e</sub>)]F<sub>y</sub> = [0.658^(${v.Fy}/${g(r.Fe)})](${v.Fy}) = ${f(r.Fcr)} MPa.`
       : `F<sub>cr</sub> = 0.877F<sub>e</sub> = 0.877(${g(r.Fe)}) = ${f(r.Fcr)} MPa.`,
-    `P<sub>n</sub> = F<sub>cr</sub>A = (${g(r.Fcr)})(${v.A})/1000 = ${g(r.Pn)} kN, and φ<sub>c</sub>P<sub>n</sub> = 0.90(${g(r.Pn)}) = ${f(r.phiPn)} kN.`,
+    `P<sub>n</sub> = F<sub>cr</sub>A = (${g(r.Fcr)})(${v.A})/1000 = ${g(r.Pn)} kN, and φ<sub>c</sub>P<sub>n</sub> = 0.90(${g(r.Pn)}) = ${say(r.phiPn)} kN.`,
   ],
 
   refs: ['NSCP 2015 Section 505.3 — flexural buckling of members without slender elements', 'NSCP 2015 Section 505.1 — φc = 0.90 (LRFD)'],
@@ -101,6 +101,6 @@ export default {
     answers: ['66.7', '196', '2120'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

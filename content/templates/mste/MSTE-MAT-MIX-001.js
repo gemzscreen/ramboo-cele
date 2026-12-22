@@ -62,6 +62,6 @@ export default {
   // Hand-solved: water 175; volumes 0.111111 + 0.175 + 0.377358 + 0.02 = 0.683469; sand 0.316531(2650) = 838.81.
   reference_instance: { vars: { C: 350, wc: 0.5, G: 1000, air: 2 }, answers: ['839'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

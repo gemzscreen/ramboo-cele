@@ -60,6 +60,6 @@ export default {
   // Hand-solved: 2.45 - 1.4 = 1.05; 2.05 - 1.2 = 0.85; average 0.950.
   reference_instance: { vars: { a1: 1.4, b1: 2.45, a2: 1.2, b2: 2.05 }, answers: ['0.950'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

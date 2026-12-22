@@ -52,7 +52,7 @@ export default {
     `The payments are equal and fall at the end of each period, so the loan is the present worth of an ordinary annuity: P = A[1 − (1 + i)<sup>−N</sup>]/i.`,
     `Rate per month: i = ${v.r}%/12 = ${formatSig(r.i, 5)}. Number of payments: N = 12(${v.n}) = ${r.N}.`,
     `(1 + i)<sup>−N</sup> = (${formatSig(1 + r.i, 7)})<sup>−${r.N}</sup> = ${formatSig((1 + r.i) ** -r.N, 6)}.`,
-    `A = P·i/[1 − (1 + i)<sup>−N</sup>] = (${peso(v.P * 1e6)})(${formatSig(r.i, 5)})/(1 − ${formatSig((1 + r.i) ** -r.N, 6)}) = ₱${f(r.A)} per month.`,
+    `A = P·i/[1 − (1 + i)<sup>−N</sup>] = (${peso(v.P * 1e6)})(${formatSig(r.i, 5)})/(1 − ${formatSig((1 + r.i) ** -r.N, 6)}) = ₱${peso(r.A)} per month${Math.round(r.A) === Number(f(r.A)) ? '' : `, or about ₱${peso(Number(f(r.A)))}`}.`,
     `Over the term the borrower pays ${r.N} × A = ₱${peso(r.totalPaid)} (using the unrounded payment), of which ₱${peso(r.totalPaid)} − ₱${peso(v.P * 1e6)} = ₱${peso(r.totalInterest)} is interest.`,
   ],
 
@@ -65,6 +65,6 @@ export default {
     answers: ['24910'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

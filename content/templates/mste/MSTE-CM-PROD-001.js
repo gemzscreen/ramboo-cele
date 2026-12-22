@@ -28,7 +28,7 @@ export default {
 
   stem: 'A hydraulic excavator with a {q} m³ heaped bucket is digging a drainage channel in clay. The bucket fill factor is {F}, '
     + 'one digging cycle takes {t} seconds, and because of waiting and repositioning the machine actually digs {m} minutes in each hour. '
-    + 'The clay swells {s}% when excavated, so the loose volume in the bucket is (1 + {s}/100) times the in-place (bank) volume it came from.',
+    + 'The clay swells {s}% when excavated, so the loose volume in the bucket is {s:plusOne} times the in-place (bank) volume it came from.',
 
   figure: null,
   model: excavatorProduction,
@@ -36,7 +36,7 @@ export default {
 
   items: [
     {
-      ask: 'Determine the excavator’s production in bank cubic metres per working hour.',
+      ask: 'Determine the excavator’s production in bank cubic metres per clock hour, lost time included.',
       pick: 'bank', unit: 'm³/h', sig: 3,
       distractors: [
         { name: 'leftVolumeInLooseMeasure', value: (v, r) => r.loose },
@@ -49,7 +49,7 @@ export default {
   ],
 
   solution: (v, r) => [
-    `Cycles per hour of digging: (3600/${v.t}) cycles per hour of running time × (${v.m}/60) of the hour spent digging = ${f(r.cyclesPerHour)} cycles.`,
+    `Cycles per clock hour: (3600/${v.t}) cycles in an hour of steady digging × (${v.m}/60) of the hour spent digging = ${f(r.cyclesPerHour)} cycles.`,
     `Loose volume per cycle: ${v.q} × ${v.F} = ${f(r.loosePerCycle)} m³.`,
     `Loose production: ${f(r.loosePerCycle)} × ${f(r.cyclesPerHour)} = ${f(r.loose)} m³/h.`,
     `The question asks for bank (in-place) volume, so divide by the swell factor (1 + ${v.s}/100) = ${f(1 + v.s / 100)}: ${f(r.loose)}/${f(1 + v.s / 100)} = ${g(r.bank)} bank m³/h.`,
@@ -63,6 +63,6 @@ export default {
     answers: ['135'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

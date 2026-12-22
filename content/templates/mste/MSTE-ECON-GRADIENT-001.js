@@ -58,6 +58,6 @@ export default {
   // Hand-solved: P/A = 3.79079, 100 x = 379.08; P/G = 6.86180, 20 x = 137.24; total 516.31.
   reference_instance: { vars: { A: 100, G: 20, n: 5, i: 10 }, answers: ['516.3'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

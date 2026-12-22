@@ -6,6 +6,7 @@ import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
 const g = (x) => formatSig(x, 5);
+const n = (x) => String(Number(x.toFixed(4))); // lengths as given, 3.5 and not 3.5000
 const GW = 9.81;
 
 export default {
@@ -74,11 +75,11 @@ export default {
   ],
 
   solution: (v, r) => [
-    `Total stress is the weight of everything above the point, layer by layer: dry-side sand ${v.dw} m, saturated sand ${v.H1} − ${v.dw} = ${g(v.H1 - v.dw)} m, clay ${v.z2} m.`,
-    `σ = (${v.gamma1})(${v.dw}) + (${v.gammaSat1})(${g(v.H1 - v.dw)}) + (${v.gammaSat2})(${v.z2}) = ${g(v.gamma1 * v.dw)} + ${g(v.gammaSat1 * (v.H1 - v.dw))} + ${g(v.gammaSat2 * v.z2)} = ${f(r.total)} kPa.`,
-    `Pore water pressure is hydrostatic below the water table. Depth of the point below the water table = ${g(v.H1 - v.dw)} + ${v.z2} = ${g(r.headOfWater)} m, so u = (9.81)(${g(r.headOfWater)}) = ${f(r.u)} kPa.`,
+    `Total stress is the weight of everything above the point, layer by layer: sand above the water table ${v.dw} m, saturated sand ${v.H1} − ${v.dw} = ${n(v.H1 - v.dw)} m, clay ${v.z2} m.`,
+    `σ = (${v.gamma1})(${v.dw}) + (${v.gammaSat1})(${n(v.H1 - v.dw)}) + (${v.gammaSat2})(${v.z2}) = ${g(v.gamma1 * v.dw)} + ${g(v.gammaSat1 * (v.H1 - v.dw))} + ${g(v.gammaSat2 * v.z2)} = ${f(r.total)} kPa.`,
+    `Pore water pressure is hydrostatic below the water table. Depth of the point below the water table = ${n(v.H1 - v.dw)} + ${v.z2} = ${n(r.headOfWater)} m, so u = (9.81)(${n(r.headOfWater)}) = ${f(r.u)} kPa.`,
     `Effective stress: σ′ = σ − u = ${g(r.total)} − ${g(r.u)} = ${f(r.effective)} kPa.`,
-    `Check with buoyant unit weights below the water table: (${v.gamma1})(${v.dw}) + (${v.gammaSat1} − 9.81)(${g(v.H1 - v.dw)}) + (${v.gammaSat2} − 9.81)(${v.z2}) = ${f(r.effective)} kPa.`,
+    `Check with buoyant unit weights below the water table: (${v.gamma1})(${v.dw}) + (${v.gammaSat1} − 9.81)(${n(v.H1 - v.dw)}) + (${v.gammaSat2} − 9.81)(${v.z2}) = ${f(r.effective)} kPa.`,
   ],
 
   refs: ['Terzaghi effective stress principle: σ′ = σ − u', 'Geostatic vertical stress: σ = Σγᵢhᵢ; hydrostatic pore pressure u = γw·hw'],
@@ -89,6 +90,6 @@ export default {
     answers: ['202', '88.3', '114'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

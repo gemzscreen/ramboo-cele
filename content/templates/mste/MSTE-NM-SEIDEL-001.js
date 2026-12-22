@@ -49,7 +49,7 @@ export default {
   solution: (v, r) => [
     `Round 1: x = ${v.b1}/${v.p} = ${g(r.x1)}; y = (${v.b2} − ${g(r.x1)})/${v.q} = ${g(r.y1)}.`,
     `Round 2: x = [${v.b1} − 2(${g(r.y1)})]/${v.p} = ${formatSig(r.x2, 4)}. The newest value of y is used as soon as it is known.`,
-    `The exact solution is x = ${formatSig(r.x, 4)}, so two rounds already come close.`,
+    `The exact solution is x = ${formatSig(r.x, 4)}, and further rounds bring x closer to it.`,
   ],
 
   refs: ['Numerical methods: Gauss–Seidel iteration'],
@@ -57,6 +57,6 @@ export default {
   // Hand-solved: x1 = 24/5 = 4.8; y1 = (18 - 4.8)/4 = 3.3; x2 = (24 - 6.6)/5 = 3.480.
   reference_instance: { vars: { p: 5, q: 4, b1: 24, b2: 18 }, answers: ['3.480'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

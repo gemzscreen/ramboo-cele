@@ -2,7 +2,7 @@
 // Situation. Original scenario and wording (ROADMAP §3).
 import { filletLap } from '../../../js/models/filletLap.js';
 import { figWeldedLap } from '../../../js/figures/beamsSimple.js';
-import { formatSig } from '../../../js/engine/format.js';
+import { formatSig, say } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
 const g = (x) => formatSig(x, 5);
@@ -26,6 +26,7 @@ export default {
     Pu: { min: 150, max: 550, step: 10, unit: 'kN' },
   },
   constraints: [
+    { rule: 'weld leg not under the code minimum: 5 mm for bars to 13 mm, 6 mm to 19 mm, 8 mm above', test: (v) => v.w >= (v.t <= 13 ? 5 : v.t <= 19 ? 6 : 8) },
     { rule: 'weld leg at least 2 mm less than the bar thickness', test: (v) => v.w <= v.t - 2 },
     { rule: 'the bar can carry the load', test: (v) => { const r = model(v); return v.Pu <= 0.97 * r.bar && v.Pu >= 0.6 * r.bar; } },
     { rule: 'each weld is at least as long as the bar is wide, and not over 300 mm', test: (v) => { const r = model(v); return r.each >= v.b && r.each <= 300; } },
@@ -51,7 +52,7 @@ export default {
       ],
     },
     {
-      ask: 'Determine the length needed for each of the two welds.',
+      ask: 'Determine the theoretical length needed for each of the two welds.',
       pick: 'each', unit: 'mm', sig: 3,
       distractors: [
         { name: 'gaveTotalLength', value: (v, r) => r.total },
@@ -77,7 +78,7 @@ export default {
   solution: (v, r) => [
     `The weld fails through its throat, the shortest way across the triangle: 0.707(${v.w}) = ${g(r.throat)} mm.`,
     `Design strength per millimetre: 0.75(0.60)(482)(${g(r.throat)})/1000 = ${f(r.perMm)} kN/mm.`,
-    `Total weld length: ${v.Pu}/${g(r.perMm)} = ${g(r.total)} mm, so each of the two welds needs ${f(r.each)} mm. This is not less than the ${v.b} mm distance between them, as the code requires for longitudinal welds alone.`,
+    `Total weld length: ${v.Pu}/${g(r.perMm)} = ${g(r.total)} mm, so each of the two welds needs ${say(r.each)} mm; on the drawing it is rounded up. This is not less than the ${v.b} mm distance between them, as the code requires for longitudinal welds alone.`,
     `Yielding of the bar: φF<sub>y</sub>A<sub>g</sub> = 0.90(248)(${v.b})(${v.t})/1000 = ${f(r.bar)} kN, more than the ${v.Pu} kN applied.`,
   ],
 
@@ -86,6 +87,6 @@ export default {
   // Hand-solved: throat 5.656; 0.45(482)(5.656)/1000 = 1.22679 kN/mm; 300/1.22679 = 244.54 mm, 122.27 each; bar 0.9(248)(1440)/1000 = 321.41.
   reference_instance: { vars: { b: 120, t: 12, w: 8, Pu: 300 }, answers: ['1.23', '122', '321'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

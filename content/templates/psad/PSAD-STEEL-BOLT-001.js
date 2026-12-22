@@ -25,14 +25,16 @@ export default {
     s: { min: 55, max: 80, step: 5, unit: 'mm' },
     Le: { min: 30, max: 50, step: 5, unit: 'mm' },
     gage: { min: 60, max: 120, step: 10, unit: 'mm' },
+    edge: { min: 40, max: 80, step: 5, unit: 'mm' },
   },
   constraints: [
+    { rule: 'the block between the bolt lines is weaker by at least 3% than the blocks that reach the plate edges', test: (v) => { const r = model(v); return r.block <= 0.97 * r.blockOther; } },
     { rule: 'end distance at least 1.75 bolt diameters', test: (v) => v.Le >= 1.75 * v.db },
     { rule: 'shear rupture and shear yielding differ by at least 3% in block shear', test: (v) => { const r = model(v); return Math.abs(r.rupture / r.yielding - 1) >= 0.03; } },
   ],
 
-  stem: 'A steel tension plate {t} mm thick is lapped onto a thicker gusset plate with four {db} mm bolts in single shear, set in two lines along the load with two bolts in each line. The bolts are {s} mm apart along the load, the end distance is {Le} mm and the two lines are {gage} mm apart. '
-    + 'The plate has F<sub>y</sub> = 248 MPa and F<sub>u</sub> = 400 MPa, and the nominal shear stress of the bolts is 372 MPa. Holes are 2 mm larger than the bolts, and 2 mm more is deducted when net areas are computed. Use LRFD with φ = 0.75, count hole deformation at service load, and take U<sub>bs</sub> = 1.0.',
+  stem: 'A steel tension plate {t} mm thick is lapped onto a thicker gusset plate with four {db} mm bolts in single shear, set in two lines along the load with two bolts in each line. The bolts are {s} mm apart along the load, the end distance is {Le} mm, the two lines are {gage} mm apart, and each line is {edge} mm from the nearer side of the plate. '
+    + 'The plate has F<sub>y</sub> = 248 MPa and F<sub>u</sub> = 400 MPa, and the nominal shear stress of the bolts is 372 MPa. Holes are 2 mm larger than the bolts, and 2 mm more is deducted when net areas are computed. Use LRFD with φ = 0.75, treat deformation at the bolt holes under service load as a design consideration, and take U<sub>bs</sub> = 1.0.',
 
   figure: figBoltedPlate,
   model,
@@ -83,14 +85,16 @@ export default {
     `Block shear areas: A<sub>gv</sub> = 2(${v.Le} + ${v.s})(${v.t}) = ${g(r.Agv)} mm²; A<sub>nv</sub> = 2[${v.Le + v.s} − 1.5(${r.net})](${v.t}) = ${g(r.Anv)} mm²; A<sub>nt</sub> = (${v.gage} − ${r.net})(${v.t}) = ${g(r.Ant)} mm².`,
     `Shear part: 0.6F<sub>u</sub>A<sub>nv</sub> = ${g(r.rupture)} kN and 0.6F<sub>y</sub>A<sub>gv</sub> = ${g(r.yielding)} kN; the smaller controls. Tension part: F<sub>u</sub>A<sub>nt</sub> = ${g(r.tension)} kN.`,
     `φR<sub>n</sub> = 0.75(${g(Math.min(r.rupture, r.yielding))} + ${g(r.tension)}) = ${f(r.block)} kN.`,
+    `Other blocks: tearing out the two strips outside the bolt lines needs ${f(r.outer)} kN, and an L-shaped block that reaches one side of the plate needs ${f(r.corner)} kN. Both are stronger, so the block between the bolt lines governs.`,
   ],
 
   refs: ['NSCP 2015 Section 510.3: bolts, shear and bearing strength', 'NSCP 2015 Section 510.4.3: block shear strength'],
 
   // Hand-solved: Ab = 314.159, shear 0.75(372)(314.159)(4) = 350.6 kN; bearing: ends 1.2(29)(10)(400) = 139.2, inner 1.2(38)(10)(400) = 182.4, 0.75(643.2) = 482.4;
-  // block: 0.6(400)(1280) = 307.2, 0.6(248)(2000) = 297.6, 400(560) = 224; 0.75(521.6) = 391.2.
-  reference_instance: { vars: { db: 20, t: 10, s: 60, Le: 40, gage: 80 }, answers: ['351', '482', '391'] },
+  // block: 0.6(400)(1280) = 307.2, 0.6(248)(2000) = 297.6, 400(560) = 224; 0.75(521.6) = 391.2;
+  // outer strips, edge 60: 400(960) = 384, 0.75(297.6 + 384) = 511.2; L shape: 0.75(148.8 + 416) = 423.6. Both larger.
+  reference_instance: { vars: { db: 20, t: 10, s: 60, Le: 40, gage: 80, edge: 60 }, answers: ['351', '482', '391'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

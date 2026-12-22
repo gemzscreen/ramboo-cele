@@ -28,8 +28,8 @@ export default {
     { rule: 'salvage at most 20% of first cost', test: (v) => v.S <= 0.2 * v.C },
   ],
 
-  stem: 'A surveying firm buys a robotic total station for ₱{C} thousand. It expects to use the instrument for '
-    + '{n} years and then sell it for ₱{S} thousand. The firm depreciates its equipment by the sum-of-the-years’-digits '
+  stem: 'A surveying firm buys a robotic total station for ₱{C:pesos}. It expects to use the instrument for '
+    + '{n} years and then sell it for ₱{S:pesos}. The firm depreciates its equipment by the sum-of-the-years’-digits '
     + 'method and needs the book value of the instrument at the end of year {k}.',
 
   figure: null,
@@ -69,6 +69,6 @@ export default {
     answers: ['450.0'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

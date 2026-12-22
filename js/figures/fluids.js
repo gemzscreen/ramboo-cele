@@ -52,5 +52,6 @@ export function figPopulation({ P1, P2, n }) {
     ...[xa, xb, xc].map((x) => line('fig-dim', x - 5, axis + 53, x + 5, axis + 43)),
     dimText((xa + xb) / 2, axis + 74, '10 years', 'middle'), dimText((xb + xc) / 2, axis + 74, `${n} years`, 'middle'),
   ];
-  return svgFigure({ height: axis + 88, label: `Population counts on a time axis: ${P1} people at the first census, ${P2} ten years later, and the unknown design population ${n} years after the second census.`, body: out.join('') });
+  out.push(dimText(x0 - 20, axis + 104, 'Not to scale'));
+  return svgFigure({ height: axis + 118, label: `Population counts on a time axis: ${P1} people at the first census, ${P2} ten years later, and the unknown design population ${n} years after the second census.`, body: out.join('') });
 }

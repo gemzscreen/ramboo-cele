@@ -19,7 +19,7 @@ export default {
 
   vars: {
     A: { min: 2, max: 12, step: 1, unit: '' },
-    a: { min: 1, max: 6, step: 1, unit: '' },
+    a: { min: 2, max: 6, step: 1, unit: '' },
     B: { min: 2, max: 15, step: 1, unit: '' },
     s: { min: 2, max: 5, step: 1, unit: '' },
   },
@@ -60,6 +60,6 @@ export default {
   // Hand-solved: 8/(2 + 3) = 1.6; 5/4 = 1.25; sum 2.85.
   reference_instance: { vars: { A: 8, a: 3, B: 5, s: 2 }, answers: ['2.85'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

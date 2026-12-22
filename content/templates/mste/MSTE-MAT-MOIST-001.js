@@ -62,6 +62,6 @@ export default {
   // Hand-solved: sand 800(0.035) = 28; gravel 1000(-0.006) = -6; 180 - 28 + 6 = 158.
   reference_instance: { vars: { W: 180, S: 800, G: 1000, ms: 5, as: 1.5, mg: 0.4, ag: 1 }, answers: ['158'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

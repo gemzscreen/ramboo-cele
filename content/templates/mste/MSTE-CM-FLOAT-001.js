@@ -62,6 +62,6 @@ export default {
   // Hand-solved: EF: A 4, B 10, C 7, D 18; E starts 10, ends 15; F starts 18. LS of E = 18 - 5 = 13; float of C = 13 - 7 = 6.
   reference_instance: { vars: { a: 4, b: 6, c: 3, d: 8, e: 5, f: 3 }, answers: ['6.0'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

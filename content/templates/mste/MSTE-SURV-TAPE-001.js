@@ -60,6 +60,6 @@ export default {
   // Hand-solved: Ct = 0.0000116(12)(300) = 0.04176 m; Cp = 50(300)/(5 x 200000) = 0.015 m; total 56.76 mm.
   reference_instance: { vars: { D: 300, T: 32, P: 100, A: 5 }, answers: ['56.8'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

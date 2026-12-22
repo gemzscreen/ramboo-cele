@@ -1,9 +1,8 @@
 // MSTE-QS-MASONRY-001 — number of concrete hollow blocks for a perimeter wall.
 // Standalone item, no figure. Original scenario and wording (ROADMAP §3).
-import { blockCount } from '../../../js/models/blockCount.js';
+import { blockCount, wholeBlocks as up } from '../../../js/models/blockCount.js';
 import { formatSig } from '../../../js/engine/format.js';
 
-const f = (x) => formatSig(x, 3);
 const g = (x) => formatSig(x, 5);
 
 export default {
@@ -24,6 +23,7 @@ export default {
     k: { min: 5, max: 10, step: 1, unit: '%' },
   },
   constraints: [
+    { rule: 'at least 1300 blocks, so every choice is a whole number of four digits', test: (v) => blockCount(v).count >= 1300 },
     { rule: 'openings take 8% to 25% of the wall', test: (v) => { const k = v.Ao / (v.L * v.H); return k >= 0.08 && k <= 0.25; } },
   ],
 
@@ -35,14 +35,14 @@ export default {
 
   items: [
     {
-      ask: 'How many blocks should be ordered? Give the nearest choice.',
-      pick: 'count', unit: 'blocks', sig: 3,
+      ask: 'What is the least number of whole blocks to order?',
+      pick: 'order', unit: 'blocks', sig: 4,
       distractors: [
-        { name: 'forgotTheWaste', value: (v, r) => r.bare },
-        { name: 'forgotTheOpenings', value: (v, r) => r.gross * (1 + v.k / 100) },
-        { name: 'forgotBoth', value: (v, r) => r.gross },
-        { name: 'usedTenPerSquareMetre', value: (v, r) => 10 * r.net * (1 + v.k / 100) },
-        { name: 'addedTheOpenings', value: (v, r) => ((v.L * v.H + v.Ao) / 0.08) * (1 + v.k / 100) },
+        { name: 'forgotTheWaste', value: (v, r) => up(r.bare) },
+        { name: 'forgotTheOpenings', value: (v, r) => up(r.gross * (1 + v.k / 100)) },
+        { name: 'forgotBoth', value: (v, r) => up(r.gross) },
+        { name: 'usedTenPerSquareMetre', value: (v, r) => up(10 * r.net * (1 + v.k / 100)) },
+        { name: 'addedTheOpenings', value: (v, r) => up(((v.L * v.H + v.Ao) / 0.08) * (1 + v.k / 100)) },
       ],
     },
   ],
@@ -50,14 +50,14 @@ export default {
   solution: (v, r) => [
     `Net wall area: ${v.L}(${v.H}) − ${v.Ao} = ${g(r.net)} m².`,
     `One block covers 0.40(0.20) = 0.08 m², so 12.5 blocks are needed per square metre: ${g(r.net)}(12.5) = ${g(r.bare)} blocks.`,
-    `With ${v.k}% allowance: ${g(r.bare)}(${1 + v.k / 100}) = ${g(r.count)}, or about ${f(r.count)} blocks.`,
+    `With ${v.k}% allowance: ${g(r.bare)}(${1 + v.k / 100}) = ${g(r.count)}. An order is rounded up to whole blocks: ${r.order}.`,
   ],
 
   refs: ['Quantity surveying: 400 mm × 200 mm blocks, 12.5 per square metre of wall'],
 
-  // Hand-solved: 40(3) - 12 = 108 m2; x 12.5 = 1350; x 1.05 = 1417.5, about 1420.
-  reference_instance: { vars: { L: 40, H: 3, Ao: 12, k: 5 }, answers: ['1420'] },
+  // Hand-solved: 40(3) - 12 = 108 m2; x 12.5 = 1350; x 1.05 = 1417.5, rounded up to 1418.
+  reference_instance: { vars: { L: 40, H: 3, Ao: 12, k: 5 }, answers: ['1418'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

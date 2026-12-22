@@ -19,9 +19,9 @@ export default {
   difficulty: 2,
 
   vars: {
-    n: { min: 6, max: 20, step: 1, unit: 'cylinders' },
+    n: { min: 8, max: 20, step: 1, unit: 'cylinders' },
     k: { min: 1, max: 4, step: 1, unit: 'cylinders' },
-    p: { min: 5, max: 30, step: 1, unit: '%' },
+    p: { min: 5, max: 10, step: 1, unit: '%' },
   },
   constraints: [
     { rule: 'answer between 0.02 and 0.45', test: (v) => { const x = model(v).exactly; return x >= 0.02 && x <= 0.45; } },
@@ -67,6 +67,6 @@ export default {
     answers: ['0.194'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

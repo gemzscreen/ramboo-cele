@@ -38,10 +38,10 @@ export function figEccentricFooting({ B, L, P, M }) {
   out.push(loadArrow(cx, 26, cx, top - 67, `P = ${P} kN`, cx + 14, 42));
   out.push(`<path class="fig-load-arc" d="M${cx - 44},${top - 14} A46,46 0 0 1 ${cx - 28},${top - 78}"/>`, `<g class="fig-load"><polygon points="${cx - 18},${top - 86} ${cx - 34},${top - 84} ${cx - 25},${top - 71}"/><text x="${cx - 56}" y="${top - 54}" text-anchor="end">M</text></g>`);
   out.push(dimensionLine({ y: top + th + 34, xs: [left, left + w], above: [], below: `${m(L)} m` }));
-  const px = 400; const kp = 48; const py = top + th - B * kp;
+  const px = 352; const kp = 48; const py = top + th - B * kp;
   out.push(rect('fig-member', px, py, L * kp, B * kp), rect('fig-wall', px + (L * kp) / 2 - 11, py + (B * kp) / 2 - 11, 22, 22), inkText(px + (L * kp) / 2, py - 12, 'plan', 'middle'));
-  out.push(dimensionLine({ y: top + th + 34, xs: [px, px + L * kp], above: [], below: `${m(L)} m` }), dimText(px + 8, py + (B * kp) / 2 + 6, `${m(B)} m`));
-  out.push(inkText(40, top + th + 94, `M = ${M} kN·m at the underside of the footing`));
+  out.push(dimensionLine({ y: top + th + 34, xs: [px, px + L * kp], above: [], below: `${m(L)} m` }), verticalDimension({ x: px + L * kp + 16, ys: [py, py + B * kp], labels: [`${m(B)} m`] }));
+  out.push(inkText(40, top + th + 94, `M = ${M} kN·m; P and M act at the footing base`));
   return svgFigure({ height: top + th + 108, label: `Rectangular footing ${m(B)} m by ${m(L)} m carrying a vertical load of ${P} kN and a moment of ${M} kN·m in the direction of the ${m(L)} m side.`, body: out.join('') });
 }
 

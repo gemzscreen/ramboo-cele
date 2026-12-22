@@ -60,6 +60,6 @@ export default {
   // Hand-solved: 9200(400) + 209300(25) = 3680000 + 5232500 = 8912500; / 218500 = 40.789.
   reference_instance: { vars: { m: 20, T1: 400, M: 50, T2: 25 }, answers: ['40.8'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

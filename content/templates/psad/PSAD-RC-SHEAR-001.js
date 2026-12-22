@@ -62,8 +62,9 @@ export default {
       ],
     },
     {
-      ask: 'Determine the stirrup spacing needed for strength at that section.',
+      ask: 'Determine the largest theoretical stirrup spacing that gives the strength needed at that section.',
       pick: 's', unit: 'mm', sig: 3,
+      valid: (value, v, r) => value > r.s || value < 0.9 * r.s, // a spacing just under the key would look like rounding down
       distractors: [
         { name: 'countedOneLeg', value: (v, r) => r.s / 2 },
         { name: 'gaveMaximumSpacing', value: (v, r) => r.smax },
@@ -87,6 +88,6 @@ export default {
   // Hand-solved: Vc = 0.17(5.29150)(135000) = 121.44 kN, phi 91.08; Vs = 240 - 121.44 = 118.56; s = 157.080(275)(450)/118560 = 163.96.
   reference_instance: { vars: { b: 300, d: 450, fc: 28, fyt: 275, Vu: 180 }, answers: ['91.1', '119', '164'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

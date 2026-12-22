@@ -62,6 +62,6 @@ export default {
   // Hand-solved: mean = 51/4 = 12.75; Sxy = -9 - 5.5 + 7.5 + 28.5 = 21.5; b = 4.3; y6 = 12.75 + 4.3(3.5) = 27.8.
   reference_instance: { vars: { y1: 6, y2: 11, y3: 15, y4: 19 }, answers: ['27.8'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

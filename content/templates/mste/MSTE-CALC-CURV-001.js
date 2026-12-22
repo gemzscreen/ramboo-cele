@@ -22,10 +22,10 @@ export default {
     x: { min: 1, max: 6, step: 0.25, unit: 'm' },
   },
   constraints: [
-    { rule: 'slope at the point between 0.4 and 2', test: (v) => 2 * v.a * v.x >= 0.4 && 2 * v.a * v.x <= 2 },
+    { rule: 'slope at the point between 0.4 and 1', test: (v) => 2 * v.a * v.x >= 0.4 && 2 * v.a * v.x <= 1 + 1e-9 },
   ],
 
-  stem: 'The centreline of a playground slide follows the parabola y = {a}x², with x and y in metres and the origin at the lowest point. The rails must be bent to '
+  stem: 'The curved floor at the foot of a spillway follows the parabola y = {a}x², with x and y in metres and the origin at the lowest point. The forms must be bent to '
     + 'the radius of the curve at each station. Consider the station at x = {x} m.',
 
   figure: null,
@@ -58,6 +58,6 @@ export default {
   // Hand-solved: y' = 0.2(5) = 1; R = 2^1.5/0.2 = 2.82843/0.2 = 14.142.
   reference_instance: { vars: { a: 0.1, x: 5 }, answers: ['14.1'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

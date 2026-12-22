@@ -85,6 +85,6 @@ export default {
   // Hand-solved: e = 180/900 = 0.2; avg 150; bending 1080/18 = 60; 210 and 90 kPa.
   reference_instance: { vars: { B: 2, L: 3, P: 900, M: 180 }, answers: ['0.200', '210', '90.0'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

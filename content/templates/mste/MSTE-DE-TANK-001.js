@@ -59,6 +59,6 @@ export default {
   // Hand-solved: rt/V = 10(30)/500 = 0.6; 40 e^-0.6 = 40(0.548812) = 21.952.
   reference_instance: { vars: { V: 500, r: 10, S0: 40, t: 30 }, answers: ['22.0'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

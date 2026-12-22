@@ -26,7 +26,7 @@ export default {
     { rule: 'cost overrun of 6% to 30% so far', test: (v) => { const c = costAtCompletion(v).cpi; return c >= 0.77 && c <= 0.94; } },
   ],
 
-  stem: 'A bridge project has a total budget of {B} million pesos. A review shows that {w}% of the work is complete, and that {AC} million pesos have been spent on it. The rest of the work is expected to cost more than planned in the same proportion.',
+  stem: 'A bridge project has a total budget of {B} million pesos. A review shows that {w}% of the work, measured by budgeted cost, is complete, and that {AC} million pesos have been spent on it. The rest of the work is expected to overrun its budget in the same proportion as the work done so far.',
 
   figure: null,
   model: costAtCompletion,
@@ -57,6 +57,6 @@ export default {
   // Hand-solved: EV = 0.4(50) = 20; CPI = 20/22 = 0.90909; 50/0.90909 = 55.0.
   reference_instance: { vars: { B: 50, w: 40, AC: 22 }, answers: ['55.0'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

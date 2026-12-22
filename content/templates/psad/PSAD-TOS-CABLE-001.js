@@ -70,8 +70,8 @@ export default {
   ],
 
   solution: (v, r) => [
-    'A cable cannot resist bending, so the moment of the loads about any point on it is balanced by the horizontal tension times the drop.',
-    `At midspan: H = wL²/(8s) = ${v.w}(${v.L})²/[8(${v.s})] = ${f(r.H)} kN. The cable is level there, so this is the whole tension.`,
+    'A cable cannot resist bending. At any point, the moment that the reaction and the loads would cause in a simple beam of the same span is balanced by the horizontal tension times the drop below the supports.',
+    `At midspan: Hs = wL²/8, so H = wL²/(8s) = ${v.w}(${v.L})²/[8(${v.s})] = ${f(r.H)} kN. The cable is level there, so this is the whole tension.`,
     `Each support carries half the load: V = ${v.w}(${v.L})/2 = ${g(r.V)} kN.`,
     `The tension is largest at the supports: T = √(${g(r.H)}² + ${g(r.V)}²) = ${f(r.T)} kN.`,
     `Slope there: tan θ = V/H = ${g(r.V / r.H)}, so θ = ${f(r.angle)}°. For a parabola this is also 4s/L.`,
@@ -82,6 +82,6 @@ export default {
   // Hand-solved: H = 12(6400)/64 = 1200; V = 480; T = sqrt(1440000 + 230400) = 1292.44; tan = 0.4, 21.80 deg.
   reference_instance: { vars: { L: 80, s: 8, w: 12 }, answers: ['1200', '1290', '21.8'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

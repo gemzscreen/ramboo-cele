@@ -2,7 +2,7 @@
 // Situation. Original scenario and wording (ROADMAP §3).
 import { bargeBuoyancy } from '../../../js/models/bargeBuoyancy.js';
 import { figBarge } from '../../../js/figures/water.js';
-import { formatSig } from '../../../js/engine/format.js';
+import { formatSig, say } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
 const g = (x) => formatSig(x, 5);
@@ -33,8 +33,8 @@ export default {
   ],
 
   stem: 'A flat-bottomed steel barge used to carry aggregates is shaped like a rectangular box, {L} m long, {B} m wide '
-    + 'and {H} m deep, and weighs {W} kN empty. It floats upright in seawater of specific gravity 1.03. When loaded, at '
-    + 'least {fb} m of freeboard must remain. Take the unit weight of fresh water as 9.81 kN/m³.',
+    + 'and {H} m deep, and weighs {W} kN empty. It floats upright in seawater of specific gravity 1.03. When it is loaded '
+    + 'at sea, at least {fb} m of freeboard must remain. Take the unit weight of fresh water as 9.81 kN/m³.',
 
   figure: figBarge,
   model,
@@ -63,7 +63,7 @@ export default {
       ],
     },
     {
-      ask: 'The fully loaded barge is towed up a river into fresh water. Determine its draft there.',
+      ask: 'Carrying the cargo found in item 2, the barge is towed up a river into fresh water. Determine its draft there.',
       pick: 'draftFresh', unit: 'm', sig: 3,
       distractors: [
         { name: 'assumedDraftUnchanged', value: (v, r) => r.draftMax },
@@ -79,7 +79,7 @@ export default {
     `Unit weight of seawater: γ = 1.03(9.81) = ${g(r.gamma)} kN/m³. Water-plane area: A = (${v.L})(${v.B}) = ${r.plan} m².`,
     `A floating body displaces its own weight of liquid: W = γ·A·(draft). Empty draft = ${v.W}/[(${g(r.gamma)})(${r.plan})] = ${f(r.draftEmpty)} m.`,
     `Deepest draft allowed = depth − freeboard = ${v.H} − ${v.fb} = ${g(r.draftMax)} m. Displacement at that draft = (${g(r.gamma)})(${r.plan})(${g(r.draftMax)}) = ${g(r.displacement)} kN.`,
-    `Cargo = displacement − weight of barge = ${g(r.displacement)} − ${v.W} = ${f(r.cargo)} kN.`,
+    `Cargo = displacement − weight of barge = ${g(r.displacement)} − ${v.W} = ${say(r.cargo)} kN.`,
     `In fresh water the same total weight must be supported by lighter water: draft = ${g(r.displacement)}/[(9.81)(${r.plan})] = ${f(r.draftFresh)} m, which is 1.03 times the seawater draft. `
       + (r.draftFresh > v.H ? 'That is more than the depth of the hull, so the barge would be swamped: cargo must come off before it enters the river.' : `The freeboard shrinks to ${f(v.H - r.draftFresh)} m.`),
   ],
@@ -93,6 +93,6 @@ export default {
     answers: ['0.495', '4620', '2.47'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

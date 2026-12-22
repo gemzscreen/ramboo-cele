@@ -277,14 +277,16 @@ export async function run(root) {
     const positions = new Array(CHOICES_PER_ITEM).fill(0);
     let reported = 0;
     // Every allowed combination of values when the grid is small enough;
-    // otherwise RUNS random instances.
+    // otherwise RUNS random instances. A small grid is gone through several
+    // times, with new shuffles, so that the letter count below rests on at
+    // least RUNS instances and not on the luck of one short run.
     const grid = allVarSets(t);
-    const totalRuns = grid ? grid.length : RUNS;
+    const totalRuns = grid ? grid.length * Math.ceil(RUNS / grid.length) : RUNS;
     const fallbackUse = t.items.map(() => 0);
     for (let i = 0; i < totalRuns && reported < 5; i++) {
       let inst;
       try {
-        inst = grid ? buildInstance(t, rng, grid[i]) : buildInstance(t, rng);
+        inst = grid ? buildInstance(t, rng, grid[i % grid.length]) : buildInstance(t, rng);
       } catch (err) { fail(`instance ${i}: ${err.message}`); reported++; continue; }
       const where = `instance ${i} ${JSON.stringify(inst.vars)}`;
       const bad = (msg) => { fail(`${where}: ${msg}`); reported++; };
@@ -296,7 +298,7 @@ export async function run(root) {
         if (Math.abs(k - Math.round(k)) > 1e-6) bad(`${name} off its step`);
       }
       for (const c of t.constraints) if (!c.test(inst.vars)) bad(`constraint "${c.rule}" violated`);
-      if (/\{\w+\}/.test(inst.stem)) bad('stem has an unfilled placeholder');
+      if (/[{}]/.test(inst.stem)) bad('stem has an unfilled placeholder');
       if (!Array.isArray(inst.solution) || inst.solution.length === 0 || inst.solution.some((s) => /NaN|undefined|Infinity/.test(s))) bad('solution text is empty or contains NaN/undefined');
 
       inst.items.forEach((item, n) => {
@@ -354,7 +356,7 @@ export async function run(root) {
         }
       } catch (err) { fail(`figure: ${err.message}`); }
     }
-    notes.push(`${t.id}: ${grid ? `all ${totalRuns} value sets` : `${totalRuns} random instances`}; fallback choice used in ${fallbackUse.map((c) => `${((100 * c) / totalRuns).toFixed(1)}%`).join(' / ')} per item; status ${t.status}`);
+    notes.push(`${t.id}: ${grid ? `all ${grid.length} value sets` : `${totalRuns} random instances`}; fallback choice used in ${fallbackUse.map((c) => `${((100 * c) / totalRuns).toFixed(1)}%`).join(' / ')} per item; status ${t.status}`);
   }
 
   // The bank must list every template file, and nothing else.

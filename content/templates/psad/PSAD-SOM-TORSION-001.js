@@ -21,16 +21,16 @@ export default {
   vars: {
     d: { min: 50, max: 120, step: 10, unit: 'mm' },
     L: { min: 1, max: 3, step: 0.5, unit: 'm' },
-    T: { min: 2, max: 12, step: 1, unit: 'kN·m' },
+    T: { min: 2, max: 16, step: 1, unit: 'kN·m' },
     G: { min: 77, max: 83, step: 3, unit: 'GPa' },
     N: { min: 200, max: 600, step: 100, unit: 'rev/min' },
   },
   constraints: [
     // Keep the shaft elastic and the numbers realistic.
-    { rule: 'maximum shear stress between 15 and 120 MPa', test: (v) => { const tau = (16 * v.T * 1e6) / (Math.PI * v.d ** 3); return tau >= 15 && tau <= 120; } },
+    { rule: 'maximum shear stress between 30 and 60 MPa, as in line-shaft practice', test: (v) => { const tau = (16 * v.T * 1e6) / (Math.PI * v.d ** 3); return tau >= 30 && tau <= 60; } },
   ],
 
-  stem: 'A solid steel line shaft in a rice mill is {d} mm in diameter and {L} m long between the motor coupling and '
+  stem: 'A solid steel line shaft in a sugar mill is {d} mm in diameter and {L} m long between the motor coupling and '
     + 'the driven pulley. It carries a steady torque of {T} kN·m while turning at {N} rev/min. The shear modulus of the '
     + 'steel is {G} GPa.',
 
@@ -45,7 +45,7 @@ export default {
       distractors: [
         { name: 'usedBendingMomentOfInertia', value: (v, r) => 2 * r.tau },
         { name: 'gaveAverageStressOverSection', value: (v, r) => (2 * r.tau) / 3 },
-        { name: 'usedDiameterInPlaceOfRadius', value: (v, r) => r.tau / 2 },
+        { name: 'halvedTheRadius', value: (v, r) => r.tau / 2 },
         { name: 'usedRadiusWhereFormulaNeedsDiameter', value: (v, r) => 8 * r.tau },
       ],
     },
@@ -88,6 +88,6 @@ export default {
     answers: ['59.7', '2.14', '251'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

@@ -28,8 +28,8 @@ export default {
     { rule: 'salvage is at most 20% of first cost', test: (v) => v.S <= 0.2 * v.P },
   ],
 
-  stem: 'A quarry buys a wheel loader for ₱{P} thousand. It will use the loader for {n} years and then sell it for ₱{S} thousand. '
-    + 'Fuel, servicing and repairs cost ₱{OM} thousand, paid at the end of each year. Money is worth {i}% per year, compounded annually, '
+  stem: 'A quarry buys a wheel loader for ₱{P:pesos}. It will use the loader for {n} years and then sell it for ₱{S:pesos}. '
+    + 'Fuel, servicing and repairs cost ₱{OM:pesos} a year, paid at the end of each year. Money is worth {i}% per year, compounded annually, '
     + 'and every amount other than the purchase falls at a year end.',
 
   figure: null,
@@ -65,6 +65,6 @@ export default {
     answers: ['230.7'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

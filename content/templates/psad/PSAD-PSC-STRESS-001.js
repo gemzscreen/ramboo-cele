@@ -22,11 +22,13 @@ export default {
     b: { min: 250, max: 400, step: 50, unit: 'mm' },
     h: { min: 500, max: 800, step: 100, unit: 'mm' },
     L: { min: 8, max: 14, step: 2, unit: 'm' },
-    P: { min: 800, max: 1600, step: 200, unit: 'kN' },
-    e: { min: 100, max: 200, step: 50, unit: 'mm' },
-    w: { min: 20, max: 40, step: 5, unit: 'kN/m' },
+    P: { min: 700, max: 1600, step: 100, unit: 'kN' },
+    e: { min: 100, max: 200, step: 25, unit: 'mm' },
+    w: { min: 15, max: 40, step: 5, unit: 'kN/m' },
   },
   constraints: [
+    { rule: 'bottom fibre at midspan uncracked in service: tension not over 0.62*sqrt(40) = 3.92 MPa', test: (v) => prestressRect(v).bottom >= -3.9 },
+    { rule: 'prestress alone leaves no more than 3 MPa of tension at the top, as at the supports', test: (v) => prestressRect(v).topPrestress >= -3 },
     { rule: 'tendon at least 100 mm inside the bottom face', test: (v) => v.e <= v.h / 2 - 100 },
     { rule: 'bottom fibre compression from prestress between 8 and 28 MPa', test: (v) => { const r = prestressRect(v); return r.bottomPrestress >= 8 && r.bottomPrestress <= 28; } },
     { rule: 'top fibre under full load in compression, 2 to 25 MPa', test: (v) => { const r = prestressRect(v); return r.top >= 2 && r.top <= 25; } },
@@ -35,7 +37,7 @@ export default {
   stem: 'A precast floor beam with a rectangular section {b} mm wide and {h} mm deep is simply supported over a span '
     + 'of {L} m. It is prestressed by a straight tendon placed {e} mm below the centroid of the section, with an '
     + 'effective prestressing force of {P} kN after all losses. In service the beam carries a total uniform load of '
-    + '{w} kN/m, self-weight included. Assume the section is uncracked and use gross section properties.',
+    + '{w} kN/m, self-weight included. The concrete has f′<sub>c</sub> = 40 MPa. Assume the section is uncracked and use gross section properties.',
 
   figure: figPrestressRect,
   model: prestressRect,
@@ -86,19 +88,19 @@ export default {
     `Service load moment at midspan: M = wL²/8 = (${v.w})(${v.L})²/8 = ${g(r.M)} kN·m; M/S = ${g(r.M)}×10⁶/${g(r.S)} = ${g(r.bend)} MPa (compression on top, tension at the bottom).`,
     `Top fibre: P/A − Pe/S + M/S = ${g(r.axial)} − ${g(r.ecc)} + ${g(r.bend)} = ${f(r.top)} MPa compression.`,
     `Zero stress at the bottom when M/S = P/A + Pe/S: M = (${g(r.bottomPrestress)})(${g(r.S)})/10⁶ = ${g((r.bottomPrestress * r.S) / 1e6)} kN·m, so w = 8M/L² = 8(${g((r.bottomPrestress * r.S) / 1e6)})/(${v.L})² = ${f(r.wZeroBottom)} kN/m.`
-      + (r.bottom < 0 ? ` The actual load of ${v.w} kN/m is above this, so the bottom fibre is in tension (${f(Math.abs(r.bottom))} MPa) in service.` : ` The actual load of ${v.w} kN/m is below this, so the bottom fibre stays in compression (${f(r.bottom)} MPa) in service.`),
+      + (r.bottom < 0 ? ` The actual load of ${v.w} kN/m is above this, so the bottom fibre is in tension (${f(Math.abs(r.bottom))} MPa) in service. That is below 0.62√40 = 3.92 MPa, so the section is taken as uncracked.` : ` The actual load of ${v.w} kN/m is below this, so the bottom fibre stays in compression (${f(r.bottom)} MPa) in service.`),
   ],
 
   refs: ['Prestressed concrete: combined stress f = P/A ± Pe/S ± M/S on the uncracked section', 'NSCP 2015 Section 424.5 — serviceability classes and permissible stresses for prestressed members'],
 
-  // Hand-solved: A = 180000; S = 18e6; P/A = 6.667; Pe/S = 10.0; bottom = 16.67;
-  // M = 30(100)/8 = 375; M/S = 20.833; top = 6.667 - 10 + 20.833 = 17.5;
-  // zero bottom: M = 16.667(18) = 300 kN·m; w = 8(300)/100 = 24.0.
+  // Hand-solved: A = 180000; S = 18e6; P/A = 5.556; Pe/S = 8.333; bottom = 13.89;
+  // M = 25(100)/8 = 312.5; M/S = 17.361; top = 5.556 - 8.333 + 17.361 = 14.58;
+  // zero bottom: M = 13.889(18) = 250 kN·m; w = 8(250)/100 = 20.0.
   reference_instance: {
-    vars: { b: 300, h: 600, L: 10, P: 1200, e: 150, w: 30 },
-    answers: ['16.7', '17.5', '24.0'],
+    vars: { b: 300, h: 600, L: 10, P: 1000, e: 150, w: 25 },
+    answers: ['13.9', '14.6', '20.0'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

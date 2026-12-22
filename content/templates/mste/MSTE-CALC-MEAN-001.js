@@ -57,6 +57,6 @@ export default {
   // Hand-solved: 20 + 24/pi = 27.639.
   reference_instance: { vars: { A: 20, B: 12 }, answers: ['27.6'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

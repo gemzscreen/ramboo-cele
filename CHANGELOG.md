@@ -4,6 +4,21 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v0.0.31 — 2026-12-23
+
+Independent audit of the whole bank. All 117 problem types are now verified.
+
+- Every one of the 113 draft types was solved blind by independent AI auditors, two versions each. All 382
+  answers agreed with ours. Their notes led to changes in 49 types, and fresh auditors solved those again
+  with new values: 202 of 202 agreed. Their last small notes, on wording and value ranges, were applied after that.
+- Two problems were corrected for missing information: the bolted plate now gives its edge distance, so the
+  governing block is certain, and the slope problem asks for the vertical thickness.
+- More realistic values (steel, prestress, seismic factors, friction by design speed, welds, trench setback),
+  clearer wording, exact figures shown before rounding in solutions, and nine redrawn figures.
+- Block orders are whole blocks, rounded up. Peso amounts are written in full. "A" and "an" follow the number.
+- `tools/originality.js`: compares our wording with private past-board texts. No run of 8 words is shared.
+- Stage 3 counts correct letters over at least 1000 instances, also for problems with few value sets.
+
 ## v0.0.30 — 2026-12-22
 
 Offline use, support link and contact address.

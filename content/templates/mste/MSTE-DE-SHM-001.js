@@ -57,6 +57,6 @@ export default {
   // Hand-solved: w = 6; C2 = 90/6 = 15; sqrt(400 + 225) = 25.0.
   reference_instance: { vars: { K: 36, y0: 20, v0: 90 }, answers: ['25.0'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

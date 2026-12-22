@@ -83,7 +83,7 @@ export default {
       + `V<sub>u</sub> = q<sub>u</sub>[B² − (c + d)²] = (${g(r.qu)})[(${v.B})² − (${g((v.c + v.d) / 1000)})²] = ${f(r.Vu2)} kN.`,
   ],
 
-  refs: ['NSCP 2015 Section 203.3.1 — load combinations', 'NSCP 2015 Section 422.5 — one-way shear (critical section at d from the face)', 'NSCP 2015 Section 422.6.4 — two-way shear (critical section at d/2)'],
+  refs: ['NSCP 2015 Section 203.3.1 — load combinations', 'NSCP 2015 Section 413.2.7.2 — critical section for one-way shear in a footing, at d from the column face; Section 422.5 for the strength', 'NSCP 2015 Section 422.6.4 — two-way shear (critical section at d/2)'],
 
   // Hand-solved: Pu = 1.2(900) + 1.6(600) = 2040; qu = 2040/9 = 226.67;
   // one-way: 226.67(3)(1.25 - 0.45) = 544.0; two-way: 226.67(9 - 0.95^2) = 226.67(8.0975) = 1835.4.
@@ -92,6 +92,6 @@ export default {
     answers: ['227', '544', '1840'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

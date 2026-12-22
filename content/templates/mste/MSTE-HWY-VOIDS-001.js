@@ -56,6 +56,6 @@ export default {
   // Hand-solved: 1200/510 = 2.35294; 1 - 2.35294/2.48 = 5.123%.
   reference_instance: { vars: { Wa: 1200, Ww: 690, Gmm: 2.48 }, answers: ['5.12'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

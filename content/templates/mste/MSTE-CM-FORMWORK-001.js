@@ -57,6 +57,6 @@ export default {
   // Hand-solved: 24(3) = 72 kPa; 0.5(72)(3) = 108 kN/m; x 2.4 = 259.2 kN.
   reference_instance: { vars: { H: 3, L: 2.4 }, answers: ['259'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

@@ -11,9 +11,9 @@ export function figBarge({ L, B, H, W, fb }) {
   const out = [rect('fig-water', 20, wl, 600, h - fb * k + 34), line('fig-ink', 20, wl, 620, wl)];
   out.push(rect('fig-member', sx, top, sw, h), rect('fig-member', ex, top, ew, h), surface(38, wl));
   out.push(verticalDimension({ x: ex + ew + 18, ys: [top, top + h], labels: [`${m(H)} m`] }));
-  out.push(verticalDimension({ x: sx + 70, ys: [top, wl], labels: [''] }), dimText(sx + 82, wl + 22, `freeboard ${m(fb)} m`));
+  out.push(verticalDimension({ x: sx + 70, ys: [top, wl], labels: [''] }), dimText(sx + 82, wl + 22, `least freeboard ${m(fb)} m`));
   out.push(dimensionLine({ y: top + h + 52, xs: [sx, sx + sw], above: [], below: `${m(L)} m` }), dimensionLine({ y: top + h + 52, xs: [ex, ex + ew], above: [], below: `${m(B)} m` }));
-  out.push(inkText(sx + sw / 2, 26, `Side view, empty weight ${W} kN`, 'middle'), inkText(ex + ew / 2, 26, 'End view', 'middle'));
+  out.push(inkText(sx + sw / 2, 26, `Fully loaded, in seawater`, 'middle'), inkText(ex + ew / 2, 26, 'End view', 'middle'));
   return svgFigure({
     height: top + h + 84,
     label: `Rectangular barge ${m(L)} m long, ${m(B)} m wide and ${m(H)} m deep weighing ${W} kN empty, afloat in seawater with the least freeboard allowed, ${m(fb)} m.`,

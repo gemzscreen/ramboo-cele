@@ -21,7 +21,7 @@ export default {
   vars: {
     N: { min: 6, max: 20, step: 1, unit: 'columns' },
     H: { min: 2.4, max: 3.6, step: 0.3, unit: 'm' },
-    s: { min: 100, max: 300, step: 50, unit: 'mm' },
+    s: { min: 100, max: 150, step: 50, unit: 'mm' },
     Lc: { min: 1.2, max: 2, step: 0.1, unit: 'm' },
     db: { min: 10, max: 12, step: 2, unit: 'mm' },
   },
@@ -62,6 +62,6 @@ export default {
   // Hand-solved: 3.0/0.15 + 1 = 21; 10(21)(1.4) = 294 m; 0.616538 kg/m; 181.26 kg.
   reference_instance: { vars: { N: 10, H: 3, s: 150, Lc: 1.4, db: 10 }, answers: ['181'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

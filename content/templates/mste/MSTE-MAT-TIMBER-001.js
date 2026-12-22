@@ -55,6 +55,6 @@ export default {
   // Hand-solved: 120/400 = 30.0%.
   reference_instance: { vars: { m1: 520, m0: 400 }, answers: ['30.0'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

@@ -2,7 +2,7 @@
 // Situation. Original scenario and wording (ROADMAP §3).
 import { terzaghiSquare } from '../../../js/models/terzaghiSquare.js';
 import { figFootingBearing } from '../../../js/figures/footing.js';
-import { formatSig } from '../../../js/engine/format.js';
+import { formatSig, say } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
 const g = (x) => formatSig(x, 5);
@@ -16,7 +16,7 @@ export default {
   topic: 'Bearing Capacity',
   topic_id: 'hge.bearing-capacity',
   subtopic_id: 'hge.bearing-capacity.shallow-foundations',
-  archetype: 'Terzaghi, square footing, general shear: ultimate and allowable bearing capacity, allowable column load',
+  archetype: 'Terzaghi, square footing, general shear: ultimate and allowable bearing capacity, allowable gross load',
   format: 'situation',
   board_frequency: '5/7 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
@@ -30,7 +30,7 @@ export default {
   },
   constraints: [],
 
-  stem: 'A square footing {B} m on a side is founded {Df} m below the ground surface in a silty sand with a cohesion '
+  stem: 'A square footing with sides of {B} m is founded {Df} m below the ground surface in a silty sand with a cohesion '
     + 'of {c} kPa, a friction angle of 30° and a unit weight of {gamma} kN/m³. The water table is far below the footing. '
     + 'For φ = 30°, take Terzaghi’s bearing capacity factors as N<sub>c</sub> = 37.2, N<sub>q</sub> = 22.5 and '
     + 'N<sub>γ</sub> = 19.7. Assume general shear failure and apply a factor of safety of {FS} to the ultimate bearing capacity.',
@@ -52,7 +52,7 @@ export default {
       ],
     },
     {
-      ask: 'Determine the allowable bearing capacity.',
+      ask: 'Determine the gross allowable bearing capacity.',
       pick: 'qAllow', unit: 'kPa', sig: 3,
       distractors: [
         { name: 'gaveNetAllowable', value: (v, r) => r.qNetAllow },
@@ -63,7 +63,7 @@ export default {
       ],
     },
     {
-      ask: 'Determine the allowable gross column load on the footing.',
+      ask: 'Determine the allowable gross load at the base of the footing, including the weight of the footing and of the soil above it.',
       pick: 'Pallow', unit: 'kN', sig: 3,
       distractors: [
         { name: 'multipliedBySideInsteadOfArea', value: (v, r) => r.qAllow * v.B },
@@ -78,9 +78,9 @@ export default {
   solution: (v, r) => [
     `Terzaghi, square footing, general shear: q<sub>u</sub> = 1.3cN<sub>c</sub> + qN<sub>q</sub> + 0.4γBN<sub>γ</sub>, with surcharge q = γD<sub>f</sub> = (${v.gamma})(${v.Df}) = ${g(r.q)} kPa.`,
     `Cohesion term: 1.3(${v.c})(37.2) = ${g(r.cohesionTerm)} kPa. Surcharge term: (${g(r.q)})(22.5) = ${g(r.surchargeTerm)} kPa. Self-weight term: 0.4(${v.gamma})(${v.B})(19.7) = ${g(r.weightTerm)} kPa.`,
-    `q<sub>u</sub> = ${g(r.cohesionTerm)} + ${g(r.surchargeTerm)} + ${g(r.weightTerm)} = ${f(r.qu)} kPa.`,
-    `Allowable bearing capacity: q<sub>all</sub> = q<sub>u</sub>/FS = ${g(r.qu)}/${v.FS} = ${f(r.qAllow)} kPa.`,
-    `Allowable gross load: P = q<sub>all</sub>B² = (${g(r.qAllow)})(${v.B})² = ${f(r.Pallow)} kN. This includes the weight of the footing and of the soil above it.`,
+    `q<sub>u</sub> = ${g(r.cohesionTerm)} + ${g(r.surchargeTerm)} + ${g(r.weightTerm)} = ${say(r.qu)} kPa.`,
+    `Gross allowable bearing capacity: q<sub>all</sub> = q<sub>u</sub>/FS = ${g(r.qu)}/${v.FS} = ${f(r.qAllow)} kPa.`,
+    `Allowable gross load: P = q<sub>all</sub>B² = (${g(r.qAllow)})(${v.B})² = ${say(r.Pallow)} kN. This includes the weight of the footing and of the soil above it.`,
   ],
 
   refs: ['Terzaghi bearing capacity, square footing: qu = 1.3cNc + qNq + 0.4γBNγ', 'NSCP 2015 Section 304 — allowable foundation pressures; Section 303 for the foundation investigation'],
@@ -92,6 +92,6 @@ export default {
     answers: ['1370', '458', '1830'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

@@ -57,6 +57,6 @@ export default {
   // Hand-solved: 3(40000)/1.6 = 75000; sqrt = 273.86.
   reference_instance: { vars: { W: 40, fa: 1.6 }, answers: ['274'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

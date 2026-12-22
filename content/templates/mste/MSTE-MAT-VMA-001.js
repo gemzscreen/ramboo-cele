@@ -57,6 +57,6 @@ export default {
   // Hand-solved: 95(2.35)/2.65 = 84.245; 100 - 84.245 = 15.755.
   reference_instance: { vars: { Gmb: 2.35, Gsb: 2.65, Pb: 5 }, answers: ['15.8'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };
