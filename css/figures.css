@@ -46,3 +46,5 @@
 .fig-tie, .fig-arc { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 .fig-bar { stroke: var(--ink); stroke-width: 3; }
 .fig-tendon { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 9 5; }
+.fig-hole-open, .fig-ink-line { fill: none; stroke: var(--ink); stroke-width: var(--stroke); }
+.fig-load-arc { fill: none; stroke: var(--load); stroke-width: 3; }

@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v0.0.20 — 2026-12-22
+
+Figures for the ten situations that were still text only. Every PSAD and HGE problem type now has one.
+
+- PSAD: braced steel column, shaft in torsion, plane-stress element, pressure vessel.
+- HGE: barge, pipeline, rotating drum, soil phase diagram, triaxial specimen, borrow pit to fill.
+- Givens only. The rotating drum is drawn at rest and the phase diagram is not to scale, because
+  the water surface and the saturation are part of the questions.
+
 ## v0.0.19 — 2026-12-22
 
 First figures for the text-only situations, and two wording fixes.

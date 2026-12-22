@@ -1,6 +1,7 @@
 // PSAD-STEEL-COL-001 — axially loaded steel column braced at mid-height about
-// the weak axis. Situation, no figure. Original scenario and wording (ROADMAP §3).
+// the weak axis. Situation. Original scenario and wording (ROADMAP §3).
 import { steelColumnAxial } from '../../../js/models/steelColumnAxial.js';
+import { figSteelColumnBraced } from '../../../js/figures/steelColumn.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -38,7 +39,7 @@ export default {
     + 'Section properties: A = {A} mm², r<sub>x</sub> = {rx} mm, r<sub>y</sub> = {ry} mm. Steel: F<sub>y</sub> = {Fy} MPa, '
     + 'E = 200 000 MPa. The section has no slender elements. Use NSCP 2015, LRFD.',
 
-  figure: null,
+  figure: figSteelColumnBraced,
   model: (v) => column(v),
   live: null,
 

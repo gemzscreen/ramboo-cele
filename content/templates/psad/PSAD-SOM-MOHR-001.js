@@ -1,6 +1,7 @@
 // PSAD-SOM-MOHR-001 — plane stress: principal stress, maximum shear, direction.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { mohrPlane } from '../../../js/models/mohrPlane.js';
+import { figPlaneStress } from '../../../js/figures/solids.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -30,7 +31,7 @@ export default {
   stem: 'Strain-gauge readings at a point on the web of a steel plate girder reduce to this state of plane stress: '
     + 'σ<sub>x</sub> = {sx} MPa and σ<sub>y</sub> = {sy} MPa, both tensile, with a shear stress τ<sub>xy</sub> = {txy} MPa.',
 
-  figure: null,
+  figure: figPlaneStress,
   model: mohrPlane,
   live: null,
 

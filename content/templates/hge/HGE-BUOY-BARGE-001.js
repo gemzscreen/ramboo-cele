@@ -1,6 +1,7 @@
 // HGE-BUOY-BARGE-001 — box barge: draft, cargo capacity, draft in fresh water.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { bargeBuoyancy } from '../../../js/models/bargeBuoyancy.js';
+import { figBarge } from '../../../js/figures/water.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -35,7 +36,7 @@ export default {
     + 'and {H} m deep, and weighs {W} kN empty. It floats upright in seawater of specific gravity 1.03. When loaded, at '
     + 'least {fb} m of freeboard must remain. Take the unit weight of fresh water as 9.81 kN/m³.',
 
-  figure: null,
+  figure: figBarge,
   model,
   live: null,
 

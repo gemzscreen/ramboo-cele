@@ -1,6 +1,7 @@
 // HGE-COMP-BORROW-001 — borrow volume and water for a compacted fill.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { compactionBorrow } from '../../../js/models/compactionBorrow.js';
+import { figBorrowFill } from '../../../js/figures/soilTests.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -30,7 +31,7 @@ export default {
     + 'content of {wFill}%. The soil will be dug from a borrow pit, where its dry unit weight is {gdBorrow} kN/m³ and '
     + 'its natural water content is {wBorrow}%. Ignore losses in hauling and evaporation.',
 
-  figure: null,
+  figure: figBorrowFill,
   model: compactionBorrow,
   live: null,
 
