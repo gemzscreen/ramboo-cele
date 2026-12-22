@@ -36,6 +36,15 @@ export function nearRoundingBoundary(x, sig = 3, margin = 0.02) {
   return Math.abs(scaled - Math.floor(scaled) - 0.5) < margin;
 }
 
+// For worked solutions: the 5-figure value, then the value rounded to `sig`
+// figures as in the choices, so that the printed arithmetic adds up.
+// say(1203) -> "1203, say 1200"; say(926) -> "926"
+export function say(x, sig = 3) {
+  const short = formatSig(x, sig);
+  const long = formatSig(x, 5).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+  return Number(long.replace('−', '-')) === Number(short.replace('−', '-')) ? short : `${long}, say ${short}`;
+}
+
 export function formatFixed(x, decimals) {
   return x.toFixed(decimals).replace('-', '−');
 }

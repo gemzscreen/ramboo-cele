@@ -33,7 +33,7 @@ export default {
   ],
 
   stem: 'A river terrace deposit under a proposed pump station consists of three horizontal layers. From the top: '
-    + '{H1} m of silty sand with a coefficient of permeability of {k1} m/day; {H2} m of clean gravelly sand with '
+    + '{H1} m of silty sand with a coefficient of permeability of {k1} m/day; {H2} m of medium sand with '
     + '{k2} m/day; and {H3} m of sandy silt with {k3} m/day. Each layer is uniform and isotropic.',
 
   figure: figSoilLayersPermeability,
@@ -80,7 +80,7 @@ export default {
     `Total thickness: H = ${v.H1} + ${v.H2} + ${v.H3} = ${r.total} m.`,
     `Flow parallel to the layers: every layer has the same hydraulic gradient and the discharges add, so k<sub>H</sub> = Σ(k<sub>i</sub>H<sub>i</sub>)/ΣH<sub>i</sub> = [(${v.k1})(${v.H1}) + (${v.k2})(${v.H2}) + (${v.k3})(${v.H3})]/${r.total} = ${f(r.kH)} m/day.`,
     `Flow across the layers: the same discharge passes through each layer and the head losses add, so k<sub>V</sub> = ΣH<sub>i</sub>/Σ(H<sub>i</sub>/k<sub>i</sub>) = ${r.total}/(${v.H1}/${v.k1} + ${v.H2}/${v.k2} + ${v.H3}/${v.k3}) = ${r.total}/${g(r.total / r.kV)} = ${f(r.kV)} m/day.`,
-    `Ratio: k<sub>H</sub>/k<sub>V</sub> = ${g(r.kH)}/${g(r.kV)} = ${f(r.ratio)}. The gravelly sand controls flow along the layers; the sandy silt controls flow across them.`,
+    `Ratio: k<sub>H</sub>/k<sub>V</sub> = ${g(r.kH)}/${g(r.kV)} = ${f(r.ratio)}. The two sand layers carry nearly all the flow along the layers; the sandy silt controls flow across them.`,
   ],
 
   refs: ['Stratified soils: kH = Σ(kᵢHᵢ)/ΣHᵢ;  kV = ΣHᵢ/Σ(Hᵢ/kᵢ)', 'Darcy’s law: v = ki'],
@@ -91,6 +91,6 @@ export default {
     answers: ['3.35', '0.480', '6.98'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

@@ -49,7 +49,7 @@ export default {
     },
     {
       ask: 'Determine the total active thrust on the wall per metre of length.',
-      pick: 'P', unit: 'kN', sig: 3,
+      pick: 'P', unit: 'kN/m', sig: 3,
       distractors: [
         { name: 'ignoredTheSurcharge', value: (v, r) => r.Ps },
         { name: 'tookSurchargeAsTriangle', value: (v, r) => r.Ps + r.Pq / 2 },
@@ -75,7 +75,7 @@ export default {
     `K<sub>a</sub> = (1 − sin ${v.phi}°)/(1 + sin ${v.phi}°) = ${g(r.Ka)}.`,
     `Pressure from the surcharge, the same at every depth: K<sub>a</sub>q = ${g(r.Ka)}(${v.q}) = ${g(r.pq)} kPa. Pressure from the sand at the base: K<sub>a</sub>γH = ${g(r.Ka)}(${v.gamma})(${v.H}) = ${g(r.ps)} kPa.`,
     `Pressure at the base: ${g(r.pq)} + ${g(r.ps)} = ${f(r.base)} kPa.`,
-    `Thrust: the rectangle gives ${g(r.pq)}(${v.H}) = ${g(r.Pq)} kN and the triangle gives ½(${g(r.ps)})(${v.H}) = ${g(r.Ps)} kN. Total P<sub>a</sub> = ${f(r.P)} kN per metre.`,
+    `Thrust: the rectangle gives ${g(r.pq)}(${v.H}) = ${g(r.Pq)} kN/m and the triangle gives ½(${g(r.ps)})(${v.H}) = ${g(r.Ps)} kN/m. Total P<sub>a</sub> = ${f(r.P)} kN per metre of wall.`,
     `Moments about the base: y = [${g(r.Pq)}(${v.H}/2) + ${g(r.Ps)}(${v.H}/3)]/${g(r.P)} = ${f(r.y)} m. It is above the third point because of the surcharge.`,
   ],
 
@@ -84,6 +84,6 @@ export default {
   // Hand-solved: Ka = 1/3; base = 5 + 36 = 41 kPa; P = 30 + 108 = 138 kN; y = (30(3) + 108(2))/138 = 306/138 = 2.2174 m.
   reference_instance: { vars: { H: 6, gamma: 18, phi: 30, q: 15 }, answers: ['41.0', '138', '2.22'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

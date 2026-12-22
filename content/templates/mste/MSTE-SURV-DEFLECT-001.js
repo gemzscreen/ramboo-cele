@@ -57,6 +57,6 @@ export default {
   // Hand-solved: 60/300 rad = 11.459 deg; half 5.730 deg.
   reference_instance: { vars: { R: 300, s: 60 }, answers: ['5.73'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

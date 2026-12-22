@@ -59,6 +59,6 @@ export default {
     answers: ['0.424'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

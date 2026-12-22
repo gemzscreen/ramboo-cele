@@ -53,6 +53,6 @@ export default {
   // Hand-solved: 3600/2.4 = 1500 veh/h; 1500/60 = 25.0.
   reference_instance: { vars: { h: 2.4, u: 60 }, answers: ['25.0'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

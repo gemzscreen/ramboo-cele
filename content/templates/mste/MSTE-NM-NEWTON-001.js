@@ -4,6 +4,7 @@ import { newtonStep } from '../../../js/models/newtonStep.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
+const exactRoot = (v) => { let x = 10; for (let i = 0; i < 60; i++) x -= (x ** 3 - v.p * x - v.q) / (3 * x * x - v.p); return x; };
 
 export default {
   id: 'MSTE-NM-NEWTON-001',
@@ -17,7 +18,7 @@ export default {
   difficulty: 1,
 
   vars: {
-    p: { min: 1, max: 8, step: 1, unit: '' },
+    p: { min: 2, max: 8, step: 1, unit: '' },
     q: { min: 4, max: 45, step: 1, unit: '' },
     x0: { min: 2, max: 4, step: 1, unit: '' },
   },
@@ -34,8 +35,9 @@ export default {
 
   items: [
     {
-      ask: 'Determine the estimate of the root after one iteration.',
+      ask: 'Determine the estimate after one iteration, not the exact root.',
       pick: 'x1', unit: '', sig: 4,
+      valid: (value, v) => Math.abs(value / exactRoot(v) - 1) > 0.004, // no wrong choice may be the converged root
       distractors: [
         { name: 'addedTheCorrection', value: (v, r) => v.x0 + r.fx / r.slope },
         { name: 'droppedLinearTermFromDerivative', value: (v, r) => v.x0 - r.fx / (3 * v.x0 ** 2) },
@@ -59,6 +61,6 @@ export default {
   // Hand-solved: f(2) = 8 - 6 - 10 = -8; f'(2) = 12 - 3 = 9; x1 = 2 + 8/9 = 2.8889.
   reference_instance: { vars: { p: 3, q: 10, x0: 2 }, answers: ['2.889'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

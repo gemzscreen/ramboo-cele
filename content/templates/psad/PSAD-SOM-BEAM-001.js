@@ -50,12 +50,11 @@ export default {
       ],
     },
     {
-      ask: 'Determine the maximum horizontal shear stress.',
+      ask: 'Determine the maximum horizontal shear stress at the supports.',
       pick: 'fv', unit: 'MPa', sig: 3,
       distractors: [
         { name: 'usedAverageStress', value: (v, r) => r.fv / 1.5 },
         { name: 'usedFullLoadAsShear', value: (v, r) => 2 * r.fv },
-        { name: 'usedCircularSectionFactor', value: (v, r) => (r.fv * 4) / 4.5 },
         { name: 'usedDoubleTheAverage', value: (v, r) => (r.fv * 2) / 1.5 },
         { name: 'halvedTheReaction', value: (v, r) => r.fv / 2 },
       ],
@@ -86,6 +85,6 @@ export default {
   // Hand-solved: M = 18.75, S = 1.5e6, fb = 12.5; V = 15, fv = 0.75; I = 2.25e8, defl = 30(6.25e14)/(384 x 1e4 x 2.25e8) = 21.70.
   reference_instance: { vars: { b: 100, h: 300, L: 5, w: 6, E: 10 }, answers: ['12.5', '0.750', '21.7'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

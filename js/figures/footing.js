@@ -34,13 +34,12 @@ export function figFootingShear({ B, c, d, PD, PL }) {
 
 // Footing below the ground surface, with the soil properties beside it.
 export function figFootingBearing({ c, gamma, Df, B }) {
-  const k = 75; const cx = 240; const gy = 78;
+  const k = 75; const cx = 240; const gy = 48;
   const base = gy + Df * k; const half = (B * k) / 2;
   const out = [];
   out.push(rect('fig-soil', 20, gy, 600, Df * k + 74), ground(20, 620, gy));
   out.push(rect('fig-member', cx - 17, gy - 26, 34, base - gy));
   out.push(rect('fig-member', cx - half, base - 26, 2 * half, 26));
-  out.push(loadArrow(cx, 6, cx, gy - 28, 'P', cx + 16, 26));
   out.push(verticalDimension({ x: 104, ys: [gy, base], labels: [`${m(Df)} m`], side: 'left' }), line('fig-guide', 104, base, cx - half, base));
   out.push(dimensionLine({ y: base + 24, xs: [cx - half, cx + half], above: [], below: `B = ${m(B)} m, square` }));
   out.push(inkText(440, gy + 38, `c = ${c} kPa`), inkText(440, gy + 66, 'φ = 30°'), inkText(440, gy + 94, `γ = ${gamma} kN/m³`));

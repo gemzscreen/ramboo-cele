@@ -59,6 +59,6 @@ export default {
   // Hand-solved: area 113.097; stress 176.84; strain 0.00088; E = 200.95 GPa.
   reference_instance: { vars: { d: 12, P: 20, G: 50, u: 44 }, answers: ['201'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

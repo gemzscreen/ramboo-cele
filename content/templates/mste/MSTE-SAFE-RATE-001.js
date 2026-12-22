@@ -58,6 +58,6 @@ export default {
   // Hand-solved: hours = 100(8)(250) = 200000; rate = 3(1000000)/200000 = 15.0.
   reference_instance: { vars: { n: 3, W: 100, D: 250 }, answers: ['15.0'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

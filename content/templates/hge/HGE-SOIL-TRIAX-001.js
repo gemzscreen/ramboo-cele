@@ -38,7 +38,7 @@ export default {
 
   items: [
     {
-      ask: 'Determine the angle of internal friction of the sand.',
+      ask: 'What friction angle does this test give for the sand?',
       pick: 'phi', unit: '°', sig: 3,
       distractors: [
         { name: 'usedTangentInsteadOfSine', value: (v, r) => deg(Math.atan(r.radius / r.centre)) },
@@ -90,6 +90,6 @@ export default {
     answers: ['30.0', '86.6', '150'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

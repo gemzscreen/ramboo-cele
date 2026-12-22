@@ -25,9 +25,9 @@ export default {
   },
   constraints: [],
 
-  stem: 'A transfer girder in a parking building is built into deep concrete walls at both ends, which hold it fully '
-    + 'fixed against rotation. The clear span is {L} m. The girder carries a uniformly distributed load of {w} kN/m over '
-    + 'its whole length, self-weight included, and a column load of {P} kN at midspan. EI is constant.',
+  stem: 'A concrete beam in the machine room of a building is cast into thick concrete walls at both ends, which hold it fully '
+    + 'fixed against rotation. The clear span is {L} m. The beam carries a uniformly distributed load of {w} kN/m over '
+    + 'its whole length, self-weight included, and a load of {P} kN at midspan from a hoist hung below it. EI is constant.',
 
   figure: figBeamFixedUdlPoint,
   model: beamFixedUdlPoint,
@@ -86,6 +86,6 @@ export default {
     answers: ['68.0', '104', '72.0'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

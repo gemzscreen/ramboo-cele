@@ -2,7 +2,7 @@
 // Situation. Original scenario and wording (ROADMAP §3).
 import { tensionPlate } from '../../../js/models/tensionPlate.js';
 import { figTensionPlate } from '../../../js/figures/tensionPlate.js';
-import { formatSig } from '../../../js/engine/format.js';
+import { formatSig, say } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
 const g = (x) => formatSig(x, 5);
@@ -78,13 +78,13 @@ export default {
 
   solution: (v, r) => [
     `Gross area: A<sub>g</sub> = (${v.w})(${v.t}) = ${r.Ag} mm².`,
-    `Net area: each hole removes a strip as wide as the hole and as thick as the bar. A<sub>n</sub> = (${v.w} − ${v.n}×${v.dh})(${v.t}) = ${f(r.An)} mm². With U = 1.0, A<sub>e</sub> = A<sub>n</sub>.`,
+    `Net area: each hole removes a strip as wide as the hole and as thick as the bar. A<sub>n</sub> = (${v.w} − ${v.n}×${v.dh})(${v.t}) = ${say(r.An)} mm². With U = 1.0, A<sub>e</sub> = A<sub>n</sub>.`,
     `Yielding on the gross section: φ<sub>t</sub>P<sub>n</sub> = 0.90F<sub>y</sub>A<sub>g</sub> = 0.90(248)(${r.Ag})/1000 = ${f(r.phiYield)} kN.`,
     `Rupture on the net section: φ<sub>t</sub>P<sub>n</sub> = 0.75F<sub>u</sub>A<sub>e</sub> = 0.75(400)(${g(r.An)})/1000 = ${f(r.phiRupture)} kN.`,
-    `The smaller value governs the bar: ${f(r.design)} kN, by ${r.governs}.`,
+    `The smaller of these two is ${f(r.design)} kN, by ${r.governs}. Block shear and the bolts themselves are checked separately.`,
   ],
 
-  refs: ['NSCP 2015 Section 504.2 — tensile strength: φ = 0.90 yielding on gross area, φ = 0.75 rupture on effective net area', 'NSCP 2015 Section 504.3 — net and effective net area'],
+  refs: ['NSCP 2015 Section 504.2 — tensile strength: φ = 0.90 yielding on gross area, φ = 0.75 rupture on effective net area', 'NSCP 2015 Section 502.4.3 — net area; Section 504.3 — effective net area'],
 
   // Hand-solved: Ag = 2400; An = (200 - 48)(12) = 1824; 0.9(248)(2400)/1000 = 535.68; 0.75(400)(1824)/1000 = 547.2.
   reference_instance: {
@@ -92,6 +92,6 @@ export default {
     answers: ['1820', '536', '547'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

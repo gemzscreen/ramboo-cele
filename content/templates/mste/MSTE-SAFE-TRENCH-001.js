@@ -21,7 +21,7 @@ export default {
     b: { min: 0.8, max: 2, step: 0.1, unit: 'm' },
     D: { min: 2, max: 5, step: 0.25, unit: 'm' },
     k: { min: 0.5, max: 1.5, step: 0.25, unit: '' },
-    c: { min: 0.6, max: 1, step: 0.2, unit: 'm' },
+    c: { min: 1, max: 1.6, step: 0.2, unit: 'm' },
   },
   constraints: [],
 
@@ -33,7 +33,7 @@ export default {
 
   items: [
     {
-      ask: 'How wide a strip of ground must be kept free for the trench and the clear space on both sides?',
+      ask: 'Determine the total width at ground level taken up by the sloped trench and the clear strips on both sides.',
       pick: 'total', unit: 'm', sig: 3,
       distractors: [
         { name: 'gaveTopWidthOnly', value: (v, r) => r.top },
@@ -55,9 +55,9 @@ export default {
 
   refs: ['Construction safety: sloped excavations and setback of spoil from the edge'],
 
-  // Hand-solved: 0.75(3) = 2.25; 1.2 + 4.5 = 5.7; + 1.2 = 6.90.
-  reference_instance: { vars: { b: 1.2, D: 3, k: 0.75, c: 0.6 }, answers: ['6.90'] },
+  // Hand-solved: 0.75(3) = 2.25; 1.2 + 4.5 = 5.7; + 2.0 = 7.70.
+  reference_instance: { vars: { b: 1.2, D: 3, k: 0.75, c: 1 }, answers: ['7.70'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

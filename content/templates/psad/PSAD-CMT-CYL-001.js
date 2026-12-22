@@ -82,6 +82,6 @@ export default {
   // Hand-solved: area 17671.5; fc = 500000/17671.5 = 28.294; fct = 360000/(pi x 300 x 150) = 2.5465; Ec = 4700(5.31921) = 25000.
   reference_instance: { vars: { d: 150, Pc: 500, Ps: 180 }, answers: ['28.3', '2.55', '25000'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

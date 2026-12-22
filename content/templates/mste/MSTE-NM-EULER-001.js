@@ -57,6 +57,6 @@ export default {
   // Hand-solved: v1 = 4.905; slope 9.81 - 0.981 = 8.829; v2 = 4.905 + 4.4145 = 9.3195.
   reference_instance: { vars: { c: 0.2, h: 0.5 }, answers: ['9.32'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

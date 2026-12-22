@@ -25,7 +25,9 @@ export default {
     f: { min: 0.28, max: 0.4, step: 0.01, unit: '' },
     G: { min: 2, max: 6, step: 1, unit: '%' },
   },
-  constraints: [],
+  constraints: [
+    { rule: 'wet friction falls with speed: within 0.02 of 0.38 − 0.001V', test: (v) => Math.abs(v.f - (0.38 - 0.001 * v.V)) <= 0.0201 },
+  ],
 
   stem: 'A section of a national road descends on a {G}% grade. The design speed is {V} km/h, the coefficient of '
     + 'friction between tyres and wet pavement is {f}, and the perception-reaction time is 2.5 s. Take g = 9.81 m/s².',
@@ -64,6 +66,6 @@ export default {
     answers: ['152'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

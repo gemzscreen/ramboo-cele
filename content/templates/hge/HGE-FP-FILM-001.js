@@ -85,6 +85,6 @@ export default {
   // Hand-solved: 200 sin 20 = 68.404 N; /0.25 = 273.62 Pa; V = 273.62(0.001)/0.2 = 1.3681 m/s; P = 68.404(1.3681) = 93.58 W.
   reference_instance: { vars: { b: 0.5, W: 200, theta: 20, t: 1, mu: 0.2 }, answers: ['274', '1.37', '93.6'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

@@ -16,8 +16,8 @@ export function figConsistency({ LL, PL, w, F }) {
 export function figRetainingWall({ H, gamma, phi, q }) {
   const k = 27; const top = 92; const h = H * k; const bot = top + h; const wx = 200; const end = 560;
   const out = [rect('fig-soil', wx, top, end - wx, h), `<polygon class="fig-wall" points="${wx - 24},${top} ${wx},${top} ${wx},${bot} ${wx - 44},${bot}"/>`];
-  for (let x = wx + 14; x <= end - 6; x += 38) out.push(loadArrow(x, top - 36, x, top - 2));
-  out.push(`<g class="fig-load">${line('fig-load-top', wx + 14, top - 36, wx + 14 + 38 * Math.floor((end - 20 - wx) / 38), top - 36)}</g>`);
+  for (let x = wx; x <= end; x += 40) out.push(loadArrow(x, top - 36, x, top - 2));
+  out.push(`<g class="fig-load">${line('fig-load-top', wx, top - 36, end, top - 36)}</g>`);
   out.push(inkText((wx + end) / 2, top - 48, `surcharge q = ${q} kPa`, 'middle'), line('fig-ink', wx, top, end, top), ground(100, end, bot));
   out.push(inkText((wx + end) / 2, top + h / 2 - 8, 'dry sand', 'middle'), inkText((wx + end) / 2, top + h / 2 + 18, `γ = ${gamma} kN/m³, φ = ${phi}°`, 'middle'));
   out.push(verticalDimension({ x: wx - 72, ys: [top, bot], labels: [`${m(H)} m`], side: 'left' }));
@@ -34,7 +34,7 @@ export function figInfiniteSlope({ H, beta, c, phi, gamma, gsat }) {
     verticalDimension({ x: x1 + 22, ys: [yTop, yTop + t], labels: [`${m(H)} m`] }),
     line('fig-guide', x0, yl, x0 + 110, yl), `<path class="fig-arc" d="M${x0 + 84},${yl} A84,84 0 0 0 ${(x0 + 84 * Math.cos(a)).toFixed(1)},${(yl - 84 * Math.sin(a)).toFixed(1)}"/>`, dimText(x0 + 94, yl - 9, `${beta}°`),
     inkText(400, yl + t + 10, 'rock', 'middle'),
-    inkText(x0, yl + t + 58, `soil: c = ${c} kPa, φ = ${phi}°`), inkText(x0, yl + t + 84, `γ = ${gamma} kN/m³, saturated ${gsat} kN/m³`),
+    inkText(x0, yl + t + 58, `soil: c′ = ${c} kPa, φ′ = ${phi}°`), inkText(x0, yl + t + 84, `γ = ${gamma} kN/m³, saturated ${gsat} kN/m³`),
   ];
-  return svgFigure({ height: yl + t + 98, label: `Long slope at ${beta} degrees with soil ${m(H)} m thick, measured vertically, over rock parallel to the ground. Cohesion ${c} kPa, friction angle ${phi} degrees, unit weight ${gamma} kN/m³, saturated ${gsat} kN/m³.`, body: out.join('') });
+  return svgFigure({ height: yl + t + 98, label: `Long slope at ${beta} degrees with soil ${m(H)} m thick, measured vertically, over rock parallel to the ground. Effective cohesion ${c} kPa, effective friction angle ${phi} degrees, unit weight ${gamma} kN/m³, saturated ${gsat} kN/m³.`, body: out.join('') });
 }

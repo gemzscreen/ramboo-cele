@@ -58,6 +58,6 @@ export default {
   // Hand-solved: y = 4(0.8) = 3.2; 16(6)/(100 x 3.2) = 0.300.
   reference_instance: { vars: { a: 10, b: 4, x: 6 }, answers: ['0.300'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

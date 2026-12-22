@@ -26,7 +26,7 @@ export default {
     { rule: 'rate between 150 and 2500', test: (v) => { const r = model(v).rate; return r >= 150 && r <= 2500; } },
   ],
 
-  stem: 'Over {D} working days, a building site with an average of {W} workers on 8-hour shifts lost {d} working days to disabling injuries. The severity rate is the number of days lost per 1 000 000 employee-hours of exposure.',
+  stem: 'Over {D} working days, a building site with an average of {W} workers on 8-hour shifts was charged with {d} lost days for disabling injuries. The severity rate is the number of days lost per 1 000 000 employee-hours of exposure.',
 
   figure: null,
   model: model,
@@ -34,7 +34,7 @@ export default {
 
   items: [
     {
-      ask: 'Determine the severity rate of the site.',
+      ask: 'Determine the severity rate of the site, in days lost per million employee-hours.',
       pick: 'rate', unit: '', sig: 3,
       distractors: [
         { name: 'used200000HourBase', value: (v, r) => r.rate / 5 },
@@ -57,6 +57,6 @@ export default {
   // Hand-solved: 120(200)(8) = 192000 h; 170 x 10^6/192000 = 885.42.
   reference_instance: { vars: { d: 170, W: 120, D: 200 }, answers: ['885'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

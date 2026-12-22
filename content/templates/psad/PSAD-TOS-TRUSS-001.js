@@ -86,6 +86,6 @@ export default {
   // Hand-solved: R = (180 + 160 + 40)/4 = 95; L1L2 = 95(4)/3 = 126.67; U1U2 = (760 - 240)/3 = 173.33; U1L2 = 35(5)/3 = 58.33.
   reference_instance: { vars: { s: 4, h: 3, P1: 60, P2: 80, P3: 40 }, answers: ['127', '173', '58.3'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

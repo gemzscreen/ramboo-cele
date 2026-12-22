@@ -60,6 +60,6 @@ export default {
   // Hand-solved: 0.025 + 0.0166667 + 0.0125 + 0.0111111 = 0.0652778; 4/0.0652778 = 61.277.
   reference_instance: { vars: { v1: 40, v2: 60, v3: 80, v4: 90 }, answers: ['61.3'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

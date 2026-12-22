@@ -42,7 +42,7 @@ export function figSoilStress({ H1, dw, gamma1, gammaSat1, gammaSat2, z2 }) {
 }
 
 export function figSoilLayersPermeability({ H1, k1, H2, k2, H3, k3 }) {
-  const layers = [['sand', 'silty sand', H1, k1], ['sand', 'gravelly sand', H2, k2], ['silt', 'sandy silt', H3, k3]];
+  const layers = [['sand', 'silty sand', H1, k1], ['sand', 'medium sand', H2, k2], ['silt', 'sandy silt', H3, k3]];
   const ys = [TOP - 20];
   const out = [];
   for (const [kind, name, h, k] of layers) {
@@ -53,7 +53,7 @@ export function figSoilLayersPermeability({ H1, k1, H2, k2, H3, k3 }) {
   out.push(ground(X, X + W, ys[0]), verticalDimension({ x: X + W + 24, ys, labels: [H1, H2, H3].map((h) => `${m(h)} m`) }), note(ys[3] + 26));
   return svgFigure({
     height: ys[3] + 36,
-    label: `Three horizontal soil layers from the top: ${m(H1)} m of silty sand, k = ${k1} m/day; ${m(H2)} m of gravelly sand, k = ${k2} m/day; ${m(H3)} m of sandy silt, k = ${k3} m/day.`,
+    label: `Three horizontal soil layers from the top: ${m(H1)} m of silty sand, k = ${k1} m/day; ${m(H2)} m of medium sand, k = ${k2} m/day; ${m(H3)} m of sandy silt, k = ${k3} m/day.`,
     body: out.join(''),
   });
 }

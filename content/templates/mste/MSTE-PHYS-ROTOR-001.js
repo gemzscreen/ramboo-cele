@@ -60,6 +60,6 @@ export default {
   // Hand-solved: I = 4; alpha = 5; w = 31.416; t = 6.283 s.
   reference_instance: { vars: { m: 50, R: 0.4, Tq: 20, N: 300 }, answers: ['6.28'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

@@ -60,6 +60,6 @@ export default {
   // Hand-solved: lat 173.205 - 122.567 = 50.638; dep 100 + 102.846 = 202.846; CA = 209.07.
   reference_instance: { vars: { d1: 200, b1: 30, d2: 160, b2: 40 }, answers: ['209'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

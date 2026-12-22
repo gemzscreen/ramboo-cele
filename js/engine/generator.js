@@ -49,11 +49,19 @@ export function sampleVars(template, rng) {
   throw new Error(`${template.id}: no usable variable set in ${MAX_SAMPLE_TRIES} tries`);
 }
 
+// Ways a stem can print a variable: {C:pesos} for a value held in thousands of
+// pesos, {s:plusOne} for the factor 1 + s/100.
+const STEM_FORMATS = {
+  pesos: (x) => (x * 1000).toLocaleString('en-US'),
+  plusOne: (x) => String(Number((1 + x / 100).toFixed(4))),
+};
+
 export function fillStem(stem, vars) {
-  return stem.replace(/\{(\w+)\}/g, (match, name) => {
+  return stem.replace(/\{(\w+)(?::(\w+))?\}/g, (match, name, format) => {
     if (!(name in vars)) throw new Error(`stem uses unknown variable {${name}}`);
-    return String(vars[name]);
-  });
+    if (format && !STEM_FORMATS[format]) throw new Error(`stem uses unknown format {${name}:${format}}`);
+    return format ? STEM_FORMATS[format](vars[name]) : String(vars[name]);
+  }).replace(/\b([Aa]) (?=8|1[18](?!\d))/g, '$1n '); // an 8 mm gap, an 800 L tank, an 18 V battery
 }
 
 function tooClose(x, y) {

@@ -58,6 +58,6 @@ export default {
   // Hand-solved: differences 7 and 14, second 7; 5 + 10.5 + 2.625 = 18.125.
   reference_instance: { vars: { y1: 5, y2: 12, y3: 26 }, answers: ['18.1'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

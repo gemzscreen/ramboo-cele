@@ -29,7 +29,7 @@ export default {
   ],
 
   stem: 'Strain-gauge readings at a point on the web of a steel plate girder reduce to this state of plane stress: '
-    + 'σ<sub>x</sub> = {sx} MPa and σ<sub>y</sub> = {sy} MPa, both tensile, with a shear stress τ<sub>xy</sub> = {txy} MPa.',
+    + 'σ<sub>x</sub> = {sx} MPa and σ<sub>y</sub> = {sy} MPa, both tensile, with a shear stress τ<sub>xy</sub> = {txy} MPa that acts upward on the right-hand face of the element.',
 
   figure: figPlaneStress,
   model: mohrPlane,
@@ -76,7 +76,7 @@ export default {
     `Radius: R = √{[(σ<sub>x</sub> − σ<sub>y</sub>)/2]² + τ<sub>xy</sub>²} = √[(${(v.sx - v.sy) / 2})² + (${v.txy})²] = ${g(r.R)} MPa.`,
     `Principal stresses: σ<sub>1</sub> = σ<sub>avg</sub> + R = ${g(r.avg)} + ${g(r.R)} = ${f(r.s1)} MPa; σ<sub>2</sub> = σ<sub>avg</sub> − R = ${formatSig(r.s2, 3)} MPa.`,
     `Maximum in-plane shear stress equals the radius: τ<sub>max</sub> = ${f(r.tauMax)} MPa, on planes at 45° to the principal planes.`,
-    `Principal direction: tan 2θ<sub>p</sub> = 2τ<sub>xy</sub>/(σ<sub>x</sub> − σ<sub>y</sub>) = ${2 * v.txy}/${v.sx - v.sy}, so 2θ<sub>p</sub> = ${g(2 * r.thetaP)}° and θ<sub>p</sub> = ${f(r.thetaP)}°, measured from the x-axis toward the positive shear.`,
+    `Principal direction: tan 2θ<sub>p</sub> = 2τ<sub>xy</sub>/(σ<sub>x</sub> − σ<sub>y</sub>) = ${2 * v.txy}/${v.sx - v.sy}, so 2θ<sub>p</sub> = ${g(2 * r.thetaP)}° and θ<sub>p</sub> = ${f(r.thetaP)}°, measured counterclockwise from the x-axis.`,
   ],
 
   refs: ['Transformation of plane stress; Mohr’s circle', 'σ1,2 = σavg ± R;  τmax = R;  tan 2θp = 2τxy/(σx − σy)'],
@@ -88,6 +88,6 @@ export default {
     answers: ['100', '50.0', '26.6'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

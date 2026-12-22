@@ -2,7 +2,7 @@
 // Situation. Original scenario and wording (ROADMAP §3).
 import { columnCombos } from '../../../js/models/columnCombos.js';
 import { figColumnLoads } from '../../../js/figures/frames.js';
-import { formatSig } from '../../../js/engine/format.js';
+import { formatSig, say } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
 
@@ -72,9 +72,9 @@ export default {
   ],
 
   solution: (v, r) => [
-    `Gravity: 1.4D = ${f(r.c1)} kN; 1.2D + 1.6L + 0.5L<sub>r</sub> = 1.2(${v.D}) + 1.6(${v.L}) + 0.5(${v.Lr}) = ${f(r.c2)} kN; 1.2D + 1.6L<sub>r</sub> + f₁L = ${f(r.c3)} kN. The largest is ${f(r.gravity)} kN.`,
-    `Earthquake with gravity, acting down: 1.2D + 1.0E + f₁L = 1.2(${v.D}) + ${v.E} + 0.5(${v.L}) = ${f(r.quake)} kN. Roof live load is not part of this combination.`,
-    `Earthquake acting up: only the dead load helps, and it is reduced: 0.9D − 1.0E = 0.9(${v.D}) − ${v.E} = −${f(r.uplift)} kN.`,
+    `Gravity: 1.4D = ${say(r.c1)} kN; 1.2D + 1.6L + 0.5L<sub>r</sub> = 1.2(${v.D}) + 1.6(${v.L}) + 0.5(${v.Lr}) = ${say(r.c2)} kN; 1.2D + 1.6L<sub>r</sub> + f₁L = ${say(r.c3)} kN. The largest is ${f(r.gravity)} kN.`,
+    `Earthquake with gravity, acting down: 1.2D + 1.0E + f₁L = 1.2(${v.D}) + ${v.E} + 0.5(${v.L}) = ${say(r.quake)} kN. Roof live load is not part of this combination.`,
+    `Earthquake acting up: only the dead load helps, and it is reduced: 0.9D − 1.0E = 0.9(${v.D}) − ${v.E} = −${say(r.uplift)} kN.`,
     `The minus sign means tension: the footing and its anchorage must hold down ${f(r.uplift)} kN.`,
   ],
 
@@ -83,6 +83,6 @@ export default {
   // Hand-solved: 560; 480 + 416 + 30 = 926; 480 + 96 + 130 = 706; quake 480 + 450 + 130 = 1060; uplift 450 - 360 = 90.
   reference_instance: { vars: { D: 400, L: 260, Lr: 60, E: 450 }, answers: ['926', '1060', '90.0'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

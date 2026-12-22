@@ -32,8 +32,8 @@ export default {
     { rule: 'critical thickness not over 15 m', test: (v) => infiniteSlope(v).Hcr <= 15 },
   ],
 
-  stem: 'A long natural slope inclined at {beta}° has a layer of soil {H} m thick, measured vertically, over a rock surface parallel to the ground. The soil has a cohesion of {c} kPa and an angle of internal friction of {phi}°. '
-    + 'Its unit weight is {gamma} kN/m³ above the water table and {gsat} kN/m³ when saturated. Treat it as an infinite slope that would slide along the rock surface, with no water in the soil during the dry season. Take the unit weight of water as 9.81 kN/m³.',
+  stem: 'A long natural slope inclined at {beta}° has a layer of soil {H} m thick, measured vertically, over a rock surface parallel to the ground. The soil has an effective cohesion c′ of {c} kPa and an effective friction angle φ′ of {phi}°, which also apply along the rock surface. '
+    + 'Its unit weight is {gamma} kN/m³ above the water table and {gsat} kN/m³ when saturated. Treat it as an infinite slope that would slide along the rock surface. In the dry season the water table is below the rock surface, so there is no pore water pressure in the soil. Take the unit weight of water as 9.81 kN/m³.',
 
   figure: figInfiniteSlope,
   model: infiniteSlope,
@@ -52,7 +52,7 @@ export default {
       ],
     },
     {
-      ask: 'What thickness of dry-season soil would make the slope just about to slide?',
+      ask: 'What vertical thickness of soil would bring the slope to the point of sliding in the dry season?',
       pick: 'Hcr', unit: 'm', sig: 3,
       distractors: [
         { name: 'multipliedThicknessByFS', value: (v, r) => v.H * r.FS },
@@ -63,7 +63,7 @@ export default {
       ],
     },
     {
-      ask: 'After days of rain the water table is at the ground surface and seepage is parallel to the slope. Determine the factor of safety then.',
+      ask: 'Long rains then raise the water table to ground level, with seepage parallel to the slope. Determine the factor of safety in that condition.',
       pick: 'FSw', unit: '', sig: 3,
       distractors: [
         { name: 'ignoredPorePressure', value: (v, r) => (v.c + v.gsat * v.H * r.cb * r.cb * r.tp) / r.tauW },
@@ -77,18 +77,18 @@ export default {
 
   solution: (v, r) => [
     `On the rock surface, dry season: σ = γH cos²β = ${v.gamma}(${v.H}) cos² ${v.beta}° = ${g(r.sigma)} kPa and τ = γH sin β cos β = ${g(r.tau)} kPa.`,
-    `Available strength: c + σ tan φ = ${v.c} + ${g(r.sigma)} tan ${v.phi}° = ${g(r.strength)} kPa. FS = ${g(r.strength)}/${g(r.tau)} = ${f(r.FS)}.`,
-    `Critical thickness (FS = 1): H<sub>cr</sub> = c/[γ cos²β(tan β − tan φ)] = ${v.c}/[${v.gamma}(${g(r.cb * r.cb)})(${g(r.tb)} − ${g(r.tp)})] = ${f(r.Hcr)} m.`,
+    `Available strength: c′ + σ tan φ′ = ${v.c} + ${g(r.sigma)} tan ${v.phi}° = ${g(r.strength)} kPa. FS = ${g(r.strength)}/${g(r.tau)} = ${f(r.FS)}.`,
+    `Critical vertical thickness (FS = 1): H<sub>cr</sub> = c′/[γ cos²β(tan β − tan φ′)] = ${v.c}/[${v.gamma}(${g(r.cb * r.cb)})(${g(r.tb)} − ${g(r.tp)})] = ${f(r.Hcr)} m.`,
     `With seepage the whole saturated weight pushes the soil down the slope, but only the effective stress gives friction: τ = ${v.gsat}(${v.H}) sin β cos β = ${g(r.tauW)} kPa and σ′ = (${v.gsat} − 9.81)(${v.H}) cos²β = ${g(r.sigmaW)} kPa.`,
     `FS = (${v.c} + ${g(r.sigmaW)} tan ${v.phi}°)/${g(r.tauW)} = ${f(r.FSw)}. ${r.FSw < 1 ? 'This is below 1, so the slope would slide.' : 'The slope still stands, with a smaller margin.'}`,
   ],
 
-  refs: ['Infinite slope: FS = c/(γH sin β cos β) + tan φ/tan β', 'Seepage parallel to the slope: pore pressure u = γw H cos²β on the failure plane'],
+  refs: ['Infinite slope: FS = c′/(γH sin β cos β) + tan φ′/tan β', 'Seepage parallel to the slope: pore pressure u = γw H cos²β on the failure plane'],
 
   // Hand-solved: sigma = 54(0.821394) = 44.355; tau = 54(0.383022) = 20.683; FS = (12 + 16.144)/20.683 = 1.3607;
   // Hcr = 12/[18(0.821394)(0.466308 - 0.363970)] = 7.931; sigma' = 10.19(3)(0.821394) = 25.110; tau = 22.981; FS = (12 + 9.139)/22.981 = 0.9198.
   reference_instance: { vars: { H: 3, beta: 25, c: 12, phi: 20, gamma: 18, gsat: 20 }, answers: ['1.36', '7.93', '0.920'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

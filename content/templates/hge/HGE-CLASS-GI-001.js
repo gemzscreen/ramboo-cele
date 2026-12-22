@@ -30,7 +30,7 @@ export default {
   ],
 
   stem: 'Tests on a clayey soil from a proposed road alignment gave a liquid limit of {LL}%, a plastic limit of {PL}% and a natural water content of {w}%. Of the soil, {F}% passes the No. 200 (0.075 mm) sieve. '
-    + 'On the plasticity chart the A-line is PI = 0.73(LL − 20). The AASHTO group index is GI = (F − 35)[0.2 + 0.005(LL − 40)] + 0.01(F − 15)(PI − 10), where F is the percentage passing the No. 200 sieve.',
+    + 'On the plasticity chart the A-line is PI = 0.73(LL − 20). The AASHTO group index is GI = (F − 35)[0.2 + 0.005(LL − 40)] + 0.01(F − 15)(PI − 10), where F is the percentage passing the No. 200 sieve. The group index has no upper limit.',
 
   figure: figConsistency,
   model: soilIndex,
@@ -85,6 +85,6 @@ export default {
   // Hand-solved: PI = 28; LI = 14/28 = 0.5; A-line 21.9, 6.1 above; GI = 47(0.25) + 0.67(18) = 11.75 + 12.06 = 23.81.
   reference_instance: { vars: { LL: 50, PL: 22, w: 36, F: 82 }, answers: ['0.500', '6.10', '23.8'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

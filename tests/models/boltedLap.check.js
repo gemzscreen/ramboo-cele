@@ -8,7 +8,7 @@ export function check(rng, runs) {
   const failures = [];
   const fail = (msg, v) => { if (failures.length < 10) failures.push(`${msg} for ${JSON.stringify(v)}`); };
   for (let i = 0; i < Math.min(runs, 400); i++) {
-    const v = { db: 12 + rng() * 14, t: 6 + rng() * 14, s: 50 + rng() * 60, Le: 25 + rng() * 40, gage: 50 + rng() * 100, Fy: 230 + rng() * 120, Fu: 390 + rng() * 80, Fnv: 372 };
+    const v = { db: 12 + rng() * 14, t: 6 + rng() * 14, s: 50 + rng() * 60, Le: 25 + rng() * 40, gage: 50 + rng() * 100, edge: 25 + rng() * 60, Fy: 230 + rng() * 120, Fu: 390 + rng() * 80, Fnv: 372 };
     const r = boltedLap(v);
     // Forces from stresses on each surface, in newtons.
     const bolts = 4 * Math.PI * (v.db / 2) ** 2 * v.Fnv;
@@ -18,9 +18,12 @@ export function check(rng, runs) {
     const plane = v.Le + v.s; const holes = v.db + 4;
     const sh = Math.min(2 * v.t * (plane - holes - holes / 2) * 0.6 * v.Fu, 2 * v.t * plane * 0.6 * v.Fy);
     if (!near(0.75 * (sh + v.t * (v.gage - holes) * v.Fu), r.block * 1000)) fail('block shear', v);
+    // Width in tension: from the free edge to the bolt line on both sides; from one free edge across to the far bolt line.
+    if (!near(0.75 * (sh + 2 * v.t * (v.edge - holes / 2) * v.Fu), r.outer * 1000)) fail('two outer strips', v);
+    if (!near(0.75 * (sh / 2 + v.t * (v.edge + v.gage - holes - holes / 2) * v.Fu), r.corner * 1000)) fail('L-shaped block', v);
   }
-  // Hand-solved: 350.60 kN; 482.40 kN; 391.20 kN.
-  refCheck(boltedLap({ db: 20, t: 10, s: 60, Le: 40, gage: 80, Fy: 248, Fu: 400, Fnv: 372 }), { shear: 350.602, bearing: 482.4, block: 391.2 }, failures);
-  rejects(boltedLap, [{ db: 0, t: 10, s: 60, Le: 40, gage: 80, Fy: 248, Fu: 400, Fnv: 372 }, { db: 20, t: 10, s: 60, Le: 10, gage: 80, Fy: 248, Fu: 400, Fnv: 372 }], failures);
+  // Hand-solved: 350.60 kN; 482.40 kN; 391.20 kN; outer strips 0.75(297.6 + 384) = 511.2; L shape 0.75(148.8 + 416) = 423.6.
+  refCheck(boltedLap({ db: 20, t: 10, s: 60, Le: 40, gage: 80, edge: 60, Fy: 248, Fu: 400, Fnv: 372 }), { shear: 350.602, bearing: 482.4, block: 391.2, outer: 511.2, corner: 423.6 }, failures);
+  rejects(boltedLap, [{ db: 0, t: 10, s: 60, Le: 40, gage: 80, edge: 60, Fy: 248, Fu: 400, Fnv: 372 }, { db: 20, t: 10, s: 60, Le: 10, gage: 80, edge: 60, Fy: 248, Fu: 400, Fnv: 372 }], failures);
   return failures;
 }

@@ -2,7 +2,7 @@
 // Situation. Original scenario and wording (ROADMAP §3).
 import { rcBeamSingly } from '../../../js/models/rcBeamSingly.js';
 import { figRcBeam } from '../../../js/figures/sections.js';
-import { formatSig } from '../../../js/engine/format.js';
+import { formatSig, say } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
 const g = (x) => formatSig(x, 5);
@@ -29,12 +29,12 @@ export default {
     fy: { min: 275, max: 415, step: 140, unit: 'MPa' },
   },
   constraints: [
-    { rule: 'bars fit in one layer (50 mm to bar centre each side, clear spacing >= bar diameter and 25 mm)', test: (v) => v.n * v.db + (v.n - 1) * Math.max(25, v.db) + 2 * 50 - v.db <= v.b },
+    { rule: 'bars fit in one layer (40 mm cover and 10 mm stirrups each side, clear spacing >= bar diameter and 25 mm)', test: (v) => v.n * v.db + (v.n - 1) * Math.max(25, v.db) + 2 * 50 <= v.b },
     { rule: 'tension-controlled with margin (net tensile strain >= 0.006)', test: (v) => { try { return beam(v).epsT >= 0.006; } catch { return false; } } },
     { rule: 'at least the minimum steel: the larger of 0.25*sqrt(fc)/fy and 1.4/fy, times b*d', test: (v) => steelArea(v) / (v.b * v.d) >= Math.max(0.25 * Math.sqrt(v.fc), 1.4) / v.fy },
   ],
 
-  stem: 'A lintel beam over a wide classroom doorway has a rectangular section {b} mm wide with an effective depth '
+  stem: 'A floor girder in a school library has a rectangular section {b} mm wide with an effective depth '
     + 'of {d} mm. It is reinforced for tension only, with {n} bars of {db} mm diameter in a single layer. '
     + 'f′<sub>c</sub> = {fc} MPa and f<sub>y</sub> = {fy} MPa; E<sub>s</sub> = 200 000 MPa. Use the NSCP 2015 strength design provisions.',
 
@@ -82,6 +82,7 @@ export default {
     const As = steelArea(v);
     return [
       `Steel area: A<sub>s</sub> = ${v.n}·π(${v.db})²/4 = ${g(As)} mm².`,
+      `Minimum steel: the larger of 0.25√f′<sub>c</sub>/f<sub>y</sub> and 1.4/f<sub>y</sub>, times b<sub>w</sub>d, is ${g((Math.max(0.25 * Math.sqrt(v.fc), 1.4) / v.fy) * v.b * v.d)} mm², less than A<sub>s</sub>, so the minimum is met.`,
       `Assume the steel yields. Equilibrium C = T: 0.85f′<sub>c</sub>·a·b = A<sub>s</sub>f<sub>y</sub>, so a = (${g(As)})(${v.fy})/[0.85(${v.fc})(${v.b})] = ${f(r.a)} mm.`,
       `β<sub>1</sub> = ${f(r.b1)} for f′<sub>c</sub> = ${v.fc} MPa${v.fc > 28 ? ' (0.85 less 0.05 for each 7 MPa above 28 MPa)' : ''}. Neutral axis: c = a/β<sub>1</sub> = ${g(r.a)}/${f(r.b1)} = ${g(r.c)} mm.`,
       `Strain diagram (0.003 at the compression face): ε<sub>t</sub> = 0.003(d − c)/c = 0.003(${v.d} − ${g(r.c)})/${g(r.c)} = ${f(r.epsT)}.`,
@@ -99,6 +100,6 @@ export default {
     answers: ['73.0', '0.0145', '218'],
   },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

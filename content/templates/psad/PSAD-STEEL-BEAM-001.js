@@ -28,11 +28,11 @@ export default {
   constraints: [
     { rule: 'section properties fit a W shape 350 to 520 mm deep', test: (v) => { const d = (2.26 * v.Ix * 1000) / v.Z; return d >= 350 && d <= 520; } },
     { rule: 'live-load deflection between 5 mm and L/300', test: (v) => { const y = model(v).defl; return y >= 5 && y <= (v.L * 1000) / 300; } },
-    { rule: 'the beam can carry the live load', test: (v) => model(v).wu >= 1.8 * v.wL },
+    { rule: 'the factored live load takes no more than 60% of the strength, leaving room for the dead load', test: (v) => 1.6 * v.wL <= 0.6 * model(v).wu },
   ],
 
   stem: 'A simply supported steel floor beam spans {L} m. It is a compact W section with a plastic section modulus Z<sub>x</sub> of {Z} × 10³ mm³ and a moment of inertia I<sub>x</sub> of {Ix} × 10⁶ mm⁴, in steel with F<sub>y</sub> = 248 MPa and E = 200 000 MPa. '
-    + 'The floor slab braces the compression flange along the whole length. The service live load is {wL} kN/m. Use LRFD with φ = 0.90 and check bending only.',
+    + 'The floor slab braces the compression flange along the whole length. The service live load is {wL} kN/m. Use LRFD with φ = 0.90 for bending strength; shear does not govern.',
 
   figure: figSteelBeam,
   model,
@@ -86,6 +86,6 @@ export default {
   // Hand-solved: Mp = 248(1.6) = 396.8, x 0.9 = 357.12; wu = 8(357.12)/64 = 44.64; defl = 75(4.096e15)/(384 x 2e5 x 3.2e8) = 12.5.
   reference_instance: { vars: { L: 8, Z: 1600, Ix: 320, wL: 15 }, answers: ['357', '44.6', '12.5'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

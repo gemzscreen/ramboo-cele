@@ -12,9 +12,10 @@ export function check(rng, runs) {
     const r = blockCount(v);
     // Area covered by the blocks that are not wasted, plus the openings, is the whole wall.
     if (!near((r.count / (1 + v.k / 100)) * 0.08 + v.Ao, v.L * v.H)) fail('blocks do not cover the wall', v);
+    if (!Number.isInteger(r.order) || r.order < r.count - 1e-5 || r.order >= r.count + 1) fail('order is not the count rounded up', v);
   }
-  // Hand-solved: 40(3) - 12 = 108 m2; x 12.5 = 1350; x 1.05 = 1417.5, about 1420.
-  refCheck(blockCount({ L: 40, H: 3, Ao: 12, k: 5 }), { net: 108, bare: 1350, count: 1417.5 }, failures);
+  // Hand-solved: 40(3) - 12 = 108 m2; x 12.5 = 1350; x 1.05 = 1417.5, so 1418 are ordered.
+  refCheck(blockCount({ L: 40, H: 3, Ao: 12, k: 5 }), { net: 108, bare: 1350, count: 1417.5, order: 1418 }, failures);
   rejects(blockCount, [{ L: 0, H: 3, Ao: 12, k: 5 }, { L: 40, H: 3, Ao: 200, k: 5 }], failures);
   return failures;
 }

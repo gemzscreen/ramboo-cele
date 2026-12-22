@@ -28,7 +28,7 @@ export default {
     { rule: 'upkeep and renewals each matter', test: (v) => { const r = capitalizedCost(v); return r.renew >= 0.06 * r.total && r.upkeep >= 0.06 * r.total; } },
   ],
 
-  stem: 'A town will build a small steel footbridge for {C} thousand pesos. Upkeep will cost {A} thousand pesos at the end of every year, and the deck must be replaced every {n} years at a cost of {Rn} thousand pesos each time. The bridge is to be kept in service forever, and money is worth {i}% a year.',
+  stem: 'A town will build a small steel footbridge for ₱{C:pesos}. Upkeep will cost ₱{A:pesos} at the end of every year, and the deck must be replaced every {n} years at a cost of ₱{Rn:pesos} each time. The bridge is to be kept in service forever, and money is worth {i}% a year.',
 
   figure: null,
   model: capitalizedCost,
@@ -61,6 +61,6 @@ export default {
   // Hand-solved: 2000 + 80/0.1 = 800; 1.1^5 - 1 = 0.61051, 600/0.61051 = 982.785; total 3782.8.
   reference_instance: { vars: { C: 2000, A: 80, Rn: 600, n: 5, i: 10 }, answers: ['3783'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

@@ -24,15 +24,18 @@ export default {
     h: { min: 3, max: 4, step: 0.1, unit: 'm' },
     W: { min: 6000, max: 20000, step: 500, unit: 'kN' },
     Ca: { min: 0.44, max: 0.528, step: 0.044, unit: '' },
-    Cv: { min: 0.64, max: 0.832, step: 0.064, unit: '' },
+    Nv: { min: 1, max: 1.6, step: 0.2, unit: '' },
+    Cv: { min: 0.64, max: 1.024, step: 0.128, unit: '' },
   },
   constraints: [
+    { rule: 'Cv = 0.64 Nv, as in Table 208-8 for soil profile SD', test: (v) => Math.abs(v.Cv - 0.64 * v.Nv) < 1e-6 },
+    { rule: 'Ca = 0.44 Na, with Na and Nv from the same source type and distance (Tables 208-4 and 208-5)', test: (v) => Math.abs(v.Ca - 0.44 * { 1: 1, 1.2: 1, 1.4: 1.1, 1.6: 1.2 }[v.Nv]) < 1e-6 },
     { rule: 'period not over 0.7 s, so there is no top force', test: (v) => model(v).T <= 0.69 },
     { rule: 'the two base shear expressions differ by at least 5%', test: (v) => { const r = model(v); return Math.abs(r.V1 / r.Vmax - 1) >= 0.05; } },
   ],
 
   stem: 'A regular {n}-storey office building in Seismic Zone 4 (Z = 0.40) has special moment-resisting frames of reinforced concrete, with R = 8.5 and I = 1.0. Each storey is {h} m high. The total seismic dead load is {W} kN, '
-    + 'shared equally by the {n} levels above the ground. For the site, C<sub>a</sub> = {Ca} and C<sub>v</sub> = {Cv}, with N<sub>v</sub> not more than 1.3. Use the static force procedure of NSCP 2015 Section 208, with the period from Method A and C<sub>t</sub> = 0.0731.',
+    + 'shared equally by the {n} levels above the ground. For the site, C<sub>a</sub> = {Ca} and C<sub>v</sub> = {Cv}, with a near-source factor N<sub>v</sub> of {Nv}. Use the static force procedure of NSCP 2015 Section 208, with the period from Method A and C<sub>t</sub> = 0.0731.',
 
   figure: figSeismicBuilding,
   model,
@@ -78,16 +81,16 @@ export default {
   solution: (v, r) => [
     `Height: h<sub>n</sub> = ${v.n}(${v.h}) = ${g(r.hn)} m. Period: T = C<sub>t</sub>h<sub>n</sub><sup>3/4</sup> = 0.0731(${g(r.hn)})<sup>3/4</sup> = ${f(r.T)} s.`,
     `Base shear: V = C<sub>v</sub>IW/(RT) = ${v.Cv}(1.0)(${v.W})/[8.5(${g(r.T)})] = ${g(r.V1)} kN.`,
-    `It need not exceed 2.5C<sub>a</sub>IW/R = 2.5(${v.Ca})(1.0)(${v.W})/8.5 = ${g(r.Vmax)} kN. The smaller value, V = ${f(r.V)} kN, governs. The minimum values (0.11C<sub>a</sub>IW and, in Zone 4, 0.8ZN<sub>v</sub>IW/R) are lower and do not control.`,
+    `It need not exceed 2.5C<sub>a</sub>IW/R = 2.5(${v.Ca})(1.0)(${v.W})/8.5 = ${g(r.Vmax)} kN. The smaller value, V = ${f(r.V)} kN, governs. The minimum values, 0.11C<sub>a</sub>IW = ${g(0.11 * v.Ca * v.W)} kN and, in Zone 4, 0.8ZN<sub>v</sub>IW/R = 0.8(0.40)(${v.Nv})(1.0)(${v.W})/8.5 = ${g((0.32 * v.Nv * v.W) / 8.5)} kN, are lower and do not control.`,
     `T is not more than 0.7 s, so no concentrated force F<sub>t</sub> is placed at the top. The base shear is shared in proportion to wh.`,
-    `With equal weights and equal storeys the shares are 1, 2, … ${v.n}, so the roof takes ${v.n}/${(v.n * (v.n + 1)) / 2} of V: ${g(r.V)}(${v.n})/${(v.n * (v.n + 1)) / 2} = ${f(r.roof)} kN.`,
+    `With equal weights and equal storeys the shares are ${Array.from({ length: v.n }, (_, i) => i + 1).join(', ')} from the bottom up, so the roof takes ${v.n}/${(v.n * (v.n + 1)) / 2} of V: ${g(r.V)}(${v.n})/${(v.n * (v.n + 1)) / 2} = ${f(r.roof)} kN.`,
   ],
 
   refs: ['NSCP 2015 Section 208.5.2: static force procedure, base shear and period (Method A)', 'NSCP 2015 Section 208.5.5: vertical distribution of force'],
 
   // Hand-solved: T = 0.0731(12^0.75 = 6.44742) = 0.47131 s; V1 = 7680/(8.5 x 0.47131) = 1917.1; limit 2.5(0.44)(12000)/8.5 = 1552.9 governs; roof 1552.9(4/10) = 621.2.
-  reference_instance: { vars: { n: 4, h: 3, W: 12000, Ca: 0.44, Cv: 0.64 }, answers: ['0.471', '1550', '621'] },
+  reference_instance: { vars: { n: 4, h: 3, W: 12000, Ca: 0.44, Nv: 1, Cv: 0.64 }, answers: ['0.471', '1550', '621'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };

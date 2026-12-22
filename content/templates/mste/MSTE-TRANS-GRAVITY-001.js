@@ -1,7 +1,7 @@
 // MSTE-TRANS-GRAVITY-001 — trips to a zone by the gravity model.
 // Standalone item, no figure. Original scenario and wording (ROADMAP §3).
 import { gravityTrips } from '../../../js/models/gravityTrips.js';
-import { formatSig } from '../../../js/engine/format.js';
+import { formatSig, say } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
 const g = (x) => formatSig(x, 5);
@@ -37,7 +37,7 @@ export default {
 
   items: [
     {
-      ask: 'How many trips a day go to Zone 1?',
+      ask: 'About how many trips a day go to Zone 1?',
       pick: 'T1', unit: 'trips', sig: 3,
       distractors: [
         { name: 'gaveZone2', value: (v, r) => r.T2 },
@@ -52,7 +52,7 @@ export default {
   solution: (v, r) => [
     `Weight of each zone, A/t²: Zone 1 ${v.A1}/${v.t1}² = ${g(r.w1)}; Zone 2 ${v.A2}/${v.t2}² = ${g(r.w2)}.`,
     `Share of Zone 1: ${g(r.w1)}/(${g(r.w1)} + ${g(r.w2)}) = ${g(r.share)}.`,
-    `Trips to Zone 1: ${v.P}(${g(r.share)}) = ${f(r.T1)} a day. The other ${f(r.T2)} go to Zone 2.`,
+    `Trips to Zone 1: ${v.P}(${g(r.share)}) = ${say(r.T1)} a day. The rest, about ${f(r.T2)}, go to Zone 2.`,
   ],
 
   refs: ['Transportation planning: gravity model, Tij = Pi AjFij/Σ(AjFij)'],
@@ -60,6 +60,6 @@ export default {
   // Hand-solved: 400/25 = 16; 900/100 = 9; 2000(16/25) = 1280.
   reference_instance: { vars: { P: 2000, A1: 400, t1: 5, A2: 900, t2: 10 }, answers: ['1280'] },
 
-  status: 'draft',
+  status: 'verified',
   bank_version: null,
 };
