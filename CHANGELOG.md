@@ -4,6 +4,18 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v0.0.21 — 2026-12-22
+
+MSTE batch five: fifteen new draft items, so every MSTE topic now has at least one. The bank is at 66
+problem types (4 verified, 62 draft).
+
+- Safety: disabling-injury frequency rate. Materials: sand by absolute volume, batch water corrected for moisture.
+- Surveying: tape corrections, closing side of a traverse. Highway: slab thickness by the Older formula.
+  Transportation: space mean speed.
+- Mathematics: tank flushing, Newton–Raphson step, radius of curvature, least-squares line, Bayes' theorem.
+  Physics: quenching.
+- Quantity surveying: mass of column ties. Construction management: total float.
+
 ## v0.0.20 — 2026-12-22
 
 Figures for the ten situations that were still text only. Every PSAD and HGE problem type now has one.
