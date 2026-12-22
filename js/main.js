@@ -44,4 +44,14 @@ export function boot(doc) {
   return handles;
 }
 
-if (typeof document !== 'undefined') boot(document);
+// Keeps a copy of the app for use without a connection (sw.js). The app works
+// the same when the browser does not allow it.
+function keepOffline(win) {
+  if (!('serviceWorker' in win.navigator)) return;
+  win.navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+if (typeof document !== 'undefined') {
+  boot(document);
+  keepOffline(window);
+}

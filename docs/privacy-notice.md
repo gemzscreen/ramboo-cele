@@ -1,7 +1,7 @@
 # Privacy Notice — Ramboo CELE App
 
 **v0.1, wording approved by Gemz 2026-11-15. Not yet published in the app.** To be published
-with the first public release (v1.0.0) once the contact address is set.
+with the first public release (v1.0.0).
 Square-bracketed text is a placeholder or a paragraph not yet in force.
 
 ---
@@ -21,7 +21,8 @@ The app keeps the following in your browser's own storage, on your device:
 - your answers, scores and timing;
 - an unfinished mock set, until you submit or discard it;
 - your mistake bank and the list of problems you have already seen;
-- your settings, such as theme.
+- your settings, such as theme;
+- a copy of the app's own files, so that it opens without a connection.
 
 This information is **not sent to us or to anyone else**. We cannot see it.
 There are no accounts, so we do not ask for your name, email address or any
@@ -78,4 +79,4 @@ repository.
 
 ## Contact
 
-Questions about privacy: [contact email — to be set by Gemz].
+Questions about privacy: admin@darkwizlab.com.

@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { JSDOM } from 'jsdom';
+import { offlineFiles, offlineScript } from '../tools/offline-list.js';
 
 const REF_ATTRS = [
   ['link[href]', 'href'],
@@ -533,6 +534,11 @@ export async function run(root) {
         checked++;
         if (!after.has(el.getAttribute('for'))) failures.push(`after boot: for="${el.getAttribute('for')}" points at a missing id`);
       }
+      // Offline copy: sw.js must list this version's files, and each must exist.
+      if (fs.readFileSync(path.join(root, 'sw.js'), 'utf8') !== offlineScript(root)) failures.push('sw.js is out of date: run "npm run offline-list"');
+      const offline = offlineFiles(root);
+      if (offline.length < 100) failures.push(`sw.js lists only ${offline.length} files`);
+      for (const f of offline) if (!fs.existsSync(path.join(root, f))) failures.push(`sw.js lists ${f}, which does not exist`);
       const { mountPractice } = await import(pathToFileURL(path.join(root, 'js/ui/practice.js')).href);
       const { TEMPLATES } = await import(pathToFileURL(path.join(root, 'js/engine/bank.js')).href);
       const remount = (el) => mountPractice(el, { templates: TEMPLATES, store: handles.practice.store, win: doc.defaultView });
