@@ -80,6 +80,11 @@ import psadCodeSeis001 from '../../content/templates/psad/PSAD-CODE-SEIS-001.js'
 import psadTosTruss001 from '../../content/templates/psad/PSAD-TOS-TRUSS-001.js';
 import psadSteelBolt001 from '../../content/templates/psad/PSAD-STEEL-BOLT-001.js';
 import psadRcShear001 from '../../content/templates/psad/PSAD-RC-SHEAR-001.js';
+import psadSteelBeam001 from '../../content/templates/psad/PSAD-STEEL-BEAM-001.js';
+import psadSteelWeld001 from '../../content/templates/psad/PSAD-STEEL-WELD-001.js';
+import psadFtgEcc001 from '../../content/templates/psad/PSAD-FTG-ECC-001.js';
+import psadSomBeam001 from '../../content/templates/psad/PSAD-SOM-BEAM-001.js';
+import psadTosCable001 from '../../content/templates/psad/PSAD-TOS-CABLE-001.js';
 
 export const TEMPLATES = [
   psadBeamSs001, psadBeamSs002, psadTosPropped001, psadSteelCol001, psadSomTorsion001, psadRcBeam001,
@@ -87,6 +92,7 @@ export const TEMPLATES = [
   psadTosFixed001, psadSteelTension001, psadSomMohr001, psadSomVessel001, psadRcColumn001,
   psadCmtCyl001, psadCodeComb001, psadCodeSeis001, psadTosTruss001, psadSteelBolt001,
   psadRcShear001,
+  psadSteelBeam001, psadSteelWeld001, psadFtgEcc001, psadSomBeam001, psadTosCable001,
   msteSurvCurve001, msteEconLoan001, mstePhysProj001, msteCalcBox001,
   msteCmPert001, msteTransGreen001, msteEdaBinom001, msteHwySsd001,
   msteDeCool001, msteNmSimpson001, msteEconSyd001,
