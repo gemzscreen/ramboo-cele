@@ -4,6 +4,17 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v0.0.22 — 2026-12-22
+
+Six new draft HGE situations, one for each topic that had none. HGE now has 17 situations, enough
+problem types for one full mock without repeating.
+
+- Fluid properties: plate on an oil film. Hydrodynamics: jet on a fixed and a moving plate.
+  Water supply: population, demand and reservoir size.
+- Soils classification: liquidity index, A-line and AASHTO group index. Lateral earth pressure:
+  Rankine wall with a surcharge. Slope stability: infinite slope, dry and after rain.
+- Each has a figure showing givens only.
+
 ## v0.0.21 — 2026-12-22
 
 MSTE batch five: fifteen new draft items, so every MSTE topic now has at least one. The bank is at 66
