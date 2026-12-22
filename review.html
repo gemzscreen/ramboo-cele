@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draft review · Ramboo CELE App</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#e6e9e4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/figures.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body>
+  <!-- Development page: not linked from the app. Lists every draft template
+       so Gemz can approve it or ask for a fix. -->
+  <header class="appbar">
+    <div class="appbar-row">
+      <p class="brand">
+        <span class="eyebrow">Darkwiz Lab</span>
+        <span class="brand-name">Ramboo CELE App</span>
+        <span id="app-version" class="version"></span>
+      </p>
+      <a class="review-back" href="index.html">Open the app</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" aria-labelledby="review-title">
+      <h1 id="review-title" class="section-title">Draft review</h1>
+      <p class="section-note">Each problem opens on its hand-solved values. Approve it or mark it Needs fix, then send the decisions at the bottom. They are kept in this browser until you do.</p>
+      <div id="review" class="card"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>
+      The problems in this app are not exact copies of the actual board exam.
+      They are designed to closely resemble the style, structure, and level of
+      difficulty of real board exam questions to help examinees prepare effectively.
+    </p>
+  </footer>
+
+  <script type="module" src="js/review-main.js"></script>
+</body>
+</html>

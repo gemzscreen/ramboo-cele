@@ -4,6 +4,21 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v0.0.18 — 2026-12-22
+
+Draft review page, `review.html`. It is not linked from the app and asks search engines to skip it.
+No template was added or changed.
+
+- Shows the 47 `draft` templates one at a time on their hand-solved values: stem, choices with the
+  named mistake behind each wrong one, solution, hand-check table, value ranges and references.
+  "Try new values" shows other instances.
+- Approve moves to the next undecided draft; Needs fix keeps the draft open for a note. Decisions
+  stay in the browser and leave it only through "Copy decisions" or "Save as file" (JSON).
+- A decision is tied to the wording, key, solution and value ranges it was made on. If any of them
+  changes later, the draft goes back to undecided.
+- Stage 2 opens every draft on the page, checks its key and hand-check, and tests the decisions and
+  the export.
+
 ## v0.0.17 — 2026-11-16
 
 Bank grows from 36 to 51 problem types: MSTE batch four. The fifteen new ones are `draft`.
