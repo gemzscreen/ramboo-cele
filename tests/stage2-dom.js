@@ -363,7 +363,7 @@ async function reviewFlow(root) {
     const load = (file) => import(pathToFileURL(path.join(root, file)).href);
     const { bootReview } = await load('js/review-main.js');
     const { TEMPLATES } = await load('js/engine/bank.js');
-    const { createReviewStore } = await load('js/engine/review.js');
+    const { createReviewStore, fingerprint } = await load('js/engine/review.js');
     const drafts = TEMPLATES.filter((t) => t.status === 'draft');
     const { review, store } = bootReview(doc);
     const el = doc.getElementById('review');
@@ -404,6 +404,15 @@ async function reviewFlow(root) {
     const edited = { ...first, stem: `${first.stem} Edited.` };
     const later = createReviewStore(win.localStorage, [edited], 'x').get(first.id);
     if (later.decision !== null || !later.stale) problems.push('review: a decision must not carry over to a changed draft');
+    // A figure added later keeps the decision and asks for a look at the drawing.
+    const drawn = { ...first, figure: () => '<svg>new</svg>' };
+    const seenBefore = createReviewStore(win.localStorage, [drawn], 'x');
+    if (seenBefore.get(first.id).decision !== 'approve' || !seenBefore.get(first.id).newFigure) problems.push('review: a new figure should keep the decision and be flagged');
+    if (seenBefore.exportData(0).decisions[0]?.new_figure_not_seen !== true) problems.push('review: the export should say the new figure was not seen');
+    // Decisions saved by v0.0.18 have no figure field.
+    const old = JSON.stringify({ version: 1, entries: { [first.id]: { decision: 'approve', note: '', fingerprint: fingerprint(first) } } });
+    const carried = createReviewStore({ getItem: () => old, setItem() {} }, TEMPLATES, 'x').get(first.id);
+    if (carried.decision !== 'approve' || carried.newFigure !== !!first.figure) problems.push('review: a decision saved by v0.0.18 was not carried over');
     if (store.counts().total !== drafts.length) problems.push('review: the counter total is wrong');
 
     // Clipboard refused (jsdom has none): the text is offered to copy by hand.

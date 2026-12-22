@@ -1,6 +1,7 @@
 // HGE-CONSOL-NC-001 — primary consolidation of a normally consolidated clay.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { consolidationNC } from '../../../js/models/consolidationNC.js';
+import { figConsolidation } from '../../../js/figures/soilProfile.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -30,7 +31,7 @@ export default {
     + 'middle of the layer the effective overburden pressure is {p0} kPa, and the silo will raise the vertical stress '
     + 'there by {dp} kPa. The clay has an initial void ratio of {e0} and a compression index of {Cc}.',
 
-  figure: null,
+  figure: figConsolidation,
   model: consolidationNC,
   live: null,
 

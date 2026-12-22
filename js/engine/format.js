@@ -39,3 +39,6 @@ export function nearRoundingBoundary(x, sig = 3, margin = 0.02) {
 export function formatFixed(x, decimals) {
   return x.toFixed(decimals).replace('-', '−');
 }
+
+// A value with its unit as shown to the examinee; the peso sign goes in front.
+export const withUnit = (text, unit) => (unit === '₱' ? `₱${text}` : `${text} ${unit}`);

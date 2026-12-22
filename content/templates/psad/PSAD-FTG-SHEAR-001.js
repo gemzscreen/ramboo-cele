@@ -1,6 +1,7 @@
 // PSAD-FTG-SHEAR-001 — square footing: factored soil pressure, one-way and
-// two-way shear. Situation, no figure. Original scenario and wording (ROADMAP §3).
+// two-way shear. Situation. Original scenario and wording (ROADMAP §3).
 import { footingShear } from '../../../js/models/footingShear.js';
+import { figFootingShear } from '../../../js/figures/footing.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -33,7 +34,7 @@ export default {
     + 'effective depth of the footing is {d} mm. Use the NSCP 2015 load combination U = 1.2D + 1.6L and ignore the '
     + 'weight of the footing and soil when finding the pressure used for strength design.',
 
-  figure: null,
+  figure: figFootingShear,
   model: footingShear,
   live: null,
 

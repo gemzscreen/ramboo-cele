@@ -18,15 +18,31 @@ function hatch(x, y) {
   return s;
 }
 
+// Roller on hatched ground, under the beam at x.
+export function rollerAt(x) {
+  const yb = BEAM_BOTTOM;
+  let s = `<polygon class="fig-member" points="${x},${yb} ${x - 13},${yb + 16} ${x + 13},${yb + 16}"/>`;
+  for (const dx of [-8, 0, 8]) s += `<circle class="fig-member" cx="${x + dx}" cy="${yb + 19.5}" r="3"/>`;
+  return s + hatch(x, yb + 23.5);
+}
+
+// Wall that fixes the beam end at x; the wall body lies on the given side.
+export function fixedWall(x, side) {
+  const { beamTop } = GEOMETRY;
+  const w = 24; const top = beamTop - 38; const bottom = BEAM_BOTTOM + 38;
+  const left = side === 'left' ? x - w : x;
+  let s = `<rect class="fig-wall" x="${left}" y="${top}" width="${w}" height="${bottom - top}"/>`;
+  for (let y = top + 14; y < bottom; y += 14) s += `<line class="fig-thin" x1="${left}" y1="${y}" x2="${left + w}" y2="${y - 12}"/>`;
+  return s;
+}
+
 // Member AB with a pin at A and a roller at B, each on hatched ground.
 export function simplySupportedBeam() {
   const { x0, x1, beamTop, beamHeight } = GEOMETRY;
   const yb = BEAM_BOTTOM;
   let s = `<polygon class="fig-member" points="${x0},${yb} ${x0 - 13},${yb + 22} ${x0 + 13},${yb + 22}"/>`;
   s += hatch(x0, yb + 22);
-  s += `<polygon class="fig-member" points="${x1},${yb} ${x1 - 13},${yb + 16} ${x1 + 13},${yb + 16}"/>`;
-  for (const dx of [-8, 0, 8]) s += `<circle class="fig-member" cx="${x1 + dx}" cy="${yb + 19.5}" r="3"/>`;
-  s += hatch(x1, yb + 23.5);
+  s += rollerAt(x1);
   s += `<rect class="fig-member" x="${x0 - 8}" y="${beamTop}" width="${x1 - x0 + 16}" height="${beamHeight}"/>`;
   s += `<text class="fig-letter" x="${x0 - 26}" y="${beamTop + 12}" text-anchor="middle">A</text>`;
   s += `<text class="fig-letter" x="${x1 + 26}" y="${beamTop + 12}" text-anchor="middle">B</text>`;

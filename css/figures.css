@@ -40,3 +40,9 @@
 
 .fig-water { fill: var(--water-fill); }
 .fig-wall { fill: var(--grid-major); stroke: var(--ink); stroke-width: var(--stroke); }
+
+.fig-soil { fill: var(--grid-minor); }
+.fig-hole { fill: var(--page); stroke: var(--ink); stroke-width: var(--stroke); }
+.fig-tie, .fig-arc { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.fig-bar { stroke: var(--ink); stroke-width: 3; }
+.fig-tendon { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 9 5; }

@@ -340,8 +340,12 @@ export async function run(root) {
     // The figure must draw for sampled values.
     if (t.figure) {
       try {
-        const svg = t.figure(sampleVars(t, createRng(3)));
-        if (typeof svg !== 'string' || !svg.startsWith('<svg') || /NaN|undefined/.test(svg)) fail('figure did not produce clean SVG');
+        const sets = [t.reference_instance.vars, ...Array.from({ length: 24 }, (_, i) => sampleVars(t, createRng(3 + i)))];
+        for (const vars of sets) {
+          const svg = t.figure(vars);
+          if (typeof svg !== 'string' || !svg.startsWith('<svg') || /NaN|undefined|Infinity/.test(svg)) { fail(`figure did not produce clean SVG for ${JSON.stringify(vars)}`); break; }
+          if (!/aria-label="[^"]{40,}"/.test(svg)) { fail('figure needs a text alternative stating the givens'); break; }
+        }
       } catch (err) { fail(`figure: ${err.message}`); }
     }
     notes.push(`${t.id}: ${grid ? `all ${totalRuns} value sets` : `${totalRuns} random instances`}; fallback choice used in ${fallbackUse.map((c) => `${((100 * c) / totalRuns).toFixed(1)}%`).join(' / ')} per item; status ${t.status}`);

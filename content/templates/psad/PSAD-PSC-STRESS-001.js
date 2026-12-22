@@ -1,6 +1,7 @@
 // PSAD-PSC-STRESS-001 — rectangular prestressed beam, midspan fibre stresses.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { prestressRect } from '../../../js/models/prestressRect.js';
+import { figPrestressRect } from '../../../js/figures/sections.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -36,7 +37,7 @@ export default {
     + 'effective prestressing force of {P} kN after all losses. In service the beam carries a total uniform load of '
     + '{w} kN/m, self-weight included. Assume the section is uncracked and use gross section properties.',
 
-  figure: null,
+  figure: figPrestressRect,
   model: prestressRect,
   live: null,
 

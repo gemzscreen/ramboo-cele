@@ -1,6 +1,7 @@
 // Preview of generated board-style problems: proves the template engine end to
 // end across the bank. The real exam screens arrive in Phase 1.
 import { buildInstance } from '../engine/generator.js';
+import { withUnit } from '../engine/format.js';
 import { createRng, randomSeed } from '../engine/rng.js';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -29,7 +30,7 @@ export function mountSampleProblem(root, templates, seed = randomSeed()) {
           ${item.choices.map((c, j) => `
             <li class="choice${revealed && c.correct ? ' is-correct' : ''}">
               <span class="choice-letter">${LETTERS[j]}</span>
-              <span class="choice-text">${c.text} ${item.unit}</span>
+              <span class="choice-text">${withUnit(c.text, item.unit)}</span>
               ${revealed && c.correct ? '<span class="choice-mark">\u2713 Correct</span>' : ''}
             </li>`).join('')}
         </ol>

@@ -1,6 +1,7 @@
 // PSAD-RC-BEAM-001 — singly reinforced rectangular beam, flexural strength.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { rcBeamSingly } from '../../../js/models/rcBeamSingly.js';
+import { figRcBeam } from '../../../js/figures/sections.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -37,7 +38,7 @@ export default {
     + 'of {d} mm. It is reinforced for tension only, with {n} bars of {db} mm diameter in a single layer. '
     + 'f′<sub>c</sub> = {fc} MPa and f<sub>y</sub> = {fy} MPa; E<sub>s</sub> = 200 000 MPa. Use the NSCP 2015 strength design provisions.',
 
-  figure: null,
+  figure: figRcBeam,
   model: beam,
   live: null,
 

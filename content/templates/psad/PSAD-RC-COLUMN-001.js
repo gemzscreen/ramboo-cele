@@ -1,6 +1,7 @@
 // PSAD-RC-COLUMN-001 — short tied column under concentric axial load.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { rcColumnTied } from '../../../js/models/rcColumnTied.js';
+import { figRcColumn } from '../../../js/figures/sections.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -34,7 +35,7 @@ export default {
     + '{db} mm diameter enclosed by lateral ties. f′<sub>c</sub> = {fc} MPa and f<sub>y</sub> = {fy} MPa. The column is short and '
     + 'the load may be taken as concentric. Use NSCP 2015.',
 
-  figure: null,
+  figure: figRcColumn,
   model,
   live: null,
 

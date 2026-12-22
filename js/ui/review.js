@@ -2,6 +2,7 @@
 // hand-check and wrong choices in the open, and an Approve / Needs fix choice.
 import { buildInstance } from '../engine/generator.js';
 import { referenceCheck } from '../engine/review.js';
+import { withUnit } from '../engine/format.js';
 import { createRng, randomSeed } from '../engine/rng.js';
 import { SUBJECTS } from '../engine/exam.js';
 
@@ -23,7 +24,7 @@ export function mountReview(root, { store, win }) {
   const $ = (role) => root.querySelector(`[data-role="${role}"]`);
   const on = (role, fn) => $(role)?.addEventListener('click', fn);
   const exportText = () => JSON.stringify(store.exportData(win.Date.now()), null, 2);
-  const mark = (id) => ({ approve: '✓ ', fix: '✗ ' }[store.get(id).decision] || (store.get(id).stale ? '↻ ' : '○ '));
+  const mark = (id) => (({ approve: '✓ ', fix: '✗ ' }[store.get(id).decision]) || (store.get(id).stale ? '↻ ' : '○ ')) + (store.get(id).newFigure ? '(new figure) ' : '');
 
   function open(template, focus = true) {
     current = template; instance = null; message = ''; manual = false;
@@ -43,7 +44,7 @@ export function mountReview(root, { store, win }) {
     const c = store.counts();
     const list = pool();
     const at = list.indexOf(current);
-    const { decision, note, stale } = store.get(current.id);
+    const { decision, note, stale, newFigure } = store.get(current.id);
     const ref = referenceCheck(current);
     const shown = instance || ref.instance;
 
@@ -53,7 +54,7 @@ export function mountReview(root, { store, win }) {
         <ol class="choices">${item.choices.map((ch, j) => `
           <li class="choice${ch.correct ? ' is-correct' : ''}">
             <span class="choice-letter">${LETTERS[j]}</span>
-            <span class="choice-text">${ch.text} ${item.unit}</span>
+            <span class="choice-text">${withUnit(ch.text, item.unit)}</span>
             ${ch.correct ? '<span class="choice-mark">✓ Correct</span>' : `<span class="review-why">${esc(words(ch.mistake))}</span>`}
           </li>`).join('')}</ol>
       </li>`).join('');
@@ -76,6 +77,7 @@ export function mountReview(root, { store, win }) {
       <h2 class="review-heading" data-role="heading" tabindex="-1">${esc(current.archetype)}</h2>
       <p class="review-meta">${at + 1} of ${list.length} · ${current.id} · ${esc(current.topic)} · topic seen in ${esc(current.board_frequency)}</p>
       ${stale ? '<p class="review-meta review-stale">This problem has changed since you decided on it. Please look again.</p>' : ''}
+      ${newFigure ? '<p class="review-meta review-stale">The figure is new since you decided. Your decision is kept; tap it again once you have checked the figure.</p>' : ''}
       <p class="stem">${shown.stem}</p>
       ${current.figure ? `<div class="sample-figure paper">${current.figure(shown.vars)}</div>` : ''}
       <ol class="items${shown.items.length === 1 ? ' items-single' : ''}">${items}</ol>
@@ -83,7 +85,7 @@ export function mountReview(root, { store, win }) {
       <table class="topic-table" data-role="hand-check">
         <caption>Hand-check</caption>
         <thead><tr><th scope="col">Item</th><th scope="col">By hand</th><th scope="col">By the app</th></tr></thead>
-        <tbody>${ref.rows.map((r, i) => `<tr><th scope="row">${i + 1}</th><td>${esc(r.hand)} ${r.unit}</td><td>${r.agrees ? '✓' : '✗'} ${r.computed} ${r.unit}</td></tr>`).join('')}</tbody>
+        <tbody>${ref.rows.map((r, i) => `<tr><th scope="row">${i + 1}</th><td>${withUnit(esc(r.hand), r.unit)}</td><td>${r.agrees ? '✓' : '✗'} ${withUnit(r.computed, r.unit)}</td></tr>`).join('')}</tbody>
       </table>
       <p class="review-meta" data-role="which">${instance ? 'The problem above is on random values; the hand-check is on the hand-solved ones.' : 'The problem above is on the hand-solved values.'}</p>
       <details class="solution-fold">

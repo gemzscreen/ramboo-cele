@@ -1,6 +1,7 @@
 // HGE-PERM-LAYER-001 — equivalent permeability of layered soil.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { layeredPermeability } from '../../../js/models/layeredPermeability.js';
+import { figSoilLayersPermeability } from '../../../js/figures/soilProfile.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -35,7 +36,7 @@ export default {
     + '{H1} m of silty sand with a coefficient of permeability of {k1} m/day; {H2} m of clean gravelly sand with '
     + '{k2} m/day; and {H3} m of sandy silt with {k3} m/day. Each layer is uniform and isotropic.',
 
-  figure: null,
+  figure: figSoilLayersPermeability,
   model,
   live: null,
 

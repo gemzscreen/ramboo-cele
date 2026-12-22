@@ -4,6 +4,20 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v0.0.19 — 2026-12-22
+
+First figures for the text-only situations, and two wording fixes.
+
+- Figures on twelve draft situations. PSAD: propped cantilever, fixed-ended beam, footing shear
+  (elevation and plan), RC beam section, tied column section, prestressed beam, tension bar, crate
+  on a ramp. HGE: Terzaghi footing, effective stress profile, layered permeability, consolidation
+  under a silo. All show givens only; nothing in a figure gives away a critical section or a key.
+- Loan item: the peso sign now goes in front of the amount, everywhere a value is shown.
+- Spring item: the solution calls the net force F instead of a.
+- Review page: adding or redrawing a figure keeps an earlier decision and asks for a look at the
+  drawing. Decisions saved by v0.0.18 carry over.
+- Stage 3 draws every figure on 25 value sets and requires a text alternative.
+
 ## v0.0.18 — 2026-12-22
 
 Draft review page, `review.html`. It is not linked from the app and asks search engines to skip it.

@@ -24,8 +24,16 @@ export function fingerprint(template) {
   const text = JSON.stringify([
     template.stem, template.vars, template.constraints.map((c) => c.rule), template.refs,
     instance.items.map((i) => [i.ask, i.unit, i.choices.map((c) => [c.text, c.mistake])]), instance.solution,
-    template.figure ? template.figure(instance.vars) : null,
+    null, // the figure is tracked apart, by figurePrint
   ]);
+  return hash(text);
+}
+
+// The drawing on the hand-solved values, or null. Kept apart from the text so
+// that adding a figure asks for a look at it without undoing the decision.
+export const figurePrint = (t) => (t.figure ? hash(t.figure(t.reference_instance.vars)) : null);
+
+function hash(text) {
   let h = 0x811c9dc5; // FNV-1a
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
   return h.toString(16).padStart(8, '0');
@@ -34,6 +42,7 @@ export function fingerprint(template) {
 export function createReviewStore(backend, templates, appVersion) {
   const drafts = templates.filter((t) => t.status === 'draft');
   const prints = new Map(drafts.map((t) => [t.id, fingerprint(t)]));
+  const figures = new Map(drafts.map((t) => [t.id, figurePrint(t)]));
   let persistent = true;
   let entries = {};
   try {
@@ -45,19 +54,20 @@ export function createReviewStore(backend, templates, appVersion) {
     try { backend.setItem(KEY, JSON.stringify({ version: 1, entries })); persistent = true; } catch { persistent = false; }
   }
 
-  // decision: 'approve' | 'fix' | null; stale: decided on an older version.
+  // decision: 'approve' | 'fix' | null; stale: decided on an older version;
+  // newFigure: the figure was added or redrawn after the decision.
   function get(id) {
     const e = Object.hasOwn(entries, id) ? entries[id] : null;
-    if (!e || !DECISIONS.includes(e.decision)) return { decision: null, note: String(e?.note ?? ''), stale: false };
+    if (!e || !DECISIONS.includes(e.decision)) return { decision: null, note: String(e?.note ?? ''), stale: false, newFigure: false };
     const stale = e.fingerprint !== prints.get(id);
-    return { decision: stale ? null : e.decision, note: String(e.note ?? ''), stale };
+    return { decision: stale ? null : e.decision, note: String(e.note ?? ''), stale, newFigure: !stale && (e.figure ?? null) !== figures.get(id) };
   }
 
   return {
     drafts,
     get,
     decide(id, decision) {
-      entries[id] = { decision, note: get(id).note, fingerprint: prints.get(id) };
+      entries[id] = { decision, note: get(id).note, fingerprint: prints.get(id), figure: figures.get(id) };
       save();
     },
     setNote(id, note) {
@@ -79,7 +89,7 @@ export function createReviewStore(backend, templates, appVersion) {
         app_version: appVersion,
         exported_at: new Date(at).toISOString(),
         decisions: rows.filter((r) => r.decision || r.note.trim())
-          .map((r) => ({ id: r.id, decision: r.decision ?? 'undecided', note: r.note.trim(), fingerprint: r.fingerprint })),
+          .map((r) => ({ id: r.id, decision: r.decision ?? 'undecided', note: r.note.trim(), fingerprint: r.fingerprint, new_figure_not_seen: r.newFigure })),
         not_reviewed: rows.filter((r) => !r.decision).map((r) => r.id),
       };
     },

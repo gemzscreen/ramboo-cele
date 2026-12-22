@@ -1,6 +1,7 @@
 // PSAD-STEEL-TENSION-001 — flat bar in tension with one row of bolt holes.
-// Situation, no figure. Original scenario and wording (ROADMAP §3).
+// Situation. Original scenario and wording (ROADMAP §3).
 import { tensionPlate } from '../../../js/models/tensionPlate.js';
+import { figTensionPlate } from '../../../js/figures/tensionPlate.js';
 import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
@@ -35,7 +36,7 @@ export default {
     + 'row across the width. For net area, take the hole diameter as {dh} mm. The full width of the bar is connected, '
     + 'so U = 1.0. Use NSCP 2015, LRFD.',
 
-  figure: null,
+  figure: figTensionPlate,
   model,
   live: null,
 
