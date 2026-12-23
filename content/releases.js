@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.9.0', date: '2026-12-23', title: 'Eighteen live figures', points: [
+    'Nine more figures to drag and change: truss with a moving load, concrete beam section, steel column curve, vertical curve, retaining wall, effective stress, soil strength, floating stability and specific energy.',
+    'The figures are now grouped by subject.',
+  ] },
   { version: '1.8.0', date: '2026-12-23', title: 'Questions on definitions', points: [
     '118 new MSTE questions on definitions and good practice: safety law, hazard control, scaffolds, excavation, cement, concrete, aggregates, steel, timber and asphalt.',
     'Each one gives the reason for its answer. A question you miss comes back when you practise your mistakes.',

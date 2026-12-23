@@ -4,7 +4,7 @@
 // that stored copy. Nothing else is stored and nothing is sent.
 // The version and the list are written by `npm run offline-list`; Stage 2
 // fails when they are out of date.
-const VERSION = '1.8.0';
+const VERSION = '1.9.0';
 const FILES = [
   './',
   'content/labels.js',
@@ -214,6 +214,8 @@ const FILES = [
   'js/figures/hydroGateVertical.js',
   'js/figures/liveBeams.js',
   'js/figures/liveOthers.js',
+  'js/figures/liveSoilWater.js',
+  'js/figures/liveStructures.js',
   'js/figures/parts.js',
   'js/figures/sections.js',
   'js/figures/soilProfile.js',
@@ -224,6 +226,9 @@ const FILES = [
   'js/figures/tensionPlate.js',
   'js/figures/water.js',
   'js/live/figures.js',
+  'js/live/parts.js',
+  'js/live/soilWater.js',
+  'js/live/structures.js',
   'js/main.js',
   'js/models/asphaltVma.js',
   'js/models/averageStrength.js',
@@ -241,6 +246,7 @@ const FILES = [
   'js/models/blockCount.js',
   'js/models/boardFeet.js',
   'js/models/boltedLap.js',
+  'js/models/boxStability.js',
   'js/models/bracedSteelBeam.js',
   'js/models/branchCurrent.js',
   'js/models/breakEvenTwoOptions.js',
@@ -297,6 +303,7 @@ const FILES = [
   'js/models/loanAmortization.js',
   'js/models/meanLowerLimit.js',
   'js/models/mixAbsoluteVolume.js',
+  'js/models/mohrCoulomb.js',
   'js/models/mohrPlane.js',
   'js/models/movingAxles.js',
   'js/models/networkFloat.js',
@@ -316,6 +323,7 @@ const FILES = [
   'js/models/plateOnFilm.js',
   'js/models/portalTwoBay.js',
   'js/models/prattTruss4.js',
+  'js/models/prattTrussMoving.js',
   'js/models/pressureVessel.js',
   'js/models/prestressRect.js',
   'js/models/progressBilling.js',
@@ -346,6 +354,7 @@ const FILES = [
   'js/models/soilIndex.js',
   'js/models/soilPhase.js',
   'js/models/spaceMeanSpeed.js',
+  'js/models/specificEnergy.js',
   'js/models/springSlide.js',
   'js/models/stadiaDistance.js',
   'js/models/staticBaseShear.js',

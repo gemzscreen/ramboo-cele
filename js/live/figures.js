@@ -16,10 +16,10 @@ import { figBeamSimplePoint, GEOMETRY } from '../figures/beamSimplePoint.js';
 import { figLiveBeam, beamFromX } from '../figures/liveBeams.js';
 import { metres as m } from '../figures/parts.js';
 import { figLiveMohr, mohrAngle, figLiveGate, gateDepth, figLivePhase, phaseFromY, figLiveCurve, curveAngle, figLiveShot, shotFrom } from '../figures/liveOthers.js';
-import { formatSig } from '../engine/format.js';
+import { section, truss, column } from './structures.js';
+import { wall, stress, strength, hull, energy, sag } from './soilWater.js';
+import { n3, range } from './parts.js';
 
-const n3 = (x) => formatSig(Math.abs(x) < 0.005 ? 0 : x, 3);
-const range = (label, min, max, step, unit) => ({ label, min, max, step, unit });
 const TOS = 'psad.theory-of-structures';
 
 const point = {
@@ -135,4 +135,4 @@ const shot = {
   look: (v) => (v.h === 0 ? 'From ground level the range is largest at 45°, and two angles that add up to 90° give the same range.' : 'From a height, the best angle is a little under 45°. The landing speed does not depend on the angle.'),
 };
 
-export const LIVE_FIGURES = [point, overhang, cantilever, truck, mohr, gate, phase, curve, shot];
+export const LIVE_FIGURES = [point, overhang, cantilever, truck, truss, mohr, section, column, curve, sag, shot, gate, hull, energy, phase, stress, strength, wall];

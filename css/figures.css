@@ -59,3 +59,10 @@
 .fig-arrow-m polygon { fill: var(--moment); }
 .fig-arrow-v line { stroke: var(--shear); stroke-width: 3; }
 .fig-arrow-v polygon { fill: var(--shear); }
+.fig-tension, .fig-line-shear { fill: none; stroke: var(--shear); }
+.fig-compression, .fig-line-moment { fill: none; stroke: var(--moment); }
+.fig-line-ink { fill: none; stroke: var(--ink); }
+.fig-line-ink, .fig-line-shear, .fig-line-moment { stroke-width: 3; }
+.fig-guide-arc { fill: none; stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.fig-dot-shear { fill: var(--shear); }
+.fig-dot-moment { fill: var(--moment); }
