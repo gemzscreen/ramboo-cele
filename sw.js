@@ -4,7 +4,7 @@
 // that stored copy. Nothing else is stored and nothing is sent.
 // The version and the list are written by `npm run offline-list`; Stage 2
 // fails when they are out of date.
-const VERSION = '1.6.0';
+const VERSION = '1.7.0';
 const FILES = [
   './',
   'content/labels.js',
@@ -200,6 +200,8 @@ const FILES = [
   'js/figures/frames.js',
   'js/figures/hydraulicWorks.js',
   'js/figures/hydroGateVertical.js',
+  'js/figures/liveBeams.js',
+  'js/figures/liveOthers.js',
   'js/figures/parts.js',
   'js/figures/sections.js',
   'js/figures/soilProfile.js',
@@ -209,7 +211,7 @@ const FILES = [
   'js/figures/structures.js',
   'js/figures/tensionPlate.js',
   'js/figures/water.js',
-  'js/live/beamSimplePointLive.js',
+  'js/live/figures.js',
   'js/main.js',
   'js/models/asphaltVma.js',
   'js/models/averageStrength.js',
@@ -217,6 +219,7 @@ const FILES = [
   'js/models/batchWater.js',
   'js/models/bayesTwo.js',
   'js/models/beamColumn.js',
+  'js/models/beamDiagram.js',
   'js/models/beamFixedUdlPoint.js',
   'js/models/beamProppedUdl.js',
   'js/models/beamSimplePoint.js',
@@ -360,6 +363,7 @@ const FILES = [
   'js/ui/greeting.js',
   'js/ui/home.js',
   'js/ui/lectures.js',
+  'js/ui/liveFigures.js',
   'js/ui/practice.js',
   'js/ui/progress.js',
   'js/ui/releases.js',

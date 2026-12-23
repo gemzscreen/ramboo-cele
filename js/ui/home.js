@@ -61,7 +61,7 @@ export function mountHome(root, { templates, terms, lectures, liveCount, release
       <div class="home-grid home-links">
         <a class="card" href="#view-practice" data-go><strong>Exams and mock sets</strong><span>Choose the size, topics and mode</span></a>
         <a class="card" href="#view-explore" data-go><strong>Lectures</strong><span>${lectures.length} topics with formulas and examples</span></a>
-        <a class="card" href="#live-figures" data-go><strong>Live ${liveCount === 1 ? 'figure' : 'figures'}</strong><span>${liveCount === 1 ? 'Move the load and watch the diagrams' : `${liveCount} figures you can move and change`}</span></a>
+        <a class="card" href="#live-figures" data-go><strong>Live figures</strong><span>${liveCount} figures to drag and change</span></a>
         <a class="card" href="#view-terms" data-go><strong>Terms</strong><span>${missedTerms() ? `${plural(missedTerms(), 'missed term')} to review` : `${terms.length} definitions`}</span></a>
       </div>
       <p class="home-release">New in v${release.version}: ${release.title}. <a href="#version-history" data-go>Version history</a></p>`;

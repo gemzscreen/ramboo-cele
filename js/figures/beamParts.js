@@ -50,9 +50,9 @@ export function simplySupportedBeam() {
 }
 
 // Downward concentrated load ending on the beam's top face.
-export function pointLoad({ x, top, label, labelY = top - 6, handle = false }) {
+export function pointLoad({ x, top, label, labelY = top - 6, handle = false, side }) {
   const { x1, beamTop } = GEOMETRY;
-  const labelRight = x < x1 - 110;
+  const labelRight = side ? side === 'right' : x < x1 - 110;
   let s = `<g class="fig-load"${handle ? ' data-drag="load"' : ''}>`;
   s += `<line x1="${x}" y1="${top + (handle ? 9 : 0)}" x2="${x}" y2="${beamTop - 12}"/>`;
   s += `<polygon points="${x},${beamTop - 1} ${x - 7},${beamTop - 15} ${x + 7},${beamTop - 15}"/>`;
