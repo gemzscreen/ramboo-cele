@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.34.0 — 2026-12-24
+
+Ten new HGE situations (30 items), which brings the bank to 294 computed types: 82 PSAD, 130 MSTE, 82 HGE.
+
+- **Hydraulics**: U-tube accelerated and rotated, hydrometer stem, force on a reducing bend, power and best flow of a turbine, well in an unconfined aquifer.
+- **Geotechnical**: footing with a moment (effective width), clay loaded past its old pressure, circular slip in soft clay, constant-head test, plate load test.
+- New figures in `js/figures/flowAndGround.js`; the slip circle and the water table are drawn to scale.
+- An independent auditor solved 60 items blind: 60 agree. The notes on wording, close choices and value ranges are applied.
+
 ## v1.33.0 — 2026-12-24
 
 A new layout suited to the board exam, on wide and small screens.
