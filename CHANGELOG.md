@@ -4,6 +4,17 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.56.0 — 2026-12-24
+
+Ten more HGE situations, 487 computed problem types
+
+- **Soils**: texture of a soil with gravel, air left in a compacted fill, clay sheared with the drain closed, settlement on sand by the strain influence diagram.
+- **Earth pressure**: wall with a blocked drain, grouted anchors for a cut.
+- **Fluids**: ring lifted from a liquid, diving bell, closed tank that turns.
+- **Water supply**: town that grows in a straight line, with its chlorine powder.
+- Every answer comes from a solver checked by a second method, and the reference cases are hand-solved.
+- An independent auditor solved 60 items blind and agreed on all 60. Its findings on value ranges, wording and wrong choices are applied.
+
 ## v1.55.0 — 2026-12-24
 
 Faster first opening

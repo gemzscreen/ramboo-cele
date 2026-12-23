@@ -1,6 +1,11 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.56.0', date: '2026-12-24', title: 'Ten more HGE situations', points: [
+    'Soils: texture with gravel left out, air in a compacted fill, pore pressure at failure and settlement on sand.',
+    'Walls and cuts: a blocked drain behind a wall and grouted anchors.',
+    'Water: a ring lifted from a liquid, a diving bell, a closed tank that turns and chlorine for a growing town.',
+  ] },
   { version: '1.55.0', date: '2026-12-24', title: 'Faster first opening', points: [
     'The app opens sooner on a first visit: the first download is less than a third of what it was.',
     'The problems load right behind the home page. If you press Start before they arrive, the set begins by itself.',
