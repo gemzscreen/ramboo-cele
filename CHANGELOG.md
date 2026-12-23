@@ -4,6 +4,18 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.52.0 — 2026-12-24
+
+Six more live figures, 72 in all
+
+- **Three reservoirs**: drag the water levels and see which tanks fill and which empty.
+- **T section in bending**: widen the flange or deepen the web and watch the stresses.
+- **Hunt for the slip circle**: drag the center of the circle and look for the lowest safety. Checked against the Taylor chart.
+- **Area under a curve**: rectangles, trapezoids and Simpson against the exact area.
+- **Ladder on a wall**: walk a person up until the foot slips.
+- **Stop in time**: speed, reaction, wet road and grade against an obstacle.
+- Viewed at several settings on a phone and a desktop width, with no overlapping text.
+
 ## v1.51.0 — 2026-12-24
 
 Ten more HGE situations, 447 computed problem types

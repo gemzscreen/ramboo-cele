@@ -265,4 +265,28 @@ export const LIVE_CONTEXT = {
     seen: 'A relocation survey, or a lot that heirs want to divide. The land title gives the bearing and length of each side.',
     rules: ['2A = Σ(x<sub>i</sub>y<sub>i+1</sub> − x<sub>i+1</sub>y<sub>i</sub>)', 'tan(bearing) = difference in x / difference in y'],
   },
+  reservoirs: {
+    seen: 'A town with two tanks on different hills. At night the low tank fills, and in the busy hours it helps the source to feed the town.',
+    rules: ['h = 8fLQ²/(π²gD⁵) in each pipe', 'ΣQ = 0 at the junction'],
+  },
+  tee: {
+    seen: 'A beam cast together with its slab, or a steel tee. Cast iron and plain concrete are weak in tension, so the side with the larger stress matters.',
+    rules: ['ȳ = ΣAy/ΣA', 'I = Σ(I<sub>0</sub> + Ad²)', 'f = Mc/I'],
+  },
+  slip: {
+    seen: 'A road cut or an embankment in soft clay after days of rain. Engineers let a computer try thousands of circles, just as you do here.',
+    rules: ['FS = c<sub>u</sub>R²θ / Σ(Wx)', 'c<sub>u</sub> needed = mγH, with m from the Taylor chart'],
+  },
+  integral: {
+    seen: 'Earthwork from cross sections, the area of a lot along a river, or the flow in a stream from a few soundings.',
+    rules: ['Trapezoids: h[½y<sub>0</sub> + y<sub>1</sub> + … + ½y<sub>n</sub>]', 'Simpson: (h/3)[y<sub>0</sub> + 4Σy<sub>odd</sub> + 2Σy<sub>even</sub> + y<sub>n</sub>], n even'],
+  },
+  ladder: {
+    seen: 'Any ladder on a site. Tie the top or have someone hold the foot, and keep three points of contact.',
+    rules: ['H · height = w(a/2) + W · (distance of the person from the foot, measured level)', 'H ≤ μN'],
+  },
+  stopping: {
+    seen: 'Sight distance on a crest or around a bend, warning signs before road works, and the speed limit near a school.',
+    rules: ['d = Vt/3.6 + V²/[254(f + G)], with V in km/h', 'Speed left at the obstacle: v² = v<sub>0</sub>² − 2a(X − reaction part)'],
+  },
 };
