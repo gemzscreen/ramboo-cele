@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.14.0 — 2026-12-23
+
+Eight new HGE situations with figures, for topics that had one computed type each. Bank: 152 computed types.
+
+- `HGE-SOIL-SAND-001`, `HGE-STRESS-POINT-001`, `HGE-STRESS-HEAVE-001`, `HGE-BUOY-BLOCK-001`, `HGE-CONSOL-RATE-001`,
+  `HGE-PERM-FALL-001`, `HGE-LEP-COHESIVE-001`, `HGE-REL-TANK-001`, each with its own solver and check.
+- An independent auditor solved 72 items without seeing the key, and agreed on all. Its notes on wrong choices, names of
+  mistakes, wording and values were applied.
+
 ## v1.13.0 — 2026-12-23
 
 A formula sheet for each subject, in the Learn tab.

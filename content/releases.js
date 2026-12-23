@@ -1,6 +1,9 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.14.0', date: '2026-12-23', title: 'Eight more HGE situations', points: [
+    'New problem types with figures: relative density of sand, stress below a point load, a block weighed in water, time of consolidation, falling-head test, wall with cohesive backfill, tank on a moving truck, and heave of a cut over artesian sand.',
+  ] },
   { version: '1.13.0', date: '2026-12-23', title: 'Formula sheets', points: [
     'A formula sheet for each subject, under Learn: every formula of the lectures on one page, 271 in all.',
     'Search it by name, symbol or topic, or print it on two or three pages.',
