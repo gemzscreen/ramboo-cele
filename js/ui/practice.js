@@ -413,5 +413,13 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
     store,
     // Stored progress changed elsewhere (reset or restore): redraw the setup screen.
     refresh() { if (state.view === 'setup') renderSetup(); },
+    // Sets up a quick drill on one topic, from a lecture. A set in progress is
+    // left alone; the caller still goes to the Practice tab, where it shows.
+    chooseTopic(subject, topicId) {
+      if (state.view === 'setup') {
+        Object.assign(state, { subject, drill: 'quick', source: 'topics', topics: new Set([topicId]) });
+        renderSetup();
+      }
+    },
   };
 }
