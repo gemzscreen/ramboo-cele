@@ -1,4 +1,4 @@
-// MSTE-DE-DAMPED-001 — damped free vibration: time of one full swing.
+// MSTE-DE-DAMPED-001 — damped free vibration: time of one complete cycle.
 // Standalone item, no figure. Original scenario and wording (ROADMAP §3).
 import { dampedSway } from '../../../js/models/dampedSway.js';
 import { formatSig, say } from '../../../js/engine/format.js';
@@ -12,7 +12,7 @@ export default {
   topic: 'Differential Equations',
   topic_id: 'mste.differential-equations',
   subtopic_id: 'mste.differential-equations.second-order-linear',
-  archetype: 'Damped free vibration: time of one full swing',
+  archetype: 'Damped free vibration: time of one complete cycle',
   format: 'single',
   board_frequency: '6/7 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
@@ -25,7 +25,7 @@ export default {
     { rule: 'damping changes the time by 2% or more', test: (v) => { const q = Math.sqrt(1 - (v.a * v.a) / (4 * v.b)); return q <= 0.975 && q >= 0.6; } },
   ],
 
-  stem: 'After a gust of wind, the sway y of a light footbridge follows the differential equation y″ + {a}y′ + {b}y = 0, with time in seconds. The bridge swings back and forth while the motion dies out.',
+  stem: 'A machine stands on springs with a damper. After a knock, its movement y follows the differential equation y″ + {a}y′ + {b}y = 0, with time in seconds. The machine moves up and down while the motion dies out.',
 
   figure: null,
   model: dampedSway,
@@ -33,7 +33,7 @@ export default {
 
   items: [
     {
-      ask: 'Determine the time of one full swing.',
+      ask: 'Determine the time of one complete cycle, up and down and back to the same side.',
       pick: 'T', unit: 's', sig: 3,
       distractors: [
         { name: 'leftOutDamping', value: (v, r) => (2 * Math.PI) / Math.sqrt(v.b) },
@@ -49,7 +49,7 @@ export default {
   solution: (v, r) => [
     `Characteristic equation: m² + ${v.a}m + ${v.b} = 0, so m = −${v.a / 2} ± i√(${v.b} − ${v.a}²/4) = −${v.a / 2} ± ${g(r.wd)}i.`,
     `The motion is e<sup>−${v.a / 2}t</sup> times a sine and a cosine of ${g(r.wd)}t.`,
-    `Time of one full swing: 2π/${g(r.wd)} = ${say(r.T)} s.`,
+    `Time of one cycle: 2π/${g(r.wd)} = ${say(r.T)} s.`,
   ],
 
   refs: ['Linear equation with complex roots: damped frequency √(b − a²/4)'],

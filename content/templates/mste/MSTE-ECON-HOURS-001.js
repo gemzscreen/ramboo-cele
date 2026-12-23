@@ -29,7 +29,7 @@ export default {
     { rule: 'a fifth to 0.7 of the life is used', test: (v) => v.h >= 0.2 * v.H && v.h <= 0.7 * v.H },
   ],
 
-  stem: 'A road grader cost ₱{C:pesos} and will sell for ₱{S:pesos} after {H:comma} hours of work. Its owner writes off the cost in proportion to the hours worked. The hour meter, which started at zero, now shows {h:comma} hours.',
+  stem: 'A road grader cost ₱{C:pesos} and will sell for ₱{S:pesos} after {H:comma} hours of work. Its owner writes off the difference between the cost and this resale value in proportion to the hours worked. The hour meter, which started at zero, now shows {h:comma} hours.',
 
   figure: null,
   model: outputDepreciation,

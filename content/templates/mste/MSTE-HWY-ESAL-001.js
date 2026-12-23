@@ -1,7 +1,7 @@
 // MSTE-HWY-ESAL-001 — standard axle loads over the life of a pavement.
 // Standalone item, no figure. Original scenario and wording (ROADMAP §3).
 import { axleLoads } from '../../../js/models/axleLoads.js';
-import { formatSig, say } from '../../../js/engine/format.js';
+import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
 const g = (x) => formatSig(x, 5);
@@ -41,7 +41,7 @@ export default {
       distractors: [
         { name: 'leftOutGrowth', value: (v, r) => (r.first * v.n) / 1e6 },
         { name: 'leftOutTruckFactor', value: (v, r) => r.W / v.F },
-        { name: 'usedLastYearTraffic', value: (v, r) => (r.first * v.n * (1 + v.g / 100) ** v.n) / 1e6 },
+        { name: 'usedLastYearTraffic', value: (v, r) => (r.first * v.n * (1 + v.g / 100) ** (v.n - 1)) / 1e6 },
         { name: 'usedPresentWorthFactor', value: (v, r) => (r.first * (1 - (1 + v.g / 100) ** -v.n)) / (v.g / 100) / 1e6 },
         { name: 'usedSimpleGrowth', value: (v, r) => (r.first * v.n * (1 + (v.g / 100) * v.n)) / 1e6 },
       ],
@@ -51,7 +51,7 @@ export default {
   solution: (v, r) => [
     `First year: 365(${v.T})(${v.F}) = ${c(Math.round(r.first))} standard axles.`,
     `Growth factor: [(1 + ${p(v.g / 100)})<sup>${v.n}</sup> − 1]/${p(v.g / 100)} = ${g(r.factor)}.`,
-    `Total: ${c(Math.round(r.first))}(${g(r.factor)}) = ${say(r.W)} million standard axles.`,
+    `Total: ${c(Math.round(r.first))}(${g(r.factor)}) = ${c(Math.round(r.W * 1e6))}, or ${f(r.W)} million standard axles.`,
   ],
 
   refs: ['AASHTO: equivalent single axle loads with a growth factor'],

@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.31.0 — 2026-12-23
+
+Fifteen new MSTE items. Bank: 284 computed types, 130 of them MSTE.
+
+- `MSTE-CALC-ROUTE-001`, `MSTE-CALC-DOUBLE-001`, `MSTE-DE-DAMPED-001`, `MSTE-DE-GROWTH-001`, `MSTE-EDA-TTEST-001`, `MSTE-EDA-LOT-001`,
+  `MSTE-NM-SECANT-001`, `MSTE-PHYS-HEATFLOW-001`, `MSTE-PHYS-PUMPBILL-001`, `MSTE-ECON-DEFER-001`, `MSTE-ECON-HOURS-001`,
+  `MSTE-SURV-REVERSE-001`, `MSTE-SURV-GRADE-001`, `MSTE-TRANS-LANE-001`, `MSTE-HWY-ESAL-001`, each with its solver and checks.
+- An independent auditor solved 30 items without seeing the key and agreed on all. Its notes were applied.
+
 ## v1.30.0 — 2026-12-23
 
 Ten new PSAD situations. Bank: 269 computed types, 82 of them PSAD.

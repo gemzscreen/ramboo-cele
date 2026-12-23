@@ -1,7 +1,7 @@
 // MSTE-EDA-TTEST-001 — test of a mean strength: value of the t statistic.
 // Standalone item, no figure. Original scenario and wording (ROADMAP §3).
 import { oneSampleT } from '../../../js/models/oneSampleT.js';
-import { formatSig, say } from '../../../js/engine/format.js';
+import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
 const g = (x) => formatSig(x, 5);
@@ -49,7 +49,7 @@ export default {
 
   solution: (v, r) => [
     `Standard error of the mean: s/√n = ${v.s}/√${v.n} = ${g(r.se)} MPa.`,
-    `t = (${v.mean} − ${v.mu})/${g(r.se)} = −${say(r.t)}, with ${v.n - 1} degrees of freedom. Its absolute value is ${say(r.t)}.`,
+    `t = (${v.mean} − ${v.mu})/${g(r.se)} = −${g(r.t)}, with ${v.n - 1} degrees of freedom. Its absolute value is ${f(r.t)}.`,
   ],
 
   refs: ['One-sample t test: t = (x̄ − μ₀)/(s/√n)'],

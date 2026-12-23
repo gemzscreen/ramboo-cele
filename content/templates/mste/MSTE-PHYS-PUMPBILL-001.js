@@ -5,6 +5,7 @@ import { formatSig } from '../../../js/engine/format.js';
 
 const f = (x) => formatSig(x, 3);
 const g = (x) => formatSig(x, 5);
+const c = (x) => x.toLocaleString('en-US');
 const p = (x) => String(Number(x.toFixed(6)));
 
 export default {
@@ -50,7 +51,7 @@ export default {
 
   solution: (v, r) => [
     `Useful power: γQH = 9.81(${v.Q}/3600)(${v.H}) = ${g(r.useful)} kW. Electric power: ${g(r.useful)}/${p(v.eff / 100)} = ${g(r.P)} kW.`,
-    `Energy: ${g(r.P)}(${v.h})(30) = ${g(r.E)} kWh. Cost: ${g(r.E)}(${v.c}) = ₱${f(r.cost)}.`,
+    `Energy: ${g(r.P)}(${v.h})(30) = ${g(r.E)} kWh. Cost: ${g(r.E)}(${v.c}) = ₱${c(Math.round(r.cost))}, or about ₱${f(r.cost)}.`,
   ],
 
   refs: ['Power = γQH/efficiency; energy = power × time'],

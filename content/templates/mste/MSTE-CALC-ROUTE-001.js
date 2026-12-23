@@ -29,7 +29,7 @@ export default {
     { rule: 'the landing point is at 80% of the distance or less', test: (v) => (v.w * v.cl) / Math.sqrt(v.cw ** 2 - v.cl ** 2) <= 0.8 * v.L },
   ],
 
-  stem: 'A power cable must connect a station on one bank of a straight river to a pump house on the other bank. The river is {w} m wide, and the pump house is {L} m downstream of the point straight across from the station. Laying the cable costs ₱{cw:comma} per meter under water and ₱{cl:comma} per meter along the bank. The cable runs straight under the water to a landing point, then along the bank.',
+  stem: 'A power cable must connect a station on one bank of a straight river with parallel banks to a pump house at the edge of the other bank. The river is {w} m wide, and the pump house is {L} m downstream of the point straight across from the station. Laying the cable costs ₱{cw:comma} per meter under water and ₱{cl:comma} per meter along the bank. The cable runs straight under the water to a landing point, then along the bank.',
 
   figure: null,
   model: riverCable,
@@ -52,7 +52,7 @@ export default {
   solution: (v, r) => [
     `With the landing point x meters downstream: cost = ${c(v.cw)}√(${v.w}² + x²) + ${c(v.cl)}(${v.L} − x).`,
     `Set the derivative to zero: ${c(v.cw)}x/√(${v.w}² + x²) = ${c(v.cl)}.`,
-    `x = ${v.w}(${c(v.cl)})/√(${c(v.cw)}² − ${c(v.cl)}²) = ${say(r.x)} m.`,
+    `x = ${v.w}(${c(v.cl)})/√(${c(v.cw)}² − ${c(v.cl)}²) = ${say(r.x)} m. The cost grows on both sides of this point, and it is short of the pump house, so it is the minimum.`,
   ],
 
   refs: ['Minimum of a function: first derivative equal to zero'],

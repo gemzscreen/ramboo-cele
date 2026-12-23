@@ -30,7 +30,7 @@ export default {
     { rule: 'flow rate from 1000 to 2300 cars an hour in a lane', test: (v) => { const q = laneFlow(v).vp; return q >= 1000 && q <= 2300; } },
   ],
 
-  stem: 'One direction of a freeway carries {V:comma} vehicles in the peak hour on {N} lanes, with a peak hour factor of {phf}. Trucks make up {pt}% of the vehicles, and one truck counts as {et} passenger cars. The drivers are regular users of the road.',
+  stem: 'One direction of a freeway carries {V:comma} vehicles in the peak hour on {N} lanes, with a peak hour factor of {phf}. Trucks make up {pt}% of the vehicles, and one truck counts as {et} passenger cars. The drivers are regular users of the road, so no reduction is needed for them.',
 
   figure: null,
   model: laneFlow,
@@ -55,7 +55,7 @@ export default {
     `Flow rate: ${c(v.V)}/[${v.phf}(${v.N})(${g(r.fhv)})] = ${say(r.vp)} passenger cars an hour in each lane.`,
   ],
 
-  refs: ['Highway Capacity Manual: v_p = V/(PHF · N · f_HV)'],
+  refs: ['Highway Capacity Manual: v_p = V/(PHF · N · f_HV · f_p), with f_p = 1.0 for regular users'],
 
   // Hand-solved: 3600/(1.8 × 0.909091) = 2200.
   reference_instance: { vars: { V: 3600, phf: 0.9, N: 2, pt: 10, et: 2 }, answers: ['2200'] },

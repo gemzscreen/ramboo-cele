@@ -45,6 +45,7 @@ export default {
         { name: 'swappedTheValues', value: (v, r) => v.x0 + r.f1 / (r.f1 - r.f0) },
         { name: 'addedInsteadOfSubtracted', value: (v, r) => v.x1 + r.f1 / (r.f1 - r.f0) },
       ],
+      valid: (value, v) => Math.abs(value - v.x0) > 0.02 * v.x0 && Math.abs(value - v.x1) > 0.02 * v.x1,
     },
   ],
 
