@@ -4,6 +4,17 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.12.0 — 2026-12-23
+
+Eight more Live Figures, 26 in all: PSAD 12, MSTE 5, HGE 9.
+
+- PSAD: influence lines, column interaction diagram, prestressed beam stresses, footing pressure. HGE: consolidation with
+  time, pipe between two reservoirs. MSTE: traffic flow, box of largest volume.
+- New solvers with checks: `influenceBeam`, `rcInteraction` (against a sum over strips), `terzaghiLayer` (against finite
+  differences), `footingPressure` (also outside the middle third), `reservoirPipe`.
+- An independent auditor recomputed 244 results of all 26 figures and agreed with all. Notes that were too absolute were
+  corrected: projectile, soil phases, steel column, concrete section, floating stability, critical flow, soil strength.
+
 ## v1.11.0 — 2026-12-23
 
 Definition and theory questions for seven more topics: 80 questions in 7 new concept types.

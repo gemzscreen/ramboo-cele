@@ -17,6 +17,7 @@ import { figLiveBeam, beamFromX } from '../figures/liveBeams.js';
 import { metres as m } from '../figures/parts.js';
 import { figLiveMohr, mohrAngle, figLiveGate, gateDepth, figLivePhase, phaseFromY, figLiveCurve, curveAngle, figLiveShot, shotFrom } from '../figures/liveOthers.js';
 import { section, truss, column } from './structures.js';
+import { influence, interaction, prestress, footing, consolidation, pipe, traffic, box } from './design.js';
 import { wall, stress, strength, hull, energy, sag } from './soilWater.js';
 import { n3, range } from './parts.js';
 
@@ -110,7 +111,7 @@ const phase = {
   solve: (v) => soilPhase(phaseVars(v)), figure: figLivePhase,
   drag: { water: (x, y, v) => ({ w: (phaseFromY(y) / v.Gs) * 100 }), top: (x, y) => ({ e: phaseFromY(y) }) },
   stats: (v, r) => [['Saturation', `${n3(r.S)}%`], ['Porosity', `${n3(r.n)}%`], ['Moist unit weight', `${n3(r.gammaMoist)} kN/m³`], ['Dry unit weight', `${n3(r.gammaDry)} kN/m³`]],
-  look: (v, r) => (r.S > 99 ? 'The voids are full of water: the soil is saturated. More water would need a larger void ratio.' : 'Adding water fills the voids and raises the moist unit weight. The dry unit weight changes only with the void ratio.'),
+  look: (v, r) => (r.S > 99 ? 'The voids are practically full of water: the soil is saturated. More water would need a larger void ratio.' : 'Adding water fills the voids and raises the moist unit weight. The dry unit weight does not change with water, only with the void ratio and the specific gravity.'),
 };
 
 const curve = {
@@ -132,7 +133,7 @@ const shot = {
   solve: (v) => projectileFromHeight({ v0: v.v0, theta: v.th, h: v.h }), figure: figLiveShot,
   drag: { launch: (x, y, v) => shotFrom(x, y, v) },
   stats: (v, r) => [['Range', `${n3(r.range)} m`], ['Highest point', `${n3(r.maxHeight)} m`], ['Time in the air', `${n3(r.tFlight)} s`], ['Speed at landing', `${n3(r.impactSpeed)} m/s`]],
-  look: (v) => (v.h === 0 ? 'From ground level the range is largest at 45°, and two angles that add up to 90° give the same range.' : 'From a height, the best angle is a little under 45°. The landing speed does not depend on the angle.'),
+  look: (v) => (v.h === 0 ? 'From ground level the range is largest at 45°, and two angles that add up to 90° give the same range.' : 'From a height, the best angle is below 45°: its tangent is the launch speed over the landing speed. The landing speed does not depend on the angle.'),
 };
 
-export const LIVE_FIGURES = [point, overhang, cantilever, truck, truss, mohr, section, column, curve, sag, shot, gate, hull, energy, phase, stress, strength, wall];
+export const LIVE_FIGURES = [point, overhang, cantilever, truck, influence, truss, mohr, section, interaction, prestress, footing, column, curve, sag, traffic, shot, box, gate, hull, pipe, energy, phase, stress, consolidation, strength, wall];

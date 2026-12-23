@@ -26,7 +26,7 @@ export const stress = {
   start: { dw: 2, z2: 3, gamma1: 16.5, gammaSat1: 19.5, gammaSat2: 18.5 },
   solve: (v) => soilEffectiveStress({ H1: 4, ...v }), figure: figLiveStress,
   drag: { water: (x, y) => ({ dw: depthFrom(y) }), point: (x, y) => ({ z2: depthFrom(y) - 4 }) },
-  stats: (v, r) => [['Depth of the point', `${r.depth.toFixed(1)} m`], ['Total stress', `${n3(r.total)} kPa`], ['Water pressure', `${n3(r.u)} kPa`, 'shear'], ['Effective stress', `${n3(r.effective)} kPa`, 'moment']],
+  stats: (v, r) => [['Depth of the point', `${r.depth.toFixed(1)} m`], ['Total stress', `${r.total.toFixed(1)} kPa`], ['Water pressure', `${r.u.toFixed(1)} kPa`, 'shear'], ['Effective stress', `${r.effective.toFixed(1)} kPa`, 'moment']],
   look: () => 'Lowering the water table cuts the water pressure more than the total stress, so the effective stress rises. That is why pumping from a well can make the ground settle.',
 };
 
@@ -39,7 +39,7 @@ export const strength = {
   solve: mohrCoulomb, figure: figLiveStrength,
   drag: { major: (x, y, v, r) => ({ s1: majorFrom(x, r) }) },
   stats: (v, r) => [['Deviator stress', `${n3(r.deviator)} kPa`, 'shear'], ['Strength used', `${n3(r.used)}%`], ['σ₁ at failure', `${n3(r.s1f)} kPa`, 'moment'], ['Failure plane', `${n3(r.theta)}°`]],
-  look: (v, r) => (r.used > 98 ? 'The circle touches the line: the soil fails on a plane at 45° + φ/2 from the plane of σ₁.' : 'The soil is safe while the circle stays under the line. A higher cell pressure moves the circle to where the line is higher, so the soil can carry more.'),
+  look: (v, r) => (r.used > 98 ? 'The circle practically touches the line: the soil is at failure, on a plane at 45° + φ/2 from the plane of σ₁.' : 'The soil is safe while the circle stays under the line. A higher cell pressure moves the circle to where the line is higher, so the soil can carry more.'),
 };
 
 export const hull = {
@@ -49,8 +49,8 @@ export const hull = {
   start: { KG: 2, B: 6, d: 1.5 },
   solve: boxStability, figure: figLiveHull,
   drag: { gravity: (x, y) => ({ KG: gravityFrom(y) }) },
-  stats: (v, r) => [['Height of B', `${n3(r.KB)} m`, 'shear'], ['Distance BM', `${n3(r.BM)} m`], ['Height of M', `${n3(r.KM)} m`, 'moment'], ['GM', `${n3(r.GM)} m`, r.GM < 0 ? 'moment' : 'shear']],
-  look: (v, r) => (r.GM > 0.005 ? 'G is below the metacentre M, so the hull rights itself after a small tilt. BM grows with the square of the beam: a wider hull is far more stable.' : r.GM < -0.005 ? 'G is above the metacentre M: a small tilt keeps growing and the hull capsizes.' : 'G and M are at the same height: the hull stays wherever a small tilt leaves it.'),
+  stats: (v, r) => [['Buoyancy centre B', `${n3(r.KB)} m`, 'shear'], ['Distance BM', `${n3(r.BM)} m`], ['Height of M', `${n3(r.KM)} m`, 'moment'], ['GM', `${n3(r.GM)} m`, r.GM < 0 ? 'moment' : 'shear']],
+  look: (v, r) => (r.GM > 0.005 ? 'G is below the metacentre M, so the hull rights itself after a small tilt. BM grows with the square of the beam: a wider hull is far more stable.' : r.GM < -0.005 ? 'G is above the metacentre M: the upright position is unstable, so a small tilt grows and the hull may capsize.' : 'G and M are at the same height: the hull stays wherever a small tilt leaves it.'),
 };
 
 export const energy = {
@@ -62,7 +62,7 @@ export const energy = {
   solve: specificEnergy, figure: figLiveEnergy,
   drag: { depth: (x, y) => ({ y: channelDepth(y) }) },
   stats: (v, r) => [['Specific energy', `${n3(r.E)} m`], ['Froude number', n3(r.Fr), 'shear'], ['Critical depth', `${n3(r.yc)} m`, 'moment'], ['Alternate depth', `${n3(r.alternate)} m`]],
-  look: (v, r) => (Math.abs(r.Fr - 1) < 0.03 ? 'This is critical flow: the energy is the least that can carry this discharge.' : r.Fr < 1 ? 'Subcritical flow: deep and slow. The dot marks the other depth that has the same energy.' : 'Supercritical flow: shallow and fast. The dot marks the other depth that has the same energy.'),
+  look: (v, r) => (Math.abs(r.Fr - 1) < 0.03 ? 'This is practically critical flow, with a Froude number of 1: the energy is about the least that can carry this discharge.' : r.Fr < 1 ? 'Subcritical flow: deep and slow. The dot marks the other depth that has the same energy.' : 'Supercritical flow: shallow and fast. The dot marks the other depth that has the same energy.'),
 };
 
 export const sag = {
