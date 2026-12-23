@@ -4,6 +4,17 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.43.0 — 2026-12-24
+
+Ten more HGE situations, 367 computed types in all
+
+- **Soils**: clay mixed with sand for a subgrade, a gravelly soil with plastic fines, an oil tank on clay, one trial wedge behind a rough wall, a long sand slope in dry and wet weather.
+- **Hydraulics and water supply**: compressed air in a tank, a pump above a sump (net positive suction head), a housing area that loses water, storage between day and night, a main to a fire hydrant.
+- Every subtopic of HGE now has at least two problem types.
+- 367 computed problem types in all: 112 PSAD, 143 MSTE, 112 HGE.
+- Drawings in `js/figures/wedgesAndMains.js`.
+- An independent engineer solved 60 items blind: 60 of 60 agree. Wording, limits and some wrong choices were corrected after the review.
+
 ## v1.42.0 — 2026-12-24
 
 Ten more PSAD situations, 357 computed types in all

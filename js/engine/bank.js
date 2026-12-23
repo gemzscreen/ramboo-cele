@@ -360,6 +360,16 @@ import psadCmtOffset001 from '../../content/templates/psad/PSAD-CMT-OFFSET-001.j
 import psadCmtChbnet001 from '../../content/templates/psad/PSAD-CMT-CHBNET-001.js';
 import psadCmtGrain001 from '../../content/templates/psad/PSAD-CMT-GRAIN-001.js';
 import psadCmtSandsg001 from '../../content/templates/psad/PSAD-CMT-SANDSG-001.js';
+import hgeClassSandmix001 from '../../content/templates/hge/HGE-CLASS-SANDMIX-001.js';
+import hgeClassGravel001 from '../../content/templates/hge/HGE-CLASS-GRAVEL-001.js';
+import hgeConsolTank001 from '../../content/templates/hge/HGE-CONSOL-TANK-001.js';
+import hgeFpAirtank001 from '../../content/templates/hge/HGE-FP-AIRTANK-001.js';
+import hgeLepWedge001 from '../../content/templates/hge/HGE-LEP-WEDGE-001.js';
+import hgeSlopeSand001 from '../../content/templates/hge/HGE-SLOPE-SAND-001.js';
+import hgeWsLeak001 from '../../content/templates/hge/HGE-WS-LEAK-001.js';
+import hgeWsSwing001 from '../../content/templates/hge/HGE-WS-SWING-001.js';
+import hgeWsHydrant001 from '../../content/templates/hge/HGE-WS-HYDRANT-001.js';
+import hgeDynSuction001 from '../../content/templates/hge/HGE-DYN-SUCTION-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -654,6 +664,16 @@ export const TEMPLATES = [
   psadCmtChbnet001,
   psadCmtGrain001,
   psadCmtSandsg001,
+  hgeClassSandmix001,
+  hgeClassGravel001,
+  hgeConsolTank001,
+  hgeFpAirtank001,
+  hgeLepWedge001,
+  hgeSlopeSand001,
+  hgeWsLeak001,
+  hgeWsSwing001,
+  hgeWsHydrant001,
+  hgeDynSuction001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
