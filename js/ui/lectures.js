@@ -5,6 +5,7 @@ import { buildInstance } from '../engine/generator.js';
 import { withUnit } from '../engine/format.js';
 import { createRng } from '../engine/rng.js';
 import { isConcept } from '../engine/concept.js';
+import { whenProblems } from '../engine/problems.js';
 import { offerCalculator } from './calculator.js';
 import { SUBJECTS } from '../engine/exam.js';
 
@@ -86,7 +87,8 @@ export function mountLectures(root, { lectures, templates, terms, onPractise }) 
     </details>`;
   }
 
-  function show(id) {
+  const show = (id) => whenProblems(() => showNow(id));
+  function showNow(id) {
     const l = lectures.find((x) => x.topic_id === id);
     if (!l) return;
     open = id; subject = l.subject;

@@ -12,6 +12,7 @@ import { randomSeed } from '../engine/rng.js';
 import { TREND_SHARE, TREND_DEFINITIONS, TREND_SITTINGS } from '../engine/trend.js';
 import { offerCalculator } from './calculator.js';
 import { templateById } from '../engine/bank.js';
+import { problemsHere, whenProblems } from '../engine/problems.js';
 
 const SAVE_EVERY_MS = 5000;
 const LONG_SET = 15; // items; above this the exam navigator folds away
@@ -74,12 +75,13 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {},
   }
   function unfinished() {
     const saved = store.getRunning();
-    if (!saved) return null;
+    if (!saved || !problemsHere()) return null;
     const run = unpackSet(saved, templates);
     if (!run) { store.clearRunning(); lost = true; }
     return run;
   }
-  function resume() {
+  const resume = () => whenProblems(resumeNow);
+  function resumeNow() {
     const run = unfinished();
     if (!run) { renderSetup(); return; }
     ({ set, answers, checked, q } = run);
@@ -183,7 +185,10 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {},
   }
 
   // ---------- Running a set ----------
-  function start() {
+  const start = () => whenProblems(startNow);
+  function startNow() {
+    if (state.view === 'question') return; // pressed twice while the problems were on their way
+    if (state.drill === 'mock' && unfinished()) { renderSetup(); return; }
     set = assembleSet({ subject: state.subject, drill: state.drill, seed: randomSeed(), templates: currentPool(), avoid: store.getSeen(), shares: source() === 'trend' ? TREND_SHARE : null, definitionShares: TREND_DEFINITIONS, missed: source() === 'mistakes' ? store.getMistakes() : [] });
     set.source = source();
     store.addSeen(set.units.map(unitKey));

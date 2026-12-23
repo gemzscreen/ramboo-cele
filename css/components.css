@@ -699,3 +699,7 @@ button.item-nav-btn:hover { border-color: var(--line); }
   .live-side .live-actions { padding: var(--s3) var(--s4); }
   .lab { grid-template-columns: 1fr 1fr; }
 }
+
+/* Shown at the foot of the screen while somebody waits for the problems. */
+.problems-note { position: fixed; z-index: 30; inset-inline: 1rem; bottom: 1rem; width: fit-content; max-width: 34rem; margin: 0 auto; padding: .6rem 1rem; border-radius: 8px; background: var(--ink); color: var(--paper); box-shadow: 0 4px 16px rgb(0 0 0 / .25); }
+.problems-note[hidden] { display: none; }
