@@ -262,6 +262,16 @@ import hgeSoilCu001 from '../../content/templates/hge/HGE-SOIL-CU-001.js';
 import hgeSoilTube001 from '../../content/templates/hge/HGE-SOIL-TUBE-001.js';
 import hgeFlowSiphon001 from '../../content/templates/hge/HGE-FLOW-SIPHON-001.js';
 import hgeFlowSeries001 from '../../content/templates/hge/HGE-FLOW-SERIES-001.js';
+import psadTosInflu001 from '../../content/templates/psad/PSAD-TOS-INFLU-001.js';
+import psadTosBentarm001 from '../../content/templates/psad/PSAD-TOS-BENTARM-001.js';
+import psadTosTwospan001 from '../../content/templates/psad/PSAD-TOS-TWOSPAN-001.js';
+import psadSteelStagger001 from '../../content/templates/psad/PSAD-STEEL-STAGGER-001.js';
+import psadSteelWeb001 from '../../content/templates/psad/PSAD-STEEL-WEB-001.js';
+import psadSteelTwincol001 from '../../content/templates/psad/PSAD-STEEL-TWINCOL-001.js';
+import psadRcDesign001 from '../../content/templates/psad/PSAD-RC-DESIGN-001.js';
+import psadRcDeflect001 from '../../content/templates/psad/PSAD-RC-DEFLECT-001.js';
+import psadRcBalanced001 from '../../content/templates/psad/PSAD-RC-BALANCED-001.js';
+import psadSomGap001 from '../../content/templates/psad/PSAD-SOM-GAP-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -458,6 +468,16 @@ export const TEMPLATES = [
   hgeSoilTube001,
   hgeFlowSiphon001,
   hgeFlowSeries001,
+  psadTosInflu001,
+  psadTosBentarm001,
+  psadTosTwospan001,
+  psadSteelStagger001,
+  psadSteelWeb001,
+  psadSteelTwincol001,
+  psadRcDesign001,
+  psadRcDeflect001,
+  psadRcBalanced001,
+  psadSomGap001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
