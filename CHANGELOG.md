@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.5.0 — 2026-12-23
+
+Eleven new MSTE items in the two topics where the bank was thinnest.
+
+- Construction Safety: ladder length, noise exposure, fall clearance, two-leg sling, scaffold post.
+- Materials: fineness modulus, specific gravity of gravel, required average strength, Brinell test, air content, lumber by
+  the board foot.
+- An independent AI auditor solved them blind: 33 of 33 answers matched, and its notes are applied.
+- MSTE now has 86 problem types for a mock set of 75; the bank has 144.
+
 ## v1.4.0 — 2026-12-23
 
 Eight new PSAD situations.

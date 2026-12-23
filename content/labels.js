@@ -134,6 +134,17 @@ const LABELS = {
   'PSAD-SOM-TEE-001': 'Flange width|Flange thickness|Web thickness|Web height|Bending moment',
   'PSAD-STEEL-COMBINED-001': 'Factored load|Design compressive strength|Factored moment|Design flexural strength',
   'PSAD-RC-TBEAM-001': 'Flange width|Flange thickness|Web width|Effective depth|Number of bars|Bar diameter|Concrete strength|Steel yield stress',
+  'MSTE-SAFE-LADDER-001': 'Height of the landing|Height above the landing',
+  'MSTE-SAFE-NOISE-001': 'Sound level of the first task|Hours of the first task|Sound level of the second task|Hours of the second task',
+  'MSTE-SAFE-FALL-001': 'Lanyard length|Stretch of the shock absorber|Harness ring above the feet|Margin|Anchor above the platform',
+  'MSTE-SAFE-SLING-001': 'Load|Angle of each leg|Safety factor',
+  'MSTE-SAFE-SCAFF-001': 'Bay width|Bay length|Live load|Weight of the bay',
+  'MSTE-MAT-FM-001': 'Held on No. 4|Held on No. 8|Held on No. 16|Held on No. 30|Held on No. 50|Held on No. 100',
+  'MSTE-MAT-SG-001': 'Oven-dry mass|Surface-dry mass|Mass in water',
+  'MSTE-MAT-FCR-001': 'Specified strength|Standard deviation',
+  'MSTE-MAT-BRINELL-001': 'Test load|Diameter of the dent',
+  'MSTE-MAT-AIR-001': 'Cement|Water|Sand|Gravel|Measured density',
+  'MSTE-MAT-LUMBER-001': 'Number of pieces|Thickness|Width|Length|Price per board foot',
 };
 
 // { L: 'Span', a: 'Distance of load from A', … } for one template.
