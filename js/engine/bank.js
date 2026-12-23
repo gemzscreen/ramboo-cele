@@ -400,6 +400,16 @@ import psadSteelChannels001 from '../../content/templates/psad/PSAD-STEEL-CHANNE
 import psadFtgNarrow001 from '../../content/templates/psad/PSAD-FTG-NARROW-001.js';
 import psadPscFriction001 from '../../content/templates/psad/PSAD-PSC-FRICTION-001.js';
 import psadEmBoom001 from '../../content/templates/psad/PSAD-EM-BOOM-001.js';
+import hgeBearRaft001 from '../../content/templates/hge/HGE-BEAR-RAFT-001.js';
+import hgeBearSandpile001 from '../../content/templates/hge/HGE-BEAR-SANDPILE-001.js';
+import hgeBuoyIncline001 from '../../content/templates/hge/HGE-BUOY-INCLINE-001.js';
+import hgeDynNozzle001 from '../../content/templates/hge/HGE-DYN-NOZZLE-001.js';
+import hgeRelFulltank001 from '../../content/templates/hge/HGE-REL-FULLTANK-001.js';
+import hgeSoilSpt001 from '../../content/templates/hge/HGE-SOIL-SPT-001.js';
+import hgeConsolPreload001 from '../../content/templates/hge/HGE-CONSOL-PRELOAD-001.js';
+import hgeStressRound001 from '../../content/templates/hge/HGE-STRESS-ROUND-001.js';
+import hgeSlopeNumber001 from '../../content/templates/hge/HGE-SLOPE-NUMBER-001.js';
+import hgeFpCup001 from '../../content/templates/hge/HGE-FP-CUP-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -734,6 +744,16 @@ export const TEMPLATES = [
   psadFtgNarrow001,
   psadPscFriction001,
   psadEmBoom001,
+  hgeBearRaft001,
+  hgeBearSandpile001,
+  hgeBuoyIncline001,
+  hgeDynNozzle001,
+  hgeRelFulltank001,
+  hgeSoilSpt001,
+  hgeConsolPreload001,
+  hgeStressRound001,
+  hgeSlopeNumber001,
+  hgeFpCup001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
