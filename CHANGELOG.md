@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.26.0 — 2026-12-23
+
+Ten new PSAD situations in the topics with the largest board share. Bank: 234 computed types, 72 of them PSAD.
+
+- `PSAD-TOS-ROD-001`, `PSAD-TOS-FLOOR-001`, `PSAD-STEEL-BRACKET-001`, `PSAD-STEEL-LTB-001`, `PSAD-SOM-PIER-001`,
+  `PSAD-SOM-NAIL-001`, `PSAD-RC-DOUBLY-001`, `PSAD-RC-SPIRAL-001`, `PSAD-FTG-PILECAP-001`, `PSAD-EM-ROPE-001`, each with its
+  solver, checks and figure.
+- An independent auditor solved 60 items without seeing the key and agreed on all. Its notes were applied.
+
 ## v1.25.0 — 2026-12-23
 
 Six more live figures, 38 in all.

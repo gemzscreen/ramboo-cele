@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.26.0', date: '2026-12-23', title: 'Ten more PSAD situations', points: [
+    'A beam hung from a rod, floor framing, a bolted bracket, a beam with a long unbraced length, a pier loaded off center and a nailed box beam.',
+    'A doubly reinforced beam, a spiral column, a pile cap with a moment and a rope over a pipe.',
+  ] },
   { version: '1.25.0', date: '2026-12-23', title: 'Six more live figures, 38 in all', points: [
     'The soil that moves under a footing, a V-notch weir, a pump and its pipe system, and the flow net under sheet piles.',
     'A loan over the years, and a tangent line that shows what a derivative is.',

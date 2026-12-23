@@ -227,6 +227,16 @@ import hgeHydroSlope001 from '../../content/templates/hge/HGE-HYDRO-SLOPE-001.js
 import hgeFlowWeir001 from '../../content/templates/hge/HGE-FLOW-WEIR-001.js';
 import hgeBearGroup001 from '../../content/templates/hge/HGE-BEAR-GROUP-001.js';
 import hgeFlowBest001 from '../../content/templates/hge/HGE-FLOW-BEST-001.js';
+import psadTosRod001 from '../../content/templates/psad/PSAD-TOS-ROD-001.js';
+import psadTosFloor001 from '../../content/templates/psad/PSAD-TOS-FLOOR-001.js';
+import psadSteelBracket001 from '../../content/templates/psad/PSAD-STEEL-BRACKET-001.js';
+import psadSteelLtb001 from '../../content/templates/psad/PSAD-STEEL-LTB-001.js';
+import psadSomPier001 from '../../content/templates/psad/PSAD-SOM-PIER-001.js';
+import psadSomNail001 from '../../content/templates/psad/PSAD-SOM-NAIL-001.js';
+import psadRcDoubly001 from '../../content/templates/psad/PSAD-RC-DOUBLY-001.js';
+import psadRcSpiral001 from '../../content/templates/psad/PSAD-RC-SPIRAL-001.js';
+import psadFtgPilecap001 from '../../content/templates/psad/PSAD-FTG-PILECAP-001.js';
+import psadEmRope001 from '../../content/templates/psad/PSAD-EM-ROPE-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -388,6 +398,16 @@ export const TEMPLATES = [
   hgeFlowWeir001,
   hgeBearGroup001,
   hgeFlowBest001,
+  psadTosRod001,
+  psadTosFloor001,
+  psadSteelBracket001,
+  psadSteelLtb001,
+  psadSomPier001,
+  psadSomNail001,
+  psadRcDoubly001,
+  psadRcSpiral001,
+  psadFtgPilecap001,
+  psadEmRope001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
