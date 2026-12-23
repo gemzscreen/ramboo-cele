@@ -217,4 +217,28 @@ export const LIVE_CONTEXT = {
     seen: 'Barges, pontoons and concrete caissons towed to a pier site. Stones or water are put low in the hull to bring G down.',
     rules: ['BM = I/V, with I of the waterline area', 'GM = BM − BG, and it must be positive', 'Upright cylinder: h &lt; D/√[8s(1 − s)]'],
   },
+  shake: {
+    seen: 'Generators, pumps and vibrating screens on their foundations, and footbridges under walking people. Buildings shake most when an earthquake has their own period.',
+    rules: ['Natural frequency f<sub>n</sub> = √(k/m)/(2π)', 'Magnifier without damping: 1/|1 − (f/f<sub>n</sub>)²|', 'At resonance with damping ratio ζ: 1/(2ζ)'],
+  },
+  newton: {
+    seen: 'The solver of a calculator works this way. It finds the depth of flow in a canal, or the rate of return of a project, where no formula gives the unknown.',
+    rules: ['Next guess: x − f(x)/f′(x)', 'Start near the root, and away from places where the curve is level'],
+  },
+  horn: {
+    seen: 'The falling tone of an ambulance or a bus horn as it passes. The speed gun of the traffic police uses the same effect with radio waves.',
+    rules: ['Heard: f<sub>0</sub>c/(c − v) when it comes, f<sub>0</sub>c/(c + v) when it leaves', 'c is about 343 m/s in air at 20 °C'],
+  },
+  wave: {
+    seen: 'Signals along a main avenue that are set to turn green one after another.',
+    rules: ['Best offset = distance ÷ speed, less whole cycles', 'All signals of the group need one common cycle'],
+  },
+  crane: {
+    seen: 'A truck crane lifting girders or bundles of bars at a site. Most tip-overs happen when the load is swung outward or an outrigger sinks.',
+    rules: ['Tipping: moments about the edge of support are equal', 'Allowed load here: 75% of the tipping load', 'Reach is measured from the center of rotation'],
+  },
+  town: {
+    seen: 'The elevated tank of a water district. It lets a small pump work steadily while the use of the town rises and falls.',
+    rules: ['Storage = largest less smallest running sum of supply − use', 'Steady pump: the use of the day ÷ 24 h'],
+  },
 };
