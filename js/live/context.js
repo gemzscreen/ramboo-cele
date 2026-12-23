@@ -313,4 +313,28 @@ export const LIVE_CONTEXT = {
     seen: 'Acceptance tests on bolts, blocks and pipes, where only some pieces of a delivery are checked.',
     rules: ['P(x) = nCx p<sup>x</sup>(1 − p)<sup>n − x</sup>', 'Mean = np, variance = np(1 − p)'],
   },
+  corner: {
+    seen: 'Footings of corner columns, signs and tower cranes, where wind or frames push both ways at the same time.',
+    rules: ['q = (P/BL)(1 ± 6x/B ± 6y/L) while 6x/B + 6y/L ≤ 1', 'Beyond that a corner lifts, and the formula no longer holds'],
+  },
+  tendon: {
+    seen: 'Long precast girders of bridges, where the strands are held down at two points on the casting bed.',
+    rules: ['Push at a bend = Pe/a', 'Net moment = wL²/8 − Pe, stress = P/A ± 6M/(bh²)'],
+  },
+  wedge: {
+    seen: 'Leveling machines and columns, splitting logs, door stops, and the wedges that grip prestressing strands.',
+    rules: ['Drive in: P = W[tan(φ + α) + tan φ]', 'Pull out: Q = W[tan(φ − α) + tan φ], so it holds while α < 2φ'],
+  },
+  sewer: {
+    seen: 'Street drains and sewers. They are sized to run partly full, so that air can pass and solids move.',
+    rules: ['A = (D²/8)(θ − sin θ), wetted wall = Dθ/2', 'Q = AR<sup>2/3</sup>S<sup>1/2</sup>/n'],
+  },
+  hammer: {
+    seen: 'The bang in the pipes when a faucet shuts fast, and burst mains after a pump stops or a valve is closed in a hurry.',
+    rules: ['Δp = ρaV, a = √(K/ρ)/√[1 + KD/(Et)]', 'Full rise if the valve shuts within 2L/a'],
+  },
+  eigen: {
+    seen: 'Principal stresses, principal axes of a section, and the natural ways in which a building sways in an earthquake.',
+    rules: ['Av = λv', 'λ² − (a + d)λ + (ad − b²) = 0'],
+  },
 };
