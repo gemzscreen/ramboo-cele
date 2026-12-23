@@ -3,7 +3,7 @@
 **Roadmap doc:** R1.41 · created 2026-11-14 · updated 2026-12-23 · owner: Gemz (Engr. Gemar C. Tubalado)
 **Product:** Ramboo CELE App (Darkwiz Lab family) — public rebuild of the personal "CELE Training App"
 **Repo:** `gemzscreen/ramboo-cele` on GitHub (created 2026-11-14)
-**App version:** v1.4.0 (125 problem types, all verified; 281 terms; draft review page; past-board topic frequency table; self-hosted fonts; app shell with tabs, theme switch, About, installable; taxonomy; Practice and Exam modes; mistake bank; KPI dashboard and backup; tags pending — see §9) · legacy personal build = `legacy-4.9.1` (frozen, private)
+**App version:** v1.4.0 (133 problem types, all verified; 281 terms; draft review page; past-board topic frequency table; self-hosted fonts; app shell with tabs, theme switch, About, installable; taxonomy; Practice and Exam modes; mistake bank; KPI dashboard and backup; tags pending — see §9) · legacy personal build = `legacy-4.9.1` (frozen, private)
 **Current phase:** PHASE 2 — Study Hub, Live Figures & Scale-up (Phase 0 is done except the D4 archetype IDs; Phase 1 shipped in v1.0.0 without the visit counter and GCash/Maya QR)
 **Workflow:** GitHub repo + Claude Code (from Phase 0 onward)
 **Source of truth:** `ROADMAP.md` in the repo. The claude.ai Project copy (`claude/CELE_REVAMP_ROADMAP.md`) is a mirror, refreshed only when Gemz works in claude.ai again.
