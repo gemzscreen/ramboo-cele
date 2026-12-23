@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.36.0 — 2026-12-24
+
+Thirteen new MSTE problems, which brings the bank to 317 computed types: 92 PSAD, 143 MSTE, 82 HGE.
+
+- **Mathematics**: inverse Laplace transform, median of grouped data, correlation, three equations for a blend, Lagrange interpolation, improved Euler step.
+- **Surveying, highways and transport**: stadia elevation, spread of water beside a curb, logit model, moving-vehicle method.
+- **Economics and quantities**: output for a profit after tax, pit with sloping sides, cost of hauling.
+- An independent auditor solved 26 items blind: 26 agree. The notes on wording and value ranges are applied.
+
 ## v1.35.0 — 2026-12-24
 
 Ten new PSAD situations (30 items), which brings the bank to 304 computed types: 92 PSAD, 130 MSTE, 82 HGE.
