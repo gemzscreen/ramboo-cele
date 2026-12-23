@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.24.0', date: '2026-12-23', title: 'Eight more HGE situations', points: [
+    'Density of brine, liquid limit trials, sieve analysis, a weak seam in soil, an inclined gate, a reservoir with a weir, pile groups and the most efficient channel.',
+    'Every PSAD and HGE subtopic of the program now has at least one computed problem.',
+  ] },
   { version: '1.23.0', date: '2026-12-23', title: 'Seven more PSAD situations', points: [
     'Centroid of a plate with a hole, a train between stations, tests of cement, masonry and timber, limits on beam steel, and a masonry wall.',
     'Every PSAD subtopic of the program now has at least one computed problem.',

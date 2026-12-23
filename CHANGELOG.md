@@ -4,6 +4,17 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.24.0 — 2026-12-23
+
+Eight new HGE situations. Bank: 224 computed types, 62 of them HGE.
+
+- `HGE-FP-DENSITY-001`, `HGE-SOIL-LIMIT-001`, `HGE-SOIL-SIEVE-001`, `HGE-SOIL-PLANE-001`, `HGE-HYDRO-SLOPE-001`,
+  `HGE-FLOW-WEIR-001`, `HGE-BEAR-GROUP-001`, `HGE-FLOW-BEST-001`, each with its solver, checks and figure.
+- Every PSAD and HGE subtopic of the taxonomy now has a computed problem.
+- Stage 3 now also rejects an unfilled value in a question or a solution, not only in the stem.
+- An independent auditor solved 48 items without seeing the key and agreed on 46. The other two had a missing value in
+  the question, now in the stem. Its other notes on ranges, wording and labels were applied.
+
 ## v1.23.0 — 2026-12-23
 
 Seven new PSAD situations. Bank: 216 computed types, 62 of them PSAD.

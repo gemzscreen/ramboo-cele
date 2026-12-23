@@ -219,6 +219,14 @@ import psadCmtPrism001 from '../../content/templates/psad/PSAD-CMT-PRISM-001.js'
 import psadCmtTimber001 from '../../content/templates/psad/PSAD-CMT-TIMBER-001.js';
 import psadCodeSteel001 from '../../content/templates/psad/PSAD-CODE-STEEL-001.js';
 import psadCodeMasonry001 from '../../content/templates/psad/PSAD-CODE-MASONRY-001.js';
+import hgeFpDensity001 from '../../content/templates/hge/HGE-FP-DENSITY-001.js';
+import hgeSoilLimit001 from '../../content/templates/hge/HGE-SOIL-LIMIT-001.js';
+import hgeSoilSieve001 from '../../content/templates/hge/HGE-SOIL-SIEVE-001.js';
+import hgeSoilPlane001 from '../../content/templates/hge/HGE-SOIL-PLANE-001.js';
+import hgeHydroSlope001 from '../../content/templates/hge/HGE-HYDRO-SLOPE-001.js';
+import hgeFlowWeir001 from '../../content/templates/hge/HGE-FLOW-WEIR-001.js';
+import hgeBearGroup001 from '../../content/templates/hge/HGE-BEAR-GROUP-001.js';
+import hgeFlowBest001 from '../../content/templates/hge/HGE-FLOW-BEST-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -372,6 +380,14 @@ export const TEMPLATES = [
   psadCmtTimber001,
   psadCodeSteel001,
   psadCodeMasonry001,
+  hgeFpDensity001,
+  hgeSoilLimit001,
+  hgeSoilSieve001,
+  hgeSoilPlane001,
+  hgeHydroSlope001,
+  hgeFlowWeir001,
+  hgeBearGroup001,
+  hgeFlowBest001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
