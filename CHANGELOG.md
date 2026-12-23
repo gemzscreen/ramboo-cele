@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.22.0 — 2026-12-23
+
+Fourteen new HGE situations. Bank: 209 computed types, 54 of them HGE.
+
+- Hydraulics: `HGE-FP-BULK-001`, `HGE-FLOW-VENTURI-001`, `HGE-BUOY-STABLE-001`, `HGE-DYN-MODEL-001`, `HGE-WS-TANK-001`, `HGE-WS-LOOP-001`.
+- Geotechnical: `HGE-PERM-NET-001`, `HGE-PERM-BOIL-001`, `HGE-SOIL-VANE-001`, `HGE-BEAR-WATER-001`, `HGE-CONSOL-LATE-001`,
+  `HGE-LEP-COULOMB-001`, `HGE-LEP-WALL-001`, `HGE-LEP-BRACED-001`.
+- Each fills a subtopic that had no computed problem. Each solver is checked against a second method.
+- An independent auditor solved 84 items without seeing the key, and agreed on all. Its notes were applied.
+
 ## v1.21.0 — 2026-12-23
 
 Eight new PSAD situations. Bank: 195 computed types, 55 of them PSAD.
