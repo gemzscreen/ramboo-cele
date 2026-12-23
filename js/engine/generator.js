@@ -1,6 +1,6 @@
 // Template engine: turns a template (content/templates/**) into a concrete
 // problem instance. Deterministic for a given rng.
-import { formatSig, nearRoundingBoundary } from './format.js';
+import { formatAnswer, nearRoundingBoundary } from './format.js';
 import { isConcept, buildConcept } from './concept.js';
 
 export const CHOICES_PER_ITEM = 4;
@@ -53,9 +53,12 @@ export function sampleVars(template, rng) {
 }
 
 // Ways a stem can print a variable: {C:pesos} for a value held in thousands of
-// pesos, {s:plusOne} for the factor 1 + s/100.
+// pesos, {s:plusOne} for the factor 1 + s/100, {F:comma} for a whole number with commas,
+// {b:mm} for a level or rod reading in meters to the millimeter.
 const STEM_FORMATS = {
   pesos: (x) => (x * 1000).toLocaleString('en-US'),
+  comma: (x) => x.toLocaleString('en-US'),
+  mm: (x) => x.toFixed(3),
   plusOne: (x) => String(Number((1 + x / 100).toFixed(4))),
 };
 
@@ -84,11 +87,11 @@ function buildItem(template, item, vars, result, rng) {
   const correct = result[item.pick];
   if (!Number.isFinite(correct)) throw new Error(`${template.id}: model value "${item.pick}" is not a finite number`);
 
-  const picked = [{ value: correct, text: formatSig(correct, item.sig), correct: true }];
+  const picked = [{ value: correct, text: formatAnswer(correct, item), correct: true }];
   const tryAdd = (value, mistake, fallback) => {
     if (!Number.isFinite(value) || value <= 0) return;
     if (item.valid && !item.valid(value, vars, result)) return; // e.g. a distance beyond the span
-    const text = formatSig(value, item.sig);
+    const text = formatAnswer(value, item);
     if (picked.some((p) => p.text === text || tooClose(p.value, value))) return;
     picked.push({ value, text, correct: false, mistake, ...(fallback ? { fallback: true } : {}) });
   };

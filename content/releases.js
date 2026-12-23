@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.19.0', date: '2026-12-23', title: 'Fourteen more MSTE items', points: [
+    'Leveling, area by coordinates, spirals, clear distance on curves, pavement layers, cement, tiles, reinforcing bars, bonds, declining balance, Poisson arrivals, trapezoidal rule, gate queues and pulleys.',
+    'Rod readings, elevations and whole counts now show the right number of decimals.',
+  ] },
   { version: '1.18.0', date: '2026-12-23', title: 'Eight more PSAD situations', points: [
     'New problem types with figures: prestressed beam at strength, combined footing, wall footing, development length and splice, cracked section, braced column, beam deflection, and movement of a wall bracket.',
   ] },
