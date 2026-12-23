@@ -45,6 +45,11 @@ export function say(x, sig = 3) {
   return Number(long.replace('−', '-')) === Number(short.replace('−', '-')) ? short : `${long}, say ${short}`;
 }
 
+// Text of an answer or choice: `decimals` fixes the places (levels, whole counts), else `sig` figures.
+export function formatAnswer(x, item) {
+  return item.decimals === undefined ? formatSig(x, item.sig) : formatFixed(x, item.decimals);
+}
+
 export function formatFixed(x, decimals) {
   return x.toFixed(decimals).replace('-', '−');
 }

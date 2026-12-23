@@ -176,6 +176,20 @@ import psadRcCracked001 from '../../content/templates/psad/PSAD-RC-CRACKED-001.j
 import psadSomBuckle001 from '../../content/templates/psad/PSAD-SOM-BUCKLE-001.js';
 import psadSomDeflect001 from '../../content/templates/psad/PSAD-SOM-DEFLECT-001.js';
 import psadTosBracket001 from '../../content/templates/psad/PSAD-TOS-BRACKET-001.js';
+import msteSurvLevel001 from '../../content/templates/mste/MSTE-SURV-LEVEL-001.js';
+import msteSurvCoord001 from '../../content/templates/mste/MSTE-SURV-COORD-001.js';
+import msteHwySpiral001 from '../../content/templates/mste/MSTE-HWY-SPIRAL-001.js';
+import msteHwyClear001 from '../../content/templates/mste/MSTE-HWY-CLEAR-001.js';
+import msteHwySn001 from '../../content/templates/mste/MSTE-HWY-SN-001.js';
+import msteQsCement001 from '../../content/templates/mste/MSTE-QS-CEMENT-001.js';
+import msteQsTiles001 from '../../content/templates/mste/MSTE-QS-TILES-001.js';
+import msteQsRebar001 from '../../content/templates/mste/MSTE-QS-REBAR-001.js';
+import msteEconBond001 from '../../content/templates/mste/MSTE-ECON-BOND-001.js';
+import msteEconDecline001 from '../../content/templates/mste/MSTE-ECON-DECLINE-001.js';
+import msteEdaPoisson001 from '../../content/templates/mste/MSTE-EDA-POISSON-001.js';
+import msteNmTrapezoid001 from '../../content/templates/mste/MSTE-NM-TRAPEZOID-001.js';
+import msteTransQueue001 from '../../content/templates/mste/MSTE-TRANS-QUEUE-001.js';
+import mstePhysPulley001 from '../../content/templates/mste/MSTE-PHYS-PULLEY-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -286,6 +300,20 @@ export const TEMPLATES = [
   psadSomBuckle001,
   psadSomDeflect001,
   psadTosBracket001,
+  msteSurvLevel001,
+  msteSurvCoord001,
+  msteHwySpiral001,
+  msteHwyClear001,
+  msteHwySn001,
+  msteQsCement001,
+  msteQsTiles001,
+  msteQsRebar001,
+  msteEconBond001,
+  msteEconDecline001,
+  msteEdaPoisson001,
+  msteNmTrapezoid001,
+  msteTransQueue001,
+  mstePhysPulley001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

@@ -2,7 +2,7 @@
 // solution follow, all from the solver that keys the exam items.
 import { fillStem } from '../engine/generator.js';
 import { moveValue } from '../engine/calculator.js';
-import { formatSig, withUnit } from '../engine/format.js';
+import { formatAnswer, withUnit } from '../engine/format.js';
 import { labelsOf } from '../../content/labels.js';
 
 let count = 0; // keeps the ids of two calculators on one page apart
@@ -51,7 +51,7 @@ export function mountCalculator(root, template, start) {
       input.setAttribute('aria-valuetext', shown(vars[name], template.vars[name].unit));
       root.querySelector(`[data-out="${name}"]`).textContent = shown(vars[name], template.vars[name].unit);
     }
-    template.items.forEach((item, i) => { root.querySelector(`[data-answer="${i}"]`).innerHTML = withUnit(formatSig(result[item.pick], item.sig), item.unit); });
+    template.items.forEach((item, i) => { root.querySelector(`[data-answer="${i}"]`).innerHTML = withUnit(formatAnswer(result[item.pick], item), item.unit); });
     el('steps').innerHTML = template.solution(vars, result).map((s) => `<li>${s}</li>`).join('');
   }
 

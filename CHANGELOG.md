@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.19.0 — 2026-12-23
+
+Fourteen new MSTE items. Bank: 187 computed types.
+
+- Surveying `MSTE-SURV-LEVEL-001`, `MSTE-SURV-COORD-001`; highway `MSTE-HWY-SPIRAL-001`, `MSTE-HWY-CLEAR-001`, `MSTE-HWY-SN-001`;
+  quantity surveying `MSTE-QS-CEMENT-001`, `MSTE-QS-TILES-001`, `MSTE-QS-REBAR-001`; economics `MSTE-ECON-BOND-001`,
+  `MSTE-ECON-DECLINE-001`; and `MSTE-EDA-POISSON-001`, `MSTE-NM-TRAPEZOID-001`, `MSTE-TRANS-QUEUE-001`, `MSTE-PHYS-PULLEY-001`.
+- An item can set `decimals` for its choices (levels, whole counts), and a stem can print `{x:comma}` and `{x:mm}`.
+- An independent auditor solved 70 items without seeing the key, and agreed on all. Its notes were applied.
+
 ## v1.18.0 — 2026-12-23
 
 Eight new PSAD situations with figures, on subtopics that had none. Bank: 173 computed types.
