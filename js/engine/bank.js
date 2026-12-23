@@ -440,6 +440,16 @@ import psadEmHammer001 from '../../content/templates/psad/PSAD-EM-HAMMER-001.js'
 import psadCmtCores001 from '../../content/templates/psad/PSAD-CMT-CORES-001.js';
 import psadPscEnds001 from '../../content/templates/psad/PSAD-PSC-ENDS-001.js';
 import psadRcTorsion001 from '../../content/templates/psad/PSAD-RC-TORSION-001.js';
+import hgeFlowBranch001 from '../../content/templates/hge/HGE-FLOW-BRANCH-001.js';
+import hgeFlowLevel001 from '../../content/templates/hge/HGE-FLOW-LEVEL-001.js';
+import hgeHydroLog001 from '../../content/templates/hge/HGE-HYDRO-LOG-001.js';
+import hgeHydroBatter001 from '../../content/templates/hge/HGE-HYDRO-BATTER-001.js';
+import hgeDynDrag001 from '../../content/templates/hge/HGE-DYN-DRAG-001.js';
+import hgeFpSlurry001 from '../../content/templates/hge/HGE-FP-SLURRY-001.js';
+import hgeLepAnchor001 from '../../content/templates/hge/HGE-LEP-ANCHOR-001.js';
+import hgePermFilter001 from '../../content/templates/hge/HGE-PERM-FILTER-001.js';
+import hgeWsSpring001 from '../../content/templates/hge/HGE-WS-SPRING-001.js';
+import hgeBearPartwater001 from '../../content/templates/hge/HGE-BEAR-PARTWATER-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -814,6 +824,16 @@ export const TEMPLATES = [
   psadCmtCores001,
   psadPscEnds001,
   psadRcTorsion001,
+  hgeFlowBranch001,
+  hgeFlowLevel001,
+  hgeHydroLog001,
+  hgeHydroBatter001,
+  hgeDynDrag001,
+  hgeFpSlurry001,
+  hgeLepAnchor001,
+  hgePermFilter001,
+  hgeWsSpring001,
+  hgeBearPartwater001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
