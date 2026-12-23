@@ -20,7 +20,7 @@ export default {
 
   vars: {
     L: { min: 8, max: 20, step: 1, unit: 'm' },
-    P1: { min: 60, max: 150, step: 10, unit: 'kN' },
+    P1: { min: 60, max: 130, step: 10, unit: 'kN' },
     P2: { min: 20, max: 100, step: 10, unit: 'kN' },
     s: { min: 2.5, max: 5, step: 0.5, unit: 'm' },
   },
@@ -30,7 +30,7 @@ export default {
     { rule: 'both axles together rule: their moment exceeds that of the heavier axle alone by at least 5%', test: (v) => { const r = movingAxles(v); return r.M >= 1.05 * r.Msingle; } },
   ],
 
-  stem: 'A small truck crosses a simply supported bridge girder with a span of {L} m. Its two axles put {P1} kN and {P2} kN on the girder and are {s} m apart. '
+  stem: 'A truck crosses a simply supported bridge girder with a span of {L} m. Its two axles put {P1} kN and {P2} kN on the girder and are {s} m apart. '
     + 'The truck may cross in either direction. Neglect impact and the weight of the girder.',
 
   figure: figMovingAxles,
@@ -77,7 +77,7 @@ export default {
     `The reaction is largest with the heavier axle just at the support and the other one on the span: R = ${v.P1} + ${v.P2}(${v.L} − ${v.s})/${v.L} = ${f(r.Vmax)} kN.`,
     `Resultant of the axles: ${v.P1} + ${v.P2} = ${r.R} kN, at ${v.P2}(${v.s})/${r.R} = ${g(r.e)} m from the heavier axle.`,
     `The moment under an axle is largest when the middle of the span lies halfway between that axle and the resultant. The heavier axle is then ${v.L}/2 − ${g(r.e)}/2 = ${f(r.x)} m from the nearer support.`,
-    `The reaction at that support is ${r.R}(${g(r.x)})/${v.L} = ${g((r.R * r.x) / v.L)} kN, and the largest moment is M = ${g((r.R * r.x) / v.L)}(${g(r.x)}) = ${f(r.M)} kN·m. No axle lies between that support and the heavier one.`,
+    `The resultant is then also ${g(r.x)} m from the far support, so the reaction at the nearer support is ${r.R}(${g(r.x)})/${v.L} = ${g((r.R * r.x) / v.L)} kN, and the largest moment is M = ${g((r.R * r.x) / v.L)}(${g(r.x)}) = ${f(r.M)} kN·m. No axle lies between that support and the heavier one.`,
     `Check: the heavier axle alone at midspan gives ${v.P1}(${v.L})/4 = ${g(r.Msingle)} kN·m, which is less.`,
   ],
 

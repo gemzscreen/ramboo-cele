@@ -51,7 +51,7 @@ export default {
       pick: 'Mo', unit: 'kN·m', sig: 3,
       distractors: [
         { name: 'usedTheFullHeight', value: (v, r) => 2 * r.Mo },
-        { name: 'gaveMomentInTheMiddleColumn', value: (v, r) => 3 * r.Mo },
+        { name: 'tookFullHeightAndThreeColumns', value: (v, r) => (v.F * v.h) / 3 },
         { name: 'dividedByThreeColumns', value: (v, r) => (v.F * v.h) / 6 },
         { name: 'tookThirdOfTheHeight', value: (v, r) => (r.Vo * v.h) / 3 },
         { name: 'gaveTheOverturningMoment', value: (v, r) => v.F * v.h },
@@ -63,9 +63,9 @@ export default {
       distractors: [
         { name: 'usedTheFullBay', value: (v, r) => r.N / 2 },
         { name: 'usedTheFullHeight', value: (v, r) => 2 * r.N },
-        { name: 'usedMomentOfTheMiddleColumn', value: (v, r) => 3 * r.N },
+        { name: 'dividedByThreeColumns', value: (v, r) => (v.F * v.h) / 6 / (v.b / 2) },
         { name: 'usedTotalWidth', value: (v, r) => r.N / 4 },
-        { name: 'usedHalfOfTheLoad', value: (v, r) => (v.F / 2) * (v.h / v.b) * 1.5 },
+        { name: 'tookThirdOfTheBay', value: (v, r) => r.Mo / (v.b / 3) },
       ],
     },
   ],

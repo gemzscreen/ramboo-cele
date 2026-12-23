@@ -29,7 +29,7 @@ export default {
     { rule: 'steel stress between 60 and 140 MPa', test: (v) => { const r = filledPipeColumn(v); return r.fs >= 60 && r.fs <= 140; } },
   ],
 
-  stem: 'A short bridge pier is a steel pipe {D} mm in outside diameter with a wall {t} mm thick, filled with concrete. It is {L} m long and carries an axial load of {P} kN through a rigid cap plate, so the two materials shorten together. '
+  stem: 'A pedestal under a water tank is a steel pipe {D} mm in outside diameter with a wall {t} mm thick, filled with concrete. It is {L} m long and carries an axial load of {P} kN through a rigid cap plate, so the two materials shorten together. '
     + 'Use E = 200 GPa for the steel and {Ec} GPa for the concrete, both elastic. Neglect the self-weight.',
 
   figure: null,
@@ -60,7 +60,7 @@ export default {
       ],
     },
     {
-      ask: 'Determine the shortening of the pier.',
+      ask: 'Determine the shortening of the pedestal.',
       pick: 'delta', unit: 'mm', sig: 3,
       distractors: [
         { name: 'gaveAllTheLoadToTheSteel', value: (v, r) => (v.P * v.L * 1000) / (r.As * 200) },
