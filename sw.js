@@ -4,7 +4,7 @@
 // that stored copy. Nothing else is stored and nothing is sent.
 // The version and the list are written by `npm run offline-list`; Stage 2
 // fails when they are out of date.
-const VERSION = '1.10.0';
+const VERSION = '1.11.0';
 const FILES = [
   './',
   'content/labels.js',
@@ -17,6 +17,8 @@ const FILES = [
   'content/templates/hge/HGE-BUOY-BARGE-001.js',
   'content/templates/hge/HGE-CLASS-GI-001.js',
   'content/templates/hge/HGE-COMP-BORROW-001.js',
+  'content/templates/hge/HGE-COMP-THEORY-001.js',
+  'content/templates/hge/HGE-CONS-THEORY-001.js',
   'content/templates/hge/HGE-CONSOL-NC-001.js',
   'content/templates/hge/HGE-DYN-JET-001.js',
   'content/templates/hge/HGE-FLOW-CHANNEL-001.js',
@@ -81,6 +83,7 @@ const FILES = [
   'content/templates/mste/MSTE-HWY-RUNOFF-001.js',
   'content/templates/mste/MSTE-HWY-SSD-001.js',
   'content/templates/mste/MSTE-HWY-SUPER-001.js',
+  'content/templates/mste/MSTE-HWY-THEORY-001.js',
   'content/templates/mste/MSTE-HWY-VOIDS-001.js',
   'content/templates/mste/MSTE-MAT-AGG-001.js',
   'content/templates/mste/MSTE-MAT-AIR-001.js',
@@ -134,6 +137,7 @@ const FILES = [
   'content/templates/mste/MSTE-SURV-RECIP-001.js',
   'content/templates/mste/MSTE-SURV-STADIA-001.js',
   'content/templates/mste/MSTE-SURV-TAPE-001.js',
+  'content/templates/mste/MSTE-SURV-THEORY-001.js',
   'content/templates/mste/MSTE-SURV-VCURVE-001.js',
   'content/templates/mste/MSTE-TRANS-CRASH-001.js',
   'content/templates/mste/MSTE-TRANS-DENSITY-001.js',
@@ -147,10 +151,12 @@ const FILES = [
   'content/templates/psad/PSAD-CMT-CYL-001.js',
   'content/templates/psad/PSAD-CODE-COMB-001.js',
   'content/templates/psad/PSAD-CODE-SEIS-001.js',
+  'content/templates/psad/PSAD-CODE-THEORY-001.js',
   'content/templates/psad/PSAD-EM-FRICTION-001.js',
   'content/templates/psad/PSAD-FTG-ECC-001.js',
   'content/templates/psad/PSAD-FTG-SHEAR-001.js',
   'content/templates/psad/PSAD-PSC-STRESS-001.js',
+  'content/templates/psad/PSAD-PSC-THEORY-001.js',
   'content/templates/psad/PSAD-RC-BEAM-001.js',
   'content/templates/psad/PSAD-RC-COLUMN-001.js',
   'content/templates/psad/PSAD-RC-SHEAR-001.js',
@@ -159,6 +165,7 @@ const FILES = [
   'content/templates/psad/PSAD-SOM-FILLED-001.js',
   'content/templates/psad/PSAD-SOM-MOHR-001.js',
   'content/templates/psad/PSAD-SOM-TEE-001.js',
+  'content/templates/psad/PSAD-SOM-THEORY-001.js',
   'content/templates/psad/PSAD-SOM-TORSION-001.js',
   'content/templates/psad/PSAD-SOM-VESSEL-001.js',
   'content/templates/psad/PSAD-STEEL-BEAM-001.js',

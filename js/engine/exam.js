@@ -67,6 +67,7 @@ export const mistakeItem = (unit, item) => (unit.concept ? unit.instance.vars.k 
 
 // Identifies one exact problem: the type plus its values.
 export const unitKey = (unit) => `${unit.templateId}|${JSON.stringify(unit.instance.vars)}`;
+const conceptKey = (template, k) => `${template.id}|{"k":${k}}`;
 
 // The subject's templates that have outstanding mistakes, most-missed first.
 export function mistakeTemplates(subject, templates, mistakes) {
@@ -111,7 +112,7 @@ function conceptUnit(template, units, avoid, missed, rng) {
     .filter((k) => !units.some((u) => u.templateId === template.id && u.instance.vars.k === k));
   if (free.length === 0) return null;
   const wrong = new Set(missed.filter((m) => m.templateId === template.id).map((m) => problemOfQuestion(template, m.item)));
-  const k = free.find((x) => wrong.has(x)) ?? free.find((x) => !avoid.has(`${template.id}|{"k":${x}}`)) ?? free[0];
+  const k = free.find((x) => wrong.has(x)) ?? free.find((x) => !avoid.has(conceptKey(template, x))) ?? free[0];
   // A seed decides the problem, so seeds are drawn until one gives this problem.
   for (;;) {
     const unit = buildUnit(template, seedFrom(rng));
@@ -132,12 +133,15 @@ export function assembleSet({ subject, drill, seed, templates, avoid = new Set()
   const rng = createRng(seed);
   const wanted = DRILLS[drill].units[subject];
   const units = [];
+  // A concept type whose problems were all seen lately waits, unless one of them was missed.
+  const fresh = pool.filter((t) => !isConcept(t) || missed.some((m) => m.templateId === t.id)
+    || Array.from({ length: conceptCount(t) }, (_, k) => k).some((k) => !avoid.has(conceptKey(t, k))));
   let order = [];
   const used = new Map();
   while (units.length < wanted) {
     // Go through every template once before any repeats; when the bank is
     // smaller than the set, a template comes back with different values.
-    if (!shares && order.length === 0) order = shuffled(pool, rng);
+    if (!shares && order.length === 0) order = shuffled(fresh.length ? fresh : pool, rng);
     const template = shares ? pickByShare(pool, shares, definitionShares, used, rng) : order.shift();
     let unit = isConcept(template) ? conceptUnit(template, units, avoid, missed, rng) : null;
     if (unit) { units.push(unit); continue; }

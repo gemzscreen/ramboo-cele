@@ -4,6 +4,19 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.11.0 — 2026-12-23
+
+Definition and theory questions for seven more topics: 80 questions in 7 new concept types.
+
+- MSTE, 26 single questions: surveying, highway engineering.
+- PSAD, 12 situations: strength of materials, governing codes (NSCP 2015), prestressed concrete.
+- HGE, 6 situations: compaction, consolidation and settlement.
+- In ordinary sets, a concept type whose problems were all seen lately waits until there are none newer, unless a question of
+  it was missed.
+- An independent auditor answered all 80 without seeing the key, and agreed on all. Its corrections were applied, and a
+  second reader answered the 8 changed questions, again with no disagreement. The strength reduction factors and occupancy
+  categories are from the reviewers' knowledge of the code; the NSCP text itself was not at hand.
+
 ## v1.10.0 — 2026-12-23
 
 Definition and theory questions for Construction Management and HGE: 97 questions in 7 new concept types.

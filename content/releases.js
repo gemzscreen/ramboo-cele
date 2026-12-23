@@ -1,6 +1,11 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.11.0', date: '2026-12-23', title: 'Theory for PSAD, Surveying and Highway', points: [
+    '26 new MSTE questions on surveying and highway engineering.',
+    '12 new PSAD theory situations: strength of materials, governing codes and prestressed concrete. 6 new HGE ones: compaction and consolidation.',
+    'Theory questions you have already seen step aside in ordinary sets until you have seen the rest.',
+  ] },
   { version: '1.10.0', date: '2026-12-23', title: 'Theory for HGE and Construction Management', points: [
     '37 new MSTE questions on contracts and bonds, planning and scheduling, and equipment and methods.',
     '20 new HGE theory situations of three questions each: soil properties, soil strength and tests, fluid flow and fluid properties.',
