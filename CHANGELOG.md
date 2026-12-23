@@ -4,6 +4,18 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.46.0 — 2026-12-24
+
+Ten more PSAD situations, 397 computed problem types
+
+- **Theory of structures**: live load on a beam with an overhang.
+- **Strength of materials**: bar with an arm at its end, rectangular tube in torsion, sphere of two bolted halves.
+- **Concrete**: deflection of a beam with time, friction along a draped tendon, footing along a lot line.
+- **Steel**: bracket on two upright welds, column of two channels.
+- **Mechanics**: boom held by a level rope.
+- Every answer comes from a solver checked by a second method, and the reference cases are hand-solved.
+- An independent auditor solved 60 items blind and agreed on all 60. Its findings on wording and wrong choices are applied.
+
 ## v1.45.0 — 2026-12-24
 
 Six more live figures, 60 in all
