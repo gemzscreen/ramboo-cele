@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.18.0 — 2026-12-23
+
+Eight new PSAD situations with figures, on subtopics that had none. Bank: 173 computed types.
+
+- `PSAD-PSC-NOMINAL-001`, `PSAD-FTG-COMBINED-001`, `PSAD-FTG-WALL-001`, `PSAD-RC-DEVLEN-001`, `PSAD-RC-CRACKED-001`,
+  `PSAD-SOM-BUCKLE-001`, `PSAD-SOM-DEFLECT-001`, `PSAD-TOS-BRACKET-001`, each with its own solver and check. Figures in
+  `js/figures/designSections.js`.
+- An independent auditor solved 72 items without seeing the key, and agreed on all. Its notes were applied.
+- The NSCP 2015 section numbers still need a check against a printed code.
+
 ## v1.17.0 — 2026-12-23
 
 Six more live figures, 32 in all: shaft in torsion, continuous beam over two spans, compaction curve, slope on a plane,
