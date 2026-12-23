@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.67.0', date: '2026-12-24', title: 'Six more live figures', points: [
+    'Structures: a strain gauge that turns, a three-hinged frame and a block that slides onto a spring.',
+    'Water and soil: a concrete box that sinks, a rain tank through the year and the stress bulb below a strip.',
+  ] },
   { version: '1.66.0', date: '2026-12-24', title: 'Ten more situations', points: [
     'Structures: three-hinged frame, strain gauges, slip-critical bracket, column on a footing, block on a spring.',
     'Water and soil: floating box, pump at a lower speed, gravity wall, rain tank, long strip load.',

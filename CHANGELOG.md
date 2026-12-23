@@ -4,6 +4,18 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.67.0 — 2026-12-24
+
+Six more live figures, 96 in all:
+- strain gauge that turns, with the circle of strain beside it
+- three-hinged frame with its moment diagram
+- block that slides onto a spring, with a bar that shows where the energy goes
+- concrete box that sinks as water is let in, with its stability
+- rain tank through the year, with roof, people and tank size
+- stress bulb below a long strip
+
+Two new solvers (`rainYear`, `stripPoint`) with their own checks. Every figure was viewed at its limits on phone and desktop sizes, and every challenge can be met.
+
 ## v1.66.0 — 2026-12-24
 
 Ten more situations, with thirty items. Every answer comes from a solver, and an independent auditor solved all of them blind.
