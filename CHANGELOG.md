@@ -4,6 +4,18 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.42.0 — 2026-12-24
+
+Ten more PSAD situations, 357 computed types in all
+
+- **Mechanics and strength**: a ball thrown from a roof, a pipe strut that buckles in the sun.
+- **Concrete**: a footing under a block wall, a standard hook in an end column, when slenderness may be left out, a tendon bent at midspan.
+- **Materials testing**: a steel without a clear yield point (0.2% offset), a hollow block weighed in water, a timber block crushed along the grain, the specific gravity of sand.
+- Each gives a second problem to a subtopic that had only one.
+- 357 computed problem types in all: 112 PSAD, 143 MSTE, 102 HGE.
+- Drawings in `js/figures/testsAndDetails.js`.
+- An independent engineer solved 60 items blind: 60 of 60 agree. The shear check of the wall footing, the factor for top bars and one drawing were corrected after the review.
+
 ## v1.41.0 — 2026-12-24
 
 Six more live figures, 54 in all
