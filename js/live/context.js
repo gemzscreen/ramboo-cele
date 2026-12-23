@@ -169,4 +169,28 @@ export const LIVE_CONTEXT = {
     seen: 'Rock and soil cuts along a mountain highway. The cut fails on the plane with the lowest factor of safety, often after days of rain.',
     rules: ['Factor = (cL + W cos θ tan φ)/(W sin θ), with L = length of the plane and W = weight of the wedge, per meter'],
   },
+  bank: {
+    seen: 'Mountain highways and expressway ramps. The outer edge of the road is raised, and the posted speed comes from the radius, the slope and a safe design value of the side friction.',
+    rules: ['e + f = V²/(127R), with V in km/h and R in meters', 'No friction needed: V = √(127Re)'],
+  },
+  stability: {
+    seen: 'Walls beside mountain roads and basements on a slope. After heavy rain, water behind the wall can add more push than the soil, so real walls need drains.',
+    rules: ['P<sub>a</sub> = ½K<sub>a</sub>γH², at H/3 from the bottom', 'Overturning: FS = M<sub>R</sub>/M<sub>O</sub> about the toe', 'Sliding: FS = μW/P<sub>a</sub>'],
+  },
+  costs: {
+    seen: 'Buy or rent, hand tools or a machine, ready-mix or a site mixer. The contractor needs the quantity of work before the choice means anything.',
+    rules: ['Cost = fixed cost + cost of a unit × units', 'Break-even: n = (F<sub>B</sub> − F<sub>A</sub>)/(c<sub>A</sub> − c<sub>B</sub>)'],
+  },
+  channel: {
+    seen: 'Irrigation canals and lined drainage channels along roads. A steeper bed carries more, but fast water can lift the lining or scour the ground at its end.',
+    rules: ['Manning: V = (1/n)R<sup>2/3</sup>S<sup>1/2</sup>, with R = A/P', 'Froude number = V/√(gA/T)', 'Best shape: R = y/2'],
+  },
+  sway: {
+    seen: 'Mexico City in 1985: the soft lake bed shook with a period near 2 s, and buildings of about 6 to 15 storeys were hit much harder than low ones. Their periods grew toward 2 s as they cracked. The code asks for the soil type for this reason.',
+    rules: ['ρ = T/T<sub>g</sub>, the period of the building over that of the ground', 'Dynamic factor = 1/√[(1 − ρ²)² + (2ζρ)²]', 'Largest sway = ground motion × ρ² × dynamic factor'],
+  },
+  spin: {
+    seen: 'Pipes and hollow posts of spun concrete are made in turning molds, and a centrifuge separates water from sludge in the same way. On the board it is the closed or open cylinder that rotates about its axis.',
+    rules: ['Height of the paraboloid = ω²R²/(2g)', 'Volume of a paraboloid = half of its cylinder', 'Pressure = γ × depth below the surface'],
+  },
 };
