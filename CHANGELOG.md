@@ -4,6 +4,18 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.49.0 — 2026-12-24
+
+Six more live figures, 66 in all
+
+- **Three-hinged arch**: drag the load or the crown and see where the thrust leaves the arch.
+- **Bolted bracket**: the push on each bolt and the point about which the plate turns.
+- **Stirrups of a beam**: drag a stirrup and see which part of the shear is not covered.
+- **Will the dam stand?**: water, uplift, base pressure, and what happens when it slides or turns over.
+- **Jet from a tank**: find the hole that throws the water farthest.
+- **Lot you can reshape**: drag the corners; area, bearings and the line that cuts the lot into halves follow.
+- Each one has its own solver with a hand-solved case and a second method in the harness, and was checked on a phone and a desktop width.
+
 ## v1.48.0 — 2026-12-24
 
 Twenty more MSTE problems, 427 computed problem types
