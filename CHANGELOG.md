@@ -4,6 +4,20 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.8.0 — 2026-12-23
+
+Definition and judgement questions for MSTE Safety and Materials, where most past board items are definitions.
+
+- 118 original questions in 11 lists: safety law, hazard control, scaffolds and lifting, excavation and demolition, safety
+  programs, cement, concrete, aggregates, steel, timber and masonry, asphalt. Each gives the reason for its answer.
+- New item type `js/engine/concept.js`. The questions come up in practice, exam, mock, by-topic and board-trend sets. In a
+  board-trend set, 85% of the Safety items and 50% of the Materials items are definitions, as on past boards.
+- A missed question is kept by itself and comes back first in "My mistakes". One set never repeats a question.
+- An independent auditor answered every question without seeing the key: all 118 agree. The answers are in
+  `tests/concept-key.json`, and Stage 3 compares them. The auditor's corrections were applied, such as the 2025 rules
+  (D.O. 252-25) that replaced D.O. 198-18.
+- The lecture on Safety states the condition for refusing unsafe work. Values without a unit no longer end in a space.
+
 ## v1.7.0 — 2026-12-23
 
 Eight new Live Figures, nine in all, from Gemz's review of the live app.

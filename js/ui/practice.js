@@ -9,7 +9,7 @@ import { assembleSet, gradeSet, poolFor, topicsFor, topicTemplates, mistakeTempl
 import { createTimer, formatClock } from '../engine/timer.js';
 import { withUnit } from '../engine/format.js';
 import { randomSeed } from '../engine/rng.js';
-import { TREND_SHARE, TREND_SITTINGS } from '../engine/trend.js';
+import { TREND_SHARE, TREND_DEFINITIONS, TREND_SITTINGS } from '../engine/trend.js';
 import { offerCalculator } from './calculator.js';
 import { templateById } from '../engine/bank.js';
 
@@ -173,7 +173,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
 
   // ---------- Running a set ----------
   function start() {
-    set = assembleSet({ subject: state.subject, drill: state.drill, seed: randomSeed(), templates: currentPool(), avoid: store.getSeen(), shares: source() === 'trend' ? TREND_SHARE : null });
+    set = assembleSet({ subject: state.subject, drill: state.drill, seed: randomSeed(), templates: currentPool(), avoid: store.getSeen(), shares: source() === 'trend' ? TREND_SHARE : null, definitionShares: TREND_DEFINITIONS, missed: source() === 'mistakes' ? store.getMistakes() : [] });
     set.source = source();
     store.addSeen(set.units.map(unitKey));
     answers = set.questions.map(() => null);
@@ -282,14 +282,14 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
         </div>` : `
         ${navigator}
         ${isSituation ? `<p class="practice-unit">Situation ${unit + 1} · item ${item + 1} of ${unitItems}</p>` : ''}
-        <p class="stem">${u.instance.stem}</p>
+        ${u.instance.stem ? `<p class="stem">${u.instance.stem}</p>` : ''}
         ${template.figure ? `<div class="sample-figure paper">${template.figure(u.instance.vars)}</div>` : ''}
         <fieldset class="practice-item">
           <legend class="item-ask">${q + 1}. ${it.ask}</legend>
           <div class="choices">${choices}</div>
         </fieldset>
         ${exam ? '' : `<p class="practice-feedback${isChecked ? (answers[q] === it.answerIndex ? ' is-correct' : ' is-wrong') : ''}" role="status">${feedback}</p>`}
-        ${isChecked && unitDone ? `<div class="solution"><h3>Solution</h3><ol>${u.instance.solution.map((s) => `<li>${s}</li>`).join('')}</ol></div><div data-role="calculator"></div>` : ''}
+        ${isChecked && unitDone ? `<div class="solution"><h3>${u.concept ? 'Why' : 'Solution'}</h3><ol>${u.instance.solution.map((s) => `<li>${s}</li>`).join('')}</ol></div>${u.concept ? '' : '<div data-role="calculator"></div>'}` : ''}
         ${isChecked && !unitDone ? '<p class="practice-info practice-later">The full solution appears after the last item of this situation.</p>' : ''}
         ${confirming ? `
           <div class="practice-confirm" role="alertdialog" aria-label="${endWord}?">
@@ -344,7 +344,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
     const submitted = isExam() ? answers : answers.map((a, i) => (checked[i] ? a : null));
     const result = gradeSet(set, submitted);
     const seconds = Math.round(timer.elapsedSec());
-    const ref = (p) => ({ templateId: p.templateId, seed: p.seed, item: p.item });
+    const ref = (p) => ({ templateId: p.templateId, seed: p.seed, item: p.mistakeItem });
     const outcome = store.saveResult(
       { at: win.Date.now(), subject: set.subject, drill: set.drill, mode: state.mode, source: set.source, correct: result.correct, total: result.total, seconds, topics: result.byTopicId },
       result.perItem.filter((p) => !p.isCorrect).map(ref),
@@ -377,8 +377,8 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
       first += count;
       const template = templateById(u.templateId);
       return `<details class="solution-fold">
-          <summary>${range}: problem and solution</summary>
-          <p class="stem">${u.instance.stem}</p>
+          <summary>${range}: ${u.concept ? 'question and reason' : 'problem and solution'}</summary>
+          <p class="stem">${u.concept ? u.instance.items[0].ask : u.instance.stem}</p>
           ${template.figure ? `<div class="sample-figure paper">${template.figure(u.instance.vars)}</div>` : ''}
           <div class="solution"><ol>${u.instance.solution.map((s) => `<li>${s}</li>`).join('')}</ol></div>
         </details>`;

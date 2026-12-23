@@ -2,6 +2,12 @@
 // of a sitting. Copied from content/frequency.json so the app needs no extra
 // request; Stage 3 checks that the two agree.
 export const TREND_SITTINGS = { count: 7, from: 'Apr 2023', to: 'Mar 2026' };
+// Percent of a topic's past board items that are definitions, for the topics that
+// have concept types. Checked against the same file.
+export const TREND_DEFINITIONS = {
+  'mste.construction-occupational-safety-and-health': 85,
+  'mste.materials-for-construction': 50,
+};
 export const TREND_SHARE = {
   'psad.theory-of-structures': 21.9,
   'psad.steel-beams-columns-and-connections': 18.2,

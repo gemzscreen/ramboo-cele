@@ -131,7 +131,7 @@ function practiceFlow(doc, handle, remount) {
       let answered = 0;
       while ($('[data-role="check"]')) {
         if (!$('[data-role="check"]').disabled) problems.push(`${subject}: Check is enabled before a choice is made`);
-        if (!$('.stem') || /NaN|undefined/.test(root.textContent)) problems.push(`${subject}: question did not render cleanly`);
+        if (!($('.stem') || $('.item-ask')) || /NaN|undefined/.test(root.textContent)) problems.push(`${subject}: question did not render cleanly`);
         const options = root.querySelectorAll('input[name="practice-choice"]');
         if (options.length !== 4) problems.push(`${subject}: ${options.length} choices shown`);
         options[answered % 4].click();

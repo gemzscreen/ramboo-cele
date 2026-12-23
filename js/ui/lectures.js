@@ -4,6 +4,7 @@
 import { buildInstance } from '../engine/generator.js';
 import { withUnit } from '../engine/format.js';
 import { createRng } from '../engine/rng.js';
+import { isConcept } from '../engine/concept.js';
 import { offerCalculator } from './calculator.js';
 import { SUBJECTS } from '../engine/exam.js';
 
@@ -62,7 +63,7 @@ export function mountLectures(root, { lectures, templates, terms, onPractise }) 
         <h3>Worked examples</h3>
       </article>
       <div class="solution-folds lecture-folds">
-        ${templates.filter((t) => t.topic_id === id).map(example).join('')}
+        ${templates.filter((t) => t.topic_id === id && !isConcept(t)).map(example).join('')}
         ${words.length ? `<details class="solution-fold" data-role="words"><summary>Terms in this topic (${words.length})</summary><div class="solution"><dl class="term-list">${words.map((t) => `<dt>${t.term}</dt><dd>${t.def}</dd>`).join('')}</dl></div></details>` : ''}
       </div>
       <div class="live-actions"><button type="button" class="btn btn-primary" data-role="practise">Practise this topic</button></div>`;

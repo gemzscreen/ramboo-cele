@@ -2,7 +2,7 @@
 import { assembleSet, gradeSet, poolFor, mistakeTemplates, outstandingMistakes, unitKey, packSet, unpackSet, drillItems, secondsPerItem, PACING, DRILLS, SUBJECTS, UNIT_FORMAT } from '../../js/engine/exam.js';
 import { createTimer, formatClock } from '../../js/engine/timer.js';
 import { createStore } from '../../js/engine/storage.js';
-import { TREND_SHARE } from '../../js/engine/trend.js';
+import { TREND_SHARE, TREND_DEFINITIONS } from '../../js/engine/trend.js';
 import { TEMPLATES } from '../../js/engine/bank.js';
 
 export function check(rng, runs) {
@@ -71,15 +71,24 @@ export function check(rng, runs) {
     const total = [...new Set(pool.map((t) => t.topic_id))].reduce((a, id) => a + TREND_SHARE[id], 0);
     const seen = {};
     let units = 0;
+    const kinds = {};
     for (let i = 0; i < 40; i++) {
-      const set = assembleSet({ subject, drill: 'mock', seed: 5000 + i, templates: TEMPLATES, shares: TREND_SHARE });
+      const set = assembleSet({ subject, drill: 'mock', seed: 5000 + i, templates: TEMPLATES, shares: TREND_SHARE, definitionShares: TREND_DEFINITIONS });
       const perType = {};
       for (const u of set.units) { seen[u.topicId] = (seen[u.topicId] || 0) + 1; units++; ((perType[u.topicId] ||= {})[u.templateId] ||= 0); perType[u.topicId][u.templateId]++; }
       if (new Set(set.units.map(unitKey)).size !== set.units.length) fail(`${subject} trend: the same problem appears twice`);
       for (const [topic, uses] of Object.entries(perType)) {
-        const counts = pool.filter((t) => t.topic_id === topic).map((t) => uses[t.id] || 0);
-        if (Math.max(...counts) - Math.min(...counts) > 1) fail(`${subject} trend: ${topic} repeats a problem type before using the others`);
+        for (const concept of [true, false]) {
+          const counts = pool.filter((t) => t.topic_id === topic && (t.kind === 'concept') === concept).map((t) => uses[t.id] || 0);
+          if (Math.max(0, ...counts) - Math.min(...counts) > 1) fail(`${subject} trend: ${topic} repeats a problem type before using the others`);
+          if (concept) { const d = (kinds[topic] ||= [0, 0]); d[0] += counts.reduce((a, b) => a + b, 0); d[1] += Object.values(uses).reduce((a, b) => a + b, 0); }
+        }
       }
+    }
+    for (const [id, share] of Object.entries(TREND_DEFINITIONS)) {
+      if (!kinds[id] || !kinds[id][0]) continue;
+      const [n, of] = kinds[id]; const p = share / 100;
+      if (Math.abs(n / of - p) > 4.5 * Math.sqrt((p * (1 - p)) / of)) fail(`${subject} trend: ${id} asked definitions ${Math.round((100 * n) / of)}% of the time, expected ${share}%`);
     }
     for (const id of new Set(pool.map((t) => t.topic_id))) {
       const p = TREND_SHARE[id] / total;
@@ -210,6 +219,24 @@ export function check(rng, runs) {
   }
   // With everything already seen the assembler must still return a full set.
   const all = { has: () => true };
+  // ---- Concept types: missed questions come first, and none comes twice ----
+  const one = TEMPLATES.filter((t) => t.kind === 'concept').slice(0, 1);
+  if (one.length) {
+    const n = one[0].questions.length;
+    for (let seed = 1; seed <= 20; seed++) {
+      const missed = [2, 5].map((item) => ({ templateId: one[0].id, item }));
+      const set = assembleSet({ subject: 'MSTE', drill: 'full', seed, templates: one, missed, avoid: new Set([`${one[0].id}|{"k":2}`]) });
+      const ks = set.units.map((u) => u.instance.vars.k);
+      if (new Set(ks).size !== Math.min(n, ks.length)) fail('concept: a question came up twice in one set');
+      if (![2, 5].every((k) => ks.slice(0, 2).includes(k))) fail('concept: the missed questions should come first');
+      const wrong = gradeSet(set, set.questions.map(() => null)).perItem;
+      if (wrong.some((p, i) => p.mistakeItem !== ks[i] || p.item !== 0)) fail('concept: a mistake must name its question');
+      const seen = new Set(Array.from({ length: n - 5 }, (_, k) => `${one[0].id}|{"k":${k}}`));
+      const fresh = assembleSet({ subject: 'MSTE', drill: 'quick', seed, templates: one, avoid: seen }).units.map((u) => u.instance.vars.k);
+      if (Math.min(...fresh) < n - 5) fail('concept: questions not seen yet should come first');
+    }
+  }
+
   if (assembleSet({ subject: 'HGE', drill: 'full', seed: 3, templates: TEMPLATES, avoid: all }).units.length !== 3) fail('avoid-repeat: must still build a set when every problem has been seen');
 
   return failures;

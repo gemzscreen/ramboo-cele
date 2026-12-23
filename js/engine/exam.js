@@ -2,6 +2,7 @@
 // no DOM, no clock, no storage — so the harness can test them directly.
 import { buildInstance } from './generator.js';
 import { createRng } from './rng.js';
+import { isConcept } from './concept.js';
 
 // Board pacing carried from the legacy app (ROADMAP Phase 1).
 export const PACING = {
@@ -57,8 +58,12 @@ function shuffled(list, rng) {
 // One unit (a situation or a single item) is fully determined by its template
 // and seed, so a stored { templateId, seed } is enough to show it again.
 export function buildUnit(template, seed) {
-  return { templateId: template.id, topic: template.topic, topicId: template.topic_id, seed, instance: buildInstance(template, createRng(seed)) };
+  return { templateId: template.id, topic: template.topic, topicId: template.topic_id, concept: isConcept(template), seed, instance: buildInstance(template, createRng(seed)) };
 }
+
+// Which mistake an item is: its place in the problem, or, for a concept type, the
+// number of the question, since each question there is a problem of its own.
+export const mistakeItem = (unit, item) => (unit.concept ? unit.instance.vars.k : item);
 
 // Identifies one exact problem: the type plus its values.
 export const unitKey = (unit) => `${unit.templateId}|${JSON.stringify(unit.instance.vars)}`;
@@ -78,24 +83,47 @@ export function outstandingMistakes(subject, templates, mistakes) {
 }
 
 // Picks a topic with a chance in proportion to its share, then the problem type
-// of that topic used least so far (at random among equals). A topic with no
-// share is never picked.
-function pickByShare(pool, shares, used, rng) {
+// of that topic used least so far (at random among equals). A topic with both
+// concept and numeric types first picks the kind, by `definitionShares` (topic id
+// -> percent of its board items that are definitions). A topic with no share is
+// never picked.
+function pickByShare(pool, shares, definitionShares, used, rng) {
   const topics = [...new Set(pool.map((t) => t.topic_id))].filter((id) => shares[id] > 0);
   if (topics.length === 0) throw new Error('no topic in this pool has a share');
   let left = rng() * topics.reduce((sum, id) => sum + shares[id], 0);
   const topic = topics.find((id) => (left -= shares[id]) < 0) || topics.at(-1);
-  const types = shuffled(pool.filter((t) => t.topic_id === topic), rng);
+  let ofTopic = pool.filter((t) => t.topic_id === topic);
+  const concepts = ofTopic.filter(isConcept);
+  if (concepts.length && concepts.length < ofTopic.length && definitionShares) {
+    ofTopic = rng() * 100 < (definitionShares[topic] || 0) ? concepts : ofTopic.filter((t) => !isConcept(t));
+  }
+  const types = shuffled(ofTopic, rng);
   const least = Math.min(...types.map((t) => used.get(t.id) || 0));
   const template = types.find((t) => (used.get(t.id) || 0) === least);
   used.set(template.id, least + 1);
   return template;
 }
 
+// The next question of a concept type: a missed one, else one not seen lately, else
+// any that is not in this set yet; null when the set already has them all.
+function conceptUnit(template, units, avoid, missed, rng) {
+  const free = shuffled(template.questions.map((_, k) => k), rng)
+    .filter((k) => !units.some((u) => u.templateId === template.id && u.instance.vars.k === k));
+  if (free.length === 0) return null;
+  const wrong = new Set(missed.filter((m) => m.templateId === template.id).map((m) => m.item));
+  const k = free.find((x) => wrong.has(x)) ?? free.find((x) => !avoid.has(`${template.id}|{"k":${x}}`)) ?? free[0];
+  // A seed decides the question, so seeds are drawn until one gives this question.
+  for (;;) {
+    const unit = buildUnit(template, seedFrom(rng));
+    if (unit.instance.vars.k === k) return unit;
+  }
+}
+
 // A set is determined by (subject, drill, seed, bank, avoid, shares). `avoid` is a set
 // of unitKeys already seen; the assembler steers away from them when it can. With `shares`
-// (topic id -> weight) topics come up in proportion to it instead of evenly.
-export function assembleSet({ subject, drill, seed, templates, avoid = new Set(), shares = null }) {
+// (topic id -> weight) topics come up in proportion to it instead of evenly. `missed` lists the
+// outstanding mistakes, whose concept questions come first.
+export function assembleSet({ subject, drill, seed, templates, avoid = new Set(), shares = null, definitionShares = null, missed = [] }) {
   if (!PACING[subject]) throw new Error(`unknown subject "${subject}"`);
   if (!DRILLS[drill]) throw new Error(`unknown drill "${drill}"`);
   const pool = poolFor(subject, templates);
@@ -110,8 +138,9 @@ export function assembleSet({ subject, drill, seed, templates, avoid = new Set()
     // Go through every template once before any repeats; when the bank is
     // smaller than the set, a template comes back with different values.
     if (!shares && order.length === 0) order = shuffled(pool, rng);
-    const template = shares ? pickByShare(pool, shares, used, rng) : order.shift();
-    let unit;
+    const template = shares ? pickByShare(pool, shares, definitionShares, used, rng) : order.shift();
+    let unit = isConcept(template) ? conceptUnit(template, units, avoid, missed, rng) : null;
+    if (unit) { units.push(unit); continue; }
     for (let attempt = 0; attempt < 50; attempt++) {
       unit = buildUnit(template, seedFrom(rng));
       const key = unitKey(unit);
@@ -196,6 +225,7 @@ export function gradeSet(set, answers) {
     return {
       unit, item, chosen, isCorrect,
       answerIndex: it.answerIndex,
+      mistakeItem: mistakeItem(u, item),
       templateId: u.templateId,
       seed: u.seed,
       mistake: chosen === null || isCorrect ? null : it.choices[chosen].mistake,

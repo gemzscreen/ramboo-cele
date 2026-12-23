@@ -42,6 +42,7 @@ const compare = (id, texts) => {
   if (hits.size) { failed++; console.log(`✗ ${id}: ${[...hits].map((h) => `"${h}"`).join(', ')}`); }
 };
 for (const t of TEMPLATES) {
+  if (t.questions) { t.questions.forEach(([q, right, wrong, why], i) => compare(`${t.id} question ${i + 1}`, [q, right, ...wrong, why])); continue; }
   compare(t.id, Array.from({ length: INSTANCES }, (_, i) => {
     const x = buildInstance(t, createRng(17 * (i + 1)));
     return [x.stem, ...x.items.map((item) => item.ask), ...x.solution];
