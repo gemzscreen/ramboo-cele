@@ -168,6 +168,14 @@ import hgeDynPump001 from '../../content/templates/hge/HGE-DYN-PUMP-001.js';
 import hgeWsWell001 from '../../content/templates/hge/HGE-WS-WELL-001.js';
 import hgeClassUscs001 from '../../content/templates/hge/HGE-CLASS-USCS-001.js';
 import hgeSlopePlane001 from '../../content/templates/hge/HGE-SLOPE-PLANE-001.js';
+import psadPscNominal001 from '../../content/templates/psad/PSAD-PSC-NOMINAL-001.js';
+import psadFtgCombined001 from '../../content/templates/psad/PSAD-FTG-COMBINED-001.js';
+import psadFtgWall001 from '../../content/templates/psad/PSAD-FTG-WALL-001.js';
+import psadRcDevlen001 from '../../content/templates/psad/PSAD-RC-DEVLEN-001.js';
+import psadRcCracked001 from '../../content/templates/psad/PSAD-RC-CRACKED-001.js';
+import psadSomBuckle001 from '../../content/templates/psad/PSAD-SOM-BUCKLE-001.js';
+import psadSomDeflect001 from '../../content/templates/psad/PSAD-SOM-DEFLECT-001.js';
+import psadTosBracket001 from '../../content/templates/psad/PSAD-TOS-BRACKET-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -270,6 +278,14 @@ export const TEMPLATES = [
   hgeWsWell001,
   hgeClassUscs001,
   hgeSlopePlane001,
+  psadPscNominal001,
+  psadFtgCombined001,
+  psadFtgWall001,
+  psadRcDevlen001,
+  psadRcCracked001,
+  psadSomBuckle001,
+  psadSomDeflect001,
+  psadTosBracket001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
