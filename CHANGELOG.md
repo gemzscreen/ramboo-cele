@@ -4,6 +4,17 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.27.0 — 2026-12-23
+
+Fifteen new MSTE items in the topics with the largest board share. Bank: 249 computed types, 115 of them MSTE.
+
+- Calculus: `MSTE-CALC-LIMIT-001`, `MSTE-CALC-PUMPOUT-001`, `MSTE-CALC-INFLOW-001`.
+- Physics: `MSTE-PHYS-ROLL-001`, `MSTE-PHYS-COUPLE-001`, `MSTE-PHYS-STRING-001`.
+- Economics: `MSTE-ECON-RATE-001`, `MSTE-ECON-BCR-001`, `MSTE-ECON-SINK-001`.
+- `MSTE-CM-FLEET-001`, `MSTE-SURV-CREST-001`, `MSTE-SURV-SAG-001`, `MSTE-TRANS-YELLOW-001`, `MSTE-EDA-SIZE-001`,
+  `MSTE-HWY-CBR-001`.
+- An independent auditor solved 30 items without seeing the key and agreed on all. Its notes were applied.
+
 ## v1.26.0 — 2026-12-23
 
 Ten new PSAD situations in the topics with the largest board share. Bank: 234 computed types, 72 of them PSAD.
