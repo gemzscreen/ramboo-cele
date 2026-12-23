@@ -4,6 +4,18 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.64.0 — 2026-12-24
+
+Six new live figures, 90 in all
+
+- **Story that sways**: drag the top and see the vertical load push it farther.
+- **Water tank in the wind**: drag the tank up, empty it, and see which feet must be held down.
+- **Slope after rain**: drag the water table up from the rock until the slope slides.
+- **Town water by day and night**: how the pressure at a tap changes with the flow.
+- **Curve past a tree**: drag the tree and the curve follows.
+- **Uneven vertical curve**: drag the start or the end.
+- Every handle gives back the same values at every limit, and each figure was looked at on phone and desktop.
+
 ## v1.63.0 — 2026-12-24
 
 Ten more situations, 555 computed types
