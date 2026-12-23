@@ -66,3 +66,4 @@
 .fig-guide-arc { fill: none; stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 3 5; }
 .fig-dot-shear { fill: var(--shear); }
 .fig-dot-moment { fill: var(--moment); }
+.fig-open { fill: none; }

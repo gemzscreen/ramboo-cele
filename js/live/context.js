@@ -289,4 +289,28 @@ export const LIVE_CONTEXT = {
     seen: 'Sight distance on a crest or around a bend, warning signs before road works, and the speed limit near a school.',
     rules: ['d = Vt/3.6 + V²/[254(f + G)], with V in km/h', 'Speed left at the obstacle: v² = v<sub>0</sub>² − 2a(X − reaction part)'],
   },
+  bend: {
+    seen: 'A floor that shakes when you walk, cracks in the tiles over a long beam, and the check on every steel beam after strength.',
+    rules: ['Largest: δ = Pb(L² − b²)<sup>3/2</sup>/(9√3 LEI), with b the shorter part', 'Load at midspan: δ = PL³/(48EI)'],
+  },
+  frame: {
+    seen: 'Any building without walls that brace it, when wind or an earthquake pushes it. The frames of schools and shops work this way.',
+    rules: ['Foot: (Ph/2)(3k + 1)/(6k + 1), top: (Ph/2)(3k)/(6k + 1), with k = I<sub>b</sub>h/(I<sub>c</sub>L)', 'Foot + top = Ph/2 for each column'],
+  },
+  well: {
+    seen: 'Deep wells of a town or a subdivision, and the pumps that keep an excavation dry. Wells too close to each other share the same water.',
+    rules: ['Q = πK(H² − h<sub>w</sub>²)/ln(R/r<sub>w</sub>)', 'Share of the largest flow = 1 − (h<sub>w</sub>/H)²'],
+  },
+  bell: {
+    seen: 'Caissons for bridge piers, diving bells, and a glass pushed upside down into a basin.',
+    rules: ['p(3 − x) = 101.3(3)n, with x the water inside', 'p = 101.3 + 10.05(d − x) kPa'],
+  },
+  carts: {
+    seen: 'Railway wagons being coupled, a pile hammer on its cap, billiard balls, and the study of road crashes.',
+    rules: ['m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub> stays the same', 'u<sub>2</sub> − u<sub>1</sub> = e(v<sub>1</sub> − v<sub>2</sub>)'],
+  },
+  sample: {
+    seen: 'Acceptance tests on bolts, blocks and pipes, where only some pieces of a delivery are checked.',
+    rules: ['P(x) = nCx p<sup>x</sup>(1 − p)<sup>n − x</sup>', 'Mean = np, variance = np(1 − p)'],
+  },
 };

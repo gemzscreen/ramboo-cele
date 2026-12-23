@@ -4,6 +4,18 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.57.0 — 2026-12-24
+
+Six new live figures, 78 in all
+
+- **Beam that bends**: drag the load and see the lowest point stay near midspan.
+- **Frame pushed sideways**: moments, points of zero moment and sway for any height, span and stiffness.
+- **Pumped well**: the water table around a well, and why the last meters of drawdown give little water.
+- **Diving bell**: air squeezed by the depth of the sea.
+- **Two carts that collide**: speeds after contact, energy kept and lost.
+- **Defects in a sample**: chance to accept or reject a lot.
+- Each value comes from a solver checked by a second method. Every figure was looked at on phone and desktop at its limits.
+
 ## v1.56.0 — 2026-12-24
 
 Ten more HGE situations, 487 computed problem types
