@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.44.0', date: '2026-12-24', title: 'Twenty more mathematics, surveying and construction problems', points: [
+    'Mathematics and physics: a catenary, the largest open tank, forced vibration, a flywheel and the sound of several machines.',
+    'Practice: late completion, a roller, a mobile crane, renting or owning, a sag curve under a bridge, a compound curve and slope stakes.',
+  ] },
   { version: '1.43.0', date: '2026-12-24', title: 'Ten more hydraulics and geotechnical situations', points: [
     'Soils: clay mixed with sand, a gravelly soil, an oil tank on clay, a trial wedge and a sand slope in long rains.',
     'Water: compressed air, a pump above a sump, a housing area with leaks, day and night storage and a main to a hydrant.',

@@ -4,6 +4,18 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.44.0 — 2026-12-24
+
+Twenty more MSTE problems, 387 computed types in all
+
+- **Mathematics**: integration by parts, the length of a catenary, the largest open tank, forced vibration, a Laplace transform with a shift.
+- **Construction management and cost**: liquidated damages, a roller, a mobile crane, a rate of return, renting or owning, price adjustment.
+- **Surveying and roads**: a sag curve under a bridge, a compound curve, two results with different errors, a slope stake, a drain that runs full.
+- **Transportation and physics**: signal delay, travel time on a loaded road, sound of several machines, a flywheel.
+- Each gives a third problem to a subtopic that had two.
+- 387 computed problem types in all: 112 PSAD, 163 MSTE, 112 HGE.
+- An independent engineer solved 40 items blind: 40 of 40 agree. Some limits, wording and wrong choices were corrected after the review.
+
 ## v1.43.0 — 2026-12-24
 
 Ten more HGE situations, 367 computed types in all
