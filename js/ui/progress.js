@@ -14,8 +14,9 @@ const hours = (sec) => {
 };
 const pace = (sec) => (sec / 60).toFixed(1);
 
-export function mountProgress(root, { templates, store, win, onChange = () => {} }) {
+export function mountProgress(root, { templates, store, win, onChange = () => {}, onLecture = () => {}, onPractise = () => {} }) {
   const topicNames = new Map(templates.map((t) => [t.topic_id, t.topic]));
+  const subjectOf = new Map(templates.map((t) => [t.topic_id, t.subject]));
   let confirming = null; // 'reset' | 'restore'
   let pending = null; // parsed backup waiting for confirmation
   let message = ''; // result of the last backup action
@@ -52,13 +53,13 @@ export function mountProgress(root, { templates, store, win, onChange = () => {}
         <table class="topic-table" data-role="topic-table">
           <caption>By topic, weakest first</caption>
           <thead><tr><th scope="col">Topic</th><th scope="col">Subject</th><th scope="col">Correct</th></tr></thead>
-          <tbody>${k.byTopic.map((t) => `<tr><th scope="row">${esc(t.name)}</th><td>${t.subject}</td><td>${t.correct} / ${t.total} (${t.percent}%)</td></tr>`).join('')}</tbody>
+          <tbody>${k.byTopic.map((t) => `<tr><th scope="row">${topicNames.has(t.id) ? `<button type="button" class="link-btn" data-topic="${t.id}">${esc(t.name)}</button>` : esc(t.name)}</th><td>${t.subject}</td><td>${t.correct} / ${t.total} (${t.percent}%)</td></tr>`).join('')}</tbody>
         </table>` : ''}
         ${untagged ? `<p class="practice-info practice-later">${plural(untagged, 'earlier set')} saved before topics were recorded ${untagged === 1 ? 'is' : 'are'} counted in the totals but not in the topic table.</p>` : ''}
         <div class="progress-advice">
           <h3>What to study next</h3>
           ${k.recommendations.length
-            ? `<ul data-role="advice">${k.recommendations.map((r) => `<li>${esc(r.text)}</li>`).join('')}</ul>`
+            ? `<ul data-role="advice">${k.recommendations.map((r) => `<li>${esc(r.text)}${topicNames.has(r.topicId) ? ` <span class="advice-links"><button type="button" class="link-btn" data-topic="${r.topicId}" aria-label="Read the lecture on ${esc(topicNames.get(r.topicId))}">Read the lecture</button> <button type="button" class="link-btn" data-practise="${r.topicId}" aria-label="Practise ${esc(topicNames.get(r.topicId))}">Practise it</button></span>` : ''}</li>`).join('')}</ul>`
             : `<p>Nothing flagged yet. A topic is judged after ${MIN_ITEMS_FOR_ADVICE} answered items.</p>`}
         </div>`;
 
@@ -91,6 +92,8 @@ export function mountProgress(root, { templates, store, win, onChange = () => {}
         ${confirm}
       </div>`;
 
+    for (const b of root.querySelectorAll('[data-topic]')) b.addEventListener('click', () => onLecture(b.dataset.topic));
+    for (const b of root.querySelectorAll('[data-practise]')) b.addEventListener('click', () => onPractise(subjectOf.get(b.dataset.practise), b.dataset.practise));
     on('export', exportBackup);
     on('import', () => root.querySelector('[data-role="file"]').click());
     on('reset', () => { confirming = 'reset'; message = ''; render(); focusRole('confirm-no'); });

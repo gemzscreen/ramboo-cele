@@ -54,5 +54,10 @@ export function formatFixed(x, decimals) {
   return x.toFixed(decimals).replace('-', '−');
 }
 
-// A value with its unit as shown to the examinee; the peso sign goes in front.
-export const withUnit = (text, unit) => (unit === '₱' ? `₱${text}` : unit ? `${text} ${unit}` : text);
+// A value with its unit as shown to the examinee. The peso sign goes in front, % and ° touch the
+// number, and the hard space keeps any other unit on the same line as its number.
+export const withUnit = (text, unit) => {
+  if (!unit) return text;
+  if (unit === '₱') return `₱${text}`;
+  return unit === '%' || unit === '°' ? `${text}${unit}` : `${text}\u00a0${unit}`;
+};

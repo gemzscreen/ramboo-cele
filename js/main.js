@@ -32,22 +32,24 @@ export function boot(doc) {
   const win = doc.defaultView;
   const storage = browserStorage(win);
   const store = createStore(storage); // one store, shared by every screen
+  // Links between the tabs: a topic's lecture, and a drill on a topic.
+  const openLecture = (topic) => { handles.views.go('#view-explore'); handles.lectures?.show(topic); };
+  const practise = (subject, topic) => { handles.practice?.chooseTopic(subject, topic); handles.views.go('#view-practice'); };
   handles.theme = mountTheme(doc, storage);
   const greeting = doc.getElementById('greeting');
   if (greeting) handles.greeting = mountGreeting(greeting, win);
   const practice = doc.getElementById('practice');
   if (practice) {
-    handles.practice = mountPractice(practice, { templates: TEMPLATES, store, win, onSaved: () => handles.progress?.refresh() });
+    handles.practice = mountPractice(practice, { templates: TEMPLATES, store, win, onSaved: () => handles.progress?.refresh(), onLecture: openLecture });
   }
   const progress = doc.getElementById('progress');
   if (progress) {
-    handles.progress = mountProgress(progress, { templates: TEMPLATES, store, win, onChange: () => { handles.practice?.refresh(); handles.terms?.refresh(); } });
+    handles.progress = mountProgress(progress, { templates: TEMPLATES, store, win, onChange: () => { handles.practice?.refresh(); handles.terms?.refresh(); }, onLecture: openLecture, onPractise: practise });
   }
 
   const terms = doc.getElementById('terms');
   if (terms) handles.terms = mountTerms(terms, { terms: TERMS, storage });
 
-  const practise = (subject, topic) => { handles.practice?.chooseTopic(subject, topic); handles.views.go('#view-practice'); };
   const lectures = doc.getElementById('lectures');
   if (lectures) {
     handles.lectures = mountLectures(lectures, {
@@ -64,7 +66,7 @@ export function boot(doc) {
     handles.home = mountHome(home, {
       templates: TEMPLATES, terms: TERMS, lectures: LECTURES, liveCount: LIVE_FIGURES.length, release: RELEASES[0], store, win,
       practice: () => handles.practice, missedTerms: () => handles.terms.store.missed().size,
-      go: (hash) => handles.views.go(hash),
+      go: (hash) => handles.views.go(hash), onLecture: openLecture,
     });
   }
   // Last, so that an address such as #version-history finds its section filled.

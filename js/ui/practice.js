@@ -27,10 +27,11 @@ const duration = (sec) => {
   return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : m > 0 ? `${m} min ${s % 60} s` : `${s} s`;
 };
 
-export function mountPractice(root, { templates, store, win, onSaved = () => {} }) {
+export function mountPractice(root, { templates, store, win, onSaved = () => {}, onLecture = () => {} }) {
   const state = { view: 'setup', subject: 'PSAD', drill: 'quick', mode: 'practice', source: 'all', topics: new Set() };
   let set; let answers; let checked; let q; let selected; let timer; let tick; let paused; let confirming; let timeUp; let navOpen; let savedAt;
   let dropping = false; // the setup screen is asking whether to discard the unfinished mock
+  let showAll = false; // results: every item, or only the missed ones
   let lost = false; // a saved mock was found but could not be brought back
 
   const sizeLabel = (subject, drill) => {
@@ -358,6 +359,8 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
       outcome.cleared ? `${plural(outcome.cleared, 'item')} cleared from your mistakes` : '',
     ].filter(Boolean).join('; ');
     state.view = 'results';
+    const missedCount = result.total - result.correct;
+    showAll = result.total <= LONG_SET || missedCount === 0; // a long set opens on what needs work
     const pct = Math.round((100 * result.correct) / result.total);
 
     const review = result.perItem.map((p, i) => {
@@ -366,6 +369,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
       return `<li class="${p.isCorrect ? 'is-correct' : 'is-wrong'}">
           <span class="review-mark">${p.isCorrect ? '✓' : '✗'}</span>
           <span class="review-ask">${i + 1}. ${it.ask}</span>
+          <button type="button" class="link-btn" data-solution="${p.unit}" aria-label="Solution of item ${i + 1}">Solution</button>
           <span class="review-ans">${p.isCorrect ? `${withUnit(it.answerText, it.unit)}` : `Yours: ${yours}. Answer: ${LETTERS[p.answerIndex]}, ${withUnit(it.answerText, it.unit)}`}</span>
         </li>`;
     }).join('');
@@ -376,7 +380,8 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
       const range = count > 1 ? `Situation ${k + 1} (items ${first}–${first + count - 1})` : `Item ${first}`;
       first += count;
       const template = templateById(u.templateId);
-      return `<details class="solution-fold">
+      const missed = result.perItem.some((p) => p.unit === k && !p.isCorrect);
+      return `<details class="solution-fold" data-fold="${k}"${missed ? '' : ' data-right'}>
           <summary>${range}: ${u.concept ? 'question and reason' : 'problem and solution'}</summary>
           <p class="stem">${u.instance.stem || u.instance.items[0].ask}</p>
           ${template.figure ? `<div class="sample-figure paper">${template.figure(u.instance.vars)}</div>` : ''}
@@ -395,8 +400,13 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
         <table class="topic-table">
           <caption>By topic</caption>
           <thead><tr><th scope="col">Topic</th><th scope="col">Correct</th></tr></thead>
-          <tbody>${Object.entries(result.byTopic).map(([topic, t]) => `<tr><th scope="row">${topic}</th><td>${t.correct} / ${t.total}</td></tr>`).join('')}</tbody>
+          <tbody>${Object.entries(result.byTopicId).map(([id, t]) => `<tr><th scope="row"><button type="button" class="link-btn" data-topic="${id}">${t.name}</button></th><td>${t.correct} / ${t.total}</td></tr>`).join('')}</tbody>
         </table>
+        <p class="practice-info practice-later">Choose a topic to read its lecture.</p>
+        ${missedCount && result.correct ? `<fieldset class="segmented results-filter"><legend>Items to show</legend>
+          <label><input type="radio" name="results-show" value="missed"${showAll ? '' : ' checked'}><span>Missed<small>${plural(missedCount, 'item')}</small></span></label>
+          <label><input type="radio" name="results-show" value="all"${showAll ? ' checked' : ''}><span>All<small>${plural(result.total, 'item')}</small></span></label>
+        </fieldset>` : ''}
         <ol class="review">${review}</ol>
         <div class="solution-folds">${solutions}</div>
         <p class="practice-info practice-later" data-role="mistake-note">${mistakeNote ? `${mistakeNote[0].toUpperCase()}${mistakeNote.slice(1)}. ` : ''}${left ? `${plural(left, 'item')} left to fix in ${set.subject}.` : `No mistakes left to fix in ${set.subject}.`}</p>
@@ -405,6 +415,17 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
           <button type="button" class="btn btn-primary" data-role="again">New set</button>
         </div>
       </div>`;
+    const results = root.querySelector('.practice-results');
+    const filter = () => results.classList.toggle('only-missed', !showAll);
+    filter();
+    for (const input of root.querySelectorAll('input[name="results-show"]')) input.addEventListener('change', () => { showAll = input.value === 'all'; filter(); });
+    for (const b of root.querySelectorAll('[data-topic]')) b.addEventListener('click', () => onLecture(b.dataset.topic));
+    for (const b of root.querySelectorAll('[data-solution]')) b.addEventListener('click', () => {
+      const fold = root.querySelector(`[data-fold="${b.dataset.solution}"]`);
+      fold.open = true;
+      fold.querySelector('summary').focus({ preventScroll: true });
+      fold.scrollIntoView?.({ block: 'start' });
+    });
     on('again', () => { state.view = 'setup'; renderSetup(); focusRole('start'); });
     focusRole('again');
   }
@@ -429,11 +450,11 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
       start();
     },
     resume() { if (state.view !== 'question') resume(); },
-    // Sets up a quick drill on one topic, from a lecture. A set in progress is
+    // Sets up a quick drill on one topic, from a lecture or the study advice. A set in progress is
     // left alone; the caller still goes to the Practice tab, where it shows.
     chooseTopic(subject, topicId) {
-      if (state.view === 'setup') {
-        Object.assign(state, { subject, drill: 'quick', source: 'topics', topics: new Set([topicId]) });
+      if (state.view !== 'question') {
+        Object.assign(state, { view: 'setup', subject, drill: 'quick', source: 'topics', topics: new Set([topicId]) });
         renderSetup();
       }
     },
