@@ -42,7 +42,6 @@ export default {
         { name: 'heldRadiusConstant', value: (v, r) => r.fromH },
         { name: 'forgotThird', value: (v, r) => 3 * r.rate },
         { name: 'forgotTheTwo', value: (v, r) => r.fromR / 2 + r.fromH },
-        { name: 'multipliedTheRates', value: (v, r) => (Math.PI / 3) * 2 * v.r * v.dr * v.dh },
       ],
     },
   ],

@@ -28,6 +28,8 @@ let SITUATION_ITEMS; // from js/engine/concept.js, set when the stage starts
 let conceptCount;
 
 const RUNS = 1000;
+// Items whose known mistakes all fall in one pattern, so the answer keeps its rank.
+const FIXED_RANK = new Set(['HGE-DYN-MODEL-001 1', 'HGE-DYN-MODEL-001 3', 'PSAD-PSC-STAGES-001 2']);
 const MAX_FALLBACK_SHARE = 0.10; // an item may lean on the generic fallback choice in at most 10% of instances
 const SEED = 20261114;
 const SUBJECTS = ['PSAD', 'MSTE', 'HGE'];
@@ -432,6 +434,7 @@ export async function run(root) {
     const grid = allVarSets(t);
     const totalRuns = grid ? grid.length * Math.ceil(RUNS / grid.length) : RUNS;
     const fallbackUse = t.items.map(() => 0);
+    const ranks = t.items.map(() => new Set()); // how many wrong choices were smaller than the answer
     for (let i = 0; i < totalRuns && reported < 5; i++) {
       let inst;
       try {
@@ -462,10 +465,12 @@ export async function run(root) {
         if (Math.abs(shown - value) > 0.006 * Math.abs(value)) bad(`item ${n + 1}: keyed choice ${shown} does not match model value ${value}`);
         positions[item.answerIndex]++;
         if (item.choices.some((c) => c.fallback)) fallbackUse[n]++;
+        ranks[n].add(item.choices.filter((c) => c.value < item.choices[item.answerIndex].value).length);
         if (src.valid && item.choices.some((c) => !c.correct && !src.valid(c.value, inst.vars, inst.result))) bad(`item ${n + 1}: a choice fails the item's own validity rule`);
       });
     }
 
+    ranks.forEach((set, n) => { if (set.size === 1 && !FIXED_RANK.has(`${t.id} ${n + 1}`)) fail(`item ${n + 1}: the answer always has the same rank among the four choices — add named mistakes on its other side`); });
     fallbackUse.forEach((count, n) => {
       if (count > totalRuns * MAX_FALLBACK_SHARE) fail(`item ${n + 1}: generic fallback choice used in ${count} of ${totalRuns} instances (limit ${MAX_FALLBACK_SHARE * 100}%) — add more named mistakes`);
     });

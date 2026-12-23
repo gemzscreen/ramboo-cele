@@ -57,6 +57,7 @@ export default {
         { name: 'usedColumnArea', value: (v, r) => (v.Pu * 1000) / (v.d * v.bf) },
         { name: 'dividedByStrengthFactor', value: (v, r) => r.fp / 0.65 },
         { name: 'gaveNominalBearing', value: (v, r) => 0.85 * v.fc },
+        { name: 'usedBearingFactor', value: (v, r) => 0.65 * r.fp },
       ],
     },
     {

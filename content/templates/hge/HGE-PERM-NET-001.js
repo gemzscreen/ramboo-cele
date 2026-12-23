@@ -65,7 +65,6 @@ export default {
       distractors: [
         { name: 'usedSaturatedUnitWeight', value: (v, r) => v.gsat / 9.81 / r.i },
         { name: 'gaveCriticalGradient', value: (v, r) => r.critical },
-        { name: 'usedOneAsCritical', value: (v, r) => 1 / r.i },
         { name: 'invertedTheRatio', value: (v, r) => r.i / r.critical },
         { name: 'usedMidDepth', value: (v, r) => 2 * r.FS },
       ],

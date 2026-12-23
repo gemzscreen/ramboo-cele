@@ -46,6 +46,7 @@ export default {
         { name: 'addedCone', value: (v, r) => (v.M + v.Mc) / v.p },
         { name: 'multipliedByDensity', value: (v, r) => (v.M - v.Mc) * v.p },
         { name: 'usedSoilMass', value: (v, r) => v.W / v.p },
+        { name: 'gaveConeSand', value: (v, r) => v.Mc / v.p },
       ],
     },
     {
@@ -55,6 +56,7 @@ export default {
         { name: 'gaveMoist', value: (v, r) => r.moist },
         { name: 'leftOutCone', value: (v, r) => (9.81 * v.W * v.p) / v.M / (1 + v.w / 100) },
         { name: 'usedWetFactorTwice', value: (v, r) => r.dry / (1 + v.w / 100) },
+        { name: 'multipliedByWetFactor', value: (v, r) => r.moist * (1 + v.w / 100) },
       ],
     },
     {

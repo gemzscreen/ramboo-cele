@@ -44,7 +44,6 @@ export default {
       distractors: [
         { name: 'gaveKernDistance', value: (v, r) => r.kern },
         { name: 'measuredFromTheEdge', value: (v, r) => v.L / 2 - r.e },
-        { name: 'invertedTheRatio', value: (v) => v.P / v.M },
         { name: 'dividedByLength', value: (v, r) => r.e / v.L },
         { name: 'doubledTheEccentricity', value: (v, r) => 2 * r.e },
       ],

@@ -57,6 +57,7 @@ export default {
         { name: 'usedSolids', value: (v, r) => (100 * r.v) / (100 - v.n) },
         { name: 'usedPermeability', value: (v, r) => (100 * r.k) / v.n },
         { name: 'usedVoidRatio', value: (v, r) => (r.v * (100 - v.n)) / v.n },
+        { name: 'multipliedByGradient', value: (v, r) => r.vs * r.i },
       ],
     },
     {

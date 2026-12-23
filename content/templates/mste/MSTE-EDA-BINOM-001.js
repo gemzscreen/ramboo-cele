@@ -45,7 +45,6 @@ export default {
         { name: 'forgotNumberOfArrangements', value: (v, r) => r.exactly / r.C },
         { name: 'gaveAtLeast', value: (v, r) => r.atLeast },
         { name: 'ignoredThePassingCylinders', value: (v, r) => r.C * (v.p / 100) ** v.k },
-        { name: 'swappedTheTwoProbabilities', value: (v, r) => r.C * (v.p / 100) ** (v.n - v.k) * (1 - v.p / 100) ** v.k },
         { name: 'gaveComplement', value: (v, r) => 1 - r.exactly },
       ],
     },

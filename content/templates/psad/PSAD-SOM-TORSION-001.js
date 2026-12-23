@@ -67,7 +67,6 @@ export default {
         { name: 'usedPiInsteadOfTwoPi', value: (v) => (Math.PI * v.N * v.T) / 60 },
         { name: 'convertedToHorsepowerWrongWay', value: (v, r) => r.power * 0.746 },
         { name: 'reportedHorsepowerAsKilowatts', value: (v, r) => r.power / 0.746 },
-        { name: 'forgotToConvertMinutes', value: (v, r) => r.power * 60 },
       ],
     },
   ],

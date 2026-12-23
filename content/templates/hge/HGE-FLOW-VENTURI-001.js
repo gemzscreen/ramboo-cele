@@ -41,7 +41,6 @@ export default {
       distractors: [
         { name: 'leftOutGravity', value: (v, r) => v.dp },
         { name: 'usedMercury', value: (v, r) => r.h / 13.6 },
-        { name: 'multipliedByGravity', value: (v, r) => 9.81 * v.dp },
         { name: 'usedHalfHead', value: (v, r) => r.h / 2 },
         { name: 'usedWaterOverMercury', value: (v, r) => 12.6 * r.h },
       ],

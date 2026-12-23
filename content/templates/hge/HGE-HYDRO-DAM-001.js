@@ -62,6 +62,7 @@ export default {
         { name: 'usedOneThirdArmForTheTriangle', value: (v, r) => (r.W1 * r.x1 + r.W2 * ((v.B - v.a) / 3)) / r.OM },
         { name: 'ignoredTheTriangle', value: (v, r) => (r.W1 * r.x1) / r.OM },
         { name: 'tookWaterToTheCrest', value: (v, r) => r.RM / ((9.81 * v.H ** 3) / 6) },
+        { name: 'addedOverturningMoment', value: (v, r) => (r.RM + r.OM) / r.OM },
       ],
     },
     {

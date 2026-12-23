@@ -41,7 +41,6 @@ export default {
         { name: 'usedMillionVehicles', value: (v, r) => (v.n * 1e6) / (v.Q * 365 * v.y) },
         { name: 'forgotTheYears', value: (v, r) => r.rate * v.y },
         { name: 'forgotTheLength', value: (v, r) => r.rate * v.L },
-        { name: 'usedOneMillion', value: (v, r) => r.rate / 100 },
         { name: 'multipliedByLength', value: (v, r) => r.rate * v.L * v.L },
       ],
     },

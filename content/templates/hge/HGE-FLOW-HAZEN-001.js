@@ -43,7 +43,7 @@ export default {
         { name: 'usedSquare', value: (v, r) => (10.67 * v.L * (v.Q / 1000) ** 2) / (v.C ** 2 * (v.D / 1000) ** 5) },
         { name: 'usedOldPipe', value: (v, r) => r.ho },
         { name: 'usedFifthPower', value: (v, r) => r.hf / (v.D / 1000) ** 0.13 },
-        { name: 'leftOutPowerOfC', value: (v, r) => r.hf * v.C ** 0.852 },
+        { name: 'usedRatioOfCoefficients', value: (v, r) => (r.hf * v.Co) / v.C },
       ],
     },
     {
@@ -53,6 +53,7 @@ export default {
         { name: 'usedPlainRatio', value: (v, r) => (r.hf * v.C) / v.Co },
         { name: 'inverted', value: (v, r) => r.hf * (v.Co / v.C) ** 1.852 },
         { name: 'keptHead', value: (v, r) => r.hf },
+        { name: 'usedPowerOfDiameter', value: (v, r) => r.hf * (v.C / v.Co) ** 4.87 },
       ],
     },
     {

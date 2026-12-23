@@ -69,6 +69,7 @@ export default {
         { name: 'leftOutSpacing', value: (v, r) => r.lower / v.s },
         { name: 'usedTributaryDepth', value: (v, r) => r.p * v.s * (v.c + r.b / 2) },
         { name: 'leftOutOverhang', value: (v, r) => (r.p * v.s * r.b) / 2 },
+        { name: 'gaveWholeLoad', value: (v, r) => r.load },
       ],
     },
   ],

@@ -43,7 +43,6 @@ export default {
       distractors: [
         { name: 'gaveAllTheLoadToTheSteel', value: (v, r) => (v.P * 1000) / r.As },
         { name: 'usedEqualStresses', value: (v, r) => (v.P * 1000) / (r.As + r.Ac) },
-        { name: 'transformedTheConcreteUpward', value: (v, r) => (v.P * 1000) / (r.As + r.n * r.Ac) },
         { name: 'splitTheLoadEqually', value: (v, r) => (v.P * 500) / r.As },
         { name: 'usedOutsideAreaForTheConcrete', value: (v, r) => (r.n * v.P * 1000) / ((Math.PI / 4) * v.D * v.D + r.n * r.As) },
       ],

@@ -4,6 +4,18 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.39.0 — 2026-12-24
+
+Ten more structural situations, and fairer answer choices in every problem.
+
+- **Structures and materials**: a cable with two loads, a fixed beam with an overhang, a bolt in a bronze sleeve, a weight dropped on a beam, a block hauled by a falling block.
+- **Design**: a one-way slab, cracking of a prestressed beam, block shear of a gusset plate, a trapezoidal footing, a roof purlin with a sag rod.
+- **Answer choices**: the app used to take the first three mistakes on each list, so in 491 of 725 questions the right answer always had the same rank among the four choices (always the largest, for example). It now draws three mistakes at random and balances how many are smaller and larger than the answer. In 3 questions of 725 the rank is still fixed. Mistakes were added on the missing side of about 40 questions.
+- An independent engineer read all wrong choices in the bank: three that could be defended and two dozen absurd ones were removed, and two questions were reworded.
+- 337 computed problem types in all: 102 PSAD, 143 MSTE, 92 HGE. The new ones were solved blind by an independent engineer: 60 of 60 agree.
+- Drawings in `js/figures/framesAndFastenings.js`.
+- A set left unfinished under an earlier version may start again, and mistakes saved earlier keep their numbers but may show other wrong choices.
+
 ## v1.38.0 — 2026-12-24
 
 Ten more hydraulics and geotechnical situations, each with a figure and three asks.

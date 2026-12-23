@@ -55,9 +55,7 @@ export default {
       pick: 'S', unit: '%', sig: 3,
       distractors: [
         { name: 'leftOutSpecificGravity', value: (v, r) => v.w / r.e },
-        { name: 'usedMoistUnitWeight', value: (v, r) => (v.w * v.Gs) / ((v.Gs * 9.81) / r.moist - 1) },
         { name: 'gavePorosity', value: (v, r) => (100 * r.e) / (1 + r.e) },
-        { name: 'usedPorosityForVoidRatio', value: (v, r) => (v.w * v.Gs * (1 + r.e)) / r.e },
         { name: 'usedFieldWaterContent', value: (v, r) => (v.wf * v.Gs) / r.e },
         { name: 'gaveAirShareOfVoids', value: (v, r) => 100 - r.S },
       ],

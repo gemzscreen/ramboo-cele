@@ -52,6 +52,7 @@ export default {
         { name: 'usedVarianceInPlaceOfStandardDeviation', value: (v) => 100 * phi(Math.round(((v.x - v.mu) / (v.sigma * v.sigma)) * 100) / 100) },
         { name: 'tookAreaFromMeanToZ', value: (v, r) => 50 - r.pctBelow },
         { name: 'divideByMeanInsteadOfSigma', value: (v) => 100 * phi(Math.round(((v.x - v.mu) / v.mu) * 100) / 100) },
+        { name: 'splitBetweenTwoTails', value: (v, r) => r.pctBelow / 2 },
       ],
     },
   ],

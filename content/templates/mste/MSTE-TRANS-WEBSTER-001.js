@@ -50,6 +50,8 @@ export default {
         { name: 'usedOnlyTheLargestFlowRatio', value: (v, r) => (1.5 * r.L + 5) / (1 - Math.max(...r.ratios)) },
         { name: 'usedLostTimeOfOnePhaseOnly', value: (v, r) => (1.5 * v.l + 5) / (1 - r.Y) },
         { name: 'addedYInsteadOfSubtracting', value: (v, r) => (1.5 * r.L + 5) / (1 + r.Y) },
+        { name: 'usedTwoForOnePointFive', value: (v, r) => (2 * r.L + 5) / (1 - r.Y) },
+        { name: 'doubledTheLostTime', value: (v, r) => (3 * r.L + 5) / (1 - r.Y) },
       ],
     },
   ],

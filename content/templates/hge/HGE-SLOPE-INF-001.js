@@ -60,6 +60,7 @@ export default {
         { name: 'usedCosineOnce', value: (v, r) => r.Hcr * r.cb },
         { name: 'ignoredFriction', value: (v, r) => v.c / (v.gamma * r.cb * r.cb * r.tb) },
         { name: 'usedSaturatedWeight', value: (v, r) => (r.Hcr * v.gamma) / v.gsat },
+        { name: 'usedSubmergedWeight', value: (v, r) => (r.Hcr * v.gamma) / (v.gsat - 9.81) },
       ],
     },
     {

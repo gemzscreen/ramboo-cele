@@ -51,6 +51,7 @@ export default {
         { name: 'dividedByForceInWater', value: (v, r) => v.Wa / v.Ww },
         { name: 'usedForceInWaterOverLift', value: (v, r) => v.Ww / r.lift },
         { name: 'dividedByBrineLift', value: (v, r) => v.Wa / (v.s * r.lift) },
+        { name: 'addedBothWeights', value: (v, r) => (v.Wa + v.Ww) / r.lift },
       ],
     },
     {

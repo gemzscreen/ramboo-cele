@@ -42,7 +42,6 @@ export default {
       ask: 'Determine the volume of water that passed through the sample in that time.',
       pick: 'V', unit: 'cm³', sig: 3,
       distractors: [
-        { name: 'usedSampleArea', value: (v, r) => r.V / r.ratio },
         { name: 'usedDiameterAsRadius', value: (v, r) => 4 * r.V },
         { name: 'usedFinalHead', value: (v, r) => (r.V * v.h2) / (v.h1 - v.h2) },
         { name: 'usedFirstHead', value: (v, r) => (r.V * v.h1) / (v.h1 - v.h2) },

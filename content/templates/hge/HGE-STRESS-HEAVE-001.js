@@ -54,7 +54,6 @@ export default {
         { name: 'usedFullClayThickness', value: (v, r) => r.total / r.u },
         { name: 'usedCutDepth', value: (v, r) => (v.gsat * v.D) / r.u },
         { name: 'usedBuoyantUnitWeight', value: (v, r) => ((v.gsat - 9.81) * (v.H - v.D)) / r.u },
-        { name: 'usedDepthRatio', value: (v, r) => r.Dmax / v.D },
         { name: 'usedRemainingOverRise', value: (v, r) => (v.H - v.D) / v.hw },
       ],
     },

@@ -45,6 +45,7 @@ export default {
         { name: 'leftOutGravity', value: (v, r) => (v.Ww - v.W0) },
         { name: 'addedTheCan', value: (v, r) => (v.Ww + v.W0) / 9.81 },
         { name: 'usedBrineWithCan', value: (v, r) => v.Wb / 9.81 },
+        { name: 'dividedByTheBrine', value: (v, r) => r.V / v.st },
       ],
     },
     {

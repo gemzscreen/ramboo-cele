@@ -47,6 +47,7 @@ export default {
         { name: 'leftOutBacksight', value: (v, r) => v.BM - r.inv },
         { name: 'subtractedBacksight', value: (v, r) => v.BM - v.bs - r.inv },
         { name: 'readSlopeTenTimesLess', value: (v, r) => r.HI - v.E + (v.s * v.d) / 1000 },
+        { name: 'doubledTheSlope', value: (v, r) => 2 * r.rod - (r.HI - v.E) },
       ],
       valid: (value) => value > 0.2,
     },

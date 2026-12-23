@@ -40,7 +40,6 @@ export default {
       distractors: [
         { name: 'invertedTheRatio', value: (v, r) => 1 / r.slope },
         { name: 'forgotTheSquares', value: (v, r) => (v.b * v.x) / (v.a * r.y) },
-        { name: 'swappedTheAxes', value: (v, r) => (v.a * v.a * v.x) / (v.b * v.b * r.y) },
         { name: 'usedStraightChord', value: (v, r) => (v.b - r.y) / v.x },
         { name: 'usedXOverY', value: (v, r) => v.x / r.y },
       ],
