@@ -40,6 +40,7 @@ export default {
         { name: 'forgotBothMarkups', value: (v, r) => 1.12 * v.DC },
         { name: 'forgotTheProfit', value: (v, r) => (v.DC + r.over) * 1.12 },
         { name: 'forgotTheOverhead', value: (v, r) => (v.DC + r.profit) * 1.12 },
+        { name: 'addedTheTaxTwice', value: (v, r) => (r.total * r.total) / r.sub },
       ],
     },
   ],

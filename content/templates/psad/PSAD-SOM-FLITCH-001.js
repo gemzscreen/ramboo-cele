@@ -45,6 +45,7 @@ export default {
         { name: 'usedTimberOnly', value: (v, r) => (v.b * v.h ** 3) / 12e6 },
         { name: 'gaveSteelEquivalent', value: (v, r) => r.I / 20 },
         { name: 'usedPlatesOnly', value: (v, r) => (40 * v.t * v.h ** 3) / 12e6 },
+        { name: 'countedThePlatesTwice', value: (v, r) => 2 * r.I - (v.b * v.h ** 3) / 12e6 },
       ],
     },
     {

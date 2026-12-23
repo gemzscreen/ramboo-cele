@@ -57,6 +57,7 @@ export default {
         { name: 'leftOutThePump', value: (v, r) => (r.water * 100) / v.em },
         { name: 'multipliedByEfficiencies', value: (v, r) => (r.water * v.ep * v.em) / 10000 },
         { name: 'leftOutHeadLoss', value: (v, r) => (r.elec * v.z) / r.H },
+        { name: 'dividedByPumpTwice', value: (v, r) => (100 * r.elec) / v.ep },
       ],
     },
     {

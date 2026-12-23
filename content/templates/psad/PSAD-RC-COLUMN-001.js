@@ -70,6 +70,7 @@ export default {
         { name: 'usedSpiralColumnFactors', value: (v, r) => 0.75 * 0.85 * r.Po },
         { name: 'usedTensionControlledFactor', value: (v, r) => 0.9 * 0.8 * r.Po },
         { name: 'gaveNominalStrength', value: (v, r) => r.Po },
+        { name: 'leftOutTheSteel', value: (v, r) => (r.phiPn * r.concrete) / r.Po },
       ],
     },
   ],

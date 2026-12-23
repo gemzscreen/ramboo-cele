@@ -45,6 +45,7 @@ export default {
         { name: 'usedResistanceFactor', value: (v, r) => 0.9 * r.Mp },
         { name: 'usedSeventyPercent', value: (v, r) => r.Me },
         { name: 'usedTwoThirds', value: (v, r) => (2 * r.Mp) / 3 },
+        { name: 'usedUltimateStress', value: (v, r) => (r.Mp * 400) / 248 },
       ],
     },
     {

@@ -63,6 +63,7 @@ export default {
         { name: 'usedTimeFactorForFifty', value: (v, r) => (r.field90 * 0.197) / 0.848 },
         { name: 'scaledTimeWithDegree', value: (v, r) => 7.2 * r.field50 },
         { name: 'doubledForOneFace', value: (v, r) => r.field90 / 2 },
+        { name: 'doubledThickness', value: (v, r) => 4 * r.field90 },
       ],
     },
   ],

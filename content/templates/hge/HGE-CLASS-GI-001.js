@@ -54,7 +54,6 @@ export default {
       distractors: [
         { name: 'gaveAlineValue', value: (v, r) => r.aLine },
         { name: 'forgotToSubtractTwenty', value: (v, r) => Math.abs(r.PI - 0.73 * v.LL) },
-        { name: 'usedPlasticLimit', value: (v, r) => Math.abs(v.PL - r.aLine) },
         { name: 'usedULine', value: (v, r) => Math.abs(0.9 * (v.LL - 8) - r.PI) },
         { name: 'gavePlasticityIndex', value: (v, r) => r.PI },
       ],

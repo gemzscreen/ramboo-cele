@@ -40,7 +40,6 @@ export default {
       distractors: [
         { name: 'usedSquareOfScale', value: (v, r) => (1000 * v.Qp) / v.n ** 2 },
         { name: 'usedCubeOfScale', value: (v, r) => (1000 * v.Qp) / v.n ** 3 },
-        { name: 'usedReynolds', value: (v, r) => (1000 * v.Qp) / v.n },
         { name: 'usedThreeHalves', value: (v, r) => (1000 * v.Qp) / v.n ** 1.5 },
       ],
     },
@@ -50,7 +49,6 @@ export default {
       distractors: [
         { name: 'usedLengthScale', value: (v, r) => v.Vm * v.n },
         { name: 'keptSameVelocity', value: (v, r) => v.Vm },
-        { name: 'usedReynolds', value: (v, r) => v.Vm / v.n },
         { name: 'dividedByRoot', value: (v, r) => v.Vm / Math.sqrt(v.n) },
         { name: 'usedCubeRoot', value: (v, r) => v.Vm * Math.cbrt(v.n) },
       ],
@@ -61,7 +59,6 @@ export default {
       distractors: [
         { name: 'usedSquareOfScale', value: (v, r) => (v.Fm * v.n ** 2) / 1000 },
         { name: 'usedDischargeScale', value: (v, r) => (v.Fm * v.n ** 2.5) / 1000 },
-        { name: 'usedVelocityScaleSquared', value: (v, r) => (v.Fm * v.n) / 1000 },
         { name: 'usedFourthPower', value: (v, r) => (v.Fm * v.n ** 4) / 1000 },
       ],
     },

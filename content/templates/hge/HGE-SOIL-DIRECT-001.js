@@ -47,6 +47,7 @@ export default {
         { name: 'usedSineOfTheSlope', value: (v, r) => (Math.asin(r.m) * 180) / Math.PI },
         { name: 'gaveComplement', value: (v, r) => 90 - r.phi },
         { name: 'averagedTheTwoRatios', value: (v, r) => (Math.atan((v.t1 / v.s1 + v.t2 / v.s2) / 2) * 180) / Math.PI },
+        { name: 'dividedByTheLargerStress', value: (v, r) => (Math.atan((v.t2 - v.t1) / v.s2) * 180) / Math.PI },
       ],
     },
     {

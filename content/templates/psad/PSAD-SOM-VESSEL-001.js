@@ -47,7 +47,6 @@ export default {
         { name: 'forgotTheTwo', value: (v, r) => 2 * r.hoop },
         { name: 'usedRadiusInLongitudinalFormula', value: (v, r) => r.hoop / 4 },
         { name: 'averagedHoopAndLongitudinal', value: (v, r) => 0.75 * r.hoop },
-        { name: 'usedOutsideDiameter', value: (v) => (v.p * (v.D + 2 * v.t)) / (2 * v.t) },
       ],
     },
     {

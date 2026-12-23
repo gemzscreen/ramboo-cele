@@ -66,7 +66,7 @@ export default {
         { name: 'forgotUnitWeightOfWater', value: (v, r) => r.power / 9.81 },
         { name: 'convertedToHorsepowerWrongWay', value: (v, r) => r.power * 0.746 },
         { name: 'reportedHorsepowerAsKilowatts', value: (v, r) => r.power / 0.746 },
-        { name: 'usedVelocityInPlaceOfDischarge', value: (v, r) => 9.81 * r.V * r.hf },
+        { name: 'leftOutTwoInVelocityHead', value: (v, r) => 2 * r.power },
       ],
     },
   ],

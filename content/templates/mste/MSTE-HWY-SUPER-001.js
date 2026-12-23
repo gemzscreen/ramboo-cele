@@ -41,7 +41,7 @@ export default {
         { name: 'ignoredSuperelevation', value: (v) => (v.V * v.V) / (127 * v.f) },
         { name: 'usedMilesPerHourConstant', value: (v) => (v.V * v.V) / (15 * (v.e + v.f)) },
         { name: 'usedGravityWithSpeedInKmh', value: (v) => (v.V * v.V) / (9.81 * (v.e + v.f)) },
-        { name: 'multipliedEAndF', value: (v) => (v.V * v.V) / (127 * v.e * v.f) },
+        { name: 'usedBrakingConstant', value: (v, r) => r.R / 2 },
       ],
     },
   ],

@@ -45,6 +45,7 @@ export default {
         { name: 'tookHalfTheLoad', value: (v, r) => (v.w * v.L) / 2 },
         { name: 'usedRadiusAsDiameter', value: (v, r) => r.free / (r.perKN + r.stretch / 4) },
         { name: 'tookAllTheLoad', value: (v, r) => v.w * v.L },
+        { name: 'tookAQuarterOfTheLoad', value: (v, r) => (v.w * v.L) / 4 },
       ],
     },
     {

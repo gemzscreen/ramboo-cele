@@ -41,6 +41,7 @@ export default {
         { name: 'usedHalfRadius', value: (v, r) => 2 * r.Ls },
         { name: 'usedTwiceRadius', value: (v, r) => r.Ls / 2 },
         { name: 'gaveRateOfOne', value: (v, r) => r.Ls * r.rate },
+        { name: 'dividedByTheRate', value: (v, r) => r.Ls / r.rate },
       ],
     },
   ],

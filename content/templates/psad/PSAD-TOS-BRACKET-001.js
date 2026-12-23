@@ -59,6 +59,7 @@ export default {
         { name: 'gaveChangeOfTheBar', value: (v, r) => r.e1 },
         { name: 'usedLoadForForce', value: (v, r) => (v.P * r.tie * 1000) / (v.A2 * 200) },
         { name: 'usedHeight', value: (v, r) => (r.e2 * v.h) / r.tie },
+        { name: 'usedBothLengths', value: (v, r) => (r.e2 * (v.x + v.h)) / r.tie },
       ],
     },
     {
@@ -70,6 +71,7 @@ export default {
         { name: 'tookVerticalPart', value: (v, r) => (r.e2 * v.h) / r.tie },
         { name: 'subtractedTheBar', value: (v, r) => (r.T * r.e2 - r.C * r.e1) / v.P },
         { name: 'leftOutTwoOfWork', value: (v, r) => (r.T * r.e2 + r.C * r.e1) / (2 * v.P) },
+        { name: 'scaledBothByTheTie', value: (v, r) => ((r.e1 + r.e2) * r.tie) / v.h },
       ],
     },
   ],

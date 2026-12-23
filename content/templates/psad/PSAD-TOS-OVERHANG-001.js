@@ -46,6 +46,7 @@ export default {
         { name: 'splitTheLoadEqually', value: (v, r) => (r.W + v.P) / 2 },
         { name: 'tookEndLoadArmAsOverhang', value: (v, r) => ((r.W * (v.L + v.c)) / 2 + v.P * v.c) / v.L },
         { name: 'loadedTheSpanOnly', value: (v, r) => (v.w * v.L) / 2 + (v.P * (v.L + v.c)) / v.L },
+        { name: 'gaveTotalLoad', value: (v, r) => r.RA + r.RB },
       ],
     },
     {

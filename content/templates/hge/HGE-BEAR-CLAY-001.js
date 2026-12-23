@@ -43,6 +43,7 @@ export default {
         { name: 'leftOutDepth', value: (v, r) => r.net },
         { name: 'usedNcOfFlatBase', value: (v, r) => 1.3 * 5.14 * v.c + r.q },
         { name: 'usedCircle', value: (v, r) => 1.2 * 5.7 * v.c + r.q },
+        { name: 'usedFactorTwice', value: (v, r) => 1.69 * 5.7 * v.c + r.q },
         { name: 'halvedStrength', value: (v, r) => (1.3 * 5.7 * v.c) / 2 + r.q },
       ],
     },
@@ -54,6 +55,7 @@ export default {
         { name: 'gaveNet', value: (v, r) => r.net / v.n },
         { name: 'subtractedDepth', value: (v, r) => r.net / v.n - r.q },
         { name: 'usedStripFooting', value: (v, r) => (5.7 * v.c) / v.n + r.q },
+        { name: 'addedDepthTwice', value: (v, r) => r.qa + r.q },
       ],
     },
     {

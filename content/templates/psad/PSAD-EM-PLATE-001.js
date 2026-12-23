@@ -55,7 +55,7 @@ export default {
         { name: 'leftOutTransferOfHole', value: (v, r) => (v.b * v.h ** 3) / 3e6 - r.Ihole / 1e6 },
         { name: 'usedCentroidalRectangleWithoutHole', value: (v, r) => (v.b * v.h ** 3) / 12e6 },
         { name: 'addedHole', value: (v, r) => (2 * v.b * v.h ** 3) / 3e6 - r.Ibase },
-        { name: 'usedDiameterAsRadius', value: (v, r) => (v.b * v.h ** 3) / 3e6 - (4 * r.hole * v.y ** 2 + 16 * r.Ihole) / 1e6 },
+        { name: 'subtractedTheHoleTwice', value: (v, r) => 2 * r.Ibase - (v.b * v.h ** 3) / 3e6 },
       ],
     },
     {

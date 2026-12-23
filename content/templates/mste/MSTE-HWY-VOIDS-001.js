@@ -41,6 +41,7 @@ export default {
         { name: 'gaveDegreeOfCompaction', value: (v, r) => 100 - r.air },
         { name: 'gaveGravityDifference', value: (v, r) => 100 * (v.Gmm - r.Gmb) },
         { name: 'dividedByMassInWater', value: (v, r) => 100 * (1 - v.Wa / v.Ww / v.Gmm) },
+        { name: 'dividedBySumOfGravities', value: (v, r) => (100 * (v.Gmm - r.Gmb)) / (v.Gmm + r.Gmb) },
       ],
     },
   ],

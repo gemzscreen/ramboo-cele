@@ -58,6 +58,7 @@ export default {
         { name: 'leftOutReduction', value: (v, r) => r.k * r.Ig + v.Icr },
         { name: 'tookAverage', value: (v, r) => (r.Ig + v.Icr) / 2 },
         { name: 'swappedInertias', value: (v, r) => r.k * v.Icr + (1 - r.k) * r.Ig },
+        { name: 'gaveCracked', value: (v, r) => v.Icr },
       ],
     },
     {

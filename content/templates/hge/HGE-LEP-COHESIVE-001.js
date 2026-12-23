@@ -55,6 +55,7 @@ export default {
         { name: 'leftOutTheFactorTwo', value: (v, r) => v.gamma * v.H * r.Ka - v.c * r.root },
         { name: 'addedCohesion', value: (v, r) => v.gamma * v.H * r.Ka + 2 * v.c * r.root },
         { name: 'usedAtRestCoefficient', value: (v, r) => v.gamma * v.H * (1 - Math.sin((v.phi * Math.PI) / 180)) },
+        { name: 'leftOutRootInCohesion', value: (v, r) => r.Ka * v.gamma * v.H - 2 * v.c },
       ],
     },
     {

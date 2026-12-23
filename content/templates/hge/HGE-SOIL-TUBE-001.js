@@ -61,10 +61,10 @@ export default {
       pick: 'S', unit: '%', sig: 3,
       distractors: [
         { name: 'gaveVolumeOfAir', value: (v, r) => 100 - r.S },
-        { name: 'usedPorosity', value: (v, r) => (r.w * v.Gs * (1 + r.e)) / r.e },
         { name: 'leftOutSpecificGravity', value: (v, r) => r.w / r.e },
         { name: 'usedWholeVolume', value: (v, r) => (100 * (v.M - v.Md)) / v.V },
         { name: 'usedWaterOnMoistMass', value: (v, r) => (r.S * v.Md) / v.M },
+        { name: 'subtractedWaterContent', value: (v, r) => 100 - r.w },
       ],
       valid: (x) => x <= 100,
     },

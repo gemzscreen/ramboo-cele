@@ -66,6 +66,7 @@ export default {
         { name: 'startedFromNearWell', value: (v, r) => (r.R * v.r1) / v.r2 },
         { name: 'usedTwice', value: (v, r) => 2 * v.r2 },
         { name: 'usedLinearHeads', value: (v, r) => v.r2 * Math.exp((v.s2 * Math.log(v.r2 / v.r1)) / (v.s1 - v.s2)) },
+        { name: 'addedTheFarWell', value: (v, r) => r.R + v.r2 },
       ],
     },
   ],

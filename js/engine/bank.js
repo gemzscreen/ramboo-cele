@@ -330,6 +330,16 @@ import hgeBearClay001 from '../../content/templates/hge/HGE-BEAR-CLAY-001.js';
 import hgeCompCone001 from '../../content/templates/hge/HGE-COMP-CONE-001.js';
 import hgeConsolTime001 from '../../content/templates/hge/HGE-CONSOL-TIME-001.js';
 import hgeBuoyLog001 from '../../content/templates/hge/HGE-BUOY-LOG-001.js';
+import psadTosCablept001 from '../../content/templates/psad/PSAD-TOS-CABLEPT-001.js';
+import psadTosPropover001 from '../../content/templates/psad/PSAD-TOS-PROPOVER-001.js';
+import psadSomSleeve001 from '../../content/templates/psad/PSAD-SOM-SLEEVE-001.js';
+import psadSomImpact001 from '../../content/templates/psad/PSAD-SOM-IMPACT-001.js';
+import psadEmHaul001 from '../../content/templates/psad/PSAD-EM-HAUL-001.js';
+import psadRcOneway001 from '../../content/templates/psad/PSAD-RC-ONEWAY-001.js';
+import psadPscCrack001 from '../../content/templates/psad/PSAD-PSC-CRACK-001.js';
+import psadSteelBlock001 from '../../content/templates/psad/PSAD-STEEL-BLOCK-001.js';
+import psadFtgTrapez001 from '../../content/templates/psad/PSAD-FTG-TRAPEZ-001.js';
+import psadSteelPurlin001 from '../../content/templates/psad/PSAD-STEEL-PURLIN-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -594,6 +604,16 @@ export const TEMPLATES = [
   hgeCompCone001,
   hgeConsolTime001,
   hgeBuoyLog001,
+  psadTosCablept001,
+  psadTosPropover001,
+  psadSomSleeve001,
+  psadSomImpact001,
+  psadEmHaul001,
+  psadRcOneway001,
+  psadPscCrack001,
+  psadSteelBlock001,
+  psadFtgTrapez001,
+  psadSteelPurlin001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

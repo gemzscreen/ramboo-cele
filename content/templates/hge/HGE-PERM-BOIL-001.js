@@ -44,6 +44,7 @@ export default {
         { name: 'leftOutVoids', value: (v, r) => 9.81 * (v.Gs - 1) },
         { name: 'usedPorosity', value: (v, r) => (9.81 * (v.Gs - 1)) / (1 + v.e / (1 + v.e)) },
         { name: 'subtractedVoidRatio', value: (v, r) => (9.81 * (v.Gs - v.e)) / (1 + v.e) },
+        { name: 'subtractedWaterFromDry', value: (v, r) => (9.81 * (v.Gs - 1 - v.e)) / (1 + v.e) },
       ],
     },
     {

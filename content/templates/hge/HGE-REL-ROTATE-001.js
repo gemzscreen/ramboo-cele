@@ -49,7 +49,6 @@ export default {
         { name: 'gaveRiseAtTheWallOnly', value: (v, r) => r.h / 2 },
         { name: 'usedDiameterAsRadius', value: (v, r) => 4 * r.h },
         { name: 'forgotTheTwoInTwoG', value: (v, r) => 2 * r.h },
-        { name: 'usedRevolutionsPerSecondAsAngularSpeed', value: (v, r) => ((v.N / 60) ** 2 * r.r ** 2) / (2 * G) },
         { name: 'forgotToSquareTheRadius', value: (v, r) => (r.omega ** 2 * r.r) / (2 * G) },
       ],
     },

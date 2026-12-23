@@ -59,6 +59,7 @@ export default {
         { name: 'usedChord', value: (v, r) => (2 * v.c * v.R * v.R * Math.sin((v.th * Math.PI) / 360)) / r.Md },
         { name: 'usedLoadArm', value: (v, r) => r.Mr / (v.W * v.y) },
         { name: 'usedUnitAngle', value: (v, r) => (v.c * v.R * v.R) / r.Md },
+        { name: 'usedDiameterForArm', value: (v, r) => 2 * r.FS },
       ],
     },
     {

@@ -59,6 +59,7 @@ export default {
         { name: 'leftOutOffsetX', value: (v, r) => r.avg * (1 - r.ky) },
         { name: 'usedThree', value: (v, r) => r.avg * (1 - (r.kx + r.ky) / 2) },
         { name: 'leftOutAverage', value: (v, r) => r.avg * (r.kx + r.ky) },
+        { name: 'swappedTheSides', value: (v, r) => r.avg * (1 - (6 * v.ex) / v.h - (6 * v.ey) / v.b) },
       ],
     },
     {
@@ -69,6 +70,7 @@ export default {
         { name: 'usedThirds', value: (v, r) => 2 * r.exMax },
         { name: 'usedLongSide', value: (v, r) => (v.h / 6) * (1 - r.ky) },
         { name: 'addedOffsetY', value: (v, r) => (v.b / 6) * (1 + r.ky) },
+        { name: 'usedEighths', value: (v, r) => 0.75 * r.exMax },
       ],
     },
   ],

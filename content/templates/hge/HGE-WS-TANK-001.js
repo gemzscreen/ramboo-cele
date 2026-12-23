@@ -52,7 +52,6 @@ export default {
       ask: 'Determine the fire reserve.',
       pick: 'fire', unit: 'm³', sig: 3,
       distractors: [
-        { name: 'usedMinutes', value: (v, r) => r.fire / 60 },
         { name: 'usedWholeDay', value: (v, r) => 86.4 * v.Qf },
         { name: 'usedOneHour', value: (v, r) => 3.6 * v.Qf },
         { name: 'leftOutHour', value: (v, r) => v.Qf * v.tf },

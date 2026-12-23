@@ -83,6 +83,17 @@ function shuffle(list, rng) {
   return out;
 }
 
+// Keeps three wrong choices. How many of them are smaller than the answer is drawn
+// at random from what the named mistakes allow, so its rank tells a guesser little.
+function spreadChoices(wrong, correct, rng) {
+  const wanted = CHOICES_PER_ITEM - 1;
+  const below = shuffle(wrong.filter((w) => w.value < correct), rng);
+  const above = shuffle(wrong.filter((w) => w.value > correct), rng);
+  const least = Math.max(0, wanted - above.length); const most = Math.min(wanted, below.length);
+  const count = least + Math.floor(rng() * (most - least + 1));
+  return [...below.slice(0, count), ...above.slice(0, wanted - count)];
+}
+
 function buildItem(template, item, vars, result, rng) {
   const correct = result[item.pick];
   if (!Number.isFinite(correct)) throw new Error(`${template.id}: model value "${item.pick}" is not a finite number`);
@@ -95,12 +106,11 @@ function buildItem(template, item, vars, result, rng) {
     if (picked.some((p) => p.text === text || tooClose(p.value, value))) return;
     picked.push({ value, text, correct: false, mistake, ...(fallback ? { fallback: true } : {}) });
   };
-  // Distractors are named common mistakes, taken in the listed order; one is
-  // skipped when it lands on (or too near) a choice already chosen.
-  for (const d of item.distractors) {
-    if (picked.length === CHOICES_PER_ITEM) break;
-    tryAdd(d.value(vars, result), d.name, false);
-  }
+  // Distractors are named common mistakes; one is skipped when it lands on (or too
+  // near) a choice already there. Three are then kept, so that the answer is not
+  // always, say, the largest of the four choices.
+  for (const d of item.distractors) tryAdd(d.value(vars, result), d.name, false);
+  if (picked.length > CHOICES_PER_ITEM) picked.splice(1, picked.length, ...spreadChoices(picked.slice(1), correct, rng));
   for (const factor of FALLBACK_FACTORS) {
     if (picked.length === CHOICES_PER_ITEM) break;
     tryAdd(correct * factor, FALLBACK_MISTAKE, true);

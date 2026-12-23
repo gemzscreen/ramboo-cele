@@ -44,6 +44,7 @@ export default {
         { name: 'usedSquareArea', value: (v, r) => (r.fc * Math.PI) / 4 },
         { name: 'appliedCylinderFactor', value: (v, r) => 0.85 * r.fc },
         { name: 'forgotToSquareRadius', value: (v, r) => r.fc / 2 },
+        { name: 'dividedByCylinderFactor', value: (v, r) => r.fc / 0.85 },
       ],
     },
     {

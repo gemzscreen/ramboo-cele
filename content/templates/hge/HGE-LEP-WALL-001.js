@@ -46,6 +46,7 @@ export default {
         { name: 'leftOutWedge', value: (v, r) => (r.W1 * (v.B - v.b / 2)) / r.OM },
         { name: 'tookAllWeightAtMiddle', value: (v, r) => (r.W * v.B) / 2 / r.OM },
         { name: 'usedNetMoment', value: (v, r) => (r.RM - r.OM) / r.OM },
+        { name: 'addedOverturningMoment', value: (v, r) => (r.RM + r.OM) / r.OM },
       ],
     },
     {

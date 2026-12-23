@@ -46,7 +46,6 @@ export default {
         { name: 'usedSix', value: (v, r) => 2 * r.BM },
         { name: 'usedThree', value: (v, r) => 4 * r.BM },
         { name: 'usedTwentyFour', value: (v, r) => r.BM / 2 },
-        { name: 'usedDraftAsWidth', value: (v, r) => v.d ** 2 / (12 * v.b) },
       ],
     },
     {

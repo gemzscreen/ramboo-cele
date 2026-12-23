@@ -37,7 +37,7 @@ export default {
 
   items: [
     {
-      ask: 'Determine the tension that the hoops must take for each meter of pipe.',
+      ask: 'Cut the pipe along its top. Determine the tension that the hoops carry across this one cut for each meter of pipe.',
       pick: 'F', unit: 'kN/m', sig: 3,
       distractors: [
         { name: 'usedWholeDiameter', value: (v, r) => 2 * r.F },

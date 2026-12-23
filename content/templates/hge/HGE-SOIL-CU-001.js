@@ -55,6 +55,7 @@ export default {
         { name: 'tookPorePressureOnce', value: (v, r) => (Math.asin(v.dd / (r.s1 + v.s3 - v.uf)) * 180) / Math.PI },
         { name: 'usedTangent', value: (v, r) => (Math.atan(v.dd / (r.s1 + v.s3 - 2 * v.uf)) * 180) / Math.PI },
         { name: 'addedPorePressure', value: (v, r) => (Math.asin(v.dd / (r.s1 + v.s3 + 2 * v.uf)) * 180) / Math.PI },
+        { name: 'dividedByLargerStress', value: (v, r) => (Math.asin(v.dd / (r.s1 - v.uf)) * 180) / Math.PI },
       ],
     },
     {
