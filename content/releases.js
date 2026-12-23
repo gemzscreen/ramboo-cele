@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.22.0', date: '2026-12-23', title: 'Fourteen more HGE situations', points: [
+    'Water under pressure, Venturi meters, floating stability, spillway models, town tanks and pipe loops.',
+    'Flow nets, boiling sand, vane tests, footings with a high water table, late settlement, rough walls, gravity walls and braced cuts.',
+  ] },
   { version: '1.21.0', date: '2026-12-23', title: 'Eight more PSAD situations', points: [
     'Slender columns, parabolic tendons, live load reduction, support settlement, a tripod hoist, base plates, timber beams with steel plates and the tension test of a bar.',
   ] },

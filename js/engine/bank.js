@@ -198,6 +198,20 @@ import psadEmTripod001 from '../../content/templates/psad/PSAD-EM-TRIPOD-001.js'
 import psadSteelBase001 from '../../content/templates/psad/PSAD-STEEL-BASE-001.js';
 import psadSomFlitch001 from '../../content/templates/psad/PSAD-SOM-FLITCH-001.js';
 import psadCmtRebar001 from '../../content/templates/psad/PSAD-CMT-REBAR-001.js';
+import hgeFpBulk001 from '../../content/templates/hge/HGE-FP-BULK-001.js';
+import hgeFlowVenturi001 from '../../content/templates/hge/HGE-FLOW-VENTURI-001.js';
+import hgeBuoyStable001 from '../../content/templates/hge/HGE-BUOY-STABLE-001.js';
+import hgeDynModel001 from '../../content/templates/hge/HGE-DYN-MODEL-001.js';
+import hgeWsTank001 from '../../content/templates/hge/HGE-WS-TANK-001.js';
+import hgeWsLoop001 from '../../content/templates/hge/HGE-WS-LOOP-001.js';
+import hgePermNet001 from '../../content/templates/hge/HGE-PERM-NET-001.js';
+import hgePermBoil001 from '../../content/templates/hge/HGE-PERM-BOIL-001.js';
+import hgeSoilVane001 from '../../content/templates/hge/HGE-SOIL-VANE-001.js';
+import hgeBearWater001 from '../../content/templates/hge/HGE-BEAR-WATER-001.js';
+import hgeConsolLate001 from '../../content/templates/hge/HGE-CONSOL-LATE-001.js';
+import hgeLepCoulomb001 from '../../content/templates/hge/HGE-LEP-COULOMB-001.js';
+import hgeLepWall001 from '../../content/templates/hge/HGE-LEP-WALL-001.js';
+import hgeLepBraced001 from '../../content/templates/hge/HGE-LEP-BRACED-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -330,6 +344,20 @@ export const TEMPLATES = [
   psadSteelBase001,
   psadSomFlitch001,
   psadCmtRebar001,
+  hgeFpBulk001,
+  hgeFlowVenturi001,
+  hgeBuoyStable001,
+  hgeDynModel001,
+  hgeWsTank001,
+  hgeWsLoop001,
+  hgePermNet001,
+  hgePermBoil001,
+  hgeSoilVane001,
+  hgeBearWater001,
+  hgeConsolLate001,
+  hgeLepCoulomb001,
+  hgeLepWall001,
+  hgeLepBraced001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
