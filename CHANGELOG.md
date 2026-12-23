@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.58.0 — 2026-12-24
+
+Twenty-one more MSTE problems, 508 computed types in all
+
+- **Mathematics**: Colebrook friction factor by substitution, eigenvalue of a 2×2 matrix, table read both ways, slope of x to the x, partial fractions, current in a coil, delayed force in Laplace form.
+- **Statistics**: flood risk, chi-square test of even counts, mode of grouped data, rating curve of a stream.
+- **Economics and construction**: machine against hand work, sinking-fund depreciation, crew cost of concrete.
+- **Highways, transport, materials, physics**: asphalt extraction, culvert peak flow (Kirpich), combined crash reductions, trips by car ownership, specific gravity of asphalt, hollow block strength, echo in a pile.
+- An independent auditor solved 42 cases blind and agreed with all 42 keys. Its remarks on wording, value ranges and wrong choices are applied.
+
 ## v1.57.0 — 2026-12-24
 
 Six new live figures, 78 in all
