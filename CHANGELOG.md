@@ -4,6 +4,19 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.45.0 — 2026-12-24
+
+Six more live figures, 60 in all
+
+- **Machine on springs**: play the time, then bring the frequency of the push near the natural frequency and see resonance.
+- **Newton's method**: drag the first guess and follow the tangents to the root, or away from it.
+- **Horn of a passing truck**: play the truck and see the circles of sound crowd together ahead of it.
+- **Green wave**: set the second signal so that all cars pass without a stop.
+- **Will the crane tip?**: drag the load outward until the crane turns over.
+- **Tank of a town**: play a day of water use, and change the hours of pumping.
+- Each solver is checked against a second method (equation of motion, crests timed at a listener, car by car, step by step).
+- Drawings in `js/figures/liveSignalsAndSprings.js`, definitions in `js/live/signalsAndSprings.js`.
+
 ## v1.44.0 — 2026-12-24
 
 Twenty more MSTE problems, 387 computed types in all

@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.45.0', date: '2026-12-24', title: 'Six more live figures, 60 in all', points: [
+    'Mathematics, physics and traffic: a machine on springs, Newton’s method, the horn of a passing truck and a green wave.',
+    'Site and water: a crane that can tip over, and the tank of a town through a day.',
+  ] },
   { version: '1.44.0', date: '2026-12-24', title: 'Twenty more mathematics, surveying and construction problems', points: [
     'Mathematics and physics: a catenary, the largest open tank, forced vibration, a flywheel and the sound of several machines.',
     'Practice: late completion, a roller, a mobile crane, renting or owning, a sag curve under a bridge, a compound curve and slope stakes.',
