@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.63.0', date: '2026-12-24', title: 'Ten more situations', points: [
+    'Structures: roof beam in wind, beam under a wall, water tank in wind, column bars into a footing, story that can sway.',
+    'Water and soil: compaction energy, wet slope, flow net in bedded sand, shrinkage limit, pressure by day and at night.',
+  ] },
   { version: '1.62.0', date: '2026-12-24', title: 'Seventeen more MSTE problems', points: [
     'Surveying: traverse precision, river width, tangent offsets, curve through a fixed point, two-peg test and more.',
     'Numerical methods: Richardson extrapolation, determinants, finite differences.',
