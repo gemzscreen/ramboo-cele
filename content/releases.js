@@ -1,6 +1,11 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.59.0', date: '2026-12-24', title: 'Ten more PSAD situations', points: [
+    'Concrete: T-beam with a deep stress block, bar spacing against cracks, tendon bent at two points.',
+    'Steel and structures: magnified moments of a column, cantilever with two sections.',
+    'Footings, testing and mechanics: strip footing depth, moments both ways, joist and masonry tests, wedge.',
+  ] },
   { version: '1.58.0', date: '2026-12-24', title: 'Twenty-one more MSTE problems', points: [
     'Mathematics: friction factor by substitution, eigenvalues, partial fractions, a coil after switching on.',
     'Statistics and economics: flood risk, chi-square, rating curve, machine against hand work, sinking fund.',
