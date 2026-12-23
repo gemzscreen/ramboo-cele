@@ -4,6 +4,17 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.53.0 — 2026-12-24
+
+Twenty more MSTE problems, 467 computed problem types
+
+- **Numerical methods**: bisection, Runge-Kutta, central differences, Gauss quadrature.
+- **Mathematics**: logistic growth, critical damping, centroid under a power curve, theorem of Pappus, exponential life.
+- **Construction and money**: bulldozer output, learning curve, plywood for columns, real rate of return, discounted payback.
+- **Roads, surveying, physics, materials**: joint opening, tie bars, lanes for a design hour, trigonometric leveling, swinging crane load, reduction of area.
+- Every answer comes from a solver checked by a second method, and the reference cases are hand-solved.
+- An independent auditor solved 40 problems blind and agreed on all 40. Its findings on wording, ranges and wrong choices are applied.
+
 ## v1.52.0 — 2026-12-24
 
 Six more live figures, 72 in all
