@@ -161,6 +161,13 @@ import psadEmBank001 from '../../content/templates/psad/PSAD-EM-BANK-001.js';
 import psadPscLoss001 from '../../content/templates/psad/PSAD-PSC-LOSS-001.js';
 import psadCmtFlex001 from '../../content/templates/psad/PSAD-CMT-FLEX-001.js';
 import psadCodeWind001 from '../../content/templates/psad/PSAD-CODE-WIND-001.js';
+import hgeBearPile001 from '../../content/templates/hge/HGE-BEAR-PILE-001.js';
+import hgeCompProctor001 from '../../content/templates/hge/HGE-COMP-PROCTOR-001.js';
+import hgeFpCapil001 from '../../content/templates/hge/HGE-FP-CAPIL-001.js';
+import hgeDynPump001 from '../../content/templates/hge/HGE-DYN-PUMP-001.js';
+import hgeWsWell001 from '../../content/templates/hge/HGE-WS-WELL-001.js';
+import hgeClassUscs001 from '../../content/templates/hge/HGE-CLASS-USCS-001.js';
+import hgeSlopePlane001 from '../../content/templates/hge/HGE-SLOPE-PLANE-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -256,6 +263,13 @@ export const TEMPLATES = [
   psadPscLoss001,
   psadCmtFlex001,
   psadCodeWind001,
+  hgeBearPile001,
+  hgeCompProctor001,
+  hgeFpCapil001,
+  hgeDynPump001,
+  hgeWsWell001,
+  hgeClassUscs001,
+  hgeSlopePlane001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
