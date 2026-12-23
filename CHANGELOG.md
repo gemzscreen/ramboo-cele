@@ -4,6 +4,19 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.41.0 — 2026-12-24
+
+Six more live figures, 54 in all
+
+- **Cable with two loads**: drag either load and see the pull in each part change with the sag.
+- **Block on a rope**: play the time. One block goes up a rough slope while the other falls, lands and lets the rope go slack.
+- **Sluice gate and jump**: drag the gate or the water level and see the jet, the hydraulic jump, the energy line and the push on the gate.
+- **Grains settling in water**: play an hour of the hydrometer test for five grain sizes, with the temperature of the water.
+- **Trapezoidal footing**: drag a column or the end of the footing at a property line and see which trapezoid gives a uniform pressure.
+- **Will it float upright?**: tilt a floating cylinder and see the center of buoyancy, the metacenter and the center of gravity.
+- Each has its place in real work and its rules under the drawing. Each solver is checked against a second method (small time steps, momentum and energy, slices of the tilted body).
+- Drawings in `js/figures/liveCablesAndGates.js`, definitions in `js/live/cablesAndGates.js`.
+
 ## v1.40.0 — 2026-12-24
 
 Ten more hydraulics and geotechnical situations, each with a figure and three asks.
