@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.35.0', date: '2026-12-24', title: 'Ten more structural situations', points: [
+    'Structures and materials: a Warren truss, a hollow shaft, a wood-stave pipe, a cantilever and an L-shaped area.',
+    'Design: a floor T-beam, a beam with stirrups, a prestressed double tee, a welded angle and a square footing.',
+  ] },
   { version: '1.34.0', date: '2026-12-24', title: 'Ten more hydraulics and geotechnical situations', points: [
     'Hydraulics: a moving U-tube, a hydrometer, a pipe bend, a turbine and a well.',
     'Geotechnical: a footing with a moment, preloaded clay, a circular slip, a constant-head test and a plate load test.',

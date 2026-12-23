@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.35.0 — 2026-12-24
+
+Ten new PSAD situations (30 items), which brings the bank to 304 computed types: 92 PSAD, 130 MSTE, 82 HGE.
+
+- **Structures and strength of materials**: Warren truss, hollow shaft, wood-stave pipe with hoops, cantilever loaded before its free end, L-shaped area.
+- **Concrete, prestressed and steel**: floor T-beam with its effective flange, beam with given stirrups, prestressed double tee in stages, balanced welds of an angle, square footing.
+- New figures in `js/figures/membersAndJoints.js`. A question can now hold a value of its own, so a later part no longer gives away an earlier one.
+- An independent auditor solved 60 items blind: 60 agree. The notes are applied: the values now also pass bending, punching shear and the strength of the angle.
+
 ## v1.34.0 — 2026-12-24
 
 Ten new HGE situations (30 items), which brings the bank to 294 computed types: 82 PSAD, 130 MSTE, 82 HGE.
