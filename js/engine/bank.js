@@ -190,6 +190,14 @@ import msteEdaPoisson001 from '../../content/templates/mste/MSTE-EDA-POISSON-001
 import msteNmTrapezoid001 from '../../content/templates/mste/MSTE-NM-TRAPEZOID-001.js';
 import msteTransQueue001 from '../../content/templates/mste/MSTE-TRANS-QUEUE-001.js';
 import mstePhysPulley001 from '../../content/templates/mste/MSTE-PHYS-PULLEY-001.js';
+import psadRcSlender001 from '../../content/templates/psad/PSAD-RC-SLENDER-001.js';
+import psadPscTendon001 from '../../content/templates/psad/PSAD-PSC-TENDON-001.js';
+import psadCodeLive001 from '../../content/templates/psad/PSAD-CODE-LIVE-001.js';
+import psadTosSettle001 from '../../content/templates/psad/PSAD-TOS-SETTLE-001.js';
+import psadEmTripod001 from '../../content/templates/psad/PSAD-EM-TRIPOD-001.js';
+import psadSteelBase001 from '../../content/templates/psad/PSAD-STEEL-BASE-001.js';
+import psadSomFlitch001 from '../../content/templates/psad/PSAD-SOM-FLITCH-001.js';
+import psadCmtRebar001 from '../../content/templates/psad/PSAD-CMT-REBAR-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -314,6 +322,14 @@ export const TEMPLATES = [
   msteNmTrapezoid001,
   msteTransQueue001,
   mstePhysPulley001,
+  psadRcSlender001,
+  psadPscTendon001,
+  psadCodeLive001,
+  psadTosSettle001,
+  psadEmTripod001,
+  psadSteelBase001,
+  psadSomFlitch001,
+  psadCmtRebar001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

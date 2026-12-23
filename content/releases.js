@@ -1,6 +1,9 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.21.0', date: '2026-12-23', title: 'Eight more PSAD situations', points: [
+    'Slender columns, parabolic tendons, live load reduction, support settlement, a tripod hoist, base plates, timber beams with steel plates and the tension test of a bar.',
+  ] },
   { version: '1.20.0', date: '2026-12-23', title: 'From a missed item to its lesson', points: [
     'Results of a long set open on the items you missed, and each item has a link to its solution.',
     'Topics in the results and on the Progress tab open their lecture, and the study advice can start a drill on the topic.',
