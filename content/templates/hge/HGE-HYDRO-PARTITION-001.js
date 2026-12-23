@@ -26,7 +26,7 @@ export default {
     { rule: 'the depths differ by 1 m or more', test: (v) => v.h1 - v.h2 >= 1 },
   ],
 
-  stem: 'A concrete partition divides a treatment basin into two cells with a level floor. The partition is a vertical wall {b} m long, fixed to the floor and free along its top and ends. During cleaning, the fresh water is {h1} m deep in the first cell and {h2} m deep in the second. Water weighs 9.81 kN/m³.',
+  stem: 'A concrete partition divides a treatment basin into two cells with a level floor. The partition is a vertical wall {b} m long, fixed to the floor and free along its top. The joints at its two ends are watertight but give no support. During cleaning, fresh water is {h1} m deep in the first cell and {h2} m deep in the second, below the top of the wall in both. Water weighs 9.81 kN/m³.',
 
   figure: figPartition,
   model: partitionWall,

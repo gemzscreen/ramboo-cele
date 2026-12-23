@@ -1,6 +1,11 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.30.0', date: '2026-12-23', title: 'Ten more PSAD situations', points: [
+    'Influence lines, a post with an arm, a beam with two unequal spans and heated bars with a gap.',
+    'Staggered bolt holes, the web of a steel beam and a column of two channels.',
+    'Design of beam steel, service deflection and the balanced condition of a column.',
+  ] },
   { version: '1.29.0', date: '2026-12-23', title: 'Four more live figures, 42 in all', points: [
     'A hydraulic jump and a braced cut with its struts.',
     'A least-squares line through five points, and the queue at a traffic signal.',
