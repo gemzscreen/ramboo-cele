@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.21.0 — 2026-12-23
+
+Eight new PSAD situations. Bank: 195 computed types, 55 of them PSAD.
+
+- `PSAD-RC-SLENDER-001`, `PSAD-PSC-TENDON-001`, `PSAD-CODE-LIVE-001`, `PSAD-TOS-SETTLE-001`, `PSAD-EM-TRIPOD-001`,
+  `PSAD-STEEL-BASE-001`, `PSAD-SOM-FLITCH-001`, `PSAD-CMT-REBAR-001`, each with its solver, checks and figure.
+- They fill four subtopics that had no computed problem: slender columns, tendon profiles, design loads and steel testing.
+- An independent auditor solved 72 items without seeing the key, and agreed on all. Its notes were applied.
+
 ## v1.20.0 — 2026-12-23
 
 The results of a set now lead to the lesson. No change to the problems.
