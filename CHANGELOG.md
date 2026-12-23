@@ -4,6 +4,18 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.7.0 — 2026-12-23
+
+Eight new Live Figures, nine in all, from Gemz's review of the live app.
+
+- Learn has a chooser with nine figures: beam with a point load, overhanging beam, cantilever, truck on a bridge, Mohr's
+  circle, force on a gate, soil phase diagram, horizontal curve and projectile.
+- Each has drag handles, a slider for every value (the keyboard route), four results, a note on what to see, a reset
+  button and a button that opens Practice on its topic.
+- `js/ui/liveFigures.js` is the one panel and `js/live/figures.js` holds the definitions; it replaces
+  `js/live/beamSimplePointLive.js`. New solver `js/models/beamDiagram.js` (any beam on two supports or fixed at one end) with its check.
+- Stage 2 draws every figure over its slider corners and checks that a drag to a handle's own place changes nothing.
+
 ## v1.6.0 — 2026-12-23
 
 Homepage, one theme button and a version history, from Gemz's review of the live app.

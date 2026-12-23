@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.7.0', date: '2026-12-23', title: 'Nine live figures', points: [
+    'Eight new figures to drag and change: overhanging beam, cantilever, truck on a bridge, Mohr\'s circle, force on a gate, soil phases, horizontal curve and projectile.',
+    'Each one shows its results, a short note on what to see, and a button to practise its topic.',
+  ] },
   { version: '1.6.0', date: '2026-12-23', title: 'Homepage and version history', points: [
     'A homepage with your progress, a quick drill for each subject and what to study next.',
     'One button for the Auto, Day and Night themes.',

@@ -493,3 +493,17 @@ input[type="range"]::-moz-range-thumb {
 .release-body p, .release-body ul { margin: 0; }
 .release-body ul { padding-left: 1.25em; }
 .release-date { color: var(--ink-soft); }
+
+/* Live Figures */
+.live-picker { display: flex; flex-wrap: wrap; gap: var(--s2); padding: var(--s3) var(--s4); border-bottom: var(--border); }
+.live-picker button {
+  min-height: var(--touch); padding: var(--s1) var(--s3);
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); color: var(--ink);
+  font-family: var(--font-display); font-size: var(--text-sm); font-weight: 600; line-height: 1.2; text-align: left; cursor: pointer;
+}
+.live-picker small { display: block; font-family: var(--font-ui); font-size: 0.6875rem; font-weight: 400; color: var(--ink-soft); }
+.live-picker button[aria-pressed="true"] { border-color: var(--shear); background: var(--shear-fill); box-shadow: inset 0 0 0 1px var(--shear); }
+.live-hint { margin: 0; padding: var(--s3) var(--s4); font-size: var(--text-sm); font-weight: 600; }
+.live-look { margin: 0; padding: var(--s3) var(--s4); border-top: var(--border); font-size: var(--text-sm); }
+.live-stats .stat { padding: var(--s3); }
+.live-stats dd { font-size: var(--text-lg); }

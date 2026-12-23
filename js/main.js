@@ -1,5 +1,6 @@
 import { APP_VERSION } from './version.js';
-import { mountBeamLive } from './live/beamSimplePointLive.js';
+import { LIVE_FIGURES } from './live/figures.js';
+import { mountLiveFigures } from './ui/liveFigures.js';
 import { mountSampleProblem } from './ui/sampleProblem.js';
 import { mountPractice } from './ui/practice.js';
 import { mountProgress } from './ui/progress.js';
@@ -46,14 +47,12 @@ export function boot(doc) {
   const terms = doc.getElementById('terms');
   if (terms) handles.terms = mountTerms(terms, { terms: TERMS, storage });
 
+  const practise = (subject, topic) => { handles.practice?.chooseTopic(subject, topic); handles.views.go('#view-practice'); };
   const lectures = doc.getElementById('lectures');
   if (lectures) {
     handles.lectures = mountLectures(lectures, {
       lectures: LECTURES, templates: TEMPLATES, terms: TERMS,
-      onPractise(subject, topic) {
-        handles.practice?.chooseTopic(subject, topic);
-        win.location.hash = '#view-practice';
-      },
+      onPractise: practise,
     });
   }
 
@@ -63,7 +62,7 @@ export function boot(doc) {
   const home = doc.getElementById('home');
   if (home) {
     handles.home = mountHome(home, {
-      templates: TEMPLATES, terms: TERMS, lectures: LECTURES, liveCount: 1, release: RELEASES[0], store, win,
+      templates: TEMPLATES, terms: TERMS, lectures: LECTURES, liveCount: LIVE_FIGURES.length, release: RELEASES[0], store, win,
       practice: () => handles.practice, missedTerms: () => handles.terms.store.missed().size,
       go: (hash) => handles.views.go(hash),
     });
@@ -71,8 +70,8 @@ export function boot(doc) {
   // Last, so that an address such as #version-history finds its section filled.
   handles.views = mountViews(doc, { onShow: (name) => { if (name === 'home') handles.home?.refresh(); } });
 
-  const live = doc.getElementById('live-beam');
-  if (live) mountBeamLive(live);
+  const live = doc.getElementById('live');
+  if (live) handles.live = mountLiveFigures(live, { onPractise: practise });
 
   const sample = doc.getElementById('sample-problem');
   if (sample) mountSampleProblem(sample, TEMPLATES);

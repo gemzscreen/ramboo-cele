@@ -48,3 +48,14 @@
 .fig-tendon { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 9 5; }
 .fig-hole-open, .fig-ink-line { fill: none; stroke: var(--ink); stroke-width: var(--stroke); }
 .fig-load-arc { fill: none; stroke: var(--load); stroke-width: 3; }
+
+/* Live Figures */
+.fig-grab { fill: transparent; stroke: none; }
+[data-drag] { touch-action: none; }
+.fig-curve, .fig-path { fill: none; stroke: var(--shear); stroke-width: 4; }
+.fig-path { stroke-width: 3; stroke-dasharray: 8 6; }
+.fig-soil-grain { fill: var(--grid-major); }
+.fig-arrow-m line { stroke: var(--moment); stroke-width: 3; }
+.fig-arrow-m polygon { fill: var(--moment); }
+.fig-arrow-v line { stroke: var(--shear); stroke-width: 3; }
+.fig-arrow-v polygon { fill: var(--shear); }

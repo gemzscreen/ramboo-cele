@@ -5,6 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { JSDOM } from 'jsdom';
+import { LIVE_FIGURES } from '../js/live/figures.js';
+import { settle } from '../js/ui/liveFigures.js';
+import { TEMPLATES as BANK } from '../js/engine/bank.js';
 import { RELEASES } from '../content/releases.js';
 import { daysPractised } from '../js/ui/home.js';
 import { offlineFiles, offlineScript } from '../tools/offline-list.js';
@@ -78,6 +81,7 @@ function lecturesFlow(doc, handles) {
     const s = handles.practice.getState();
     if (s.subject !== 'HGE' || s.source !== 'topics' || [...s.topics].join() !== 'hge.hydrostatics') problems.push('lectures: Practise this topic did not set up the drill');
     if (doc.defaultView.location.hash !== '#view-practice') problems.push('lectures: Practise this topic did not open Practice');
+    handles.views.show('home'); // back to where the app opens
     for (const [name, value] of [['practice-source', 'all'], ['practice-subject', 'PSAD']]) doc.querySelector(`#practice input[name="${name}"][value="${value}"]`).click();
   } catch (err) { problems.push(`lectures flow: ${err.message}`); }
   return problems;
@@ -560,6 +564,44 @@ function homeFlow(doc, handles) {
   return problems;
 }
 
+// Live Figures: every one at every corner of its sliders, and every handle
+// sits where a drag to that spot gives back the same values.
+function liveFlow(doc, handles) {
+  const problems = [];
+  const root = doc.getElementById('live');
+  const topics = new Set(BANK.map((t) => `${t.subject} ${t.topic_id}`));
+  for (const def of LIVE_FIGURES) {
+    try {
+      root.querySelector(`[data-live="${def.id}"]`).click();
+      if (!topics.has(`${def.subject} ${def.topic}`)) problems.push(`live ${def.id}: topic ${def.topic} is not in the bank`);
+      if (JSON.stringify(settle(def, def.start)) !== JSON.stringify(def.start)) problems.push(`live ${def.id}: the first values are not on the sliders`);
+      const keys = Object.keys(def.vars);
+      let sets = [{}];
+      for (const k of keys) { const { min, max } = def.vars[k]; sets = sets.flatMap((s) => [min, min + 0.37 * (max - min), max].map((x) => ({ ...s, [k]: x }))); }
+      for (const raw of sets) {
+        const v = settle(def, raw); const r = def.solve(v);
+        const all = `${def.figure(v, r)} ${def.stats(v, r).flat().join(' ')} ${def.look(v, r)}`;
+        if (/NaN|undefined|Infinity/.test(all)) { problems.push(`live ${def.id}: broken at ${JSON.stringify(v)}`); break; }
+        const box = doc.createElement('div'); box.innerHTML = def.figure(v, r);
+        const names = [...box.querySelectorAll('[data-drag]')].map((g) => g.dataset.drag);
+        if (names.sort().join() !== Object.keys(def.drag).sort().join()) { problems.push(`live ${def.id}: handles ${names.join()} do not match`); break; }
+        for (const g of box.querySelectorAll('[data-drag]')) {
+          const c = g.querySelector('.fig-handle');
+          const back = settle(def, { ...v, ...def.drag[g.dataset.drag](Number(c.getAttribute('cx')), Number(c.getAttribute('cy')), v, r) });
+          const off = keys.find((k) => Math.abs(back[k] - v[k]) > def.vars[k].step * 1.01 && !(def.id === 'mohr' && (r.R === 0 || Math.abs(Math.abs(back[k] - v[k]) - 180) <= 1)));
+          if (off) { problems.push(`live ${def.id}: dragging ${g.dataset.drag} at ${JSON.stringify(v)} gives ${off} = ${back[off]}`); break; }
+        }
+      }
+      const key = keys[0]; const slider = root.querySelector(`#live-${key}`); const before = root.querySelector('.live-stats').textContent + root.querySelector('svg').outerHTML;
+      slider.value = String(def.vars[key].max); slider.dispatchEvent(new doc.defaultView.Event('input'));
+      if (before === root.querySelector('.live-stats').textContent + root.querySelector('svg').outerHTML) problems.push(`live ${def.id}: the first slider changes nothing`);
+      root.querySelector('[data-role="live-reset"]').click();
+      if (JSON.stringify(handles.live.getVars()) !== JSON.stringify(def.start)) problems.push(`live ${def.id}: reset does not bring back the first values`);
+    } catch (err) { problems.push(`live ${def.id}: ${err.message}`); }
+  }
+  return problems.slice(0, 12);
+}
+
 async function reviewFlow(root) {
   const dom = new JSDOM(fs.readFileSync(path.join(root, 'review.html'), 'utf8'), { url: 'https://localhost/review.html' });
   const doc = dom.window.document;
@@ -682,6 +724,8 @@ export async function run(root) {
       failures.push(...lecturesFlow(doc, handles));
       checked++;
       failures.push(...calculatorFlow(doc));
+      checked += LIVE_FIGURES.length;
+      failures.push(...liveFlow(doc, handles));
       checked++;
       failures.push(...progressFlow(doc, handles));
       checked++;
