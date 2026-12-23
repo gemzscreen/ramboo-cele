@@ -1,6 +1,11 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.53.0', date: '2026-12-24', title: 'Twenty more MSTE problems', points: [
+    'Numerical methods: bisection, Runge-Kutta, central differences and Gauss quadrature.',
+    'Construction: bulldozer output, learning curve, plywood for columns, inflation and payback time.',
+    'Also logistic growth, a door closer, the theorem of Pappus, tie bars, lanes for a design hour and a swinging crane load.',
+  ] },
   { version: '1.52.0', date: '2026-12-24', title: 'Six more live figures', points: [
     'Drag the levels of three reservoirs, or hunt for the worst slip circle of a slope.',
     'Reshape a T section, and compare three rules for the area under a curve.',
