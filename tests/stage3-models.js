@@ -70,6 +70,7 @@ function schemaProblems(t, file, tax) {
   for (const [name, s] of Object.entries(t.vars || {})) {
     need([s.min, s.max, s.step].every(Number.isFinite) && s.step > 0 && s.max >= s.min, `var ${name}: bad min/max/step`);
     need(typeof s.unit === 'string', `var ${name}: unit missing`);
+    need(!String(t.stem).includes(`{${name}:pesos}`) || s.unit === 'thousand pesos', `var ${name}: the pesos format multiplies by 1000, so the unit must be thousand pesos`);
   }
   need(Array.isArray(t.constraints) && t.constraints.every((c) => typeof c.rule === 'string' && typeof c.test === 'function'), 'constraints must be {rule, test} pairs');
   need(Array.isArray(t.items) && t.items.length === (t.format === 'situation' ? 3 : 1), 'a situation needs 3 items, a single needs 1');

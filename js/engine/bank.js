@@ -410,6 +410,26 @@ import hgeConsolPreload001 from '../../content/templates/hge/HGE-CONSOL-PRELOAD-
 import hgeStressRound001 from '../../content/templates/hge/HGE-STRESS-ROUND-001.js';
 import hgeSlopeNumber001 from '../../content/templates/hge/HGE-SLOPE-NUMBER-001.js';
 import hgeFpCup001 from '../../content/templates/hge/HGE-FP-CUP-001.js';
+import msteCalcExplim001 from '../../content/templates/mste/MSTE-CALC-EXPLIM-001.js';
+import msteCalcHill001 from '../../content/templates/mste/MSTE-CALC-HILL-001.js';
+import msteCmPace001 from '../../content/templates/mste/MSTE-CM-PACE-001.js';
+import msteCmLayers001 from '../../content/templates/mste/MSTE-CM-LAYERS-001.js';
+import msteDeSink001 from '../../content/templates/mste/MSTE-DE-SINK-001.js';
+import msteDeRootdrain001 from '../../content/templates/mste/MSTE-DE-ROOTDRAIN-001.js';
+import msteEdaScatter001 from '../../content/templates/mste/MSTE-EDA-SCATTER-001.js';
+import msteEdaTwobatch001 from '../../content/templates/mste/MSTE-EDA-TWOBATCH-001.js';
+import msteHwyAbrasion001 from '../../content/templates/mste/MSTE-HWY-ABRASION-001.js';
+import msteMatTack001 from '../../content/templates/mste/MSTE-MAT-TACK-001.js';
+import mstePhysFeeder001 from '../../content/templates/mste/MSTE-PHYS-FEEDER-001.js';
+import mstePhysBattery001 from '../../content/templates/mste/MSTE-PHYS-BATTERY-001.js';
+import mstePhysIce001 from '../../content/templates/mste/MSTE-PHYS-ICE-001.js';
+import msteQsGridpit001 from '../../content/templates/mste/MSTE-QS-GRIDPIT-001.js';
+import msteQsPlaster001 from '../../content/templates/mste/MSTE-QS-PLASTER-001.js';
+import msteSurvCompass001 from '../../content/templates/mste/MSTE-SURV-COMPASS-001.js';
+import msteSurvStadiak001 from '../../content/templates/mste/MSTE-SURV-STADIAK-001.js';
+import msteTransPark001 from '../../content/templates/mste/MSTE-TRANS-PARK-001.js';
+import msteTransSatur001 from '../../content/templates/mste/MSTE-TRANS-SATUR-001.js';
+import msteEconGrowth001 from '../../content/templates/mste/MSTE-ECON-GROWTH-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -754,6 +774,26 @@ export const TEMPLATES = [
   hgeStressRound001,
   hgeSlopeNumber001,
   hgeFpCup001,
+  msteCalcExplim001,
+  msteCalcHill001,
+  msteCmPace001,
+  msteCmLayers001,
+  msteDeSink001,
+  msteDeRootdrain001,
+  msteEdaScatter001,
+  msteEdaTwobatch001,
+  msteHwyAbrasion001,
+  msteMatTack001,
+  mstePhysFeeder001,
+  mstePhysBattery001,
+  mstePhysIce001,
+  msteQsGridpit001,
+  msteQsPlaster001,
+  msteSurvCompass001,
+  msteSurvStadiak001,
+  msteTransPark001,
+  msteTransSatur001,
+  msteEconGrowth001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
