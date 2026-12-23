@@ -1,6 +1,11 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.50.0', date: '2026-12-24', title: 'Ten more PSAD situations', points: [
+    'Loads and code limits: uplift from wind, torsion of a roof on unequal walls, wind on a sign, the transition zone and a notched joist.',
+    'A drop hammer on a pile, a floor unit with two ribs and three cores from doubtful concrete.',
+    'Straight tendon at the ends of a beam and torsion in a spandrel beam.',
+  ] },
   { version: '1.49.0', date: '2026-12-24', title: 'Six more live figures', points: [
     'Structures: a three-hinged arch, a bolted bracket and the stirrups of a beam.',
     'Water: a dam that can slide or turn over, and a jet from a tank.',

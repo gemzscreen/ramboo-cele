@@ -430,6 +430,16 @@ import msteSurvStadiak001 from '../../content/templates/mste/MSTE-SURV-STADIAK-0
 import msteTransPark001 from '../../content/templates/mste/MSTE-TRANS-PARK-001.js';
 import msteTransSatur001 from '../../content/templates/mste/MSTE-TRANS-SATUR-001.js';
 import msteEconGrowth001 from '../../content/templates/mste/MSTE-ECON-GROWTH-001.js';
+import psadCodeService001 from '../../content/templates/psad/PSAD-CODE-SERVICE-001.js';
+import psadCodeTwist001 from '../../content/templates/psad/PSAD-CODE-TWIST-001.js';
+import psadCodeSignwind001 from '../../content/templates/psad/PSAD-CODE-SIGNWIND-001.js';
+import psadCodeTransition001 from '../../content/templates/psad/PSAD-CODE-TRANSITION-001.js';
+import psadCodeNotch001 from '../../content/templates/psad/PSAD-CODE-NOTCH-001.js';
+import psadEmDoubletee001 from '../../content/templates/psad/PSAD-EM-DOUBLETEE-001.js';
+import psadEmHammer001 from '../../content/templates/psad/PSAD-EM-HAMMER-001.js';
+import psadCmtCores001 from '../../content/templates/psad/PSAD-CMT-CORES-001.js';
+import psadPscEnds001 from '../../content/templates/psad/PSAD-PSC-ENDS-001.js';
+import psadRcTorsion001 from '../../content/templates/psad/PSAD-RC-TORSION-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -794,6 +804,16 @@ export const TEMPLATES = [
   msteTransPark001,
   msteTransSatur001,
   msteEconGrowth001,
+  psadCodeService001,
+  psadCodeTwist001,
+  psadCodeSignwind001,
+  psadCodeTransition001,
+  psadCodeNotch001,
+  psadEmDoubletee001,
+  psadEmHammer001,
+  psadCmtCores001,
+  psadPscEnds001,
+  psadRcTorsion001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

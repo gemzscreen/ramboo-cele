@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.50.0 — 2026-12-24
+
+Ten more PSAD situations, 437 computed problem types
+
+- **Code of practice**: allowable stress combinations with wind uplift, torsion of a rigid roof on unequal walls, wind on a sign board, a beam in the transition zone, a notched timber joist.
+- **Mechanics and materials**: floor unit with two ribs, drop hammer on a pile, three cores from doubtful concrete.
+- **Concrete**: force limits at the ends of a pretensioned beam, torsion in a spandrel beam.
+- Every answer comes from a solver checked by a second method, and the reference cases are hand-solved.
+- An independent auditor solved 60 items blind and agreed on all 60. Its findings on realism, wording and wrong choices are applied.
+
 ## v1.49.0 — 2026-12-24
 
 Six more live figures, 66 in all
