@@ -119,6 +119,14 @@ import msteCmFormwork001 from '../../content/templates/mste/MSTE-CM-FORMWORK-001
 import msteCmEvm001 from '../../content/templates/mste/MSTE-CM-EVM-001.js';
 import msteEconGradient001 from '../../content/templates/mste/MSTE-ECON-GRADIENT-001.js';
 import msteEdaRely001 from '../../content/templates/mste/MSTE-EDA-RELY-001.js';
+import hgeHydroDam001 from '../../content/templates/hge/HGE-HYDRO-DAM-001.js';
+import hgeHydroTank001 from '../../content/templates/hge/HGE-HYDRO-TANK-001.js';
+import hgeHydroCurve001 from '../../content/templates/hge/HGE-HYDRO-CURVE-001.js';
+import hgeFlowChannel001 from '../../content/templates/hge/HGE-FLOW-CHANNEL-001.js';
+import hgeFlowOrifice001 from '../../content/templates/hge/HGE-FLOW-ORIFICE-001.js';
+import hgeFlowParallel001 from '../../content/templates/hge/HGE-FLOW-PARALLEL-001.js';
+import hgeSoilDirect001 from '../../content/templates/hge/HGE-SOIL-DIRECT-001.js';
+import hgeSoilUnconf001 from '../../content/templates/hge/HGE-SOIL-UNCONF-001.js';
 
 export const TEMPLATES = [
   psadBeamSs001, psadBeamSs002, psadTosPropped001, psadSteelCol001, psadSomTorsion001, psadRcBeam001,
@@ -148,6 +156,14 @@ export const TEMPLATES = [
   hgeRelRotate001, hgePermLayer001, hgeBearTerz001, hgeCompBorrow001,
   hgeFpFilm001, hgeDynJet001, hgeWsDemand001, hgeClassGi001, hgeLepRankine001,
   hgeSlopeInf001,
+  hgeHydroDam001,
+  hgeHydroTank001,
+  hgeHydroCurve001,
+  hgeFlowChannel001,
+  hgeFlowOrifice001,
+  hgeFlowParallel001,
+  hgeSoilDirect001,
+  hgeSoilUnconf001,
 ];
 
 export const templateById = (id) => TEMPLATES.find((t) => t.id === id);

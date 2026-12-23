@@ -118,6 +118,14 @@ const LABELS = {
   'HGE-CLASS-GI-001': 'Liquid limit|Plastic limit|Water content|Passing No. 200',
   'HGE-LEP-RANKINE-001': 'Wall height|Unit weight|Friction angle|Surcharge',
   'HGE-SLOPE-INF-001': 'Soil thickness|Slope angle|Cohesion|Friction angle|Unit weight, moist|Unit weight, saturated',
+  'HGE-HYDRO-DAM-001': 'Dam height|Crest width|Base width|Water depth|Unit weight of concrete|Base friction',
+  'HGE-HYDRO-TANK-001': 'Air pressure|Specific gravity of the oil|Oil depth|Water depth',
+  'HGE-HYDRO-CURVE-001': 'Radius|Plate length|Water above the top edge',
+  'HGE-FLOW-CHANNEL-001': 'Channel width|Water depth|Bed slope|Manning coefficient',
+  'HGE-FLOW-ORIFICE-001': 'Tank diameter|Orifice diameter|Head on the orifice|Height above the ground|Discharge coefficient|Velocity coefficient|Head after draining',
+  'HGE-FLOW-PARALLEL-001': 'Total flow|Length of pipe 1|Diameter of pipe 1|Length of pipe 2|Diameter of pipe 2|Friction factor',
+  'HGE-SOIL-DIRECT-001': 'Normal stress, test 1|Shear stress, test 1|Normal stress, test 2|Shear stress, test 2|Normal stress in the field',
+  'HGE-SOIL-UNCONF-001': 'Diameter|Height|Shortening at failure|Load at failure',
 };
 
 // { L: 'Span', a: 'Distance of load from A', … } for one template.
