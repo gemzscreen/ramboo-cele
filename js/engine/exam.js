@@ -2,7 +2,7 @@
 // no DOM, no clock, no storage — so the harness can test them directly.
 import { buildInstance } from './generator.js';
 import { createRng } from './rng.js';
-import { isConcept } from './concept.js';
+import { isConcept, conceptCount, problemOfQuestion } from './concept.js';
 
 // Board pacing carried from the legacy app (ROADMAP Phase 1).
 export const PACING = {
@@ -62,8 +62,8 @@ export function buildUnit(template, seed) {
 }
 
 // Which mistake an item is: its place in the problem, or, for a concept type, the
-// number of the question, since each question there is a problem of its own.
-export const mistakeItem = (unit, item) => (unit.concept ? unit.instance.vars.k : item);
+// number of the question in the type's whole list.
+export const mistakeItem = (unit, item) => (unit.concept ? unit.instance.vars.k * unit.instance.items.length + item : item);
 
 // Identifies one exact problem: the type plus its values.
 export const unitKey = (unit) => `${unit.templateId}|${JSON.stringify(unit.instance.vars)}`;
@@ -104,15 +104,15 @@ function pickByShare(pool, shares, definitionShares, used, rng) {
   return template;
 }
 
-// The next question of a concept type: a missed one, else one not seen lately, else
+// The next problem of a concept type: a missed one, else one not seen lately, else
 // any that is not in this set yet; null when the set already has them all.
 function conceptUnit(template, units, avoid, missed, rng) {
-  const free = shuffled(template.questions.map((_, k) => k), rng)
+  const free = shuffled(Array.from({ length: conceptCount(template) }, (_, k) => k), rng)
     .filter((k) => !units.some((u) => u.templateId === template.id && u.instance.vars.k === k));
   if (free.length === 0) return null;
-  const wrong = new Set(missed.filter((m) => m.templateId === template.id).map((m) => m.item));
+  const wrong = new Set(missed.filter((m) => m.templateId === template.id).map((m) => problemOfQuestion(template, m.item)));
   const k = free.find((x) => wrong.has(x)) ?? free.find((x) => !avoid.has(`${template.id}|{"k":${x}}`)) ?? free[0];
-  // A seed decides the question, so seeds are drawn until one gives this question.
+  // A seed decides the problem, so seeds are drawn until one gives this problem.
   for (;;) {
     const unit = buildUnit(template, seedFrom(rng));
     if (unit.instance.vars.k === k) return unit;

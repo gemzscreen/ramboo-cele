@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.10.0', date: '2026-12-23', title: 'Theory for HGE and Construction Management', points: [
+    '37 new MSTE questions on contracts and bonds, planning and scheduling, and equipment and methods.',
+    '20 new HGE theory situations of three questions each: soil properties, soil strength and tests, fluid flow and fluid properties.',
+  ] },
   { version: '1.9.0', date: '2026-12-23', title: 'Eighteen live figures', points: [
     'Nine more figures to drag and change: truss with a moving load, concrete beam section, steel column curve, vertical curve, retaining wall, effective stress, soil strength, floating stability and specific energy.',
     'The figures are now grouped by subject.',

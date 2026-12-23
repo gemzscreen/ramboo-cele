@@ -7,6 +7,11 @@ export const TREND_SITTINGS = { count: 7, from: 'Apr 2023', to: 'Mar 2026' };
 export const TREND_DEFINITIONS = {
   'mste.construction-occupational-safety-and-health': 85,
   'mste.materials-for-construction': 50,
+  'mste.construction-management-principles-and-methods': 47,
+  'hge.soil-properties': 22,
+  'hge.soil-strength-and-tests': 33,
+  'hge.fluid-flow': 22,
+  'hge.fluid-properties': 100,
 };
 export const TREND_SHARE = {
   'psad.theory-of-structures': 21.9,

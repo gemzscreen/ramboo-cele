@@ -4,7 +4,7 @@
 // that stored copy. Nothing else is stored and nothing is sent.
 // The version and the list are written by `npm run offline-list`; Stage 2
 // fails when they are out of date.
-const VERSION = '1.9.0';
+const VERSION = '1.10.0';
 const FILES = [
   './',
   'content/labels.js',
@@ -23,6 +23,8 @@ const FILES = [
   'content/templates/hge/HGE-FLOW-ORIFICE-001.js',
   'content/templates/hge/HGE-FLOW-PARALLEL-001.js',
   'content/templates/hge/HGE-FLOW-PIPE-001.js',
+  'content/templates/hge/HGE-FLOW-THEORY-001.js',
+  'content/templates/hge/HGE-FLUID-THEORY-001.js',
   'content/templates/hge/HGE-FP-FILM-001.js',
   'content/templates/hge/HGE-HYDRO-CURVE-001.js',
   'content/templates/hge/HGE-HYDRO-DAM-001.js',
@@ -35,8 +37,10 @@ const FILES = [
   'content/templates/hge/HGE-SOIL-DIRECT-001.js',
   'content/templates/hge/HGE-SOIL-PHASE-001.js',
   'content/templates/hge/HGE-SOIL-STRESS-001.js',
+  'content/templates/hge/HGE-SOIL-THEORY-001.js',
   'content/templates/hge/HGE-SOIL-TRIAX-001.js',
   'content/templates/hge/HGE-SOIL-UNCONF-001.js',
+  'content/templates/hge/HGE-STRENGTH-THEORY-001.js',
   'content/templates/hge/HGE-WS-DEMAND-001.js',
   'content/templates/mste/MSTE-CALC-BOX-001.js',
   'content/templates/mste/MSTE-CALC-CURV-001.js',
@@ -46,11 +50,14 @@ const FILES = [
   'content/templates/mste/MSTE-CALC-REV-001.js',
   'content/templates/mste/MSTE-CALC-SLOPE-001.js',
   'content/templates/mste/MSTE-CM-BILLING-001.js',
+  'content/templates/mste/MSTE-CM-CONTRACT-001.js',
   'content/templates/mste/MSTE-CM-CRASH-001.js',
   'content/templates/mste/MSTE-CM-EVM-001.js',
   'content/templates/mste/MSTE-CM-FLOAT-001.js',
   'content/templates/mste/MSTE-CM-FORMWORK-001.js',
+  'content/templates/mste/MSTE-CM-METHODS-001.js',
   'content/templates/mste/MSTE-CM-PERT-001.js',
+  'content/templates/mste/MSTE-CM-PLAN-001.js',
   'content/templates/mste/MSTE-CM-PROD-001.js',
   'content/templates/mste/MSTE-DE-COOL-001.js',
   'content/templates/mste/MSTE-DE-LAPLACE-001.js',

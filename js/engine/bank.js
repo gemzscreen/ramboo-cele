@@ -158,6 +158,13 @@ import msteMatAggQ from '../../content/templates/mste/MSTE-MAT-AGG-001.js';
 import msteMatSteelQ from '../../content/templates/mste/MSTE-MAT-STEEL-001.js';
 import msteMatWoodQ from '../../content/templates/mste/MSTE-MAT-WOOD-001.js';
 import msteMatAsphaltQ from '../../content/templates/mste/MSTE-MAT-ASPHALT-001.js';
+import msteCmContractQ from '../../content/templates/mste/MSTE-CM-CONTRACT-001.js';
+import msteCmPlanQ from '../../content/templates/mste/MSTE-CM-PLAN-001.js';
+import msteCmMethodsQ from '../../content/templates/mste/MSTE-CM-METHODS-001.js';
+import hgeSoilQ from '../../content/templates/hge/HGE-SOIL-THEORY-001.js';
+import hgeStrengthQ from '../../content/templates/hge/HGE-STRENGTH-THEORY-001.js';
+import hgeFlowQ from '../../content/templates/hge/HGE-FLOW-THEORY-001.js';
+import hgeFluidQ from '../../content/templates/hge/HGE-FLUID-THEORY-001.js';
 
 export const TEMPLATES = [
   psadBeamSs001, psadBeamSs002, psadTosPropped001, psadSteelCol001, psadSomTorsion001, psadRcBeam001,
@@ -216,6 +223,7 @@ export const TEMPLATES = [
   msteMatLumber001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
+  msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
 ];
 
 export const templateById = (id) => TEMPLATES.find((t) => t.id === id);
