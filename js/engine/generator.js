@@ -58,6 +58,7 @@ export function sampleVars(template, rng) {
 const STEM_FORMATS = {
   pesos: (x) => (x * 1000).toLocaleString('en-US'),
   comma: (x) => x.toLocaleString('en-US'),
+  cm: (x) => x.toFixed(2),
   mm: (x) => x.toFixed(3),
   plusOne: (x) => String(Number((1 + x / 100).toFixed(4))),
 };
