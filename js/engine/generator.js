@@ -21,15 +21,17 @@ export function isUsable(template, vars) {
   return template.items.every((item) => !nearRoundingBoundary(result[item.pick], item.sig));
 }
 
+// Every value a variable can take.
+export function gridOf(spec) {
+  const steps = Math.round((spec.max - spec.min) / spec.step);
+  return Array.from({ length: steps + 1 }, (_, k) => Number((spec.min + k * spec.step).toFixed(6)));
+}
+
 // Every usable combination of variable values, or null when there are more
 // than `limit` grid points (the harness then falls back to random sampling).
 export function allVarSets(template, limit = 300000) {
   const names = Object.keys(template.vars);
-  const axes = names.map((n) => {
-    const s = template.vars[n];
-    const steps = Math.round((s.max - s.min) / s.step);
-    return Array.from({ length: steps + 1 }, (_, k) => Number((s.min + k * s.step).toFixed(6)));
-  });
+  const axes = names.map((n) => gridOf(template.vars[n]));
   if (axes.reduce((n, axis) => n * axis.length, 1) > limit) return null;
   let sets = [{}];
   axes.forEach((axis, i) => { sets = sets.flatMap((set) => axis.map((value) => ({ ...set, [names[i]]: value }))); });
@@ -61,7 +63,7 @@ export function fillStem(stem, vars) {
     if (!(name in vars)) throw new Error(`stem uses unknown variable {${name}}`);
     if (format && !STEM_FORMATS[format]) throw new Error(`stem uses unknown format {${name}:${format}}`);
     return format ? STEM_FORMATS[format](vars[name]) : String(vars[name]);
-  }).replace(/\b([Aa]) (?=8|1[18](?!\d))/g, '$1n '); // an 8 mm gap, an 800 L tank, an 18 V battery
+  }).replace(/\b([Aa]) (?=(?:<mark>)?(?:8|1[18](?!\d)))/g, '$1n '); // an 8 mm gap, an 800 L tank, an 18 V battery
 }
 
 function tooClose(x, y) {

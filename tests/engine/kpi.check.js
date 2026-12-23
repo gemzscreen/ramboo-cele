@@ -98,6 +98,14 @@ export function check(rng, runs) {
   if (JSON.stringify(other.exportData(0)) !== before) fail('backup: a refused file changed the stored data');
   if (backupProblem(backup) !== null) fail('backup: a sound file was refused');
   const legacy = clone((c) => { delete c.seen; c.history.forEach((h) => delete h.topics); });
+  // Missed terms travel with the backup, and a damaged list is refused.
+  {
+    const from = mem(); const to = mem();
+    from.setItem('ramboo-cele.terms', JSON.stringify({ missed: ['a'], seen: ['a', 'b'] }));
+    const copy = JSON.parse(JSON.stringify(createStore(from).exportData(0)));
+    if (!createStore(to).importData(copy).ok || to.getItem('ramboo-cele.terms') !== from.getItem('ramboo-cele.terms')) fail('backup: missed terms did not come back');
+    if (createStore(to).importData({ ...copy, terms: { missed: [1], seen: [] } }).ok) fail('backup: restored a damaged list of terms');
+  }
   if (!createStore(mem()).importData(legacy).ok) fail('backup: a backup without topics or seen problems must still restore');
 
   return failures;

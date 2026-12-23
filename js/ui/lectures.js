@@ -4,6 +4,7 @@
 import { buildInstance } from '../engine/generator.js';
 import { withUnit } from '../engine/format.js';
 import { createRng } from '../engine/rng.js';
+import { offerCalculator } from './calculator.js';
 import { SUBJECTS } from '../engine/exam.js';
 
 // The small markup of the lecture files: _{x} subscript, ^{x} superscript.
@@ -40,6 +41,7 @@ export function mountLectures(root, { lectures, templates, terms, onPractise }) 
       ${template.figure ? `<div class="sample-figure paper">${template.figure(p.vars)}</div>` : ''}
       <ol class="items${p.items.length === 1 ? ' items-single' : ''}">${p.items.map((i) => `<li class="item"><p class="item-ask">${i.ask}</p><p class="lecture-answer">Answer: ${withUnit(i.answerText, i.unit)}</p></li>`).join('')}</ol>
       <div class="solution"><h3>Solution</h3><ol>${p.solution.map((s) => `<li>${s}</li>`).join('')}</ol></div>
+      <div data-calculator="${template.id}"></div>
     </details>`;
   }
 
@@ -64,6 +66,10 @@ export function mountLectures(root, { lectures, templates, terms, onPractise }) 
         ${words.length ? `<details class="solution-fold" data-role="words"><summary>Terms in this topic (${words.length})</summary><div class="solution"><dl class="term-list">${words.map((t) => `<dt>${t.term}</dt><dd>${t.def}</dd>`).join('')}</dl></div></details>` : ''}
       </div>
       <div class="live-actions"><button type="button" class="btn btn-primary" data-role="practise">Practise this topic</button></div>`;
+    for (const el of root.querySelectorAll('[data-calculator]')) {
+      const t = templates.find((x) => x.id === el.dataset.calculator);
+      offerCalculator(el, t, t.reference_instance.vars);
+    }
     on('[data-role="back"]', () => { open = null; renderList(); focusOn(`[data-lecture="${id}"]`); });
     on('[data-role="practise"]', () => onPractise(l.subject, id));
     const title = root.querySelector('[data-role="lecture-title"]');

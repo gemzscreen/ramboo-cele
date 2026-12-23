@@ -5,7 +5,7 @@ import { createRng } from './rng.js';
 
 export const ROUND = 10;
 export const TERM_CHOICES = 4;
-const TERMS_KEY = 'ramboo-cele.terms';
+export const TERMS_KEY = 'ramboo-cele.terms';
 
 function shuffled(list, rng) {
   const out = list.slice();

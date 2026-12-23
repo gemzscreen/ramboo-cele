@@ -444,3 +444,13 @@ input[type="range"]::-moz-range-thumb {
 .lecture sub, .lecture sup { line-height: 0; }
 .lecture-answer { margin: 0; font-weight: 600; }
 #lectures .practice-bar .btn { margin-right: auto; margin-left: calc(-1 * var(--s3)); }
+
+/* Calculator: a problem type with sliders */
+.calculator { border-top: var(--border); }
+.calculator mark { padding: 0 0.2em; background: color-mix(in srgb, var(--shear) 22%, transparent); color: inherit; border-radius: 2px; }
+.calculator-note { padding: 0; margin: var(--s2) 0 0; min-height: 1.5em; }
+.calculator-answers { margin: 0; padding: var(--s3) var(--s5); border-top: var(--border); }
+.calculator-answers > div { padding: var(--s1) 0 var(--s2); }
+.calculator-answers dt { color: var(--ink-soft); font-size: var(--text-sm); }
+.calculator-answers dd { margin: 0; font-size: var(--text-lg); font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .calculator-answers { padding-left: var(--s4); padding-right: var(--s4); } }

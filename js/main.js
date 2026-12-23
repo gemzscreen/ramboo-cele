@@ -38,7 +38,7 @@ export function boot(doc) {
   }
   const progress = doc.getElementById('progress');
   if (progress) {
-    handles.progress = mountProgress(progress, { templates: TEMPLATES, store, win, onChange: () => handles.practice?.refresh() });
+    handles.progress = mountProgress(progress, { templates: TEMPLATES, store, win, onChange: () => { handles.practice?.refresh(); handles.terms?.refresh(); } });
   }
 
   const terms = doc.getElementById('terms');
