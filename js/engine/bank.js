@@ -490,6 +490,27 @@ import hgeLepTieback001 from '../../content/templates/hge/HGE-LEP-TIEBACK-001.js
 import hgeRelDrum001 from '../../content/templates/hge/HGE-REL-DRUM-001.js';
 import hgeSoilPore001 from '../../content/templates/hge/HGE-SOIL-PORE-001.js';
 import hgeWsChlorine001 from '../../content/templates/hge/HGE-WS-CHLORINE-001.js';
+import msteNmColebrook001 from '../../content/templates/mste/MSTE-NM-COLEBROOK-001.js';
+import msteNmEigen001 from '../../content/templates/mste/MSTE-NM-EIGEN-001.js';
+import msteNmTable2001 from '../../content/templates/mste/MSTE-NM-TABLE2-001.js';
+import msteCalcSelfpower001 from '../../content/templates/mste/MSTE-CALC-SELFPOWER-001.js';
+import msteCalcFractions001 from '../../content/templates/mste/MSTE-CALC-FRACTIONS-001.js';
+import msteDeCoil001 from '../../content/templates/mste/MSTE-DE-COIL-001.js';
+import msteDeDelay001 from '../../content/templates/mste/MSTE-DE-DELAY-001.js';
+import msteEconMachine001 from '../../content/templates/mste/MSTE-ECON-MACHINE-001.js';
+import msteEconFund001 from '../../content/templates/mste/MSTE-ECON-FUND-001.js';
+import msteEdaFlood001 from '../../content/templates/mste/MSTE-EDA-FLOOD-001.js';
+import msteEdaChisq001 from '../../content/templates/mste/MSTE-EDA-CHISQ-001.js';
+import msteEdaMode001 from '../../content/templates/mste/MSTE-EDA-MODE-001.js';
+import msteEdaRating001 from '../../content/templates/mste/MSTE-EDA-RATING-001.js';
+import msteHwyExtract001 from '../../content/templates/mste/MSTE-HWY-EXTRACT-001.js';
+import msteHwyKirpich001 from '../../content/templates/mste/MSTE-HWY-KIRPICH-001.js';
+import msteMatBottle001 from '../../content/templates/mste/MSTE-MAT-BOTTLE-001.js';
+import msteMatHollow001 from '../../content/templates/mste/MSTE-MAT-HOLLOW-001.js';
+import mstePhysEcho001 from '../../content/templates/mste/MSTE-PHYS-ECHO-001.js';
+import msteQsCrew001 from '../../content/templates/mste/MSTE-QS-CREW-001.js';
+import msteTransSaved001 from '../../content/templates/mste/MSTE-TRANS-SAVED-001.js';
+import msteTransHouse001 from '../../content/templates/mste/MSTE-TRANS-HOUSE-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -914,6 +935,27 @@ export const TEMPLATES = [
   hgeRelDrum001,
   hgeSoilPore001,
   hgeWsChlorine001,
+  msteNmColebrook001,
+  msteNmEigen001,
+  msteNmTable2001,
+  msteCalcSelfpower001,
+  msteCalcFractions001,
+  msteDeCoil001,
+  msteDeDelay001,
+  msteEconMachine001,
+  msteEconFund001,
+  msteEdaFlood001,
+  msteEdaChisq001,
+  msteEdaMode001,
+  msteEdaRating001,
+  msteHwyExtract001,
+  msteHwyKirpich001,
+  msteMatBottle001,
+  msteMatHollow001,
+  mstePhysEcho001,
+  msteQsCrew001,
+  msteTransSaved001,
+  msteTransHouse001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
