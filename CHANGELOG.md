@@ -4,6 +4,17 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.59.0 — 2026-12-24
+
+Ten more PSAD situations, 518 computed types in all
+
+- **Concrete and prestress**: T-beam with the block in the web, bar spacing against cracks, tendon bent at two points.
+- **Steel and structures**: magnified moment of a beam-column (B₁), stepped cantilever by virtual work.
+- **Footings**: depth of a strip footing without stirrups, footing with moments both ways.
+- **Materials testing**: joist loaded at the third points, masonry panel pressed on its diagonal.
+- **Mechanics**: wedge under a load between guides.
+- Each has a new figure. An independent auditor solved 60 items blind and agreed with all 60 keys. Its remarks are applied.
+
 ## v1.58.0 — 2026-12-24
 
 Twenty-one more MSTE problems, 508 computed types in all
