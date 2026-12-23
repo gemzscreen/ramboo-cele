@@ -378,7 +378,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
       const template = templateById(u.templateId);
       return `<details class="solution-fold">
           <summary>${range}: ${u.concept ? 'question and reason' : 'problem and solution'}</summary>
-          <p class="stem">${u.concept ? u.instance.items[0].ask : u.instance.stem}</p>
+          <p class="stem">${u.instance.stem || u.instance.items[0].ask}</p>
           ${template.figure ? `<div class="sample-figure paper">${template.figure(u.instance.vars)}</div>` : ''}
           <div class="solution"><ol>${u.instance.solution.map((s) => `<li>${s}</li>`).join('')}</ol></div>
         </details>`;

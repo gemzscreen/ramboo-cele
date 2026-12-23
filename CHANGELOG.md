@@ -4,6 +4,18 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.10.0 — 2026-12-23
+
+Definition and theory questions for Construction Management and HGE: 97 questions in 7 new concept types.
+
+- MSTE Construction Management, 37 single questions: contracts, bonds and bidding; planning, scheduling and control;
+  equipment and construction methods. Procurement law follows RA 12009 (2024), which replaced RA 9184.
+- HGE, 20 situations of three questions: soil properties, soil strength and tests, fluid flow, fluid properties.
+- Concept types can now hold situations (`situations` in `js/engine/concept.js`). A missed question brings its situation back.
+- Board-trend sets ask definitions in these topics in their past share (`TREND_DEFINITIONS`).
+- An independent auditor answered all 97 without seeing the key, and agreed on all. Its corrections were applied, and a
+  second reader answered the 13 changed questions, again with no disagreement.
+
 ## v1.9.0 — 2026-12-23
 
 Nine more Live Figures, 18 in all, grouped by subject.

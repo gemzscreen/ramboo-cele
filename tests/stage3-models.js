@@ -24,6 +24,9 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { walk } from './util.js';
 
+let SITUATION_ITEMS; // from js/engine/concept.js, set when the stage starts
+let conceptCount;
+
 const RUNS = 1000;
 const MAX_FALLBACK_SHARE = 0.10; // an item may lean on the generic fallback choice in at most 10% of instances
 const SEED = 20261114;
@@ -81,6 +84,12 @@ function conceptProblems(t) {
   const p = [];
   if (!Array.isArray(t.questions) || t.questions.length < 8) return ['a concept type needs at least 8 questions'];
   if (!Array.isArray(t.refs) || !t.refs.length) p.push('refs missing');
+  if ((t.subject === 'MSTE') === Boolean(t.situations)) p.push('MSTE takes single questions, PSAD and HGE take situations');
+  (t.situations || []).forEach(([stem, three], i) => {
+    if (typeof stem !== 'string' || !/[.]$/.test(stem) || stem.length < 25) p.push(`situation ${i + 1}: needs a stem that ends in a stop`);
+    if (!Array.isArray(three) || three.length !== SITUATION_ITEMS) p.push(`situation ${i + 1}: needs ${SITUATION_ITEMS} questions`);
+    if (/actual board|official prc/i.test(stem)) p.push(`situation ${i + 1}: must not claim to be an actual board question`);
+  });
   t.questions.forEach((q, i) => {
     const bad = (msg) => p.push(`question ${i + 1}: ${msg}`);
     const [ask, right, wrong, why] = q;
@@ -249,6 +258,7 @@ export async function run(root) {
   const notes = [];
   let checked = 0;
   const { createRng } = await load(root, 'js/engine/rng.js');
+  ({ SITUATION_ITEMS, conceptCount } = await load(root, 'js/engine/concept.js'));
   const { formatSig, nearRoundingBoundary } = await load(root, 'js/engine/format.js');
 
   // ---- Formatter ----
@@ -393,16 +403,22 @@ export async function run(root) {
     ids.add(t.id);
     if (t.kind === 'concept') {
       const counts = [0, 0, 0, 0];
+      let built = 0;
       const rng = createRng(SEED);
       for (let i = 0; i < RUNS; i++) {
-        const k = i % t.questions.length;
-        const { items: [item], solution } = buildInstance(t, rng, { k });
-        const [ask, right, wrong] = t.questions[k];
-        if (item.ask !== ask || item.answerText !== right || item.choices[item.answerIndex].text !== right || item.choices.length !== CHOICES_PER_ITEM
-          || new Set(item.choices.map((c) => c.text)).size !== CHOICES_PER_ITEM || item.choices.some((c) => !c.correct && !wrong.includes(c.text)) || solution.length !== 2) { fail(`question ${k + 1} is not built as written`); break; }
-        counts[item.answerIndex]++;
+        const k = i % conceptCount(t);
+        const { stem, items, solution } = buildInstance(t, rng, { k });
+        const [wantStem, want] = t.situations ? t.situations[k] : ['', [t.questions[k]]];
+        const asWritten = items.every((item, n) => {
+          const [ask, right, wrong] = want[n];
+          counts[item.answerIndex]++;
+          return !(item.ask !== ask || item.answerText !== right || item.choices[item.answerIndex].text !== right || item.choices.length !== CHOICES_PER_ITEM
+          || new Set(item.choices.map((c) => c.text)).size !== CHOICES_PER_ITEM || item.choices.some((c) => !c.correct && !wrong.includes(c.text)));
+        });
+        if (!asWritten || stem !== wantStem || items.length !== want.length || solution.length !== (t.situations ? want.length : 2)) { fail(`problem ${k + 1} is not built as written`); break; }
+        built += items.length;
       }
-      if (counts.some((n) => n < RUNS * 0.2 || n > RUNS * 0.3)) fail(`correct-answer positions are uneven: ${counts.join('/')}`);
+      if (counts.some((n) => n < built * 0.2 || n > built * 0.3)) fail(`correct-answer positions are uneven: ${counts.join('/')}`);
       continue;
     }
 

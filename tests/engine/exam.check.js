@@ -237,6 +237,15 @@ export function check(rng, runs) {
     }
   }
 
+  // In a concept situation a mistake names its question in the whole list, and brings its situation back.
+  const theory = TEMPLATES.filter((t) => t.situations).slice(0, 1);
+  for (let seed = 1; seed <= 20 && theory.length; seed++) {
+    const set = assembleSet({ subject: theory[0].subject, drill: 'full', seed, templates: theory, missed: [{ templateId: theory[0].id, item: 7 }] });
+    if (set.units[0].instance.vars.k !== 2) fail('concept situation: the situation with the missed question should come first');
+    const { perItem } = gradeSet(set, set.questions.map(() => null));
+    if (!perItem.slice(0, 3).every((p, i) => p.mistakeItem === 6 + i)) fail('concept situation: a mistake must name its question');
+  }
+
   if (assembleSet({ subject: 'HGE', drill: 'full', seed: 3, templates: TEMPLATES, avoid: all }).units.length !== 3) fail('avoid-repeat: must still build a set when every problem has been seen');
 
   return failures;
