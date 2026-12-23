@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.47.0', date: '2026-12-24', title: 'Ten more HGE situations', points: [
+    'Raft in clay, pile in sand, penetration test, extra fill on clay, round and ring-shaped loads, and a cut in clay.',
+    'Inclining test of a barge, fire hose nozzle, a full tank on a truck and a cylinder turning in oil.',
+  ] },
   { version: '1.46.0', date: '2026-12-24', title: 'Ten more PSAD situations', points: [
     'Beam with an overhang, deflection with time, tube in torsion, bolted sphere and a bar with an arm.',
     'Bracket welds, a column of two channels, a footing on a lot line, tendon friction and a tied boom.',
