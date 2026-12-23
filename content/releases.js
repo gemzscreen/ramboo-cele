@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.27.0', date: '2026-12-23', title: 'Fifteen more MSTE items', points: [
+    'A limit, pumping out a tank, inflow to a pond, a rolling ball, cars that couple, a stretched wire, effective interest, a benefit-cost ratio and a sinking fund.',
+    'Trucks for an excavator, a crest curve, tape sag, signal timing, number of tests and the bearing ratio of a subbase.',
+  ] },
   { version: '1.26.0', date: '2026-12-23', title: 'Ten more PSAD situations', points: [
     'A beam hung from a rod, floor framing, a bolted bracket, a beam with a long unbraced length, a pier loaded off center and a nailed box beam.',
     'A doubly reinforced beam, a spiral column, a pile cap with a moment and a rope over a pipe.',

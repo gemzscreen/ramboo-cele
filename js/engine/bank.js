@@ -237,6 +237,21 @@ import psadRcDoubly001 from '../../content/templates/psad/PSAD-RC-DOUBLY-001.js'
 import psadRcSpiral001 from '../../content/templates/psad/PSAD-RC-SPIRAL-001.js';
 import psadFtgPilecap001 from '../../content/templates/psad/PSAD-FTG-PILECAP-001.js';
 import psadEmRope001 from '../../content/templates/psad/PSAD-EM-ROPE-001.js';
+import msteCalcLimit001 from '../../content/templates/mste/MSTE-CALC-LIMIT-001.js';
+import msteCalcPumpout001 from '../../content/templates/mste/MSTE-CALC-PUMPOUT-001.js';
+import msteCalcInflow001 from '../../content/templates/mste/MSTE-CALC-INFLOW-001.js';
+import mstePhysRoll001 from '../../content/templates/mste/MSTE-PHYS-ROLL-001.js';
+import mstePhysCouple001 from '../../content/templates/mste/MSTE-PHYS-COUPLE-001.js';
+import mstePhysString001 from '../../content/templates/mste/MSTE-PHYS-STRING-001.js';
+import msteEconRate001 from '../../content/templates/mste/MSTE-ECON-RATE-001.js';
+import msteEconBcr001 from '../../content/templates/mste/MSTE-ECON-BCR-001.js';
+import msteEconSink001 from '../../content/templates/mste/MSTE-ECON-SINK-001.js';
+import msteCmFleet001 from '../../content/templates/mste/MSTE-CM-FLEET-001.js';
+import msteSurvCrest001 from '../../content/templates/mste/MSTE-SURV-CREST-001.js';
+import msteSurvSag001 from '../../content/templates/mste/MSTE-SURV-SAG-001.js';
+import msteTransYellow001 from '../../content/templates/mste/MSTE-TRANS-YELLOW-001.js';
+import msteEdaSize001 from '../../content/templates/mste/MSTE-EDA-SIZE-001.js';
+import msteHwyCbr001 from '../../content/templates/mste/MSTE-HWY-CBR-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -408,6 +423,21 @@ export const TEMPLATES = [
   psadRcSpiral001,
   psadFtgPilecap001,
   psadEmRope001,
+  msteCalcLimit001,
+  msteCalcPumpout001,
+  msteCalcInflow001,
+  mstePhysRoll001,
+  mstePhysCouple001,
+  mstePhysString001,
+  msteEconRate001,
+  msteEconBcr001,
+  msteEconSink001,
+  msteCmFleet001,
+  msteSurvCrest001,
+  msteSurvSag001,
+  msteTransYellow001,
+  msteEdaSize001,
+  msteHwyCbr001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
