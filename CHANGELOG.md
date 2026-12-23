@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.23.0 — 2026-12-23
+
+Seven new PSAD situations. Bank: 216 computed types, 62 of them PSAD.
+
+- `PSAD-EM-PLATE-001`, `PSAD-EM-TRAIN-001`, `PSAD-CMT-CEMENT-001`, `PSAD-CMT-PRISM-001`, `PSAD-CMT-TIMBER-001`,
+  `PSAD-CODE-STEEL-001`, `PSAD-CODE-MASONRY-001`, each with its solver, checks and figure.
+- Every PSAD subtopic now has a computed problem. Four HGE subtopics (density and weight, index properties, grain size, Mohr-Coulomb) are still without one.
+- An independent auditor solved 42 items without seeing the key, and agreed on all. Its notes were applied.
+
 ## v1.22.0 — 2026-12-23
 
 Fourteen new HGE situations. Bank: 209 computed types, 54 of them HGE.

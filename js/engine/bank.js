@@ -212,6 +212,13 @@ import hgeConsolLate001 from '../../content/templates/hge/HGE-CONSOL-LATE-001.js
 import hgeLepCoulomb001 from '../../content/templates/hge/HGE-LEP-COULOMB-001.js';
 import hgeLepWall001 from '../../content/templates/hge/HGE-LEP-WALL-001.js';
 import hgeLepBraced001 from '../../content/templates/hge/HGE-LEP-BRACED-001.js';
+import psadEmPlate001 from '../../content/templates/psad/PSAD-EM-PLATE-001.js';
+import psadEmTrain001 from '../../content/templates/psad/PSAD-EM-TRAIN-001.js';
+import psadCmtCement001 from '../../content/templates/psad/PSAD-CMT-CEMENT-001.js';
+import psadCmtPrism001 from '../../content/templates/psad/PSAD-CMT-PRISM-001.js';
+import psadCmtTimber001 from '../../content/templates/psad/PSAD-CMT-TIMBER-001.js';
+import psadCodeSteel001 from '../../content/templates/psad/PSAD-CODE-STEEL-001.js';
+import psadCodeMasonry001 from '../../content/templates/psad/PSAD-CODE-MASONRY-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -358,6 +365,13 @@ export const TEMPLATES = [
   hgeLepCoulomb001,
   hgeLepWall001,
   hgeLepBraced001,
+  psadEmPlate001,
+  psadEmTrain001,
+  psadCmtCement001,
+  psadCmtPrism001,
+  psadCmtTimber001,
+  psadCodeSteel001,
+  psadCodeMasonry001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

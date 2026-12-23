@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.23.0', date: '2026-12-23', title: 'Seven more PSAD situations', points: [
+    'Centroid of a plate with a hole, a train between stations, tests of cement, masonry and timber, limits on beam steel, and a masonry wall.',
+    'Every PSAD subtopic of the program now has at least one computed problem.',
+  ] },
   { version: '1.22.0', date: '2026-12-23', title: 'Fourteen more HGE situations', points: [
     'Water under pressure, Venturi meters, floating stability, spillway models, town tanks and pipe loops.',
     'Flow nets, boiling sand, vane tests, footings with a high water table, late settlement, rough walls, gravity walls and braced cuts.',
