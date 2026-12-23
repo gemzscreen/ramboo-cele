@@ -4,6 +4,18 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.61.0 — 2026-12-24
+
+Six new live figures, 84 in all
+
+- **Load near a corner**: drag a load over a footing and see the pressure, the kern and the part that lifts.
+- **Tendon bent twice**: drag the bend and see the push on the beam and the net moment.
+- **Wedge under a load**: when it holds by itself and when it slips out.
+- **Sewer partly full**: flow and speed at any depth against those of the full sewer.
+- **Water hammer**: follow the pressure wave between valve and tank.
+- **Matrix that turns vectors**: find the eigenvectors by hand.
+- Each value comes from a solver checked by a second method. Every figure was looked at on phone and desktop at its limits.
+
 ## v1.60.0 — 2026-12-24
 
 Ten more HGE situations, 528 computed types in all

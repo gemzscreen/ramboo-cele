@@ -28,6 +28,7 @@ import { shake, newton, horn, wave, crane, town } from './signalsAndSprings.js';
 import { arch, bolts, stirrups, dam, jet, lot } from './damsAndLots.js';
 import { reservoirs, tee, slip, integral, ladder, stopping } from './laddersAndSlides.js';
 import { bend, frame, well, bell, carts, sample } from './bendsAndBells.js';
+import { corner, tendon, wedge, sewer, hammer, eigen } from './cornersAndWaves.js';
 import { n3, range } from './parts.js';
 
 const TOS = 'psad.theory-of-structures';
@@ -145,4 +146,4 @@ const shot = {
   look: (v) => (v.h === 0 ? 'From ground level the range is largest at 45°, and two angles that add up to 90° give the same range.' : 'From a height, the best angle is below 45°: its tangent is the launch speed over the landing speed. The landing speed does not depend on the angle.'),
 };
 
-export const LIVE_FIGURES = [point, overhang, cantilever, twoSpan, truck, influence, truss, frame, cable, arch, mohr, torsion, tee, bend, section, stirrups, interaction, prestress, footing, plan, column, bolts, sway, haul, ladder, lot, curve, bank, sag, stopping, traffic, queue, wave, crane, shot, carts, box, path, normal, sample, fit, tangent, integral, newton, shake, horn, loan, costs, bell, gate, dam, hull, tilt, spin, jet, pipe, reservoirs, channel, energy, jump, sluice, notch, pump, town, well, phase, jar, stress, seepage, compaction, consolidation, strength, wall, stability, cut, bearing, slope, slip];
+export const LIVE_FIGURES = [point, overhang, cantilever, twoSpan, truck, influence, truss, frame, cable, arch, mohr, torsion, tee, bend, section, stirrups, interaction, prestress, tendon, footing, corner, plan, column, bolts, sway, haul, ladder, wedge, lot, curve, bank, sag, stopping, traffic, queue, wave, crane, shot, carts, box, path, normal, sample, fit, tangent, integral, newton, eigen, shake, horn, loan, costs, bell, gate, dam, hull, tilt, spin, jet, pipe, hammer, reservoirs, channel, sewer, energy, jump, sluice, notch, pump, town, well, phase, jar, stress, seepage, compaction, consolidation, strength, wall, stability, cut, bearing, slope, slip];

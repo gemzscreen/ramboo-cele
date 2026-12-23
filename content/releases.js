@@ -1,6 +1,11 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.61.0', date: '2026-12-24', title: 'Six new live figures', points: [
+    'Structures: a load near the corner of a footing, a tendon bent twice, a wedge that holds or slips.',
+    'Water: a sewer partly full, and the wave of a water hammer.',
+    'Mathematics: a matrix that turns vectors, to find eigenvectors by hand.',
+  ] },
   { version: '1.60.0', date: '2026-12-24', title: 'Ten more HGE situations', points: [
     'Hydraulics: water hammer, impulse wheel, broad-crested weir, sewer partly full, triangular gate.',
     'Soils: a lump sealed in wax, water for a fill, seepage from a canal to a river.',
