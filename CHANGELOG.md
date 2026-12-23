@@ -4,6 +4,13 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.29.0 — 2026-12-23
+
+Four more live figures, 42 in all.
+
+- Hydraulic jump, braced cut, least-squares line and queue at a signal (`js/live/jumpAndQueue.js`, `js/figures/liveJumpAndQueue.js`).
+- New solvers `hydraulicJump`, `lineFive` and `signalQueue`, each with a hand-checked reference. The braced cut uses the solver of the exam item.
+
 ## v1.28.0 — 2026-12-23
 
 Ten new HGE situations in the topics with the largest board share. Bank: 259 computed types, 72 of them HGE.

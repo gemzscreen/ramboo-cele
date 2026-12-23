@@ -4,7 +4,7 @@
 // that stored copy. Nothing else is stored and nothing is sent.
 // The version and the list are written by `npm run offline-list`; Stage 2
 // fails when they are out of date.
-const VERSION = '1.28.0';
+const VERSION = '1.29.0';
 const FILES = [
   './',
   'content/labels.js',
@@ -347,6 +347,7 @@ const FILES = [
   'js/figures/hydroGateVertical.js',
   'js/figures/liveBeams.js',
   'js/figures/liveDesign.js',
+  'js/figures/liveJumpAndQueue.js',
   'js/figures/liveMore.js',
   'js/figures/liveOthers.js',
   'js/figures/liveSoilWater.js',
@@ -369,6 +370,7 @@ const FILES = [
   'js/figures/weirsAndPiles.js',
   'js/live/design.js',
   'js/live/figures.js',
+  'js/live/jumpAndQueue.js',
   'js/live/more.js',
   'js/live/parts.js',
   'js/live/soilWater.js',
@@ -486,6 +488,7 @@ const FILES = [
   'js/models/greenshields.js',
   'js/models/guyedMast.js',
   'js/models/headwayDensity.js',
+  'js/models/hydraulicJump.js',
   'js/models/hydroGateVertical.js',
   'js/models/inclinedGate.js',
   'js/models/infiniteSlope.js',
@@ -501,6 +504,7 @@ const FILES = [
   'js/models/layeredTank.js',
   'js/models/levelRun.js',
   'js/models/lineFit4.js',
+  'js/models/lineFive.js',
   'js/models/liquidLimitTwo.js',
   'js/models/loanAmortization.js',
   'js/models/loanBalance.js',
@@ -585,6 +589,7 @@ const FILES = [
   'js/models/shaftTorsion.js',
   'js/models/sheetPileSeepage.js',
   'js/models/sieveCurve.js',
+  'js/models/signalQueue.js',
   'js/models/simpleCurve.js',
   'js/models/simpsonRule.js',
   'js/models/sineMean.js',

@@ -21,6 +21,7 @@ import { influence, interaction, prestress, footing, consolidation, pipe, traffi
 import { torsion, twoSpan, compaction, slope, path, normal } from './more.js';
 import { wall, stress, strength, hull, energy, sag } from './soilWater.js';
 import { bearing, notch, pump, loan, tangent, seepage } from './waterAndMoney.js';
+import { jump, cut, fit, queue } from './jumpAndQueue.js';
 import { n3, range } from './parts.js';
 
 const TOS = 'psad.theory-of-structures';
@@ -138,4 +139,4 @@ const shot = {
   look: (v) => (v.h === 0 ? 'From ground level the range is largest at 45°, and two angles that add up to 90° give the same range.' : 'From a height, the best angle is below 45°: its tangent is the launch speed over the landing speed. The landing speed does not depend on the angle.'),
 };
 
-export const LIVE_FIGURES = [point, overhang, cantilever, twoSpan, truck, influence, truss, mohr, torsion, section, interaction, prestress, footing, column, curve, sag, traffic, shot, box, path, normal, tangent, loan, gate, hull, pipe, energy, notch, pump, phase, stress, seepage, compaction, consolidation, strength, wall, bearing, slope];
+export const LIVE_FIGURES = [point, overhang, cantilever, twoSpan, truck, influence, truss, mohr, torsion, section, interaction, prestress, footing, column, curve, sag, traffic, queue, shot, box, path, normal, fit, tangent, loan, gate, hull, pipe, energy, jump, notch, pump, phase, stress, seepage, compaction, consolidation, strength, wall, cut, bearing, slope];
