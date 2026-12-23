@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.3.0 — 2026-12-23
+
+Eight new HGE situations in the three HGE topics boards ask most.
+
+- Hydrostatics: gravity dam, closed tank with air, oil and water, quarter-cylinder plate.
+- Fluid Flow: rectangular channel, orifice in a tank, two pipes in parallel.
+- Soil Strength and Tests: two direct shear tests, unconfined compression.
+- An independent AI auditor solved them blind: 72 of 72 answers matched, and its notes are applied.
+- HGE now has 25 problem types for a mock set of 17, so two mocks share fewer types than before.
+
 ## v1.2.0 — 2026-12-23
 
 Try your own values: every one of the 117 problem types now has a slider for each value.

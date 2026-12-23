@@ -103,9 +103,9 @@ function calculatorFlow(doc) {
     picker.value = 'HGE-REL-ROTATE-001';
     picker.dispatchEvent(new win.Event('change', { bubbles: true }));
     root.querySelector('[data-role="try-values"]').click();
-    slide('N', 1e6);
-    slide('d', 0);
-    if (!/stops here/.test(root.querySelector('[data-role="note"]').textContent)) problems.push('own values: a limit should be explained');
+    // Whatever the drum height drawn, one end of the depth slider is out of reach.
+    const stops = [1, 2.5].map((depth) => { slide('d', depth); return /stops here/.test(root.querySelector('[data-role="note"]').textContent); });
+    if (!stops.includes(true)) problems.push('own values: a limit should be explained');
   } catch (err) { problems.push(`own values flow: ${err.message}`); }
   return problems;
 }
