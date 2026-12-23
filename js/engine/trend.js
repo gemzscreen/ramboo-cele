@@ -12,6 +12,13 @@ export const TREND_DEFINITIONS = {
   'hge.soil-strength-and-tests': 33,
   'hge.fluid-flow': 22,
   'hge.fluid-properties': 100,
+  'hge.compaction': 25,
+  'hge.consolidation-and-settlement': 18,
+  'mste.construction-surveying-and-layout': 19,
+  'mste.highway-engineering': 25,
+  'psad.strength-of-materials': 11,
+  'psad.prestressed-concrete-beams': 13,
+  'psad.application-of-governing-codes': 100,
 };
 export const TREND_SHARE = {
   'psad.theory-of-structures': 21.9,
