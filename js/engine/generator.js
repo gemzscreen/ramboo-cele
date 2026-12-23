@@ -54,12 +54,13 @@ export function sampleVars(template, rng) {
 
 // Ways a stem can print a variable: {C:pesos} for a value held in thousands of
 // pesos, {s:plusOne} for the factor 1 + s/100, {F:comma} for a whole number with commas,
-// {b:mm} for a level or rod reading in meters to the millimeter.
+// {b:mm} for a level or rod reading in meters to the millimeter, {g:signed} for a true minus sign.
 const STEM_FORMATS = {
   pesos: (x) => (x * 1000).toLocaleString('en-US'),
   comma: (x) => x.toLocaleString('en-US'),
   cm: (x) => x.toFixed(2),
   mm: (x) => x.toFixed(3),
+  signed: (x) => String(x).replace('-', '−'),
   plusOne: (x) => String(Number((1 + x / 100).toFixed(4))),
 };
 

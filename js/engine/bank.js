@@ -531,6 +531,23 @@ import hgeLepRising001 from '../../content/templates/hge/HGE-LEP-RISING-001.js';
 import hgeHydroTriangle001 from '../../content/templates/hge/HGE-HYDRO-TRIANGLE-001.js';
 import hgeBearDrag001 from '../../content/templates/hge/HGE-BEAR-DRAG-001.js';
 import hgePermCanal001 from '../../content/templates/hge/HGE-PERM-CANAL-001.js';
+import msteCmFreefloat001 from '../../content/templates/mste/MSTE-CM-FREEFLOAT-001.js';
+import msteCmOverrun001 from '../../content/templates/mste/MSTE-CM-OVERRUN-001.js';
+import msteSurvPrecision001 from '../../content/templates/mste/MSTE-SURV-PRECISION-001.js';
+import msteSurvRiver001 from '../../content/templates/mste/MSTE-SURV-RIVER-001.js';
+import msteSurvOffset001 from '../../content/templates/mste/MSTE-SURV-OFFSET-001.js';
+import msteSurvTree001 from '../../content/templates/mste/MSTE-SURV-TREE-001.js';
+import msteSurvAreaerr001 from '../../content/templates/mste/MSTE-SURV-AREAERR-001.js';
+import msteSurvUnequal001 from '../../content/templates/mste/MSTE-SURV-UNEQUAL-001.js';
+import msteSurvTwopeg001 from '../../content/templates/mste/MSTE-SURV-TWOPEG-001.js';
+import msteNmRichardson001 from '../../content/templates/mste/MSTE-NM-RICHARDSON-001.js';
+import msteNmDet001 from '../../content/templates/mste/MSTE-NM-DET-001.js';
+import msteNmRod001 from '../../content/templates/mste/MSTE-NM-ROD-001.js';
+import msteQsPrismoid001 from '../../content/templates/mste/MSTE-QS-PRISMOID-001.js';
+import msteQsPaint001 from '../../content/templates/mste/MSTE-QS-PAINT-001.js';
+import msteTransBusylane001 from '../../content/templates/mste/MSTE-TRANS-BUSYLANE-001.js';
+import msteCalcHeap001 from '../../content/templates/mste/MSTE-CALC-HEAP-001.js';
+import msteCmGrader001 from '../../content/templates/mste/MSTE-CM-GRADER-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -996,6 +1013,23 @@ export const TEMPLATES = [
   hgeHydroTriangle001,
   hgeBearDrag001,
   hgePermCanal001,
+  msteCmFreefloat001,
+  msteCmOverrun001,
+  msteSurvPrecision001,
+  msteSurvRiver001,
+  msteSurvOffset001,
+  msteSurvTree001,
+  msteSurvAreaerr001,
+  msteSurvUnequal001,
+  msteSurvTwopeg001,
+  msteNmRichardson001,
+  msteNmDet001,
+  msteNmRod001,
+  msteQsPrismoid001,
+  msteQsPaint001,
+  msteTransBusylane001,
+  msteCalcHeap001,
+  msteCmGrader001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
