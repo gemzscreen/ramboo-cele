@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.48.0 — 2026-12-24
+
+Twenty more MSTE problems, 427 computed problem types
+
+- **Mathematics**: growth added in ever smaller steps, steepest slope of a hill, block sinking in water, tank drained by a hole, scatter about a line, two batches of tests as one set.
+- **Surveying and transportation**: compass rule, stadia constant of an old transit, tack coat, abrasion test, parking study, signal approach.
+- **Construction, physics, economy**: finish forecast from the present pace, mat poured in layers, borrow pit on a grid, cement for plaster, feeder voltage drop, battery resistance, ice in the mix, growing yearly costs.
+- An independent auditor solved 40 items blind and agreed on all 40. It found one stem that printed a cost 1000 times too large; that is fixed, and the harness now refuses this mistake in any problem type. No published problem had it.
+- Its findings on realism, wording and wrong choices are applied.
+
 ## v1.47.0 — 2026-12-24
 
 Ten more HGE situations, 407 computed problem types

@@ -1,6 +1,11 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.48.0', date: '2026-12-24', title: 'Twenty more MSTE problems', points: [
+    'Steepest slope of a hill, a block sinking in water, a tank drained by a hole and two batches of tests as one set.',
+    'Compass rule, stadia constant, tack coat, abrasion test, parking study and a signal approach.',
+    'Finish forecast, mat poured in layers, borrow pit on a grid, plaster, feeder, battery, ice in the mix and growing yearly costs.',
+  ] },
   { version: '1.47.0', date: '2026-12-24', title: 'Ten more HGE situations', points: [
     'Raft in clay, pile in sand, penetration test, extra fill on clay, round and ring-shaped loads, and a cut in clay.',
     'Inclining test of a barge, fire hose nozzle, a full tank on a truck and a cylinder turning in oil.',
