@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.13.0', date: '2026-12-23', title: 'Formula sheets', points: [
+    'A formula sheet for each subject, under Learn: every formula of the lectures on one page, 271 in all.',
+    'Search it by name, symbol or topic, or print it on two or three pages.',
+  ] },
   { version: '1.12.0', date: '2026-12-23', title: 'Twenty-six live figures', points: [
     'Eight more figures: influence lines, column interaction, prestressed beam, footing pressure, consolidation with time, pipe between reservoirs, traffic flow and the box of largest volume.',
     'Clearer notes under ten of the figures, after an independent check of all of them.',

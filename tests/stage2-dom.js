@@ -9,6 +9,7 @@ import { LIVE_FIGURES } from '../js/live/figures.js';
 import { settle } from '../js/ui/liveFigures.js';
 import { TEMPLATES as BANK } from '../js/engine/bank.js';
 import { RELEASES } from '../content/releases.js';
+import { LECTURES } from '../content/lectures/index.js';
 import { daysPractised } from '../js/ui/home.js';
 import { offlineFiles, offlineScript } from '../tools/offline-list.js';
 
@@ -74,6 +75,17 @@ function lecturesFlow(doc, handles) {
         if (/NaN|undefined|[_^]\{/.test(root.textContent)) problems.push(`lectures: ${id} did not render cleanly`);
         root.querySelector('[data-role="back"]').click();
       }
+    }
+    for (const subject of ['PSAD', 'MSTE', 'HGE']) {
+      handles.lectures.showSheet(subject);
+      const rows = () => [...root.querySelectorAll('.sheet dl > div')].filter((r) => !r.hidden && !r.closest('section').hidden);
+      const want = LECTURES.filter((l) => l.subject === subject).reduce((n, l) => n + l.formulas.length, 0);
+      if (rows().length !== want || /NaN|undefined|[_^]\{/.test(root.textContent)) problems.push(`formula sheet: ${subject} shows ${rows().length} of ${want} formulas, or not cleanly`);
+      const search = (text) => { const i = root.querySelector('[data-role="sheet-search"]'); i.value = text; i.dispatchEvent(new doc.defaultView.Event('input')); };
+      const word = LECTURES.find((l) => l.subject === subject).formulas[0][0].toUpperCase();
+      search(word); if (!rows().length || rows().length >= want) problems.push(`formula sheet: ${subject} search for "${word}" shows ${rows().length}`);
+      search('zzzz'); if (rows().length || !/No formula/.test(root.querySelector('[data-role="sheet-count"]').textContent)) problems.push(`formula sheet: ${subject} finds what is not there`);
+      root.querySelector('[data-role="back"]').click();
     }
     if (count !== 39) problems.push(`lectures: ${count} topics opened, expected 39`);
     handles.lectures.show('hge.hydrostatics');

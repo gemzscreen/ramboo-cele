@@ -445,6 +445,32 @@ input[type="range"]::-moz-range-thumb {
 .lecture-answer { margin: 0; font-weight: 600; }
 #lectures .practice-bar .btn { margin-right: auto; margin-left: calc(-1 * var(--s3)); }
 
+/* Formula sheet: one subject on one page, on screen and on paper */
+.sheet { padding: var(--s4); }
+.sheet h3 { margin-top: var(--s4); }
+.sheet-search { display: block; font-size: var(--text-sm); color: var(--ink-soft); }
+.sheet-search input { display: block; width: 100%; min-height: var(--touch); margin-top: var(--s1); padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); color: var(--ink); font: inherit; font-size: 1rem; }
+.sheet-count, .sheet-note { margin: var(--s2) 0 0; font-size: var(--text-sm); color: var(--ink-soft); }
+.sheet [hidden] { display: none; }
+@media (min-width: 640px) {
+  .sheet-topics { columns: 2; column-gap: var(--s5); }
+  .sheet-topics section { break-inside: avoid-column; }
+  .sheet-topics section:first-child h3 { margin-top: 0; }
+}
+@media print {
+  body:has(.sheet) { background: none; }
+  body:has(.sheet) > :not(main), body:has(.sheet) .view:not(:has(.sheet)), body:has(.sheet) .section:not(:has(.sheet)),
+  body:has(.sheet) .section > :not(:has(.sheet)), .sheet-search, .sheet-count, #lectures:has(.sheet) .practice-bar { display: none !important; }
+  body:has(.sheet) #lectures { border: 0; background: none; box-shadow: none; }
+  .sheet, .sheet * { color: #000 !important; }
+  .sheet { padding: 0; font-size: 9pt; }
+  .sheet-topics { columns: 3; column-gap: 6mm; }
+  .sheet-topics section { break-inside: auto; }
+  .sheet h3 { margin: 3mm 0 1mm; font-size: 11pt; break-after: avoid; }
+  .sheet .formula-list > div { padding: 1mm 0; break-inside: avoid; border-top: 0.2mm solid #999; }
+  .sheet .formula-list small { font-size: 8pt; }
+}
+
 /* Calculator: a problem type with sliders */
 .calculator { border-top: var(--border); }
 .calculator mark { padding: 0 0.2em; background: color-mix(in srgb, var(--shear) 22%, transparent); color: inherit; border-radius: 2px; }
