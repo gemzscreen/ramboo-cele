@@ -70,7 +70,7 @@ page `#0f1318`, paper `#161b22`, ink `#e8ebe6`, ink-soft `#9aa4ae`, shear
 `#7fa6ee`, moment `#ee8377`, load `#e3a93a`, ok `#5fc48f`. Every text colour is
 6.7:1 or better on night paper. Full list in `css/tokens.css`.
 
-Theme switching: `Auto` follows the OS (`prefers-color-scheme`); `Day` and
+Theme switching is one button that goes from `Auto` to `Day` to `Night` and back. `Auto` follows the OS (`prefers-color-scheme`); `Day` and
 `Night` set `data-theme="day"` or `data-theme="night"` on `<html>`.
 
 ## Type

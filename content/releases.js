@@ -1,0 +1,35 @@
+// The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
+// Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
+export const RELEASES = [
+  { version: '1.6.0', date: '2026-12-23', title: 'Homepage and version history', points: [
+    'A homepage with your progress, a quick drill for each subject and what to study next.',
+    'One button for the Auto, Day and Night themes.',
+    'This version history, and links to the Darkwiz Lab site.',
+  ] },
+  { version: '1.5.0', date: '2026-12-23', title: 'Eleven new MSTE problem types', points: [
+    'Construction Safety: ladder, noise exposure, fall clearance, sling and scaffold post.',
+    'Materials: fineness modulus, specific gravity, mix strength, Brinell test, air content and board feet.',
+  ] },
+  { version: '1.4.0', date: '2026-12-23', title: 'Eight new PSAD problem types', points: [
+    'Overhanging beam, three-hinged arch, moving axles, portal method, filled steel pipe, T-section, steel beam-column and concrete T-beam.',
+  ] },
+  { version: '1.3.0', date: '2026-12-23', title: 'Eight new HGE problem types', points: [
+    'Gravity dam, layered tank, curved plate, open channel, orifice, parallel pipes, direct shear and unconfined compression.',
+  ] },
+  { version: '1.2.0', date: '2026-12-23', title: 'Try your own values', points: [
+    'A slider for every value of every problem type. The figure, answers and solution follow.',
+    'Missed terms are now part of the backup file.',
+  ] },
+  { version: '1.1.0', date: '2026-12-23', title: 'Lectures', points: [
+    'One lecture for each of the 39 PRC topics, with formulas, common mistakes and worked examples.',
+  ] },
+  { version: '1.0.0', date: '2026-12-23', title: 'First public release', points: [
+    '117 problem types, a full mock set for each subject, and the privacy notice.',
+  ] },
+  { version: '0.1.0', date: '2026-12-23', title: 'Terms', points: [
+    '281 definitions, written for this app, in rounds of ten.',
+  ] },
+  { version: '0.0.1 to 0.0.31', date: '2026-12-23', title: 'Building the app', points: [
+    'From November 14: the problem engine, Practice and Exam modes, the mistakes list, the Progress page, topic filter, mock sets, board trend sets, offline use, and the first independent audit of every problem.',
+  ] },
+];

@@ -22,18 +22,14 @@
   <header class="appbar">
     <div class="appbar-row">
       <p class="brand">
-        <span class="eyebrow">Darkwiz Lab</span>
-        <span id="app-title" class="brand-name">Ramboo CELE App</span>
-        <span id="app-version" class="version"></span>
+        <a class="eyebrow" href="https://darkwizlab.com/">Darkwiz Lab</a>
+        <a id="app-title" class="brand-name" href="#view-home">Ramboo CELE App</a>
+        <a id="app-version" class="version" href="#version-history" title="Version history"></a>
       </p>
-      <fieldset class="theme-switch">
-        <legend class="visually-hidden">Theme</legend>
-        <label><input type="radio" name="theme" value="auto" checked><span>Auto</span></label>
-        <label><input type="radio" name="theme" value="day"><span>Day</span></label>
-        <label><input type="radio" name="theme" value="night"><span>Night</span></label>
-      </fieldset>
+      <button type="button" id="theme-button" class="theme-button">Theme</button>
     </div>
     <nav class="tabs" aria-label="Sections">
+      <a href="#view-home" data-view-link="home">Home</a>
       <a href="#view-practice" data-view-link="practice">Practice</a>
       <a href="#view-terms" data-view-link="terms">Terms</a>
       <a href="#view-progress" data-view-link="progress">Progress</a>
@@ -43,9 +39,16 @@
   </header>
 
   <main id="app">
+    <div id="view-home" class="view" data-view="home">
+      <section class="section" aria-labelledby="home-title">
+        <p id="greeting" class="greeting"></p>
+        <h1 id="home-title" class="section-title">Your CELE review</h1>
+        <div id="home"></div>
+      </section>
+    </div>
+
     <div id="view-practice" class="view" data-view="practice">
       <section class="section" aria-labelledby="practice-title">
-        <p id="greeting" class="greeting"></p>
         <h1 id="practice-title" class="section-title">Practice and exam</h1>
         <p class="section-note">Board-style problems with new values every time.</p>
         <div id="practice" class="card"></div>
@@ -75,7 +78,7 @@
         <div id="lectures" class="card"></div>
       </section>
 
-      <section class="section" aria-labelledby="live-title">
+      <section id="live-figures" class="section" aria-labelledby="live-title">
         <h2 id="live-title" class="section-title">Live Figure</h2>
         <p class="section-note">Drag the load or move the sliders. Reactions, shear and moment redraw from the same solver that keys the exam items.</p>
         <div id="live-beam" class="card"></div>
@@ -150,8 +153,14 @@
             without a connection.
           </p>
 
-          <p class="about-version">Version <span id="about-version"></span> · Darkwiz Lab</p>
+          <p class="about-version">Version <span id="about-version"></span> · <a href="https://darkwizlab.com/">Darkwiz Lab</a></p>
         </div>
+      </section>
+
+      <section id="version-history" class="section" aria-labelledby="version-title">
+        <h2 id="version-title" class="section-title">Version history</h2>
+        <p class="section-note">What changed in each version, newest first.</p>
+        <div id="releases" class="card"></div>
       </section>
     </div>
   </main>
@@ -162,7 +171,7 @@
       They are designed to closely resemble the style, structure, and level of
       difficulty of real board exam questions to help examinees prepare effectively.
     </p>
-    <p>&copy; <span id="copyright-year"></span> Darkwiz Lab</p>
+    <p>&copy; <span id="copyright-year"></span> <a href="https://darkwizlab.com/">Darkwiz Lab</a> · <a href="#version-history">Version history</a> · <a href="privacy.html">Privacy</a></p>
   </footer>
 
   <script type="module" src="js/main.js"></script>
