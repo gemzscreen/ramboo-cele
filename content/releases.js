@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.40.0', date: '2026-12-24', title: 'Ten more hydraulics and geotechnical situations', points: [
+    'Hydraulics: a sluice gate, oil in slow flow, an inverted U-tube, an oil press, and drops, bubbles and plates.',
+    'Geotechnical: a braced cut in clay, heave beside a sheet pile, vibrated sand, settling grains and a cantilever wall.',
+  ] },
   { version: '1.39.0', date: '2026-12-24', title: 'Fairer choices, and ten more structural situations', points: [
     'Wrong choices now vary in every problem, so the right answer is no longer always the largest or the smallest one.',
     'New: a cable with loads, a bolt in a sleeve, impact on a beam, a one-way slab, block shear, a trapezoidal footing, a roof purlin and more.',

@@ -30,6 +30,8 @@ let conceptCount;
 const RUNS = 1000;
 // Items whose known mistakes all fall in one pattern, so the answer keeps its rank.
 const FIXED_RANK = new Set(['HGE-DYN-MODEL-001 1', 'HGE-DYN-MODEL-001 3', 'PSAD-PSC-STAGES-001 2']);
+const FULL = Boolean(process.env.CI || process.env.FULL);
+const LOCAL_SETS = 5000;
 const MAX_FALLBACK_SHARE = 0.10; // an item may lean on the generic fallback choice in at most 10% of instances
 const SEED = 20261114;
 const SUBJECTS = ['PSAD', 'MSTE', 'HGE'];
@@ -431,7 +433,11 @@ export async function run(root) {
     // otherwise RUNS random instances. A small grid is gone through several
     // times, with new shuffles, so that the letter count below rests on at
     // least RUNS instances and not on the luck of one short run.
-    const grid = allVarSets(t);
+    // On GitHub (CI is set) or with FULL=1 every combination is built; a local
+    // run takes at most LOCAL_SETS of them, evenly spread over the whole list.
+    const every = allVarSets(t);
+    const stride = every && !FULL ? Math.max(1, every.length / LOCAL_SETS) : 1;
+    const grid = stride > 1 ? Array.from({ length: LOCAL_SETS }, (_, i) => every[Math.floor(i * stride)]) : every;
     const totalRuns = grid ? grid.length * Math.ceil(RUNS / grid.length) : RUNS;
     const fallbackUse = t.items.map(() => 0);
     const ranks = t.items.map(() => new Set()); // how many wrong choices were smaller than the answer
@@ -510,7 +516,7 @@ export async function run(root) {
         }
       } catch (err) { fail(`figure: ${err.message}`); }
     }
-    notes.push(`${t.id}: ${grid ? `all ${grid.length} value sets` : `${totalRuns} random instances`}; fallback choice used in ${fallbackUse.map((c) => `${((100 * c) / totalRuns).toFixed(1)}%`).join(' / ')} per item; status ${t.status}`);
+    notes.push(`${t.id}: ${grid ? `${stride > 1 ? `${grid.length} of` : 'all'} ${every.length} value sets` : `${totalRuns} random instances`}; fallback choice used in ${fallbackUse.map((c) => `${((100 * c) / totalRuns).toFixed(1)}%`).join(' / ')} per item; status ${t.status}`);
   }
 
   const concepts = conceptBankCheck(root, TEMPLATES.filter((t) => t.kind === 'concept'));
