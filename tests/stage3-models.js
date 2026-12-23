@@ -447,7 +447,7 @@ export async function run(root) {
         if (Math.abs(k - Math.round(k)) > 1e-6) bad(`${name} off its step`);
       }
       for (const c of t.constraints) if (!c.test(inst.vars)) bad(`constraint "${c.rule}" violated`);
-      if (/[{}]/.test(inst.stem)) bad('stem has an unfilled placeholder');
+      if (/\{\w+(:\w+)?\}/.test([inst.stem, ...inst.items.map((i) => i.ask), ...inst.solution].join(' '))) bad('the text has an unfilled placeholder');
       if (!Array.isArray(inst.solution) || inst.solution.length === 0 || inst.solution.some((s) => /NaN|undefined|Infinity/.test(s))) bad('solution text is empty or contains NaN/undefined');
 
       inst.items.forEach((item, n) => {
