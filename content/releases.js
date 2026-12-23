@@ -1,6 +1,11 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.20.0', date: '2026-12-23', title: 'From a missed item to its lesson', points: [
+    'Results of a long set open on the items you missed, and each item has a link to its solution.',
+    'Topics in the results and on the Progress tab open their lecture, and the study advice can start a drill on the topic.',
+    'Units stay on the same line as their number.',
+  ] },
   { version: '1.19.0', date: '2026-12-23', title: 'Fourteen more MSTE items', points: [
     'Leveling, area by coordinates, spirals, clear distance on curves, pavement layers, cement, tiles, reinforcing bars, bonds, declining balance, Poisson arrivals, trapezoidal rule, gate queues and pulleys.',
     'Rod readings, elevations and whole counts now show the right number of decimals.',

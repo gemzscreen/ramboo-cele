@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.20.0 — 2026-12-23
+
+The results of a set now lead to the lesson. No change to the problems.
+
+- Results: a set of more than 15 items opens on the missed ones, with a switch to all of them. Each item has a "Solution" link.
+- Topic names in the results and on the Progress tab open the lecture. "What to study next" has "Read the lecture" and "Practise it".
+- Units: a hard space keeps the unit with its number; % and ° touch the number.
+- On phones, three choices share one row.
+- Fixed: "Practise this topic" did nothing while the results of an earlier set were on screen.
+
 ## v1.19.0 — 2026-12-23
 
 Fourteen new MSTE items. Bank: 187 computed types.

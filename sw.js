@@ -4,7 +4,7 @@
 // that stored copy. Nothing else is stored and nothing is sent.
 // The version and the list are written by `npm run offline-list`; Stage 2
 // fails when they are out of date.
-const VERSION = '1.19.0';
+const VERSION = '1.20.0';
 const FILES = [
   './',
   'content/labels.js',

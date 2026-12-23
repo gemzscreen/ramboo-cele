@@ -19,7 +19,7 @@ export function daysPractised(history, now) {
   return new Set(history.filter((h) => h.at >= first && h.at <= now).map((h) => new Date(h.at).toDateString())).size;
 }
 
-export function mountHome(root, { templates, terms, lectures, liveCount, release, store, win, practice, missedTerms, go }) {
+export function mountHome(root, { templates, terms, lectures, liveCount, release, store, win, practice, missedTerms, go, onLecture }) {
   const topicNames = new Map(templates.map((t) => [t.topic_id, t.topic]));
 
   function render() {
@@ -44,7 +44,7 @@ export function mountHome(root, { templates, terms, lectures, liveCount, release
           <div class="stat"><dt>Items to fix</dt><dd>${allToFix}</dd></div>
           <div class="stat"><dt>Days this week</dt><dd>${daysPractised(history, win.Date.now())} / 7</dd></div>
         </dl>
-        <p class="home-next"><strong>Next:</strong> ${next ? esc(next.text) : allToFix ? `Clear the ${plural(allToFix, 'item')} on your mistakes list.` : 'Try a longer set, or a mock set at full board length.'} <a href="#view-progress" data-go>See your progress</a></p>`
+        <p class="home-next"><strong>Next:</strong> ${next ? `${esc(next.text)}${topicNames.has(next.topicId) ? ` <button type="button" class="link-btn" data-lecture-of="${next.topicId}">Read the lecture</button> ·` : ''}` : allToFix ? `Clear the ${plural(allToFix, 'item')} on your mistakes list.` : 'Try a longer set, or a mock set at full board length.'} <a href="#view-progress" data-go>See your progress</a></p>`
         : '<p class="home-next"><strong>Start with a quick drill.</strong> Pick a subject below. Your scores and what to study next will show here after your first set.</p>'}
       </div>
       <h2 class="home-heading">Quick drill</h2>
@@ -68,6 +68,7 @@ export function mountHome(root, { templates, terms, lectures, liveCount, release
 
     for (const b of root.querySelectorAll('[data-start]')) b.addEventListener('click', () => { go('#view-practice'); practice().startQuick(b.dataset.start); });
     root.querySelector('[data-role="home-continue"]')?.addEventListener('click', () => { go('#view-practice'); practice().resume(); });
+    root.querySelector('[data-lecture-of]')?.addEventListener('click', (e) => onLecture(e.target.dataset.lectureOf));
     for (const a of root.querySelectorAll('[data-go]')) a.addEventListener('click', (e) => { e.preventDefault(); go(a.getAttribute('href')); });
   }
 

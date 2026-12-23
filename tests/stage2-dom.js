@@ -113,7 +113,7 @@ function calculatorFlow(doc) {
     const slide = (name, value) => { const el = root.querySelector(`[data-var="${name}"]`); el.value = String(value); el.dispatchEvent(new win.Event('input', { bubbles: true })); };
     const first = root.querySelector('.calculator').textContent;
     slide('b', 2); slide('h', 3); slide('d', 1.5); // the hand-solved reference case
-    const answers = [...root.querySelectorAll('[data-answer]')].map((el) => el.textContent).join(' | ');
+    const answers = [...root.querySelectorAll('[data-answer]')].map((el) => el.textContent.replace(/\u00a0/g, ' ')).join(' | ');
     if (answers !== '177 kN | 3.25 m | 103 kN') problems.push(`own values: the gate answers read "${answers}"`);
     if (root.querySelector('.calculator mark')?.textContent !== '1.5') problems.push('own values: the changed value should be marked in the text');
     root.querySelector('[data-role="restore"]').click();
@@ -159,6 +159,17 @@ function practiceFlow(doc, handle, remount) {
       if (!$('.practice-results')) { problems.push(`${subject}: no results screen`); continue; }
       const score = $('.stat dd').textContent;
       const right = root.querySelectorAll('.review li.is-correct').length;
+      if (root.querySelectorAll('.review [data-solution]').length !== answered) problems.push(`${subject}: every item in the results should open its solution`);
+      root.querySelector('.review li:last-child [data-solution]').click();
+      if (![...root.querySelectorAll('.solution-fold')].at(-1).open) problems.push(`${subject}: the solution link did not open the solution`);
+      const filter = root.querySelector('input[name="results-show"][value="missed"]');
+      if (Boolean(filter) !== (right > 0 && right < answered)) problems.push(`${subject}: the missed filter should show only when some items are right and some wrong`);
+      if (filter) { filter.click(); if (!$('.practice-results.only-missed')) problems.push(`${subject}: the missed filter did nothing`); }
+      const topic = $('.topic-table [data-topic]');
+      topic.click();
+      if (doc.querySelector('[data-role="lecture-title"]')?.textContent !== topic.textContent) problems.push(`${subject}: a topic in the results did not open its lecture`);
+      doc.querySelector('#lectures [data-role="back"]').click();
+      doc.querySelector('[data-view-link="home"]').click();
       if (score !== `${right} / ${answered}`) problems.push(`${subject}: score "${score}" disagrees with the review list (${right} of ${answered})`);
       click('[data-role="again"]');
     }
@@ -356,6 +367,13 @@ function progressFlow(doc, handles) {
     const topicsDone = new Set(history.flatMap((h) => Object.keys(h.topics || {}))).size; // one row per topic practised
     if (topicRows.length !== topicsDone || topicsDone < 3 || topicSum !== total) problems.push(`progress: topic table has ${topicRows.length} rows covering ${topicSum} items, expected ${topicsDone} rows (at least 3) and ${total} items`);
     if (!$('[data-role="advice"] li')) problems.push('progress: no study recommendations after sets with wrong answers');
+    const weak = $('[data-role="advice"] [data-practise]');
+    if (weak) { // depends on the scores of the random sets above
+      weak.click();
+      const s = handles.practice.getState();
+      if (s.source !== 'topics' || [...s.topics].join() !== weak.dataset.practise) problems.push('progress: Practise it did not set up a drill on that topic');
+      handles.views.show('home');
+    }
 
     const backup = handles.progress.backupText();
 
