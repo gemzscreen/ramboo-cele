@@ -17,7 +17,9 @@ export const section = {
   solve: (v) => rcBeamSingly({ ...v, fy: FY }), figure: figLiveSection,
   drag: { bars: (x, y) => ({ d: barDepth(y) }) },
   stats: (v, r) => [['Stress block a', `${n3(r.a)} mm`, 'moment'], ['Steel strain', r.epsT.toFixed(4), 'shear'], ['Strength factor φ', r.phi.toFixed(3)], ['Design moment φMn', `${n3(r.phiMn)} kN·m`, 'moment']],
-  look: (v, r) => (r.epsT >= 0.005 ? 'The steel strain is above 0.005, so the section is tension-controlled and φ = 0.90. More steel lowers the neutral axis and the strain. Steel yields at 420 MPa here.'
+  // Least steel in a beam: NSCP 2015 Section 409.6.1.2.
+  look: (v, r) => (v.As < (Math.max(0.25 * Math.sqrt(v.fc), 1.4) * v.b * v.d) / FY ? 'This is less steel than the minimum of NSCP 2015 for a beam, so the section could fail suddenly when the concrete cracks.'
+    : r.epsT >= 0.005 ? 'The steel strain is above 0.005, so the section is tension-controlled and φ = 0.90. More steel lowers the neutral axis and the strain. Steel yields at 420 MPa here.'
     : r.epsT >= 0.004 ? 'The steel strain is between 0.004 and 0.005: still allowed in a beam, but φ drops below 0.90.' : 'The steel strain is below 0.004, the least that NSCP 2015 allows in a beam. Use less steel or a deeper section.'),
 };
 
@@ -43,5 +45,5 @@ export const column = {
   solve: (v) => steelColumnAxial({ A: v.A, rx: v.r, ry: v.r, Lx: v.L, Ly: v.L, Kx: v.K, Ky: v.K, Fy: v.Fy }), figure: figLiveColumn,
   drag: { point: (x, y, v) => ({ L: (slenderFrom(x) * v.r) / v.K / 1000 }) },
   stats: (v, r) => [['Slenderness KL/r', n3(r.sl)], ['Critical stress', `${n3(r.Fcr)} MPa`, 'moment'], ['Design strength φPn', `${n3(r.phiPn)} kN`], ['Allowable Pn/1.67', `${n3(r.Pallow)} kN`]],
-  look: (v, r) => (r.inelastic ? 'This column is short enough for part of the steel to yield before it buckles, so a higher yield stress still helps.' : 'This column buckles while still elastic. A higher yield stress adds nothing here: only a shorter length, better end restraint or a larger radius of gyration helps.'),
+  look: (v, r) => (r.inelastic ? 'This column is short enough for part of the steel to yield before it buckles, so a higher yield stress still helps.' : 'This column buckles while still elastic. A higher yield stress adds nothing here. A shorter length, better end restraint or a larger radius of gyration raises the critical stress, and more area raises the strength in proportion.'),
 };

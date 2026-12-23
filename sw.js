@@ -4,7 +4,7 @@
 // that stored copy. Nothing else is stored and nothing is sent.
 // The version and the list are written by `npm run offline-list`; Stage 2
 // fails when they are out of date.
-const VERSION = '1.11.0';
+const VERSION = '1.12.0';
 const FILES = [
   './',
   'content/labels.js',
@@ -227,6 +227,7 @@ const FILES = [
   'js/figures/hydraulicWorks.js',
   'js/figures/hydroGateVertical.js',
   'js/figures/liveBeams.js',
+  'js/figures/liveDesign.js',
   'js/figures/liveOthers.js',
   'js/figures/liveSoilWater.js',
   'js/figures/liveStructures.js',
@@ -239,6 +240,7 @@ const FILES = [
   'js/figures/structures.js',
   'js/figures/tensionPlate.js',
   'js/figures/water.js',
+  'js/live/design.js',
   'js/live/figures.js',
   'js/live/parts.js',
   'js/live/soilWater.js',
@@ -293,6 +295,7 @@ const FILES = [
   'js/models/filletLap.js',
   'js/models/finenessModulus.js',
   'js/models/flywheelSpinUp.js',
+  'js/models/footingPressure.js',
   'js/models/footingShear.js',
   'js/models/formPressure.js',
   'js/models/freeVibration.js',
@@ -306,6 +309,7 @@ const FILES = [
   'js/models/headwayDensity.js',
   'js/models/hydroGateVertical.js',
   'js/models/infiniteSlope.js',
+  'js/models/influenceBeam.js',
   'js/models/injuryFrequency.js',
   'js/models/injurySeverity.js',
   'js/models/jetOnPlate.js',
@@ -349,8 +353,10 @@ const FILES = [
   'js/models/rankineWall.js',
   'js/models/rcBeamSingly.js',
   'js/models/rcColumnTied.js',
+  'js/models/rcInteraction.js',
   'js/models/reciprocalLevel.js',
   'js/models/rectChannel.js',
+  'js/models/reservoirPipe.js',
   'js/models/revolveBetweenCurves.js',
   'js/models/roadRunoff.js',
   'js/models/rotatingCylinder.js',
@@ -382,6 +388,7 @@ const FILES = [
   'js/models/teeBeam.js',
   'js/models/teeSection.js',
   'js/models/tensionPlate.js',
+  'js/models/terzaghiLayer.js',
   'js/models/terzaghiSquare.js',
   'js/models/thermalGap.js',
   'js/models/threeHingedArch.js',

@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.12.0', date: '2026-12-23', title: 'Twenty-six live figures', points: [
+    'Eight more figures: influence lines, column interaction, prestressed beam, footing pressure, consolidation with time, pipe between reservoirs, traffic flow and the box of largest volume.',
+    'Clearer notes under ten of the figures, after an independent check of all of them.',
+  ] },
   { version: '1.11.0', date: '2026-12-23', title: 'Theory for PSAD, Surveying and Highway', points: [
     '26 new MSTE questions on surveying and highway engineering.',
     '12 new PSAD theory situations: strength of materials, governing codes and prestressed concrete. 6 new HGE ones: compaction and consolidation.',
