@@ -361,4 +361,28 @@ export const LIVE_CONTEXT = {
     seen: 'Approaches to bridges and flyovers, where one side has less room.',
     rules: ['h = L<sub>1</sub>L<sub>2</sub>(g<sub>1</sub> − g<sub>2</sub>)/[2(L<sub>1</sub> + L<sub>2</sub>)]', 'Equal lengths give h = L(g<sub>1</sub> − g<sub>2</sub>)/8'],
   },
+  gauge: {
+    seen: 'Load tests of bridges, checks of old steel, and the inside of every electronic scale.',
+    rules: ['ε = ε<sub>x</sub>cos²θ + ε<sub>y</sub>sin²θ + γ<sub>xy</sub>sin θ cos θ', 'γ<sub>xy</sub> = 2ε<sub>45</sub> − ε<sub>x</sub> − ε<sub>y</sub>'],
+  },
+  hinge: {
+    seen: 'Roofs of warehouses and gymnasiums, and bridges that must stand on ground that settles.',
+    rules: ['ΣM = 0 for the whole frame gives the vertical reactions', 'ΣM = 0 at the middle hinge gives the horizontal reactions'],
+  },
+  slide: {
+    seen: 'Buffers at the end of a railway track, elevator pits, and chutes for sacks and logs.',
+    rules: ['½mv² = Fs, F = mg(sin β − μ cos β)', '½kx² = F(d + x)'],
+  },
+  caisson: {
+    seen: 'Piers, breakwaters and bridge foundations that are cast on land and towed to their place.',
+    rules: ['Weight of the box and ballast = γ<sub>w</sub>LBd', 'GM = KB + (I − i)/V − KG, where i is for the water inside'],
+  },
+  rain: {
+    seen: 'Schools and houses on small islands and on hills where a well finds no water.',
+    rules: ['Caught = roof × rain × 0.80', 'Level tomorrow = level + rain − use, from empty to full'],
+  },
+  bulb: {
+    seen: 'Road embankments, strip footings, and new houses whose load reaches below the ones next door.',
+    rules: ['Δσ = (q/π)[α + sin α cos(α + 2δ)]', '2:1 method: Δσ = qB/(B + z)'],
+  },
 };
