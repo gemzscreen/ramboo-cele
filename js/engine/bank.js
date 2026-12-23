@@ -147,6 +147,14 @@ import msteMatBrinell001 from '../../content/templates/mste/MSTE-MAT-BRINELL-001
 import msteMatAir001 from '../../content/templates/mste/MSTE-MAT-AIR-001.js';
 import msteMatLumber001 from '../../content/templates/mste/MSTE-MAT-LUMBER-001.js';
 // Concept types: lists of definition and judgement questions.
+import hgeSoilSand001 from '../../content/templates/hge/HGE-SOIL-SAND-001.js';
+import hgeStressPoint001 from '../../content/templates/hge/HGE-STRESS-POINT-001.js';
+import hgeBuoyBlock001 from '../../content/templates/hge/HGE-BUOY-BLOCK-001.js';
+import hgeConsolRate001 from '../../content/templates/hge/HGE-CONSOL-RATE-001.js';
+import hgePermFall001 from '../../content/templates/hge/HGE-PERM-FALL-001.js';
+import hgeLepCohesive001 from '../../content/templates/hge/HGE-LEP-COHESIVE-001.js';
+import hgeRelTank001 from '../../content/templates/hge/HGE-REL-TANK-001.js';
+import hgeStressHeave001 from '../../content/templates/hge/HGE-STRESS-HEAVE-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -228,6 +236,14 @@ export const TEMPLATES = [
   msteMatBrinell001,
   msteMatAir001,
   msteMatLumber001,
+  hgeSoilSand001,
+  hgeStressPoint001,
+  hgeBuoyBlock001,
+  hgeConsolRate001,
+  hgePermFall001,
+  hgeLepCohesive001,
+  hgeRelTank001,
+  hgeStressHeave001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
