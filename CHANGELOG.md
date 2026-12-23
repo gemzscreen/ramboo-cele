@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.17.0 — 2026-12-23
+
+Six more live figures, 32 in all: shaft in torsion, continuous beam over two spans, compaction curve, slope on a plane,
+critical path and normal curve.
+
+- Definitions in `js/live/more.js`, drawings in `js/figures/liveMore.js`; new solvers `twoSpanBeam`, `compactionCurve`,
+  `weakestPlane`, `fiveActivityNetwork` and `normalBetween`, each with its own check.
+- An independent auditor recomputed 192 results. Two did not agree: the weakest slip plane can be flatter than the
+  friction angle, and the search stopped there. Fixed, with that case added to the check. Its notes on wording were applied.
+
 ## v1.16.0 — 2026-12-23
 
 Seven new HGE situations with figures, so every HGE topic now has at least two computed types. Bank: 165 computed types.
