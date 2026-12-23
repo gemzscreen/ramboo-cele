@@ -111,7 +111,7 @@ function buildItem(template, item, vars, result, rng) {
 
   const choices = shuffle(picked, rng);
   return {
-    ask: item.ask,
+    ask: fillStem(item.ask, vars),
     unit: item.unit,
     choices,
     answerIndex: choices.findIndex((c) => c.correct),

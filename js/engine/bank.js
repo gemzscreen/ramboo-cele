@@ -297,6 +297,16 @@ import hgeConsolOc001 from '../../content/templates/hge/HGE-CONSOL-OC-001.js';
 import hgeSlopeCirc001 from '../../content/templates/hge/HGE-SLOPE-CIRC-001.js';
 import hgePermConst001 from '../../content/templates/hge/HGE-PERM-CONST-001.js';
 import hgeSoilPlate001 from '../../content/templates/hge/HGE-SOIL-PLATE-001.js';
+import psadTosWarren001 from '../../content/templates/psad/PSAD-TOS-WARREN-001.js';
+import psadSomHollow001 from '../../content/templates/psad/PSAD-SOM-HOLLOW-001.js';
+import psadSomStave001 from '../../content/templates/psad/PSAD-SOM-STAVE-001.js';
+import psadSomCantpt001 from '../../content/templates/psad/PSAD-SOM-CANTPT-001.js';
+import psadRcTfloor001 from '../../content/templates/psad/PSAD-RC-TFLOOR-001.js';
+import psadRcStirrup001 from '../../content/templates/psad/PSAD-RC-STIRRUP-001.js';
+import psadPscStages001 from '../../content/templates/psad/PSAD-PSC-STAGES-001.js';
+import psadSteelAngleweld001 from '../../content/templates/psad/PSAD-STEEL-ANGLEWELD-001.js';
+import psadFtgSquare001 from '../../content/templates/psad/PSAD-FTG-SQUARE-001.js';
+import psadEmAngle001 from '../../content/templates/psad/PSAD-EM-ANGLE-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -528,6 +538,16 @@ export const TEMPLATES = [
   hgeSlopeCirc001,
   hgePermConst001,
   hgeSoilPlate001,
+  psadTosWarren001,
+  psadSomHollow001,
+  psadSomStave001,
+  psadSomCantpt001,
+  psadRcTfloor001,
+  psadRcStirrup001,
+  psadPscStages001,
+  psadSteelAngleweld001,
+  psadFtgSquare001,
+  psadEmAngle001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
