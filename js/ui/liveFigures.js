@@ -1,6 +1,7 @@
 // The Live Figures in the Learn tab: a chooser, and the chosen figure with its
 // sliders, drag handles and results. What each one shows is in js/live/figures.js.
 import { LIVE_FIGURES } from '../live/figures.js';
+import { SUBJECTS } from '../engine/exam.js';
 
 const decimals = (step) => (String(step).split('.')[1] || '').length;
 const shown = (value, { step, unit }) => `${value.toFixed(decimals(step)).replace('-', '−')}${unit && unit !== '°' && unit !== '%' ? ' ' : ''}${unit}`;
@@ -16,7 +17,8 @@ export function mountLiveFigures(root, { onPractise }) {
   let def; let vars;
   const el = (role) => root.querySelector(`[data-role="${role}"]`);
   root.innerHTML = `
-    <div class="live-picker" role="group" aria-label="Choose a figure">${LIVE_FIGURES.map((d) => `<button type="button" data-live="${d.id}"><small>${d.subject}</small>${d.name}</button>`).join('')}</div>
+    <div class="live-subjects" role="group" aria-label="Subject">${SUBJECTS.map((s) => `<button type="button" data-live-subject="${s}">${s}<small>${LIVE_FIGURES.filter((d) => d.subject === s).length}</small></button>`).join('')}</div>
+    <div class="live-picker" role="group" aria-label="Choose a figure">${LIVE_FIGURES.map((d) => `<button type="button" data-live="${d.id}">${d.name}</button>`).join('')}</div>
     <div data-role="live-body"></div>`;
 
   function render() {
@@ -40,7 +42,11 @@ export function mountLiveFigures(root, { onPractise }) {
   function show(id) {
     def = LIVE_FIGURES.find((d) => d.id === id) || LIVE_FIGURES[0];
     vars = { ...def.start };
-    for (const b of root.querySelectorAll('[data-live]')) b.setAttribute('aria-pressed', String(b.dataset.live === def.id));
+    for (const b of root.querySelectorAll('[data-live]')) {
+      b.setAttribute('aria-pressed', String(b.dataset.live === def.id));
+      b.hidden = LIVE_FIGURES.find((d) => d.id === b.dataset.live).subject !== def.subject;
+    }
+    for (const b of root.querySelectorAll('[data-live-subject]')) b.setAttribute('aria-pressed', String(b.dataset.liveSubject === def.subject));
     el('live-body').innerHTML = `
       <p class="live-hint">${def.hint}</p>
       <div class="live-figure paper" data-role="figure"></div>
@@ -83,6 +89,7 @@ export function mountLiveFigures(root, { onPractise }) {
   }
 
   for (const b of root.querySelectorAll('[data-live]')) b.addEventListener('click', () => show(b.dataset.live));
+  for (const b of root.querySelectorAll('[data-live-subject]')) b.addEventListener('click', () => show(LIVE_FIGURES.find((d) => d.subject === b.dataset.liveSubject).id));
   show(LIVE_FIGURES[0].id);
   return { show, change, get id() { return def.id; }, getVars: () => ({ ...vars }) };
 }

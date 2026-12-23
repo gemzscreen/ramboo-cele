@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.9.0 — 2026-12-23
+
+Nine more Live Figures, 18 in all, grouped by subject.
+
+- PSAD: truss with a moving load, concrete beam section, steel column curve. MSTE: vertical curve. HGE: retaining wall,
+  effective stress, soil strength, floating stability, specific energy.
+- New solvers with checks: `prattTrussMoving` (equilibrium of every joint), `boxStability`, `specificEnergy`, `mohrCoulomb`.
+- The chooser has a button for each subject and shows only that subject's figures.
+
 ## v1.8.0 — 2026-12-23
 
 Definition and judgement questions for MSTE Safety and Materials, where most past board items are definitions.
