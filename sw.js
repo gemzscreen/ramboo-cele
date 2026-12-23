@@ -4,7 +4,7 @@
 // that stored copy. Nothing else is stored and nothing is sent.
 // The version and the list are written by `npm run offline-list`; Stage 2
 // fails when they are out of date.
-const VERSION = '1.24.0';
+const VERSION = '1.25.0';
 const FILES = [
   './',
   'content/labels.js',
@@ -315,6 +315,7 @@ const FILES = [
   'js/figures/liveOthers.js',
   'js/figures/liveSoilWater.js',
   'js/figures/liveStructures.js',
+  'js/figures/liveWaterAndMoney.js',
   'js/figures/mechanics.js',
   'js/figures/parts.js',
   'js/figures/sections.js',
@@ -335,6 +336,7 @@ const FILES = [
   'js/live/parts.js',
   'js/live/soilWater.js',
   'js/live/structures.js',
+  'js/live/waterAndMoney.js',
   'js/main.js',
   'js/models/artesianCut.js',
   'js/models/asphaltVma.js',
@@ -394,6 +396,7 @@ const FILES = [
   'js/models/crackedSection.js',
   'js/models/crashCost.js',
   'js/models/crashRate.js',
+  'js/models/cubicTangent.js',
   'js/models/curveClearance.js',
   'js/models/cylinderTests.js',
   'js/models/deflectionAngle.js',
@@ -452,6 +455,7 @@ const FILES = [
   'js/models/lineFit4.js',
   'js/models/liquidLimitTwo.js',
   'js/models/loanAmortization.js',
+  'js/models/loanBalance.js',
   'js/models/lotArea.js',
   'js/models/masonryPrism.js',
   'js/models/masonryWall.js',
@@ -497,6 +501,7 @@ const FILES = [
   'js/models/projectileFromHeight.js',
   'js/models/pumpPower.js',
   'js/models/pumpReliability.js',
+  'js/models/pumpSystem.js',
   'js/models/quadInterp.js',
   'js/models/quarterCylinderPlate.js',
   'js/models/quenchTemp.js',
@@ -518,6 +523,7 @@ const FILES = [
   'js/models/seidelTwo.js',
   'js/models/settledTwoSpan.js',
   'js/models/shaftTorsion.js',
+  'js/models/sheetPileSeepage.js',
   'js/models/sieveCurve.js',
   'js/models/simpleCurve.js',
   'js/models/simpsonRule.js',
@@ -542,6 +548,7 @@ const FILES = [
   'js/models/stoppingSight.js',
   'js/models/storageTank.js',
   'js/models/stressOnPlane.js',
+  'js/models/stripBearing.js',
   'js/models/structuralNumber.js',
   'js/models/submergedBlock.js',
   'js/models/superelevation.js',
@@ -565,6 +572,7 @@ const FILES = [
   'js/models/twoSpanBeam.js',
   'js/models/unconfinedCompression.js',
   'js/models/upwardSeepage.js',
+  'js/models/vNotchWeir.js',
   'js/models/vaneShear.js',
   'js/models/venturiMeter.js',
   'js/models/verticalCurveLowPoint.js',

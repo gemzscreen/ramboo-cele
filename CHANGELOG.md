@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.25.0 — 2026-12-23
+
+Six more live figures, 38 in all.
+
+- HGE: bearing capacity of a strip footing with its slip surface, V-notch weir, pump and pipe system, flow net under
+  sheet piles (exact solution for deep uniform soil, with head, pore pressure and exit gradient at any point).
+- MSTE: loan over the years (interest against principal), tangent and secant of a cubic.
+- New solvers with checks: `stripBearing`, `vNotchWeir`, `pumpSystem`, `loanBalance`, `cubicTangent`, `sheetPileSeepage`.
+
 ## v1.24.0 — 2026-12-23
 
 Eight new HGE situations. Bank: 224 computed types, 62 of them HGE.

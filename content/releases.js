@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.25.0', date: '2026-12-23', title: 'Six more live figures, 38 in all', points: [
+    'The soil that moves under a footing, a V-notch weir, a pump and its pipe system, and the flow net under sheet piles.',
+    'A loan over the years, and a tangent line that shows what a derivative is.',
+  ] },
   { version: '1.24.0', date: '2026-12-23', title: 'Eight more HGE situations', points: [
     'Density of brine, liquid limit trials, sieve analysis, a weak seam in soil, an inclined gate, a reservoir with a weir, pile groups and the most efficient channel.',
     'Every PSAD and HGE subtopic of the program now has at least one computed problem.',
