@@ -307,6 +307,19 @@ import psadPscStages001 from '../../content/templates/psad/PSAD-PSC-STAGES-001.j
 import psadSteelAngleweld001 from '../../content/templates/psad/PSAD-STEEL-ANGLEWELD-001.js';
 import psadFtgSquare001 from '../../content/templates/psad/PSAD-FTG-SQUARE-001.js';
 import psadEmAngle001 from '../../content/templates/psad/PSAD-EM-ANGLE-001.js';
+import msteDeInverse001 from '../../content/templates/mste/MSTE-DE-INVERSE-001.js';
+import msteEdaMedian001 from '../../content/templates/mste/MSTE-EDA-MEDIAN-001.js';
+import msteEdaCorr001 from '../../content/templates/mste/MSTE-EDA-CORR-001.js';
+import msteNmBlend001 from '../../content/templates/mste/MSTE-NM-BLEND-001.js';
+import msteNmLagrange001 from '../../content/templates/mste/MSTE-NM-LAGRANGE-001.js';
+import msteNmHeun001 from '../../content/templates/mste/MSTE-NM-HEUN-001.js';
+import msteEconTarget001 from '../../content/templates/mste/MSTE-ECON-TARGET-001.js';
+import msteSurvStadiaelev001 from '../../content/templates/mste/MSTE-SURV-STADIAELEV-001.js';
+import msteHwyGutter001 from '../../content/templates/mste/MSTE-HWY-GUTTER-001.js';
+import msteTransLogit001 from '../../content/templates/mste/MSTE-TRANS-LOGIT-001.js';
+import msteTransMoving001 from '../../content/templates/mste/MSTE-TRANS-MOVING-001.js';
+import msteQsPit001 from '../../content/templates/mste/MSTE-QS-PIT-001.js';
+import msteQsHaul001 from '../../content/templates/mste/MSTE-QS-HAUL-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -548,6 +561,19 @@ export const TEMPLATES = [
   psadSteelAngleweld001,
   psadFtgSquare001,
   psadEmAngle001,
+  msteDeInverse001,
+  msteEdaMedian001,
+  msteEdaCorr001,
+  msteNmBlend001,
+  msteNmLagrange001,
+  msteNmHeun001,
+  msteEconTarget001,
+  msteSurvStadiaelev001,
+  msteHwyGutter001,
+  msteTransLogit001,
+  msteTransMoving001,
+  msteQsPit001,
+  msteQsHaul001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
