@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.37.0 — 2026-12-24
+
+Six new live figures, 48 in all.
+
+- **Roads and money**: a car on a banked curve, break-even of two methods.
+- **Structures**: a building in steady shaking, with its resonance curve and a time slider to play.
+- **Water and soil**: flow in a canal, a spinning tank, a retaining wall checked for sliding, overturning and soil pressure.
+- Definitions in `js/live/roadsAndTanks.js`, drawings in `js/figures/liveRoadsAndTanks.js`, six new solvers with checks.
+- An independent engineer compared all results at 200 random settings each: all agree. The sentences found inaccurate are corrected.
+
 ## v1.36.0 — 2026-12-24
 
 Thirteen new MSTE problems, which brings the bank to 317 computed types: 92 PSAD, 143 MSTE, 82 HGE.
