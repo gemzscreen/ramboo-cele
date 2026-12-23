@@ -480,6 +480,16 @@ import psadSomSecant001 from '../../content/templates/psad/PSAD-SOM-SECANT-001.j
 import psadSteelLug001 from '../../content/templates/psad/PSAD-STEEL-LUG-001.js';
 import psadTosRooftruss001 from '../../content/templates/psad/PSAD-TOS-ROOFTRUSS-001.js';
 import psadEmRopelift001 from '../../content/templates/psad/PSAD-EM-ROPELIFT-001.js';
+import hgeSoilTexture001 from '../../content/templates/hge/HGE-SOIL-TEXTURE-001.js';
+import hgeCompAir001 from '../../content/templates/hge/HGE-COMP-AIR-001.js';
+import hgeConsolInfluence001 from '../../content/templates/hge/HGE-CONSOL-INFLUENCE-001.js';
+import hgeFpRing001 from '../../content/templates/hge/HGE-FP-RING-001.js';
+import hgeFpBell001 from '../../content/templates/hge/HGE-FP-BELL-001.js';
+import hgeLepFlooded001 from '../../content/templates/hge/HGE-LEP-FLOODED-001.js';
+import hgeLepTieback001 from '../../content/templates/hge/HGE-LEP-TIEBACK-001.js';
+import hgeRelDrum001 from '../../content/templates/hge/HGE-REL-DRUM-001.js';
+import hgeSoilPore001 from '../../content/templates/hge/HGE-SOIL-PORE-001.js';
+import hgeWsChlorine001 from '../../content/templates/hge/HGE-WS-CHLORINE-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -894,6 +904,16 @@ export const TEMPLATES = [
   psadSteelLug001,
   psadTosRooftruss001,
   psadEmRopelift001,
+  hgeSoilTexture001,
+  hgeCompAir001,
+  hgeConsolInfluence001,
+  hgeFpRing001,
+  hgeFpBell001,
+  hgeLepFlooded001,
+  hgeLepTieback001,
+  hgeRelDrum001,
+  hgeSoilPore001,
+  hgeWsChlorine001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
