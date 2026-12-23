@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.62.0 — 2026-12-24
+
+Seventeen more MSTE problems, 545 computed types
+
+- **Surveying**: traverse precision, width of a river, offsets from a tangent, curve through a fixed point, error of an area, vertical curve with unequal parts, two-peg test.
+- **Numerical methods**: Richardson extrapolation, a three by three determinant, finite differences for a rod.
+- **Construction and quantities**: free float, contract with a quantity limit, grader hours, prismoidal formula, cans of paint.
+- **Transportation and calculus**: density of a freeway lane, volume by polar coordinates.
+- An independent auditor solved all of them blind, 34 of 34 agreed with the key, and the remarks were applied.
+
 ## v1.61.0 — 2026-12-24
 
 Six new live figures, 84 in all

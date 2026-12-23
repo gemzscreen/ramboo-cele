@@ -1,6 +1,11 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.62.0', date: '2026-12-24', title: 'Seventeen more MSTE problems', points: [
+    'Surveying: traverse precision, river width, tangent offsets, curve through a fixed point, two-peg test and more.',
+    'Numerical methods: Richardson extrapolation, determinants, finite differences.',
+    'Construction, quantities, transportation and calculus: seven more problems.',
+  ] },
   { version: '1.61.0', date: '2026-12-24', title: 'Six new live figures', points: [
     'Structures: a load near the corner of a footing, a tendon bent twice, a wedge that holds or slips.',
     'Water: a sewer partly full, and the wave of a water hammer.',
