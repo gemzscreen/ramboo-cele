@@ -1,6 +1,11 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.54.0', date: '2026-12-24', title: 'Ten more PSAD situations', points: [
+    'Testing: an impact pendulum and a bucket of rodded gravel.',
+    'Design: a strap footing at a lot line, a timber post, unbonded tendons, a lifting plate and an off-center load on a tube.',
+    'A roof truss, earthquake forces on three storeys and a truck that lifts a load by a rope.',
+  ] },
   { version: '1.53.0', date: '2026-12-24', title: 'Twenty more MSTE problems', points: [
     'Numerical methods: bisection, Runge-Kutta, central differences and Gauss quadrature.',
     'Construction: bulldozer output, learning curve, plywood for columns, inflation and payback time.',

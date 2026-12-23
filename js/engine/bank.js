@@ -470,6 +470,16 @@ import msteSurvTriglevel001 from '../../content/templates/mste/MSTE-SURV-TRIGLEV
 import msteTransNeedlane001 from '../../content/templates/mste/MSTE-TRANS-NEEDLANE-001.js';
 import mstePhysSwing001 from '../../content/templates/mste/MSTE-PHYS-SWING-001.js';
 import msteQsPlywood001 from '../../content/templates/mste/MSTE-QS-PLYWOOD-001.js';
+import psadCmtCharpy001 from '../../content/templates/psad/PSAD-CMT-CHARPY-001.js';
+import psadCmtGravel001 from '../../content/templates/psad/PSAD-CMT-GRAVEL-001.js';
+import psadCodeStorey001 from '../../content/templates/psad/PSAD-CODE-STOREY-001.js';
+import psadCodeWoodpost001 from '../../content/templates/psad/PSAD-CODE-WOODPOST-001.js';
+import psadFtgStrap001 from '../../content/templates/psad/PSAD-FTG-STRAP-001.js';
+import psadPscUnbonded001 from '../../content/templates/psad/PSAD-PSC-UNBONDED-001.js';
+import psadSomSecant001 from '../../content/templates/psad/PSAD-SOM-SECANT-001.js';
+import psadSteelLug001 from '../../content/templates/psad/PSAD-STEEL-LUG-001.js';
+import psadTosRooftruss001 from '../../content/templates/psad/PSAD-TOS-ROOFTRUSS-001.js';
+import psadEmRopelift001 from '../../content/templates/psad/PSAD-EM-ROPELIFT-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -874,6 +884,16 @@ export const TEMPLATES = [
   msteTransNeedlane001,
   mstePhysSwing001,
   msteQsPlywood001,
+  psadCmtCharpy001,
+  psadCmtGravel001,
+  psadCodeStorey001,
+  psadCodeWoodpost001,
+  psadFtgStrap001,
+  psadPscUnbonded001,
+  psadSomSecant001,
+  psadSteelLug001,
+  psadTosRooftruss001,
+  psadEmRopelift001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

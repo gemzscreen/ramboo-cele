@@ -4,6 +4,17 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.54.0 — 2026-12-24
+
+Ten more PSAD situations, 477 computed problem types
+
+- **Materials testing**: impact test with a pendulum, voids of rodded gravel.
+- **Code of practice**: base shear spread over three storeys, timber post with the column factor.
+- **Structures**: roof truss with two slopes, tube with an off-center load, strap footing, beam with unbonded tendons, lifting plate on a pin.
+- **Mechanics**: truck that lifts a load by a rope over a pulley.
+- Every answer comes from a solver checked by a second method, and the reference cases are hand-solved.
+- An independent auditor solved 60 items blind and agreed on all 60. Its findings on wording, section properties and wrong choices are applied.
+
 ## v1.53.0 — 2026-12-24
 
 Twenty more MSTE problems, 467 computed problem types
