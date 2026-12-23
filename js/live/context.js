@@ -337,4 +337,28 @@ export const LIVE_CONTEXT = {
     seen: 'Principal stresses, principal axes of a section, and the natural ways in which a building sways in an earthquake.',
     rules: ['Av = λv', 'λ² − (a + d)λ + (ad − b²) = 0'],
   },
+  drift: {
+    seen: 'Office buildings without shear walls, open ground floors of shops, and tall racks in warehouses.',
+    rules: ['Q = ΣPΔ/(Vℓ), and a story sways when Q > 0.05', 'δ<sub>s</sub> = 1/(1 − Q), M = M<sub>ns</sub> + δ<sub>s</sub>M<sub>s</sub>'],
+  },
+  tank: {
+    seen: 'Village water towers, billboards and lamp posts in a typhoon.',
+    rules: ['q = 0.613K<sub>z</sub>K<sub>zt</sub>K<sub>d</sub>V²', 'Uplift at a foot = FH/(2b) − W/4'],
+  },
+  wet: {
+    seen: 'Shallow landslides on hillsides after days of rain, often along the top of the rock.',
+    rules: ['u = γ<sub>w</sub>h<sub>w</sub> cos² β', 'FS = [c′ + (σ − u) tan φ′]/τ'],
+  },
+  night: {
+    seen: 'Weak showers at seven in the morning, and pipes that burst at two at night.',
+    rules: ['h<sub>f</sub> = f(L/D)V²/(2g)', 'p = γ(level − loss − height of the tap)'],
+  },
+  tree: {
+    seen: 'Roads that must clear a building, an old tree or a bridge pier.',
+    rules: ['Center at R tan(I/2) along the tangent and R off it', 'On the middle line: E = R[sec(I/2) − 1]'],
+  },
+  uneven: {
+    seen: 'Approaches to bridges and flyovers, where one side has less room.',
+    rules: ['h = L<sub>1</sub>L<sub>2</sub>(g<sub>1</sub> − g<sub>2</sub>)/[2(L<sub>1</sub> + L<sub>2</sub>)]', 'Equal lengths give h = L(g<sub>1</sub> − g<sub>2</sub>)/8'],
+  },
 };
