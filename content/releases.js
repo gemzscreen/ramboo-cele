@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.41.0', date: '2026-12-24', title: 'Six more live figures, 54 in all', points: [
+    'Structures and mechanics: a cable with two loads, a block hauled by a rope, and a trapezoidal footing at a property line.',
+    'Water and soil: a sluice gate with its jump, grains settling in a jar, and a floating cylinder that you can tilt.',
+  ] },
   { version: '1.40.0', date: '2026-12-24', title: 'Ten more hydraulics and geotechnical situations', points: [
     'Hydraulics: a sluice gate, oil in slow flow, an inverted U-tube, an oil press, and drops, bubbles and plates.',
     'Geotechnical: a braced cut in clay, heave beside a sheet pile, vibrated sand, settling grains and a cantilever wall.',

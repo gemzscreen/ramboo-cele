@@ -193,4 +193,28 @@ export const LIVE_CONTEXT = {
     seen: 'Pipes and hollow posts of spun concrete are made in turning molds, and a centrifuge separates water from sludge in the same way. On the board it is the closed or open cylinder that rotates about its axis.',
     rules: ['Height of the paraboloid = ω²R²/(2g)', 'Volume of a paraboloid = half of its cylinder', 'Pressure = γ × depth below the surface'],
   },
+  cable: {
+    seen: 'Cableways over rivers, hanging footbridges and lifting slings. A cable that is pulled nearly straight can break its anchors under a small load.',
+    rules: ['Level pull H = beam moment ÷ sag', 'Pull in any part = √(H² + V²)', 'Largest pull: the steepest part'],
+  },
+  haul: {
+    seen: 'Counterweights of elevators and of tower cranes, and winches on a slope. On the board it is the pair of blocks over a smooth pulley.',
+    rules: ['Both blocks: driving force − friction = (m₁ + m₂)a', 'Hanging block going down: T = m₂(g − a)', 'v² = 2as'],
+  },
+  sluice: {
+    seen: 'Gates of irrigation canals and the foot of a spillway. A concrete stilling basin keeps the jump in place, so that the fast water does not dig into the river bed.',
+    rules: ['Energy: y₁ + V₁²/(2g) = y₂ + V₂²/(2g)', 'Jump: y₃/y₂ = ½[√(1 + 8Fr²) − 1]', 'Head lost = (y₃ − y₂)³/(4y₂y₃)'],
+  },
+  jar: {
+    seen: 'The hydrometer test for the fine part of a soil, and the settling tanks of a water treatment plant.',
+    rules: ['Stokes: v = (γ<sub>s</sub> − γ<sub>w</sub>)d²/(18μ)', 'Time to fall a given depth goes with 1/d²'],
+  },
+  plan: {
+    seen: 'A column at the property line of a city lot. Its own footing would be eccentric, so it shares a combined footing with the next column.',
+    rules: ['Area = total load ÷ net allowable pressure', 'Centroid from the end of width B₁: x = (L/3)(B₁ + 2B₂)/(B₁ + B₂)', 'A trapezoid works for L/3 &lt; x &lt; 2L/3'],
+  },
+  tilt: {
+    seen: 'Barges, pontoons and concrete caissons towed to a pier site. Stones or water are put low in the hull to bring G down.',
+    rules: ['BM = I/V, with I of the waterline area', 'GM = BM − BG, and it must be positive', 'Upright cylinder: h &lt; D/√[8s(1 − s)]'],
+  },
 };
