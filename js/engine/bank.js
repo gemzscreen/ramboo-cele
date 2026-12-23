@@ -548,6 +548,16 @@ import msteQsPaint001 from '../../content/templates/mste/MSTE-QS-PAINT-001.js';
 import msteTransBusylane001 from '../../content/templates/mste/MSTE-TRANS-BUSYLANE-001.js';
 import msteCalcHeap001 from '../../content/templates/mste/MSTE-CALC-HEAP-001.js';
 import msteCmGrader001 from '../../content/templates/mste/MSTE-CM-GRADER-001.js';
+import hgeCompEnergy001 from '../../content/templates/hge/HGE-COMP-ENERGY-001.js';
+import hgeSlopePartwet001 from '../../content/templates/hge/HGE-SLOPE-PARTWET-001.js';
+import hgePermBeds001 from '../../content/templates/hge/HGE-PERM-BEDS-001.js';
+import hgeSoilShrink001 from '../../content/templates/hge/HGE-SOIL-SHRINK-001.js';
+import hgeWsNight001 from '../../content/templates/hge/HGE-WS-NIGHT-001.js';
+import psadCodeRoofwind001 from '../../content/templates/psad/PSAD-CODE-ROOFWIND-001.js';
+import psadCodeWallbeam001 from '../../content/templates/psad/PSAD-CODE-WALLBEAM-001.js';
+import psadCodeTankwind001 from '../../content/templates/psad/PSAD-CODE-TANKWIND-001.js';
+import psadRcDowel001 from '../../content/templates/psad/PSAD-RC-DOWEL-001.js';
+import psadRcSway001 from '../../content/templates/psad/PSAD-RC-SWAY-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1030,6 +1040,16 @@ export const TEMPLATES = [
   msteTransBusylane001,
   msteCalcHeap001,
   msteCmGrader001,
+  hgeCompEnergy001,
+  hgeSlopePartwet001,
+  hgePermBeds001,
+  hgeSoilShrink001,
+  hgeWsNight001,
+  psadCodeRoofwind001,
+  psadCodeWallbeam001,
+  psadCodeTankwind001,
+  psadRcDowel001,
+  psadRcSway001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

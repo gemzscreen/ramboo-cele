@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.63.0 — 2026-12-24
+
+Ten more situations, 555 computed types
+
+- **Structures**: roof beam with live load and wind, beam under a floor and a masonry wall, wind on a water tank, column bars into a footing, story that can sway.
+- **Water and soil**: energy of compaction, slope with water in its lower part, flow net in bedded sand, shrinkage limit, tank that feeds a town by day and at night.
+- Each has a figure drawn to its own numbers and a solver checked by a second method.
+- An independent auditor solved them blind before release, and the remarks were applied.
+
 ## v1.62.0 — 2026-12-24
 
 Seventeen more MSTE problems, 545 computed types
