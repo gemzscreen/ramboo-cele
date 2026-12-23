@@ -4,7 +4,7 @@
 // that stored copy. Nothing else is stored and nothing is sent.
 // The version and the list are written by `npm run offline-list`; Stage 2
 // fails when they are out of date.
-const VERSION = '1.16.0';
+const VERSION = '1.17.0';
 const FILES = [
   './',
   'content/labels.js',
@@ -250,6 +250,7 @@ const FILES = [
   'js/figures/hydroGateVertical.js',
   'js/figures/liveBeams.js',
   'js/figures/liveDesign.js',
+  'js/figures/liveMore.js',
   'js/figures/liveOthers.js',
   'js/figures/liveSoilWater.js',
   'js/figures/liveStructures.js',
@@ -266,6 +267,7 @@ const FILES = [
   'js/figures/water.js',
   'js/live/design.js',
   'js/live/figures.js',
+  'js/live/more.js',
   'js/live/parts.js',
   'js/live/soilWater.js',
   'js/live/structures.js',
@@ -299,6 +301,7 @@ const FILES = [
   'js/models/cohesiveBackfill.js',
   'js/models/columnCombos.js',
   'js/models/compactionBorrow.js',
+  'js/models/compactionCurve.js',
   'js/models/concreteTension.js',
   'js/models/coneGrowth.js',
   'js/models/conePileRate.js',
@@ -327,6 +330,7 @@ const FILES = [
   'js/models/filledPipeColumn.js',
   'js/models/filletLap.js',
   'js/models/finenessModulus.js',
+  'js/models/fiveActivityNetwork.js',
   'js/models/flywheelSpinUp.js',
   'js/models/footingPressure.js',
   'js/models/footingShear.js',
@@ -364,6 +368,7 @@ const FILES = [
   'js/models/newtonCooling.js',
   'js/models/newtonStep.js',
   'js/models/noiseDose.js',
+  'js/models/normalBetween.js',
   'js/models/normalProbability.js',
   'js/models/olderSlab.js',
   'js/models/openBoxMaxVolume.js',
@@ -439,9 +444,11 @@ const FILES = [
   'js/models/tieMass.js',
   'js/models/timberJoist.js',
   'js/models/triaxialCohesionless.js',
+  'js/models/twoSpanBeam.js',
   'js/models/unconfinedCompression.js',
   'js/models/verticalCurveLowPoint.js',
   'js/models/waterDemand.js',
+  'js/models/weakestPlane.js',
   'js/models/websterCycle.js',
   'js/models/windOnWalls.js',
   'js/models/woodMoisture.js',
