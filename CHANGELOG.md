@@ -4,6 +4,28 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.66.0 — 2026-12-24
+
+Ten more situations, with thirty items. Every answer comes from a solver, and an independent auditor solved all of them blind.
+
+Structural design and mechanics:
+- three-hinged frame with a beam load and a side force
+- three strain gauges: shear strain, principal strain and principal stress
+- slip-critical bracket with a pull (NSCP 2015 Sections 510.3.8 and 510.3.9)
+- column on a footing: bearing strength and dowels (Sections 422.8 and 416.3)
+- block that slides down an incline onto a spring
+
+Hydraulics and geotechnical:
+- floating concrete box that is set on the sea bed
+- pump at a lower speed
+- plain concrete gravity wall
+- rain from a school roof for the dry season
+- stress below a long strip of pressure
+
+Also recorded here: v1.65.0 fixed a rare fault in the live figure "corner", where a slider could stop just short of the challenge.
+
+The app has 582 computed problem types.
+
 ## v1.65.0 — 2026-12-24
 
 Seventeen more MSTE problems, 572 computed types

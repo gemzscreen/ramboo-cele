@@ -575,6 +575,16 @@ import msteSurvHorizon001 from '../../content/templates/mste/MSTE-SURV-HORIZON-0
 import msteQsBackfill001 from '../../content/templates/mste/MSTE-QS-BACKFILL-001.js';
 import msteQsCutbars001 from '../../content/templates/mste/MSTE-QS-CUTBARS-001.js';
 import msteSafeAir001 from '../../content/templates/mste/MSTE-SAFE-AIR-001.js';
+import hgeBuoyCaisson001 from '../../content/templates/hge/HGE-BUOY-CAISSON-001.js';
+import hgeDynAffinity001 from '../../content/templates/hge/HGE-DYN-AFFINITY-001.js';
+import hgeLepPlainwall001 from '../../content/templates/hge/HGE-LEP-PLAINWALL-001.js';
+import hgeWsRain001 from '../../content/templates/hge/HGE-WS-RAIN-001.js';
+import hgeStressStripload001 from '../../content/templates/hge/HGE-STRESS-STRIPLOAD-001.js';
+import psadTosHinged001 from '../../content/templates/psad/PSAD-TOS-HINGED-001.js';
+import psadSomRosette001 from '../../content/templates/psad/PSAD-SOM-ROSETTE-001.js';
+import psadSteelSlip001 from '../../content/templates/psad/PSAD-STEEL-SLIP-001.js';
+import psadFtgBearing001 from '../../content/templates/psad/PSAD-FTG-BEARING-001.js';
+import psadEmSpringstop001 from '../../content/templates/psad/PSAD-EM-SPRINGSTOP-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1084,6 +1094,16 @@ export const TEMPLATES = [
   msteQsBackfill001,
   msteQsCutbars001,
   msteSafeAir001,
+  hgeBuoyCaisson001,
+  hgeDynAffinity001,
+  hgeLepPlainwall001,
+  hgeWsRain001,
+  hgeStressStripload001,
+  psadTosHinged001,
+  psadSomRosette001,
+  psadSteelSlip001,
+  psadFtgBearing001,
+  psadEmSpringstop001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
