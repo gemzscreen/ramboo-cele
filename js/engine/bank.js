@@ -272,6 +272,21 @@ import psadRcDesign001 from '../../content/templates/psad/PSAD-RC-DESIGN-001.js'
 import psadRcDeflect001 from '../../content/templates/psad/PSAD-RC-DEFLECT-001.js';
 import psadRcBalanced001 from '../../content/templates/psad/PSAD-RC-BALANCED-001.js';
 import psadSomGap001 from '../../content/templates/psad/PSAD-SOM-GAP-001.js';
+import msteCalcRoute001 from '../../content/templates/mste/MSTE-CALC-ROUTE-001.js';
+import msteCalcDouble001 from '../../content/templates/mste/MSTE-CALC-DOUBLE-001.js';
+import msteDeDamped001 from '../../content/templates/mste/MSTE-DE-DAMPED-001.js';
+import msteDeGrowth001 from '../../content/templates/mste/MSTE-DE-GROWTH-001.js';
+import msteEdaTtest001 from '../../content/templates/mste/MSTE-EDA-TTEST-001.js';
+import msteEdaLot001 from '../../content/templates/mste/MSTE-EDA-LOT-001.js';
+import msteNmSecant001 from '../../content/templates/mste/MSTE-NM-SECANT-001.js';
+import mstePhysHeatflow001 from '../../content/templates/mste/MSTE-PHYS-HEATFLOW-001.js';
+import mstePhysPumpbill001 from '../../content/templates/mste/MSTE-PHYS-PUMPBILL-001.js';
+import msteEconDefer001 from '../../content/templates/mste/MSTE-ECON-DEFER-001.js';
+import msteEconHours001 from '../../content/templates/mste/MSTE-ECON-HOURS-001.js';
+import msteSurvReverse001 from '../../content/templates/mste/MSTE-SURV-REVERSE-001.js';
+import msteSurvGrade001 from '../../content/templates/mste/MSTE-SURV-GRADE-001.js';
+import msteTransLane001 from '../../content/templates/mste/MSTE-TRANS-LANE-001.js';
+import msteHwyEsal001 from '../../content/templates/mste/MSTE-HWY-ESAL-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -478,6 +493,21 @@ export const TEMPLATES = [
   psadRcDeflect001,
   psadRcBalanced001,
   psadSomGap001,
+  msteCalcRoute001,
+  msteCalcDouble001,
+  msteDeDamped001,
+  msteDeGrowth001,
+  msteEdaTtest001,
+  msteEdaLot001,
+  msteNmSecant001,
+  mstePhysHeatflow001,
+  mstePhysPumpbill001,
+  msteEconDefer001,
+  msteEconHours001,
+  msteSurvReverse001,
+  msteSurvGrade001,
+  msteTransLane001,
+  msteHwyEsal001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
