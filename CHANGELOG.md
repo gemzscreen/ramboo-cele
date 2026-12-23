@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.51.0 — 2026-12-24
+
+Ten more HGE situations, 447 computed problem types
+
+- **Hydraulics**: three reservoirs joined at one point, two tanks joined by a hole, a log that holds back water, a dam with a sloping upstream face, drag of a bus from a wind tunnel model, slurry for a bored pile, a spring for a village.
+- **Geotechnics**: anchor block in sand, filter layer behind a wall, footing with the water table a little below its base.
+- Every answer comes from a solver checked by a second method, and the reference cases are hand-solved.
+- An independent auditor solved 60 items blind and agreed on all 60. Its findings on soil values, wording and wrong choices are applied.
+
 ## v1.50.0 — 2026-12-24
 
 Ten more PSAD situations, 437 computed problem types
