@@ -1,6 +1,11 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.52.0', date: '2026-12-24', title: 'Six more live figures', points: [
+    'Drag the levels of three reservoirs, or hunt for the worst slip circle of a slope.',
+    'Reshape a T section, and compare three rules for the area under a curve.',
+    'Walk up a ladder until it slips, and see if a car can stop in time.',
+  ] },
   { version: '1.51.0', date: '2026-12-24', title: 'Ten more HGE situations', points: [
     'Water: three reservoirs joined at one point, two tanks with a hole between them, a log and a sloping dam that hold back water.',
     'Drag of a bus from a wind tunnel test, slurry for a bored pile and a spring for a village.',
