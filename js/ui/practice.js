@@ -46,7 +46,13 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {},
   const focusRole = (role) => { const el = root.querySelector(`[data-role="${role}"]`); if (el) el.focus(); };
   const focusChoice = () => {
     const el = root.querySelector('input[name="practice-choice"]:checked') || root.querySelector('input[name="practice-choice"]');
-    if (el) el.focus();
+    if (el) el.focus({ preventScroll: true });
+  };
+  // Brings the top of the problem into view; on a phone, for the next item of
+  // a situation already read, the item itself.
+  const toProblem = (sameSituation) => {
+    const narrow = win.matchMedia?.('(max-width: 899px)').matches;
+    (sameSituation && narrow ? root.querySelector('.q-answer') : root).scrollIntoView?.({ block: 'start' });
   };
 
   // The templates a set draws from: the whole subject, the chosen topics, or
@@ -100,6 +106,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {},
 
     root.innerHTML = `
       <div class="practice-setup">
+        <div class="setup-choices">
         ${run ? `<div class="practice-confirm" data-role="unfinished">
           <p>${dropping ? 'Discard this mock set? Its answers will be lost.' : `You have an unfinished ${run.set.subject} mock set: ${run.answers.filter((a) => a !== null).length} of ${run.set.questions.length} items answered, ${duration(run.set.timeLimitSec - run.usedSec)} left.`}</p>
           <div class="live-actions">${dropping ? `
@@ -134,6 +141,8 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {},
           <legend>Topics</legend>
           ${topics.map((t) => `<label><input type="checkbox" name="practice-topic" value="${t.id}"${state.topics.has(t.id) ? ' checked' : ''}><span>${t.name} <small>${types(t.types)}</small></span></label>`).join('')}
         </fieldset>` : ''}
+        </div>
+        <div class="setup-go">
         <p class="practice-info">Board pace for ${state.subject}: ${(secondsPerItem(state.subject) / 60).toFixed(1)} min per item, so this set allows <strong>${duration(n * secondsPerItem(state.subject))}</strong>. ${isExam()
           ? 'You can move between items and change answers; the key and solutions appear after you submit.'
           : 'Each answer is checked as you go.'}</p>
@@ -147,6 +156,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {},
         <div class="live-actions practice-start">
           <button type="button" class="btn btn-primary" data-role="start"${pool.length && !blocked ? '' : ' disabled'}>Start ${MODES[state.mode].label.toLowerCase()}</button>
           ${history.length ? `<span class="practice-history">${history.length} set${history.length === 1 ? '' : 's'} done on this device. Last: ${last.subject} ${last.correct}/${last.total}.</span>` : ''}
+        </div>
         </div>
       </div>`;
     const fields = { 'practice-subject': 'subject', 'practice-drill': 'drill', 'practice-mode': 'mode', 'practice-source': 'source' };
@@ -184,13 +194,14 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {},
   }
 
   function begin(usedSec) {
-    selected = null; paused = false; confirming = false; timeUp = false; navOpen = false; dropping = false; lost = false;
+    selected = null; paused = false; confirming = false; timeUp = false; navOpen = Boolean(win.matchMedia?.('(min-width: 900px)').matches); dropping = false; lost = false;
     timer = createTimer({ limitSec: set.timeLimitSec, usedSec, now: () => win.Date.now() });
     timer.start();
     tick = win.setInterval(onTick, 250);
     state.view = 'question';
     renderQuestion();
     focusChoice(); // the Start button is gone; put keyboard focus on the first choice
+    toProblem(false);
   }
 
   function onTick() {
@@ -212,11 +223,28 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {},
   }
 
   function goTo(index) {
+    const sameSituation = set.questions[index].unit === set.questions[q].unit;
     q = index;
     selected = null;
     confirming = false;
     renderQuestion();
     focusChoice();
+    toProblem(sameSituation);
+  }
+
+  // The answer sheet: one row of circles per item, shaded as on exam day. In
+  // Exam mode a row leads to its item. In Practice mode it only shows the marks.
+  function answerSheet(exam) {
+    const row = (i) => {
+      const { unit, item } = set.questions[i];
+      const { choices, answerIndex } = set.units[unit].instance.items[item];
+      return `<b>${i + 1}</b>${choices.map((c, j) => `<i class="bubble${answers[i] === j ? (checked[i] ? (j === answerIndex ? ' is-right' : ' is-wrong') : ' is-on') : checked[i] && j === answerIndex ? ' is-key' : ''}"></i>`).join('')}`;
+    };
+    const current = (i) => (i === q ? ' is-current' : '');
+    if (exam) return `<nav class="item-nav" aria-label="Answer sheet">${set.questions.map((_, i) => `<button type="button" class="item-nav-btn${current(i)}${answers[i] !== null ? ' is-answered' : ''}" data-goto="${i}" aria-label="Item ${i + 1}, ${answers[i] !== null ? `answered ${LETTERS[answers[i]]}` : 'not answered'}"${i === q ? ' aria-current="true"' : ''}>${row(i)}</button>`).join('')}</nav>`;
+    const done = checked.filter(Boolean).length;
+    const right = set.questions.filter(({ unit, item }, i) => checked[i] && answers[i] === set.units[unit].instance.items[item].answerIndex).length;
+    return `<div class="item-nav" role="img" aria-label="Answer sheet: ${done} of ${set.questions.length} items checked, ${right} correct">${set.questions.map((_, i) => `<span class="item-nav-btn${current(i)}">${row(i)}</span>`).join('')}</div>`;
   }
 
   function renderQuestion() {
@@ -253,11 +281,10 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {},
     }
 
     const long = set.questions.length > LONG_SET;
-    const navigator = exam ? `
-        ${long ? `<details class="item-nav-fold"${navOpen ? ' open' : ''}><summary>All items: ${set.questions.length - unanswered} of ${set.questions.length} answered</summary>` : ''}
-        <nav class="item-nav" aria-label="Items">
-          ${set.questions.map((_, i) => `<button type="button" class="item-nav-btn${i === q ? ' is-current' : ''}${answers[i] !== null ? ' is-answered' : ''}" data-goto="${i}" aria-label="Item ${i + 1}, ${answers[i] !== null ? 'answered' : 'not answered'}"${i === q ? ' aria-current="true"' : ''}>${i + 1}</button>`).join('')}
-        </nav>${long ? '</details>' : ''}` : '';
+    const sheet = `<div class="q-sheet">${long
+      ? `<details class="item-nav-fold"${navOpen ? ' open' : ''}><summary>Answer sheet: ${set.questions.length - unanswered} of ${set.questions.length} answered</summary>${answerSheet(exam)}</details>`
+      : `<h3>Answer sheet</h3>${answerSheet(exam)}`}</div>`;
+    const given = isSituation || u.instance.stem || template.figure;
 
     const endWord = exam ? 'Submit' : 'End set';
     const actions = exam ? `
@@ -281,35 +308,41 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {},
           <p>Paused. The timer has stopped and the problem is hidden.</p>
           <div class="live-actions"><button type="button" class="btn btn-primary" data-role="pause">Resume</button></div>
         </div>` : `
-        ${navigator}
-        ${isSituation ? `<p class="practice-unit">Situation ${unit + 1} · item ${item + 1} of ${unitItems}</p>` : ''}
-        ${u.instance.stem ? `<p class="stem">${u.instance.stem}</p>` : ''}
-        ${template.figure ? `<div class="sample-figure paper">${template.figure(u.instance.vars)}</div>` : ''}
-        <fieldset class="practice-item">
-          <legend class="item-ask">${q + 1}. ${it.ask}</legend>
-          <div class="choices">${choices}</div>
-        </fieldset>
-        ${exam ? '' : `<p class="practice-feedback${isChecked ? (answers[q] === it.answerIndex ? ' is-correct' : ' is-wrong') : ''}" role="status">${feedback}</p>`}
+        <div class="q-grid${given ? '' : ' q-single'}">
+          ${given ? `<div class="q-given">
+            ${isSituation ? `<p class="practice-unit">Situation ${unit + 1}, item ${item + 1} of ${unitItems}</p>` : ''}
+            ${u.instance.stem ? `<p class="stem">${u.instance.stem}</p>` : ''}
+            ${template.figure ? `<div class="sample-figure paper">${template.figure(u.instance.vars)}</div>` : ''}
+          </div>` : ''}
+          <div class="q-answer">
+            <fieldset class="practice-item">
+              <legend class="item-ask">${q + 1}. ${it.ask}</legend>
+              <div class="choices">${choices}</div>
+            </fieldset>
+            ${exam ? '' : `<p class="practice-feedback${isChecked ? (answers[q] === it.answerIndex ? ' is-correct' : ' is-wrong') : ''}" role="status">${feedback}</p>`}
+            ${isChecked && !unitDone ? '<p class="practice-info practice-later">The full solution appears after the last item of this situation.</p>' : ''}
+            ${confirming ? `
+            <div class="practice-confirm" role="alertdialog" aria-label="${endWord}?">
+              <p>${exam
+                ? (unanswered ? `Submit now? ${unanswered} item${unanswered === 1 ? ' is' : 's are'} not answered and will count as wrong.` : 'Submit now? All items are answered.')
+                : 'End this set now? Unanswered items count as wrong.'}</p>
+              <div class="live-actions">
+                <button type="button" class="btn btn-danger" data-role="end-yes">${endWord}</button>
+                <button type="button" class="btn" data-role="end-no">Keep going</button>
+                <button type="button" class="btn btn-quiet" data-role="discard">Discard without saving</button>
+              </div>
+            </div>` : `<div class="live-actions q-actions">${actions}</div>`}
+            ${sheet}
+          </div>
+        </div>
         ${isChecked && unitDone ? `<div class="solution"><h3>${u.concept ? 'Why' : 'Solution'}</h3><ol>${u.instance.solution.map((s) => `<li>${s}</li>`).join('')}</ol></div>${u.concept ? '' : '<div data-role="calculator"></div>'}` : ''}
-        ${isChecked && !unitDone ? '<p class="practice-info practice-later">The full solution appears after the last item of this situation.</p>' : ''}
-        ${confirming ? `
-          <div class="practice-confirm" role="alertdialog" aria-label="${endWord}?">
-            <p>${exam
-              ? (unanswered ? `Submit now? ${unanswered} item${unanswered === 1 ? ' is' : 's are'} not answered and will count as wrong.` : 'Submit now? All items are answered.')
-              : 'End this set now? Unanswered items count as wrong.'}</p>
-            <div class="live-actions">
-              <button type="button" class="btn btn-danger" data-role="end-yes">${endWord}</button>
-              <button type="button" class="btn" data-role="end-no">Keep going</button>
-              <button type="button" class="btn btn-quiet" data-role="discard">Discard without saving</button>
-            </div>
-          </div>` : `<div class="live-actions">${actions}</div>`}
       `}`;
 
     paintClock(root.querySelector('[data-role="clock"]'));
     const calculator = root.querySelector('[data-role="calculator"]');
     if (calculator) offerCalculator(calculator, template, u.instance.vars);
     on('pause', () => { paused = !paused; if (paused) timer.pause(); else timer.start(); renderQuestion(); focusRole('pause'); });
-    on('check', () => { answers[q] = selected; checked[q] = true; renderQuestion(); focusRole('next'); });
+    on('check', () => { answers[q] = selected; checked[q] = true; renderQuestion(); root.querySelector('[data-role="next"]').focus({ preventScroll: true }); root.querySelector('.practice-feedback').scrollIntoView?.({ block: 'nearest' }); });
     on('next', () => { if (last) finish(); else goTo(q + 1); });
     on('prev', () => goTo(q - 1));
     on('end', () => { confirming = true; renderQuestion(); focusRole('end-no'); });
@@ -427,7 +460,8 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {},
       fold.scrollIntoView?.({ block: 'start' });
     });
     on('again', () => { state.view = 'setup'; renderSetup(); focusRole('start'); });
-    focusRole('again');
+    root.querySelector('[data-role="again"]').focus({ preventScroll: true });
+    root.scrollIntoView?.({ block: 'start' }); // the score first, not the button at the end
   }
 
   win.addEventListener('pagehide', keep);

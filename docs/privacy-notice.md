@@ -21,7 +21,7 @@ The app keeps the following in your browser's own storage, on your device:
 - an unfinished mock set, until you submit or discard it;
 - your mistake bank, the terms you missed, and the list of problems and terms you have already seen;
 - which live figure challenges you have solved;
-- your settings, such as theme;
+- your settings, such as theme and your exam date;
 - a copy of the app's own files, so that it opens quickly and without a connection.
 
 This information is **not sent to us or to anyone else**. We cannot see it.

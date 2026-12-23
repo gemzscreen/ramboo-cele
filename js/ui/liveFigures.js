@@ -14,6 +14,33 @@ const decimals = (step) => (String(step).split('.')[1] || '').length;
 const shown = (value, { step, unit }) => `${value.toFixed(decimals(step)).replace('-', '−')}${unit && unit !== '°' && unit !== '%' ? ' ' : ''}${unit}`;
 const NAMES = { more: 'It goes up', same: 'It stays the same', less: 'It goes down' };
 
+// Dragging: the container owns the gesture, because the SVG inside is redrawn
+// on every move. Only a press that `grab` accepts starts it.
+function gesture(box, begin, grab, move) {
+  let held = null;
+  const place = (e) => { const svg = box.querySelector('svg'); const b = svg.getBoundingClientRect(); const k = svg.viewBox.baseVal.width / b.width; return [(e.clientX - b.left) * k, (e.clientY - b.top) * k]; };
+  box.addEventListener('pointerdown', (e) => {
+    held = grab(e);
+    if (held === null) return;
+    begin(); box.classList.add('is-dragging');
+    if (box.setPointerCapture) box.setPointerCapture(e.pointerId);
+    e.preventDefault();
+    move(held, ...place(e), true);
+  });
+  box.addEventListener('pointermove', (e) => { if (held !== null) move(held, ...place(e), false); });
+  const end = () => { held = null; box.classList.remove('is-dragging'); };
+  box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+}
+const handleOf = (e) => e.target.closest?.('[data-drag]')?.dataset.drag ?? null;
+
+// One figure with its handles and one line of results, for the Home page.
+export function mountLiveTeaser(box, line, id) {
+  const def = LIVE_FIGURES.find((d) => d.id === id); let vars = { ...def.start };
+  const draw = () => { const r = def.solve(vars); box.innerHTML = def.figure(vars, r); line.innerHTML = def.look(vars, r); };
+  gesture(box, () => {}, handleOf, (name, x, y, start) => { if (!start) { vars = settle(def, { ...vars, ...def.drag[name](x, y, vars, def.solve(vars)) }); draw(); } });
+  draw();
+}
+
 export function mountLiveFigures(root, { onPractise, storage = null, seed = randomSeed() }) {
   const win = root.ownerDocument.defaultView;
   const rng = createRng(seed);
@@ -210,25 +237,8 @@ export function mountLiveFigures(root, { onPractise, storage = null, seed = rand
     el('chart-stat').addEventListener('change', (e) => { chart.stat = Number(e.target.value); renderChart(); });
     el('chart-key').addEventListener('change', (e) => { chart.key = e.target.value; renderChart(); });
 
-    // Dragging: the container owns the gesture, because the SVG inside is
-    // redrawn on every move. Only a press on a handle starts it.
-    const at2 = (box, e) => { const svg = box.querySelector('svg'); const b = svg.getBoundingClientRect(); const k = svg.viewBox.baseVal.width / b.width; return [(e.clientX - b.left) * k, (e.clientY - b.top) * k]; };
-    function gesture(box, grab, move) {
-      let held = null;
-      box.addEventListener('pointerdown', (e) => {
-        held = grab(e);
-        if (held === null) return;
-        stop(); box.classList.add('is-dragging');
-        if (box.setPointerCapture) box.setPointerCapture(e.pointerId);
-        e.preventDefault();
-        move(held, ...at2(box, e), true);
-      });
-      box.addEventListener('pointermove', (e) => { if (held !== null) move(held, ...at2(box, e), false); });
-      const end = () => { held = null; box.classList.remove('is-dragging'); };
-      box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
-    }
-    gesture(el('figure'), (e) => e.target.closest?.('[data-drag]')?.dataset.drag ?? null, (name, x, y, start) => { if (!start) change(def.drag[name](x, y, vars, def.solve(vars))); });
-    gesture(el('chart'), () => chart.key, (key, x) => { const { min, max } = def.vars[key]; change({ [key]: chartValue(x, min, max) }); });
+    gesture(el('figure'), stop, handleOf, (name, x, y, start) => { if (!start) change(def.drag[name](x, y, vars, def.solve(vars))); });
+    gesture(el('chart'), stop, () => chart.key, (key, x) => { const { min, max } = def.vars[key]; change({ [key]: chartValue(x, min, max) }); });
 
     challenge = null; newChallenge(); newGuess(); render();
   }

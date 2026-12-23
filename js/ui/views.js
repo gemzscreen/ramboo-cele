@@ -38,7 +38,7 @@ export function mountViews(doc, { onShow = () => {} } = {}) {
     const target = find(win.location.hash);
     if (!target || !target.closest('[data-view]')) { show(null); return; }
     reveal(target);
-    if (!target.matches('[data-view]') && target.scrollIntoView) target.scrollIntoView();
+    if (!target.matches('[data-view]')) (target.matches('[data-part]') ? target.closest('[data-view]') : target).scrollIntoView?.();
   }
   function go(hash) {
     const target = find(hash);
