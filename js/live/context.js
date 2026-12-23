@@ -1,0 +1,172 @@
+// What each Live Figure is good for: where an engineer meets it (seen) and the formulas behind it (rules).
+// Keyed by the id of the figure. Stage 2 checks that every figure has an entry.
+export const LIVE_CONTEXT = {
+  beam: {
+    seen: 'A floor beam that carries a column or a heavy machine at one point. Its reactions go to the columns, and the largest moment decides the bottom bars.',
+    rules: ['R<sub>A</sub> = Pb/L', 'M<sub>max</sub> = Pab/L, under the load'],
+  },
+  overhang: {
+    seen: 'A balcony or a canopy whose beam runs back into the building. A crowd at the edge puts tension at the top of the beam over the support, so the main bars must be at the top there.',
+    rules: ['M at B = −(Pz + wc²/2), with P at z past B', 'ΣM about one support gives the other reaction'],
+  },
+  cantilever: {
+    seen: 'A balcony slab, a signboard arm or the stem of a retaining wall. The main bars belong on the tension side, which is the top of a balcony.',
+    rules: ['V at the wall = P + wL', 'M at the wall = Pa + wL²/2'],
+  },
+  'two-span': {
+    seen: 'A floor beam over three columns, or a two-span bridge. The middle column takes more than a simple share by width, and it is easy to underdesign its footing.',
+    rules: ['2M<sub>B</sub>(L₁ + L₂) = −(w₁L₁³ + w₂L₂³)/4', 'Equal spans and loads: M<sub>B</sub> = −wL²/8'],
+  },
+  truck: {
+    seen: 'A ten-wheeler that crosses a bridge girder. The designer needs the worst position of the axles, not only their weight.',
+    rules: ['Both axles on the span: the largest moment is under the heavy axle when midspan is halfway between it and the resultant', 'Check also the heavy axle P alone at midspan: PL/4'],
+  },
+  influence: {
+    seen: 'Bridge girders and crane beams, where the load moves but the section you design stays. The line shows at once where the load does the most harm.',
+    rules: ['Highest ordinate for the moment: ab/L, with b = L − a', 'Effect of a load = load × ordinate'],
+  },
+  truss: {
+    seen: 'Roof trusses of gyms and warehouses, and steel truss bridges. Long compression members need bracing, and tension members can be slender rods.',
+    rules: ['Joints: ΣF<sub>x</sub> = 0 and ΣF<sub>y</sub> = 0', 'Sections, parallel chords: chord force = M/h, with M taken at the joint opposite the chord'],
+  },
+  mohr: {
+    seen: 'Finding why a concrete beam cracks at a slant near its supports: the crack runs at right angles to the largest tension.',
+    rules: ['σ₁, σ₂ = (σ<sub>x</sub> + σ<sub>y</sub>)/2 ± √[((σ<sub>x</sub> − σ<sub>y</sub>)/2)² + τ²]', 'Principal planes: tan 2θ<sub>p</sub> = 2τ/(σ<sub>x</sub> − σ<sub>y</sub>)'],
+  },
+  torsion: {
+    seen: 'The drive shaft of a mixer or a pump, and the drill stem of a bored pile rig. The material near the surface does most of the work, which is why hollow shafts save steel.',
+    rules: ['τ = Tr/J, with J = πd⁴/32', 'θ = TL/(JG)'],
+  },
+  section: {
+    seen: 'Every concrete beam in a house or a building. Too much steel makes the concrete crush without warning, so the code rewards sections that let the steel stretch first.',
+    rules: ['a = A<sub>s</sub>f<sub>y</sub>/(0.85f′<sub>c</sub>b), when the steel yields', 'φM<sub>n</sub> = φA<sub>s</sub>f<sub>y</sub>(d − a/2)'],
+  },
+  interaction: {
+    seen: 'Building columns in an earthquake, when axial load and bending come together. A lightly loaded column on the top floor can be the critical one.',
+    rules: ['P<sub>n</sub> = C<sub>c</sub> + C<sub>s</sub> − T', 'M<sub>n</sub> = moments of the three forces about the middle'],
+  },
+  prestress: {
+    seen: 'Precast girders of flyovers and long parking floors. The tendon squeezes the concrete and bends the beam against the load, so the concrete at midspan stays mostly in compression and cracks much less.',
+    rules: ['Compression positive: top = P/A − Pe/S + M/S, bottom = P/A + Pe/S − M/S', 'Balanced load at midspan: w = 8Pe/L²'],
+  },
+  footing: {
+    seen: 'The footing of a gate post, a boundary wall or a billboard in the wind. When the load leaves the middle third, one edge lifts from the soil.',
+    rules: ['e ≤ L/6: q = (P/BL)(1 ± 6e/L)', 'e > L/6: q<sub>max</sub> = 2P/[3B(L/2 − e)]'],
+  },
+  column: {
+    seen: 'Scaffold posts, shoring and warehouse columns. Doubling the free length of a slender post leaves only about a quarter of its strength, so the braces matter.',
+    rules: ['F<sub>e</sub> = π²E/(KL/r)²', 'F<sub>cr</sub> = 0.658<sup>Fy/Fe</sup>F<sub>y</sub>, or 0.877F<sub>e</sub> when KL/r &gt; 4.71√(E/F<sub>y</sub>)'],
+  },
+  curve: {
+    seen: 'Staking out a road or a rail line on site. The survey crew sets the PC and PT from these lengths and walks the stations along the arc.',
+    rules: ['T = R tan(I/2)', 'L = πRI/180', 'Long chord = 2R sin(I/2)'],
+  },
+  sag: {
+    seen: 'The dip under an overpass. The drain must be at the lowest point of the curve, or the road floods in heavy rain.',
+    rules: ['Low point from PVC = g₁L/(g₁ − g₂)', 'Curve above PVI = (g₂ − g₁)L/8, grades in decimals'],
+  },
+  traffic: {
+    seen: 'An expressway at rush hour. Past a certain density, more cars on the road means that fewer get through each hour.',
+    rules: ['Greenshields: u = u<sub>f</sub>(1 − k/k<sub>j</sub>)', 'q = uk, and the capacity is u<sub>f</sub>k<sub>j</sub>/4'],
+  },
+  queue: {
+    seen: 'Any signalized corner. A few seconds of green more or less decide whether the line clears or grows until it blocks the next street.',
+    rules: ['Degree of saturation = qC/(sg), with s = saturation flow, 1800 veh/h here', 'Mean delay, when it is 1 or less: (C − g)²/[2C(1 − q/s)]'],
+  },
+  projectile: {
+    seen: 'Water from a fire hose, gravel off a conveyor or a ball at the free-throw line. All follow about the same kind of path when the air does little.',
+    rules: ['x = v₀ cos θ · t', 'y = h + v₀ sin θ · t − gt²/2'],
+  },
+  box: {
+    seen: 'Folding an open tray or pan from one sheet after cutting a square from each corner. The size that holds the most is where the slope of the volume is zero.',
+    rules: ['V = x(a − 2x)(b − 2x)', 'dV/dx = 0 at the largest volume'],
+  },
+  path: {
+    seen: 'The bar chart on the wall of a site office. If formwork is on the critical path, one late day there moves the turnover date.',
+    rules: ['Total float = LS − ES = LF − EF', 'Project duration = longest path'],
+  },
+  normal: {
+    seen: 'Cylinder tests of a concrete supplier. The mix is designed above the specified strength so that only a small share of the tests falls below it.',
+    rules: ['z = (x − μ)/σ', 'P(a < X < b) = area between the two z values'],
+  },
+  fit: {
+    seen: 'Calibrating a load cell, or predicting traffic from past counts. One bad reading at the end of the range can tilt the whole line.',
+    rules: ['Slope = Σ(x − x̄)(y − ȳ)/Σ(x − x̄)²', 'Intercept = ȳ − slope × x̄'],
+  },
+  tangent: {
+    seen: 'Speed read from a distance record, or the grade of a road at one station. The derivative is the slope when the step becomes very small.',
+    rules: ['f′(x) = limit of [f(x + h) − f(x)]/h as h goes to 0', 'd(xⁿ)/dx = nxⁿ⁻¹'],
+  },
+  loan: {
+    seen: 'A house or a truck bought on installment. A longer term lowers the monthly payment but adds a lot of interest.',
+    rules: ['A = Pi/[1 − (1 + i)⁻ⁿ], with i = yearly rate/12 and n = number of months', 'Still owed = present worth of the payments left'],
+  },
+  gate: {
+    seen: 'Irrigation gates, and flood gates along a city creek. The hinge and the stop must hold the push of the deepest water.',
+    rules: ['F = γh̄A', 'Below the centroid: I/(h̄A)'],
+  },
+  hull: {
+    seen: 'Barges, ferries and floating cranes. Cargo stacked high raises G, and an overloaded top deck can capsize a boat in calm water.',
+    rules: ['BM = I/V, or B²/(12d) for a box', 'GM = KB + BM − KG'],
+  },
+  pipe: {
+    seen: 'A line from a spring box to a town tank. A slightly larger pipe carries much more water for the same drop.',
+    rules: ['h<sub>f</sub> = f(L/D)v²/(2g)', 'H = entrance + friction + exit losses'],
+  },
+  energy: {
+    seen: 'Water that passes under a sluice gate or over a hump in a canal. The same energy allows one deep flow and one shallow flow.',
+    rules: ['E = y + q²/(2gy²)', 'Critical depth = (q²/g)<sup>1/3</sup>'],
+  },
+  jump: {
+    seen: 'The white water at the foot of a dam spillway. The apron is built there so that the jump, and not the river bed, takes the energy.',
+    rules: ['y₂/y₁ = [√(1 + 8F₁²) − 1]/2', 'Loss = (y₂ − y₁)³/(4y₁y₂)'],
+  },
+  notch: {
+    seen: 'Measuring the flow of a small creek, a drain or the seepage below a dam with one steel plate and a ruler.',
+    rules: ['Q = (8/15)C√(2g) tan(θ/2) H<sup>5/2</sup>'],
+  },
+  pump: {
+    seen: 'The booster pump of a building or of a subdivision tank. The pump does not give one fixed flow: the pipes decide where it works.',
+    rules: ['System head = static lift + KQ²', 'Power to the water = γQH, in kW with Q in m³/s'],
+  },
+  phase: {
+    seen: 'A lump of soil taken from a test pit. Its volume, its wet and dry weights and the specific gravity of its grains tell how loose it is and how much more water it can hold.',
+    rules: ['Se = wG<sub>s</sub>', 'γ<sub>d</sub> = G<sub>s</sub>γ<sub>w</sub>/(1 + e)', 'γ = γ<sub>d</sub>(1 + w)'],
+  },
+  stress: {
+    seen: 'Cities that pump deep wells and slowly sink. Less water pressure means that the grains carry more, and the clay settles.',
+    rules: ['σ′ = σ − u', 'u = γ<sub>w</sub> × depth below the water table'],
+  },
+  seepage: {
+    seen: 'A cofferdam in a river. When water rises too fast through the soil inside, the bottom boils and the pit can fail quickly.',
+    rules: ['Critical gradient = γ′/γ<sub>w</sub>', 'Safety against piping = critical gradient/exit gradient'],
+  },
+  compaction: {
+    seen: 'The road roller and the water truck on an embankment. Soil that is too dry or too wet does not reach the density, even after many passes.',
+    rules: ['γ<sub>d</sub> = γ/(1 + w)', 'Relative compaction = γ<sub>d</sub> in the field/largest γ<sub>d</sub>'],
+  },
+  consolidation: {
+    seen: 'A road fill on soft clay near a bay. Vertical drains shorten the path of the water, so the settlement ends much sooner.',
+    rules: ['T<sub>v</sub> = c<sub>v</sub>t/H<sub>dr</sub>²', 'U up to 60%: T<sub>v</sub> = (π/4)U², with U as a decimal'],
+  },
+  strength: {
+    seen: 'The triaxial test in the soils laboratory. The same sand is stronger deep in the ground, where it is squeezed from all sides.',
+    rules: ['Strength = c + σ tan φ', 'σ₁ = σ₃ tan²(45° + φ/2) + 2c tan(45° + φ/2)'],
+  },
+  wall: {
+    seen: 'Walls along a mountain road or a subdivision lot. Trucks parked at the top act as a surcharge and push at every depth.',
+    rules: ['K<sub>a</sub> = (1 − sin φ)/(1 + sin φ)', 'P<sub>a</sub> = K<sub>a</sub>γH²/2 + K<sub>a</sub>qH'],
+  },
+  cut: {
+    seen: 'A deep trench for a drainage pipe, or a basement beside a street. The struts are what stand between the workers and the soil.',
+    rules: ['Sand: p = 0.65K<sub>a</sub>γH', 'Both struts together = pH × spacing'],
+  },
+  bearing: {
+    seen: 'Choosing the size and depth of a footing from the soil report. Going a little deeper can add as much as going wider.',
+    rules: ['q<sub>u</sub> = cN<sub>c</sub> + γDN<sub>q</sub> + γBN<sub>γ</sub>/2'],
+  },
+  slope: {
+    seen: 'Rock and soil cuts along a mountain highway. The cut fails on the plane with the lowest factor of safety, often after days of rain.',
+    rules: ['Factor = (cL + W cos θ tan φ)/(W sin θ), with L = length of the plane and W = weight of the wedge, per meter'],
+  },
+};

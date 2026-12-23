@@ -4,6 +4,18 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.32.0 — 2026-12-23
+
+A page for live figures, a new way to find problem types, and a much faster start.
+
+- **Live figures page** beside Home: gallery with thumbnails, play buttons, challenge, prediction, chart of any result against any slider, a real-job
+  note and formulas for all 42 figures (audited).
+- **Problem types**: search, subject filter and topic groups in a full-width list, next, previous and "Surprise me". Replaces the drop-down list.
+- **Test** is the new name of the Practice page, and holds the Terms. **Learn** has two parts, Lectures and Problem types. Old addresses still work.
+- **Speed**: visitors download one file (`dist/app.js`) instead of about 700. Slow-phone test, first visit: 13.7 s before, 2.0 s after; later visits
+  open from the stored copy, and a new version is offered with a button.
+- Fixed: the note under the braced cut figure showed its subscripts as code.
+
 ## v1.31.0 — 2026-12-23
 
 Fifteen new MSTE items. Bank: 284 computed types, 130 of them MSTE.

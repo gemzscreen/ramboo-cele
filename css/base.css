@@ -55,7 +55,7 @@ body {
 }
 .appbar-row, .tabs {
   width: calc(100% - 2 * var(--s4));
-  max-width: var(--measure);
+  max-width: var(--wide);
   margin: 0 auto;
 }
 .appbar-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s2) 0; }
@@ -95,7 +95,7 @@ body {
 
 .view[hidden] { display: none; }
 /* A tab link scrolls to its view; keep the view's title clear of the sticky bar. */
-.view, #live-figures, #version-history { scroll-margin-top: 9rem; }
+.view, [data-part], #live, #sample-problem, #version-history { scroll-margin-top: 9rem; }
 @media (max-width: 480px) { .tabs a { font-size: var(--text-sm); letter-spacing: 0; } }
 
 .version {
@@ -108,6 +108,9 @@ body {
   color: var(--shear);
   text-decoration: none;
 }
+
+.version[hidden] { display: none; }
+.version-new { border-color: var(--ok); background: var(--ok); color: var(--paper); font-family: inherit; font-weight: 600; line-height: 1.6; cursor: pointer; }
 
 .foot {
   margin-top: auto;

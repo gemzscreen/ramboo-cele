@@ -58,6 +58,7 @@
   --grid-step: 16px;
   --touch: 44px;            /* minimum tap target */
   --measure: 40rem;         /* reading width */
+  --wide: 74rem;            /* figure and list pages on a large screen */
 }
 
 /* Night — applied by the OS setting unless the user forces Day. */

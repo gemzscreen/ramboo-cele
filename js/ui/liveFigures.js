@@ -1,26 +1,80 @@
-// The Live Figures in the Learn tab: a chooser, and the chosen figure with its
-// sliders, drag handles and results. What each one shows is in js/live/figures.js.
+// The Live Figures page: a gallery, and the chosen figure with its sliders, drag handles and results, a chart of how a
+// result changes, a challenge, a prediction and where the thing is met in practice. What each figure shows is in
+// js/live/figures.js and js/live/context.js; the questions come from js/live/explore.js.
 import { LIVE_FIGURES } from '../live/figures.js';
+import { LIVE_CONTEXT } from '../live/context.js';
+import { settle, sweep, movingResults, numbersOf, makeChallenge, makePrediction, meets } from '../live/explore.js';
+import { figLiveChart, chartValue } from '../figures/liveChart.js';
 import { SUBJECTS } from '../engine/exam.js';
+import { createRng, randomSeed } from '../engine/rng.js';
 
+export { settle };
+export const LIVE_KEY = 'ramboo-cele.live';
 const decimals = (step) => (String(step).split('.')[1] || '').length;
 const shown = (value, { step, unit }) => `${value.toFixed(decimals(step)).replace('-', '−')}${unit && unit !== '°' && unit !== '%' ? ' ' : ''}${unit}`;
+const NAMES = { more: 'It goes up', same: 'It stays the same', less: 'It goes down' };
 
-// Rounds to the slider's step and keeps every value inside its limits.
-export function settle(def, vars) {
-  const fit = (v) => Object.fromEntries(Object.entries(def.vars).map(([k, { min, max, step }]) => [k, Number(Math.min(max, Math.max(min, min + Math.round((v[k] - min) / step) * step)).toFixed(decimals(step)))]));
-  const once = fit({ ...def.start, ...vars });
-  return def.tidy ? def.tidy(once) : once;
-}
-
-export function mountLiveFigures(root, { onPractise }) {
-  let def; let vars;
+export function mountLiveFigures(root, { onPractise, storage = null, seed = randomSeed() }) {
+  const win = root.ownerDocument.defaultView;
+  const rng = createRng(seed);
+  let def = null; let vars; let first; let subject = SUBJECTS[0];
+  let chart; let challenge; let guess; let streak = 0; let motion = null;
   const el = (role) => root.querySelector(`[data-role="${role}"]`);
-  root.innerHTML = `
-    <div class="live-subjects" role="group" aria-label="Subject">${SUBJECTS.map((s) => `<button type="button" data-live-subject="${s}">${s}<small>${LIVE_FIGURES.filter((d) => d.subject === s).length}</small></button>`).join('')}</div>
-    <div class="live-picker" role="group" aria-label="Choose a figure">${LIVE_FIGURES.map((d) => `<button type="button" data-live="${d.id}">${d.name}</button>`).join('')}</div>
-    <div data-role="live-body"></div>`;
+  const known = new Set(LIVE_FIGURES.map((d) => d.id));
+  const solved = new Set((() => { try { return JSON.parse(storage?.getItem(LIVE_KEY) || '[]').filter((id) => known.has(id)); } catch { return []; } })());
+  const remember = () => { try { storage?.setItem(LIVE_KEY, JSON.stringify([...solved])); } catch { /* not saved: lasts for this visit */ } };
 
+  root.innerHTML = `
+    <div data-role="live-gallery">
+      <div class="live-subjects" role="group" aria-label="Subject">${SUBJECTS.map((s) => `<button type="button" data-live-subject="${s}">${s}<small>${LIVE_FIGURES.filter((d) => d.subject === s).length}</small></button>`).join('')}</div>
+      <p class="live-score" data-role="live-score"></p>
+      <div class="live-gallery">${LIVE_FIGURES.map((d) => `<button type="button" class="live-card" data-live="${d.id}"><span class="live-thumb paper" aria-hidden="true"></span><span class="live-name">${d.name}</span></button>`).join('')}</div>
+    </div>
+    <div data-role="live-body" hidden></div>`;
+
+  // ---------- Gallery ----------
+  function gallery(name = subject) {
+    stop(); subject = name;
+    for (const b of root.querySelectorAll('[data-live]')) {
+      const d = LIVE_FIGURES.find((x) => x.id === b.dataset.live);
+      b.hidden = d.subject !== subject;
+      b.classList.toggle('is-solved', solved.has(d.id));
+      const thumb = b.firstElementChild;
+      if (!b.hidden && !thumb.firstChild) thumb.innerHTML = d.figure(d.start, d.solve(d.start)).replace(/data-drag="[^"]*"/g, '').replace('role="img"', '');
+    }
+    for (const b of root.querySelectorAll('[data-live-subject]')) b.setAttribute('aria-pressed', String(b.dataset.liveSubject === subject));
+    el('live-score').textContent = solved.size ? `Challenges solved on ${solved.size} of ${LIVE_FIGURES.length} figures. A green mark shows the ones you have done.` : 'Each figure has a challenge. Solve it to earn a green mark.';
+    el('live-gallery').hidden = false; el('live-body').hidden = true;
+  }
+
+  // ---------- Motion: a slider that plays, or a move to given values ----------
+  const still = () => !win.requestAnimationFrame || Boolean(win.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  function stop() {
+    if (motion) win.cancelAnimationFrame(motion);
+    motion = null;
+    for (const b of root.querySelectorAll('[data-play]')) { b.setAttribute('aria-pressed', 'false'); b.textContent = '▶'; }
+  }
+  function run(ms, step, done = () => {}) {
+    stop();
+    if (still()) { step(1); done(); return; }
+    let begin = null;
+    const tick = (now) => {
+      begin ??= now; const t = Math.min(1, (now - begin) / ms);
+      step(t);
+      if (t < 1) motion = win.requestAnimationFrame(tick); else { motion = null; done(); }
+    };
+    motion = win.requestAnimationFrame(tick);
+  }
+  const moveTo = (goal, done) => { const from = { ...vars }; run(900, (t) => { const e = t * t * (3 - 2 * t); put(t === 1 ? goal : Object.fromEntries(Object.keys(goal).map((k) => [k, from[k] + e * (goal[k] - from[k])]))); }, done); };
+  // From where the slider is to its end, back to its start and home again.
+  function play(key, button) {
+    if (button.getAttribute('aria-pressed') === 'true') { stop(); return; }
+    const { min, max } = def.vars[key]; const at = vars[key]; const base = { ...vars }; const way = 2 * (max - min); const lead = at - min;
+    run(6500, (t) => { const d = (lead + t * way) % way; put({ ...base, [key]: t === 1 ? at : min + (d <= max - min ? d : way - d) }); }, stop);
+    if (motion) { button.setAttribute('aria-pressed', 'true'); button.textContent = '■'; }
+  }
+
+  // ---------- The figure ----------
   function render() {
     const r = def.solve(vars);
     el('figure').innerHTML = def.figure(vars, r);
@@ -30,66 +84,158 @@ export function mountLiveFigures(root, { onPractise }) {
       input.setAttribute('aria-valuetext', shown(vars[key], v));
       root.querySelector(`output[for="live-${key}"]`).textContent = shown(vars[key], v);
     }
-    root.querySelectorAll('.stat').forEach((stat, i) => {
+    root.querySelectorAll('.live-stats .stat').forEach((stat, i) => {
       const [label, text, kind] = def.stats(vars, r)[i];
       stat.className = `stat${kind ? ` stat-${kind}` : ''}`;
-      stat.innerHTML = `<dt>${label}</dt><dd>${text}</dd>`;
+      stat.innerHTML = `<dt>${label}</dt><dd>${text}</dd><dd class="stat-was">${text === first[i][1] ? '' : `was ${first[i][1]}`}</dd>`;
     });
-    el('look').textContent = def.look(vars, r);
+    el('look').innerHTML = def.look(vars, r);
+    renderChart();
+    checkChallenge();
   }
-  const change = (part) => { vars = settle(def, { ...vars, ...part }); render(); };
+  const put = (part) => { vars = settle(def, { ...vars, ...part }); render(); };
+  const change = (part) => { stop(); put(part); };
 
-  function show(id) {
-    def = LIVE_FIGURES.find((d) => d.id === id) || LIVE_FIGURES[0];
-    vars = { ...def.start };
-    for (const b of root.querySelectorAll('[data-live]')) {
-      b.setAttribute('aria-pressed', String(b.dataset.live === def.id));
-      b.hidden = LIVE_FIGURES.find((d) => d.id === b.dataset.live).subject !== def.subject;
+  function renderChart() {
+    const v = def.vars[chart.key]; const [label] = def.stats(vars, def.solve(vars))[chart.stat];
+    el('chart').innerHTML = figLiveChart({ points: sweep(def, vars, chart.key, chart.stat), now: [vars[chart.key], numbersOf(def, vars)[chart.stat]], xName: v.label, yName: label, xEnds: [shown(v.min, v), shown(v.max, v)], min: v.min, max: v.max });
+  }
+
+  // ---------- Challenge ----------
+  function newChallenge() {
+    challenge = makeChallenge(def, vars, rng);
+    const box = el('challenge');
+    if (!challenge) { box.innerHTML = '<p>Move the sliders first, then ask for a challenge.</p><div class="lab-actions"><button type="button" class="btn btn-small" data-role="challenge-new">New challenge</button></div>'; } else {
+      box.innerHTML = `<p>Use the sliders or handles to make <strong>${challenge.label}</strong> equal to <strong class="lab-goal">${challenge.text}</strong>. Within 2% counts.</p>
+        <p class="lab-meter" role="status" data-role="challenge-now"></p>
+        <div class="lab-actions"><button type="button" class="btn btn-small" data-role="challenge-new">New challenge</button><button type="button" class="btn btn-small btn-quiet" data-role="challenge-show">Show me one way</button></div>`;
+      el('challenge-show').addEventListener('click', () => { challenge.told = true; moveTo(challenge.answer); });
     }
-    for (const b of root.querySelectorAll('[data-live-subject]')) b.setAttribute('aria-pressed', String(b.dataset.liveSubject === def.subject));
+    el('challenge-new').addEventListener('click', () => { stop(); newChallenge(); checkChallenge(); });
+  }
+  function checkChallenge() {
+    const line = el('challenge-now');
+    if (!challenge || !line) return;
+    const value = numbersOf(def, vars)[challenge.stat]; const text = def.stats(vars, def.solve(vars))[challenge.stat][1];
+    if (!challenge.done && meets(value, challenge.target)) {
+      challenge.done = true;
+      if (!challenge.told) { solved.add(def.id); remember(); }
+    }
+    const next = challenge.done ? (challenge.told ? `This is one way: ${text}. Try the next one yourself.` : '✓ Solved. There is often more than one way to get there.')
+      : value === null ? `Now: ${text}.` : `Now ${text}: ${value < challenge.target ? 'too low' : 'too high'}.`;
+    if (line.textContent !== next) line.textContent = next;
+    line.classList.toggle('is-done', Boolean(challenge.done && !challenge.told));
+  }
+
+  // ---------- Prediction ----------
+  function newGuess() {
+    guess = makePrediction(def, vars, rng);
+    const box = el('predict');
+    if (!guess) { box.innerHTML = '<p>Move a slider away from its end, then try again.</p><div class="lab-actions"><button type="button" class="btn btn-small" data-role="predict-new">New question</button></div>'; } else {
+      const v = def.vars[guess.key];
+      box.innerHTML = `<p><strong>${v.label}</strong> ${guess.up ? 'goes up' : 'goes down'} from ${shown(vars[guess.key], v)} to ${shown(guess.after[guess.key], v)}, and nothing else changes. What happens to the size of <strong>${guess.label}</strong>, now ${guess.before}?</p>
+        <div class="lab-actions">${Object.entries(NAMES).map(([k, name]) => `<button type="button" class="btn btn-small" data-guess="${k}">${name}</button>`).join('')}</div>
+        <p class="lab-meter" role="status" data-role="predict-now"></p>`;
+      for (const b of box.querySelectorAll('[data-guess]')) b.addEventListener('click', () => answerGuess(b));
+    }
+    el('predict-new')?.addEventListener('click', newGuess);
+  }
+  function answerGuess(button) {
+    const right = button.dataset.guess === guess.answer; streak = right ? streak + 1 : 0;
+    const box = el('predict'); const asked = guess;
+    for (const b of box.querySelectorAll('[data-guess]')) { b.disabled = true; if (b.dataset.guess === asked.answer) b.classList.add('is-approved'); else if (b === button) b.classList.add('is-fix'); }
+    const line = el('predict-now');
+    line.classList.toggle('is-done', right);
+    line.textContent = `${right ? 'Right.' : 'Not this time.'} ${asked.answer === 'same' ? `It stays at ${asked.later}` : `It goes from ${asked.before} to ${asked.later}`}.${streak > 1 ? ` ${streak} in a row.` : ''}`;
+    line.insertAdjacentHTML('afterend', '<div class="lab-actions"><button type="button" class="btn btn-small" data-role="predict-new">Next question</button></div>');
+    el('predict-new').addEventListener('click', () => { newGuess(); root.querySelector('[data-guess]')?.focus(); });
+    // The start values may have moved since the question was asked; the answer is shown from the values it was asked for.
+    moveTo(asked.after);
+  }
+
+  // ---------- Opening a figure ----------
+  function show(id) {
+    stop();
+    def = LIVE_FIGURES.find((d) => d.id === id) || LIVE_FIGURES[0];
+    subject = def.subject; vars = { ...def.start }; first = def.stats(vars, def.solve(vars)); streak = 0;
+    const moving = movingResults(def, vars); const keys = Object.keys(def.vars); const stats = moving.length ? moving : [0];
+    chart = { key: keys[0], stat: stats[0] };
+    // Open the chart on a pair that moves.
+    outer: for (const key of keys) for (const stat of stats) { const ys = sweep(def, vars, key, stat, 6).map((p) => p[1]); if (new Set(ys).size > 2) { chart = { key, stat }; break outer; } }
+    const mates = LIVE_FIGURES.filter((d) => d.subject === subject); const at = mates.indexOf(def); const context = LIVE_CONTEXT[def.id];
+    const near = (step) => mates[(at + step + mates.length) % mates.length];
     el('live-body').innerHTML = `
-      <p class="live-hint">${def.hint}</p>
-      <div class="live-figure paper" data-role="figure"></div>
-      <div class="live-controls">${Object.entries(def.vars).map(([key, v]) => `<div class="control">
-        <label for="live-${key}">${v.label}</label>
-        <input id="live-${key}" type="range" min="${v.min}" max="${v.max}" step="${v.step}">
-        <output for="live-${key}"></output>
-      </div>`).join('')}</div>
-      <dl class="stat-row live-stats">${'<div class="stat"></div>'.repeat(4)}</dl>
-      <p class="live-look" data-role="look"></p>
-      <div class="live-actions">
-        <button type="button" class="btn" data-role="live-reset">Reset to starting values</button>
-        <button type="button" class="btn" data-role="live-practise">Practise this topic</button>
+      <div class="live-top">
+        <button type="button" class="btn btn-small" data-role="live-all">All figures</button>
+        <h2 class="live-title" tabindex="-1" data-role="live-title">${def.name}</h2>
+        <span class="live-step"><button type="button" class="btn btn-small" data-step="-1" aria-label="Previous figure: ${near(-1).name}">‹</button><button type="button" class="btn btn-small" data-step="1" aria-label="Next figure: ${near(1).name}">›</button></span>
+      </div>
+      <div class="live-stage">
+        <div class="live-canvas">
+          <p class="live-hint">${def.hint}</p>
+          <div class="live-figure paper" data-role="figure"></div>
+          <dl class="stat-row live-stats">${'<div class="stat"></div>'.repeat(4)}</dl>
+        </div>
+        <div class="live-side">
+          <div class="live-controls">${Object.entries(def.vars).map(([key, v]) => `<div class="control has-play">
+            <label for="live-${key}">${v.label}</label>
+            <input id="live-${key}" type="range" min="${v.min}" max="${v.max}" step="${v.step}">
+            <output for="live-${key}"></output>
+            <button type="button" class="play" data-play="${key}" aria-pressed="false" aria-label="Play ${v.label}" title="Play">▶</button>
+          </div>`).join('')}</div>
+          <p class="live-look" data-role="look"></p>
+          <div class="live-actions">
+            <button type="button" class="btn" data-role="live-reset">Reset</button>
+            <button type="button" class="btn" data-role="live-practise">Practise this topic</button>
+          </div>
+        </div>
+      </div>
+      <div class="lab">
+        <section class="lab-card"><h3>Challenge</h3><div data-role="challenge"></div></section>
+        <section class="lab-card"><h3>Predict</h3><div data-role="predict"></div></section>
+        <section class="lab-card lab-chart"><h3>How it changes</h3>
+          <div class="lab-picks"><label>Show <select data-role="chart-stat">${stats.map((i) => `<option value="${i}"${i === chart.stat ? ' selected' : ''}>${first[i][0]}</option>`).join('')}</select></label>
+          <label>against <select data-role="chart-key">${keys.map((k) => `<option value="${k}"${k === chart.key ? ' selected' : ''}>${def.vars[k].label}</option>`).join('')}</select></label></div>
+          <div class="paper live-chart" data-role="chart"></div></section>
+        <section class="lab-card"><h3>On a real job</h3><p>${context.seen}</p>
+          <h4>Formulas behind it</h4><ul class="lab-rules">${context.rules.map((x) => `<li>${x}</li>`).join('')}</ul></section>
       </div>`;
-    for (const key of Object.keys(def.vars)) root.querySelector(`#live-${key}`).addEventListener('input', (e) => change({ [key]: Number(e.target.value) }));
-    el('live-reset').addEventListener('click', () => { vars = { ...def.start }; render(); });
-    el('live-practise').addEventListener('click', () => onPractise(def.subject, def.topic));
+    el('live-gallery').hidden = true; el('live-body').hidden = false;
+    for (const key of keys) root.querySelector(`#live-${key}`).addEventListener('input', (e) => change({ [key]: Number(e.target.value) }));
+    for (const b of root.querySelectorAll('[data-play]')) b.addEventListener('click', () => play(b.dataset.play, b));
+    for (const b of root.querySelectorAll('[data-step]')) b.addEventListener('click', () => { const step = b.dataset.step; show(near(Number(step)).id); root.querySelector(`[data-step="${step}"]`).focus(); });
+    el('live-all').addEventListener('click', () => { const id = def.id; gallery(); root.querySelector(`[data-live="${id}"]`).focus(); });
+    el('live-reset').addEventListener('click', () => { stop(); vars = { ...def.start }; render(); });
+    el('live-practise').addEventListener('click', () => { stop(); onPractise(def.subject, def.topic); });
+    el('chart-stat').addEventListener('change', (e) => { chart.stat = Number(e.target.value); renderChart(); });
+    el('chart-key').addEventListener('change', (e) => { chart.key = e.target.value; renderChart(); });
 
     // Dragging: the container owns the gesture, because the SVG inside is
     // redrawn on every move. Only a press on a handle starts it.
-    const figure = el('figure');
-    let dragging = null;
-    figure.addEventListener('pointerdown', (e) => {
-      const grip = e.target.closest && e.target.closest('[data-drag]');
-      if (!grip) return;
-      dragging = grip.dataset.drag;
-      figure.classList.add('is-dragging');
-      if (figure.setPointerCapture) figure.setPointerCapture(e.pointerId);
-      e.preventDefault();
-    });
-    figure.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const svg = figure.querySelector('svg'); const box = svg.getBoundingClientRect(); const k = svg.viewBox.baseVal.width / box.width;
-      change(def.drag[dragging]((e.clientX - box.left) * k, (e.clientY - box.top) * k, vars, def.solve(vars)));
-    });
-    const end = () => { dragging = null; figure.classList.remove('is-dragging'); };
-    figure.addEventListener('pointerup', end);
-    figure.addEventListener('pointercancel', end);
-    render();
-  }
+    const at2 = (box, e) => { const svg = box.querySelector('svg'); const b = svg.getBoundingClientRect(); const k = svg.viewBox.baseVal.width / b.width; return [(e.clientX - b.left) * k, (e.clientY - b.top) * k]; };
+    function gesture(box, grab, move) {
+      let held = null;
+      box.addEventListener('pointerdown', (e) => {
+        held = grab(e);
+        if (held === null) return;
+        stop(); box.classList.add('is-dragging');
+        if (box.setPointerCapture) box.setPointerCapture(e.pointerId);
+        e.preventDefault();
+        move(held, ...at2(box, e), true);
+      });
+      box.addEventListener('pointermove', (e) => { if (held !== null) move(held, ...at2(box, e), false); });
+      const end = () => { held = null; box.classList.remove('is-dragging'); };
+      box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+    }
+    gesture(el('figure'), (e) => e.target.closest?.('[data-drag]')?.dataset.drag ?? null, (name, x, y, start) => { if (!start) change(def.drag[name](x, y, vars, def.solve(vars))); });
+    gesture(el('chart'), () => chart.key, (key, x) => { const { min, max } = def.vars[key]; change({ [key]: chartValue(x, min, max) }); });
 
-  for (const b of root.querySelectorAll('[data-live]')) b.addEventListener('click', () => show(b.dataset.live));
-  for (const b of root.querySelectorAll('[data-live-subject]')) b.addEventListener('click', () => show(LIVE_FIGURES.find((d) => d.subject === b.dataset.liveSubject).id));
-  show(LIVE_FIGURES[0].id);
-  return { show, change, get id() { return def.id; }, getVars: () => ({ ...vars }) };
+    challenge = null; newChallenge(); newGuess(); render();
+  }
+  function open(id) { show(id); el('live-title').focus({ preventScroll: true }); root.scrollIntoView?.({ block: 'start' }); }
+
+  for (const b of root.querySelectorAll('[data-live]')) b.addEventListener('click', () => open(b.dataset.live));
+  for (const b of root.querySelectorAll('[data-live-subject]')) b.addEventListener('click', () => gallery(b.dataset.liveSubject));
+  gallery();
+  return { show, change, gallery, stop, solved, get id() { return def && def.id; }, getVars: () => ({ ...vars }), getChallenge: () => challenge, getGuess: () => guess };
 }

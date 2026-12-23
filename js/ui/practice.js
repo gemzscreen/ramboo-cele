@@ -451,7 +451,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {},
     },
     resume() { if (state.view !== 'question') resume(); },
     // Sets up a quick drill on one topic, from a lecture or the study advice. A set in progress is
-    // left alone; the caller still goes to the Practice tab, where it shows.
+    // left alone; the caller still goes to the Test page, where it shows.
     chooseTopic(subject, topicId) {
       if (state.view !== 'question') {
         Object.assign(state, { view: 'setup', subject, drill: 'quick', source: 'topics', topics: new Set([topicId]) });
