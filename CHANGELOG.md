@@ -4,6 +4,18 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.4.0 — 2026-12-23
+
+Eight new PSAD situations.
+
+- Theory of Structures: overhanging beam, three-hinged arch, two axles crossing a girder, portal method with two bays.
+- Strength of Materials: steel pipe filled with concrete, T-section in bending.
+- Steel: column with axial load and moment. Reinforced Concrete: T-beam with the stress block in the web.
+- An independent AI auditor solved them blind: 72 of 72 answers matched, and its notes are applied.
+- PSAD now has 33 problem types for a mock set of 25.
+- `package-lock.json` shows the right version of each test library again; the version bump of earlier releases had
+  changed some of them by mistake. The app itself was not affected.
+
 ## v1.3.0 — 2026-12-23
 
 Eight new HGE situations in the three HGE topics boards ask most.

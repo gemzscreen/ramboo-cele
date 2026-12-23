@@ -127,6 +127,14 @@ import hgeFlowOrifice001 from '../../content/templates/hge/HGE-FLOW-ORIFICE-001.
 import hgeFlowParallel001 from '../../content/templates/hge/HGE-FLOW-PARALLEL-001.js';
 import hgeSoilDirect001 from '../../content/templates/hge/HGE-SOIL-DIRECT-001.js';
 import hgeSoilUnconf001 from '../../content/templates/hge/HGE-SOIL-UNCONF-001.js';
+import psadTosOverhang001 from '../../content/templates/psad/PSAD-TOS-OVERHANG-001.js';
+import psadTosArch001 from '../../content/templates/psad/PSAD-TOS-ARCH-001.js';
+import psadTosMoving001 from '../../content/templates/psad/PSAD-TOS-MOVING-001.js';
+import psadTosPortal001 from '../../content/templates/psad/PSAD-TOS-PORTAL-001.js';
+import psadSomFilled001 from '../../content/templates/psad/PSAD-SOM-FILLED-001.js';
+import psadSomTee001 from '../../content/templates/psad/PSAD-SOM-TEE-001.js';
+import psadSteelCombined001 from '../../content/templates/psad/PSAD-STEEL-COMBINED-001.js';
+import psadRcTbeam001 from '../../content/templates/psad/PSAD-RC-TBEAM-001.js';
 
 export const TEMPLATES = [
   psadBeamSs001, psadBeamSs002, psadTosPropped001, psadSteelCol001, psadSomTorsion001, psadRcBeam001,
@@ -164,6 +172,14 @@ export const TEMPLATES = [
   hgeFlowParallel001,
   hgeSoilDirect001,
   hgeSoilUnconf001,
+  psadTosOverhang001,
+  psadTosArch001,
+  psadTosMoving001,
+  psadTosPortal001,
+  psadSomFilled001,
+  psadSomTee001,
+  psadSteelCombined001,
+  psadRcTbeam001,
 ];
 
 export const templateById = (id) => TEMPLATES.find((t) => t.id === id);
