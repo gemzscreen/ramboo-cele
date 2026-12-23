@@ -1,6 +1,11 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.49.0', date: '2026-12-24', title: 'Six more live figures', points: [
+    'Structures: a three-hinged arch, a bolted bracket and the stirrups of a beam.',
+    'Water: a dam that can slide or turn over, and a jet from a tank.',
+    'Surveying: a lot with corners that you can drag, with its area and bearings.',
+  ] },
   { version: '1.48.0', date: '2026-12-24', title: 'Twenty more MSTE problems', points: [
     'Steepest slope of a hill, a block sinking in water, a tank drained by a hole and two batches of tests as one set.',
     'Compass rule, stadia constant, tack coat, abrasion test, parking study and a signal approach.',

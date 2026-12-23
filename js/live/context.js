@@ -241,4 +241,28 @@ export const LIVE_CONTEXT = {
     seen: 'The elevated tank of a water district. It lets a small pump work steadily while the use of the town rises and falls.',
     rules: ['Storage = largest less smallest running sum of supply − use', 'Steady pump: the use of the day ÷ 24 h'],
   },
+  arch: {
+    seen: 'Old church vaults, concrete arch bridges and the roofs of gyms. The supports must hold the outward push, with a tie, a buttress or solid rock.',
+    rules: ['H = M₀ at the crown / h, with M₀ as in a simple beam', 'M = M₀ − Hy'],
+  },
+  bolts: {
+    seen: 'Brackets that carry a crane runway, a sign or a balcony on a steel column. The load does not pass through the bolts, so it also turns the plate.',
+    rules: ['Direct: P/n on each of n bolts', 'Turning: F<sub>x</sub> = My/J, F<sub>y</sub> = Mx/J, with J = Σ(x² + y²)'],
+  },
+  stirrups: {
+    seen: 'The ties that site workers wrap around the main bars of every beam. When they are too far apart, the beam can fail suddenly along a slant near its support.',
+    rules: ['V<sub>c</sub> = 0.17√f′<sub>c</sub>·b<sub>w</sub>d', 'V<sub>s</sub> = A<sub>v</sub>f<sub>yt</sub>d/s', 'Spacing at most d/2, or d/4 when V<sub>s</sub> is above 0.33√f′<sub>c</sub>·b<sub>w</sub>d'],
+  },
+  dam: {
+    seen: 'Concrete dams and weirs for irrigation and power. The highest water after a storm is the case that counts.',
+    rules: ['Push of the water = γh²/2, at h/3 from the bottom', 'Turning over = ΣM that hold / ΣM that turn, about the toe', 'Sliding = μN/F'],
+  },
+  jet: {
+    seen: 'A leak in the side of a water tank, or a washout pipe. The distance shows the speed, and the speed shows the head.',
+    rules: ['v = C<sub>v</sub>√(2gh)', 'x = 2C<sub>v</sub>√(hz), with h above the hole and z below it'],
+  },
+  lot: {
+    seen: 'A relocation survey, or a lot that heirs want to divide. The land title gives the bearing and length of each side.',
+    rules: ['2A = Σ(x<sub>i</sub>y<sub>i+1</sub> − x<sub>i+1</sub>y<sub>i</sub>)', 'tan(bearing) = difference in x / difference in y'],
+  },
 };

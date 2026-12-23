@@ -25,6 +25,7 @@ import { jump, cut, fit, queue } from './jumpAndQueue.js';
 import { bank, stability, costs, channel, sway, spin } from './roadsAndTanks.js';
 import { cable, haul, sluice, jar, plan, tilt } from './cablesAndGates.js';
 import { shake, newton, horn, wave, crane, town } from './signalsAndSprings.js';
+import { arch, bolts, stirrups, dam, jet, lot } from './damsAndLots.js';
 import { n3, range } from './parts.js';
 
 const TOS = 'psad.theory-of-structures';
@@ -142,4 +143,4 @@ const shot = {
   look: (v) => (v.h === 0 ? 'From ground level the range is largest at 45°, and two angles that add up to 90° give the same range.' : 'From a height, the best angle is below 45°: its tangent is the launch speed over the landing speed. The landing speed does not depend on the angle.'),
 };
 
-export const LIVE_FIGURES = [point, overhang, cantilever, twoSpan, truck, influence, truss, cable, mohr, torsion, section, interaction, prestress, footing, plan, column, sway, haul, curve, bank, sag, traffic, queue, wave, crane, shot, box, path, normal, fit, tangent, newton, shake, horn, loan, costs, gate, hull, tilt, spin, pipe, channel, energy, jump, sluice, notch, pump, town, phase, jar, stress, seepage, compaction, consolidation, strength, wall, stability, cut, bearing, slope];
+export const LIVE_FIGURES = [point, overhang, cantilever, twoSpan, truck, influence, truss, cable, arch, mohr, torsion, section, stirrups, interaction, prestress, footing, plan, column, bolts, sway, haul, lot, curve, bank, sag, traffic, queue, wave, crane, shot, box, path, normal, fit, tangent, newton, shake, horn, loan, costs, gate, dam, hull, tilt, spin, jet, pipe, channel, energy, jump, sluice, notch, pump, town, phase, jar, stress, seepage, compaction, consolidation, strength, wall, stability, cut, bearing, slope];
