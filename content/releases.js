@@ -1,6 +1,12 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.33.0', date: '2026-12-24', title: 'A new look for exam day', points: [
+    'Problems are laid out like a test booklet: the situation and figure beside the item on a computer, and more room on a phone.',
+    'You shade your answers, and an answer sheet shows every item of the set.',
+    'Home shows the days left to your exam, the three subjects with their weight, and a beam to play with.',
+    'Every page uses the width of a large screen. Results open at your score.',
+  ] },
   { version: '1.32.0', date: '2026-12-23', title: 'A page for live figures, and a faster app', points: [
     'Live figures have their own page beside Home: a gallery, play buttons, a challenge and a prediction for each figure, a chart of how a result changes, and where you meet it on a real job.',
     'Problem types are found by search, subject or topic, in a list that uses the whole screen.',

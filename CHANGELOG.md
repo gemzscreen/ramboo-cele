@@ -4,6 +4,17 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.33.0 — 2026-12-24
+
+A new layout suited to the board exam, on wide and small screens.
+
+- **Test booklet layout**: situation and figure beside the item from 900 px; title, tabs and notes step aside while a set runs; the set's bar and the
+  main button stay in view.
+- **Answer sheet**: choices are circles to shade, and a sheet shows every item. In Exam mode it leads to an item, in Practice mode it shows the marks.
+- **Home**: exam date with the days left (kept on the device), subject weights, quick drills and a live beam.
+- All pages use up to 74rem of a large screen. Notes in `docs/design-system.md`.
+- Fixed: a new problem could open scrolled past its first lines; results opened at the end of the page instead of at the score.
+
 ## v1.32.0 — 2026-12-23
 
 A page for live figures, a new way to find problem types, and a much faster start.

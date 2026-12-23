@@ -64,7 +64,7 @@ export function boot(doc) {
   const home = doc.getElementById('home');
   if (home) {
     handles.home = mountHome(home, {
-      templates: TEMPLATES, terms: TERMS, lectures: LECTURES, liveCount: LIVE_FIGURES.length, release: RELEASES[0], store, win,
+      templates: TEMPLATES, terms: TERMS, lectures: LECTURES, liveCount: LIVE_FIGURES.length, release: RELEASES[0], store, win, storage,
       practice: () => handles.practice, missedTerms: () => handles.terms.store.missed().size,
       go: (hash) => handles.views.go(hash), onLecture: openLecture,
     });

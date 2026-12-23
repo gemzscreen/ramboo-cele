@@ -11,7 +11,7 @@ import { LIVE_CONTEXT } from '../js/live/context.js';
 import { TEMPLATES as BANK } from '../js/engine/bank.js';
 import { RELEASES } from '../content/releases.js';
 import { LECTURES } from '../content/lectures/index.js';
-import { daysPractised } from '../js/ui/home.js';
+import { daysPractised, daysUntil, EXAM_KEY } from '../js/ui/home.js';
 import { BUNDLE, bundle, offlineFiles, offlineScript } from '../tools/offline-list.js';
 
 const REF_ATTRS = [
@@ -590,6 +590,14 @@ function homeFlow(doc, handles) {
     const { store } = handles.practice;
     const now = Date.now();
     if (daysPractised([{ at: now }, { at: now - 1000 }, { at: now - 9 * 86400000 }], now) < 1 || daysPractised([{ at: now - 9 * 86400000 }], now) !== 0) problems.push('home: days practised is wrong');
+    if (daysUntil('2027-01-02', new Date(2026, 11, 30, 23, 0).getTime()) !== 3 || daysUntil('', now) !== null) problems.push('home: days to the exam are wrong');
+    const later = new Date(now + 40 * 86400000); const pad = (n) => String(n).padStart(2, '0');
+    const enter = (date) => { const input = home.querySelector('#exam-date'); input.value = date; input.dispatchEvent(new doc.defaultView.Event('change')); };
+    enter(`${later.getFullYear()}-${pad(later.getMonth() + 1)}-${pad(later.getDate())}`);
+    if (home.querySelector('.home-days strong')?.textContent !== '40' || !doc.defaultView.localStorage.getItem(EXAM_KEY)) problems.push('home: the exam date is not shown or not kept');
+    enter('');
+    if (doc.defaultView.localStorage.getItem(EXAM_KEY) !== null || !/When is your exam/.test(home.textContent)) problems.push('home: the exam date cannot be cleared');
+    if (!home.querySelector('.home-beam svg [data-drag]')) problems.push('home: no beam to play with');
     store.clearHistory(); handles.views.show('home');
     if (home.querySelector('.stat') || !/quick drill/.test(home.textContent)) problems.push('home: with no sets it should invite a first drill');
     store.saveResult({ at: now, subject: 'HGE', drill: 'quick', mode: 'practice', correct: 1, total: 4, seconds: 60, topics: { 'hge.hydrostatics': { name: 'Hydrostatics', correct: 1, total: 4 } } });
@@ -606,6 +614,12 @@ function homeFlow(doc, handles) {
     if (/NaN|undefined/.test(home.textContent)) problems.push('home: did not render cleanly');
     home.querySelector('[data-role="home-continue"]').click();
     if (handles.views.current !== 'test' || handles.practice.getState().set !== s.set) problems.push('home: Back to the set lost the set');
+    // The answer sheet has a row for each item, and a checked answer is marked on it.
+    const practice = doc.getElementById('practice'); const rows = () => [...practice.querySelectorAll('.item-nav-btn')];
+    if (rows().length !== s.set.questions.length || rows().some((r) => r.querySelectorAll('.bubble').length !== 4)) problems.push('answer sheet: rows or circles are missing');
+    const pickOne = practice.querySelector('input[name="practice-choice"]'); pickOne.checked = true; pickOne.dispatchEvent(new doc.defaultView.Event('change'));
+    practice.querySelector('[data-role="check"]').click();
+    if (rows()[0].querySelectorAll('.is-right, .is-wrong').length !== 1) problems.push('answer sheet: a checked answer is not marked');
   } catch (err) { problems.push(`home flow: ${err.message}`); }
   return problems;
 }

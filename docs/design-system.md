@@ -152,6 +152,15 @@ Specified now so Phase 1 builds them consistently. Only the shell exists so far.
   in text.
 - **Disclaimer** — `--text-xs` `--ink-soft`, always present on generated sets.
 
+### The exam, on screen (v1.33.0)
+
+- **Test booklet:** from 900 px the situation and its figure stand beside the item; below that they follow one another. While a set runs, the page
+  title, its tabs and its note step aside, and on a small screen the name bar does too. The set's bar and the main button stay in view.
+- **Answer sheet:** a choice has its letter in a circle, shaded in ink when chosen, as on the board's answer sheet. The sheet lists every item with its
+  four circles. In Exam mode a row leads to its item; in Practice mode it shows right (green), wrong (red) and the key (green ring).
+- **Width:** pages are up to 74rem wide (`--wide`), running text stays under about 46rem.
+- **Home:** exam date, standing, next step and the three subjects on the left; a beam to drag on the right, after them on a phone.
+
 ## Figures (applies to every SVG generator in `js/figures/`)
 
 Figure generators read the same tokens through `currentColor` and CSS
