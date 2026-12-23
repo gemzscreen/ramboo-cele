@@ -1,6 +1,7 @@
 // Template engine: turns a template (content/templates/**) into a concrete
 // problem instance. Deterministic for a given rng.
 import { formatSig, nearRoundingBoundary } from './format.js';
+import { isConcept, buildConcept } from './concept.js';
 
 export const CHOICES_PER_ITEM = 4;
 // Two choices closer than this (relative) are treated as the same number, so
@@ -118,6 +119,7 @@ function buildItem(template, item, vars, result, rng) {
 // Pass `vars` to build a specific instance (e.g. the reference instance);
 // omit it to sample one.
 export function buildInstance(template, rng, vars = sampleVars(template, rng)) {
+  if (isConcept(template)) return buildConcept(template, vars, (list) => shuffle(list, rng));
   const result = template.model(vars);
   return {
     templateId: template.id,

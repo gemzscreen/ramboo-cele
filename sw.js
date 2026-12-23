@@ -4,7 +4,7 @@
 // that stored copy. Nothing else is stored and nothing is sent.
 // The version and the list are written by `npm run offline-list`; Stage 2
 // fails when they are out of date.
-const VERSION = '1.7.0';
+const VERSION = '1.8.0';
 const FILES = [
   './',
   'content/labels.js',
@@ -75,8 +75,12 @@ const FILES = [
   'content/templates/mste/MSTE-HWY-SSD-001.js',
   'content/templates/mste/MSTE-HWY-SUPER-001.js',
   'content/templates/mste/MSTE-HWY-VOIDS-001.js',
+  'content/templates/mste/MSTE-MAT-AGG-001.js',
   'content/templates/mste/MSTE-MAT-AIR-001.js',
+  'content/templates/mste/MSTE-MAT-ASPHALT-001.js',
   'content/templates/mste/MSTE-MAT-BRINELL-001.js',
+  'content/templates/mste/MSTE-MAT-CEMENT-001.js',
+  'content/templates/mste/MSTE-MAT-CONCRETE-001.js',
   'content/templates/mste/MSTE-MAT-COUPON-001.js',
   'content/templates/mste/MSTE-MAT-FCR-001.js',
   'content/templates/mste/MSTE-MAT-FM-001.js',
@@ -84,8 +88,10 @@ const FILES = [
   'content/templates/mste/MSTE-MAT-MIX-001.js',
   'content/templates/mste/MSTE-MAT-MOIST-001.js',
   'content/templates/mste/MSTE-MAT-SG-001.js',
+  'content/templates/mste/MSTE-MAT-STEEL-001.js',
   'content/templates/mste/MSTE-MAT-TIMBER-001.js',
   'content/templates/mste/MSTE-MAT-VMA-001.js',
+  'content/templates/mste/MSTE-MAT-WOOD-001.js',
   'content/templates/mste/MSTE-NM-EULER-001.js',
   'content/templates/mste/MSTE-NM-INTERP-001.js',
   'content/templates/mste/MSTE-NM-NEWTON-001.js',
@@ -102,9 +108,14 @@ const FILES = [
   'content/templates/mste/MSTE-QS-EARTH-001.js',
   'content/templates/mste/MSTE-QS-MASONRY-001.js',
   'content/templates/mste/MSTE-QS-TIES-001.js',
+  'content/templates/mste/MSTE-SAFE-CONTROL-001.js',
+  'content/templates/mste/MSTE-SAFE-DIG-001.js',
   'content/templates/mste/MSTE-SAFE-FALL-001.js',
+  'content/templates/mste/MSTE-SAFE-HEIGHT-001.js',
   'content/templates/mste/MSTE-SAFE-LADDER-001.js',
+  'content/templates/mste/MSTE-SAFE-LAW-001.js',
   'content/templates/mste/MSTE-SAFE-NOISE-001.js',
+  'content/templates/mste/MSTE-SAFE-PROGRAM-001.js',
   'content/templates/mste/MSTE-SAFE-RATE-001.js',
   'content/templates/mste/MSTE-SAFE-SCAFF-001.js',
   'content/templates/mste/MSTE-SAFE-SEVERITY-001.js',
@@ -178,6 +189,7 @@ const FILES = [
   'index.html',
   'js/engine/bank.js',
   'js/engine/calculator.js',
+  'js/engine/concept.js',
   'js/engine/exam.js',
   'js/engine/format.js',
   'js/engine/generator.js',

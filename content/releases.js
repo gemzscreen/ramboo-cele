@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.8.0', date: '2026-12-23', title: 'Questions on definitions', points: [
+    '118 new MSTE questions on definitions and good practice: safety law, hazard control, scaffolds, excavation, cement, concrete, aggregates, steel, timber and asphalt.',
+    'Each one gives the reason for its answer. A question you miss comes back when you practise your mistakes.',
+  ] },
   { version: '1.7.0', date: '2026-12-23', title: 'Nine live figures', points: [
     'Eight new figures to drag and change: overhanging beam, cantilever, truck on a bridge, Mohr\'s circle, force on a gate, soil phases, horizontal curve and projectile.',
     'Each one shows its results, a short note on what to see, and a button to practise its topic.',

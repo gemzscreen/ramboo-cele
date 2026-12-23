@@ -180,7 +180,7 @@ export const MSTE_LECTURES = {
   },
   'mste.construction-occupational-safety-and-health': {
     idea: [
-      'The law makes safety a duty of the employer, but workers have duties as well, and also the right to refuse work when there is imminent danger. Republic Act 11058 strengthens the Occupational Safety and Health Standards.',
+      'The law makes safety a duty of the employer, but workers have duties as well, and also the right to refuse work when the DOLE finds imminent danger that the employer has not corrected. Republic Act 11058 strengthens the Occupational Safety and Health Standards.',
       'Control a hazard at its source first: remove it, replace it, guard against it, then set rules. Personal protective equipment is the last line of defence, not the first.',
     ],
     formulas: [

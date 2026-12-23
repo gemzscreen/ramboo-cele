@@ -146,6 +146,18 @@ import msteMatFcr001 from '../../content/templates/mste/MSTE-MAT-FCR-001.js';
 import msteMatBrinell001 from '../../content/templates/mste/MSTE-MAT-BRINELL-001.js';
 import msteMatAir001 from '../../content/templates/mste/MSTE-MAT-AIR-001.js';
 import msteMatLumber001 from '../../content/templates/mste/MSTE-MAT-LUMBER-001.js';
+// Concept types: lists of definition and judgement questions.
+import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
+import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
+import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
+import msteSafeDigQ from '../../content/templates/mste/MSTE-SAFE-DIG-001.js';
+import msteSafeProgramQ from '../../content/templates/mste/MSTE-SAFE-PROGRAM-001.js';
+import msteMatCementQ from '../../content/templates/mste/MSTE-MAT-CEMENT-001.js';
+import msteMatConcreteQ from '../../content/templates/mste/MSTE-MAT-CONCRETE-001.js';
+import msteMatAggQ from '../../content/templates/mste/MSTE-MAT-AGG-001.js';
+import msteMatSteelQ from '../../content/templates/mste/MSTE-MAT-STEEL-001.js';
+import msteMatWoodQ from '../../content/templates/mste/MSTE-MAT-WOOD-001.js';
+import msteMatAsphaltQ from '../../content/templates/mste/MSTE-MAT-ASPHALT-001.js';
 
 export const TEMPLATES = [
   psadBeamSs001, psadBeamSs002, psadTosPropped001, psadSteelCol001, psadSomTorsion001, psadRcBeam001,
@@ -202,6 +214,8 @@ export const TEMPLATES = [
   msteMatBrinell001,
   msteMatAir001,
   msteMatLumber001,
+  msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
+  msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
 ];
 
 export const templateById = (id) => TEMPLATES.find((t) => t.id === id);

@@ -52,6 +52,8 @@ function schemaProblems(t, file, tax) {
   need(['situation', 'single'].includes(t.format), 'format must be "situation" or "single"');
   need([1, 2, 3].includes(t.difficulty), 'difficulty must be 1-3');
   need(STATUSES.includes(t.status), `status must be one of ${STATUSES.join('/')}`);
+  need(t.kind === undefined || t.kind === 'concept', 'kind must be "concept" or absent');
+  if (t.kind === 'concept') return [...p, ...conceptProblems(t)];
   need(typeof t.stem === 'string' && t.stem.length > 40, 'stem missing');
   need(typeof t.model === 'function', 'model must be a function');
   need(typeof t.figure === 'function' || t.figure === null, 'figure must be a function or null');
@@ -72,6 +74,41 @@ function schemaProblems(t, file, tax) {
   need(ref && ref.vars && Array.isArray(ref.answers) && ref.answers.length === (t.items || []).length, 'reference_instance needs vars and one hand-solved answer per item');
   need(!/actual board|official prc/i.test(t.stem || ''), 'stem must not claim to be an actual board question');
   return p;
+}
+
+// Concept types: each question has one right answer, three or more wrong ones and a reason.
+function conceptProblems(t) {
+  const p = [];
+  if (!Array.isArray(t.questions) || t.questions.length < 8) return ['a concept type needs at least 8 questions'];
+  if (!Array.isArray(t.refs) || !t.refs.length) p.push('refs missing');
+  t.questions.forEach((q, i) => {
+    const bad = (msg) => p.push(`question ${i + 1}: ${msg}`);
+    const [ask, right, wrong, why] = q;
+    if (q.length !== 4 || typeof ask !== 'string' || !/[?]$/.test(ask) || ask.length < 25) { bad('needs a question that ends in "?"'); return; }
+    if (!Array.isArray(wrong) || wrong.length < 3) { bad('needs three or more wrong answers'); return; }
+    const texts = [right, ...wrong];
+    if (texts.some((x) => typeof x !== 'string' || !x || /[.;]$/.test(x))) bad('an answer is empty or ends in a stop');
+    if (new Set(texts.map((x) => x.toLowerCase())).size !== texts.length) bad('two answers are the same');
+    if (texts.some((x) => /\b(all|none|both|any) of (the|these)\b/i.test(x))) bad('no "all of the above" kind of answer, since the order changes');
+    if (typeof why !== 'string' || why.length < 40) bad('needs a reason');
+    if (/actual board|official prc/i.test(q.flat().join(' '))) bad('must not claim to be an actual board question');
+  });
+  return p;
+}
+
+// Across all concept types: no question twice, and length must not give the answer away.
+// tests/concept-key.json holds the answers an independent reader gave without seeing ours.
+function conceptBankCheck(root, templates) {
+  const problems = [];
+  const all = templates.flatMap((t) => t.questions.map((q, i) => ({ id: `${t.id} question ${i + 1}`, q })));
+  const asks = new Set();
+  for (const { id, q } of all) { if (asks.has(q[0])) problems.push(`${id}: asked twice`); asks.add(q[0]); }
+  const longest = all.filter(({ q }) => q[2].every((w) => w.length < q[1].length)).length;
+  if (longest > all.length * 0.3) problems.push(`concept types: the right answer is the longest in ${longest} of ${all.length} questions (limit 30%)`);
+  const file = path.join(root, 'tests/concept-key.json');
+  const key = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+  for (const { id, q } of all) if (key[q[0]] !== q[1]) problems.push(`${id}: the answer is not the one in tests/concept-key.json (new questions need an independent answer first)`);
+  return { problems, count: all.length, longest };
 }
 
 // Reads content/taxonomy.json; returns lookup maps and the structural problems.
@@ -251,11 +288,17 @@ export async function run(root) {
   failures.push(...tax.problems);
   const freq = frequencyCheck(root, tax);
   // The app's copy of the shares (js/engine/trend.js) must match the table.
-  const { TREND_SHARE, TREND_SITTINGS } = await import(pathToFileURL(path.join(root, 'js/engine/trend.js')).href);
+  const { TREND_SHARE, TREND_SITTINGS, TREND_DEFINITIONS } = await import(pathToFileURL(path.join(root, 'js/engine/trend.js')).href);
   const table = JSON.parse(fs.readFileSync(path.join(root, 'content/frequency.json'), 'utf8'));
   const shares = Object.fromEntries(Object.values(table.subjects).flatMap((s) => s.topics.map((t) => [t.id, t.mean_share_percent])));
   if (JSON.stringify(shares) !== JSON.stringify(TREND_SHARE)) freq.problems.push('js/engine/trend.js: shares differ from content/frequency.json');
   if (TREND_SITTINGS.count !== table.sittings.length || TREND_SITTINGS.from !== table.sittings[0].label || TREND_SITTINGS.to !== table.sittings.at(-1).label) freq.problems.push('js/engine/trend.js: sittings differ from content/frequency.json');
+  const topicRows = Object.values(table.subjects).flatMap((s) => s.topics);
+  for (const id of new Set(TEMPLATES.filter((t) => t.kind === 'concept').map((t) => t.topic_id))) if (!(id in TREND_DEFINITIONS)) freq.problems.push(`js/engine/trend.js: ${id} has concept types but no share of definitions`);
+  for (const [id, share] of Object.entries(TREND_DEFINITIONS)) {
+    const row = topicRows.find((t) => t.id === id);
+    if (!row || Math.round((100 * row.definition_items) / row.items) !== share) freq.problems.push(`js/engine/trend.js: the definition share of ${id} differs from content/frequency.json`);
+  }
   failures.push(...freq.problems);
   notes.push(...freq.notes);
   checked++;
@@ -318,7 +361,7 @@ export async function run(root) {
   {
     let positions = 0;
     for (const id of LABELLED) if (!TEMPLATES.some((t) => t.id === id)) failures.push(`labels: ${id} is not in the bank`);
-    for (const t of TEMPLATES) {
+    for (const t of TEMPLATES.filter((x) => x.kind !== 'concept')) {
       const labels = Object.values(labelsOf(t));
       if (labels.some((x) => !x) || new Set(labels).size !== labels.length) failures.push(`labels: ${t.id} needs one different name for each value`);
       const start = t.reference_instance.vars;
@@ -348,6 +391,20 @@ export async function run(root) {
     // board_frequency is the topic's sittings count from the frequency table (or null before the table exists).
     if (freq.byTopic && t.board_frequency !== freq.byTopic[t.topic_id]) fail(`board_frequency "${t.board_frequency}" must equal the frequency table's "${freq.byTopic[t.topic_id]}" for ${t.topic_id}`);
     ids.add(t.id);
+    if (t.kind === 'concept') {
+      const counts = [0, 0, 0, 0];
+      const rng = createRng(SEED);
+      for (let i = 0; i < RUNS; i++) {
+        const k = i % t.questions.length;
+        const { items: [item], solution } = buildInstance(t, rng, { k });
+        const [ask, right, wrong] = t.questions[k];
+        if (item.ask !== ask || item.answerText !== right || item.choices[item.answerIndex].text !== right || item.choices.length !== CHOICES_PER_ITEM
+          || new Set(item.choices.map((c) => c.text)).size !== CHOICES_PER_ITEM || item.choices.some((c) => !c.correct && !wrong.includes(c.text)) || solution.length !== 2) { fail(`question ${k + 1} is not built as written`); break; }
+        counts[item.answerIndex]++;
+      }
+      if (counts.some((n) => n < RUNS * 0.2 || n > RUNS * 0.3)) fail(`correct-answer positions are uneven: ${counts.join('/')}`);
+      continue;
+    }
 
     const rng = createRng(SEED);
     const positions = new Array(CHOICES_PER_ITEM).fill(0);
@@ -434,6 +491,11 @@ export async function run(root) {
     }
     notes.push(`${t.id}: ${grid ? `all ${grid.length} value sets` : `${totalRuns} random instances`}; fallback choice used in ${fallbackUse.map((c) => `${((100 * c) / totalRuns).toFixed(1)}%`).join(' / ')} per item; status ${t.status}`);
   }
+
+  const concepts = conceptBankCheck(root, TEMPLATES.filter((t) => t.kind === 'concept'));
+  failures.push(...concepts.problems);
+  checked++;
+  notes.push(`concept types: ${concepts.count} questions; the right answer is the longest in ${concepts.longest}`);
 
   // The bank must list every template file, and nothing else.
   const banked = new Set(TEMPLATES.map((t) => t && t.id));
