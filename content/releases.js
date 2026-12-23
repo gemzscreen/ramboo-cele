@@ -1,6 +1,9 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.16.0', date: '2026-12-23', title: 'Seven more HGE situations', points: [
+    'New problem types with figures: driven pile in clay, Proctor test, capillary rise, pump and its cost, pumping test of a well, soil classification, and a cut with a plane slip surface.',
+  ] },
   { version: '1.15.0', date: '2026-12-23', title: 'Six more PSAD situations', points: [
     'New problem types with figures: painter on a ladder, mast with two guy cables, vehicle on a banked curve, prestress losses, tensile tests of concrete, and wind on a building.',
   ] },

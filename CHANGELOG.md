@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.16.0 — 2026-12-23
+
+Seven new HGE situations with figures, so every HGE topic now has at least two computed types. Bank: 165 computed types.
+
+- `HGE-BEAR-PILE-001`, `HGE-COMP-PROCTOR-001`, `HGE-FP-CAPIL-001`, `HGE-DYN-PUMP-001`, `HGE-WS-WELL-001`,
+  `HGE-CLASS-USCS-001`, `HGE-SLOPE-PLANE-001`, each with its own solver and check. Figures in `js/figures/groundWorks.js`.
+- An independent auditor solved 84 items without seeing the key, and agreed on all. Its notes were applied. The third
+  item of `HGE-CLASS-USCS-001` was replaced after that audit (permeability by Hazen’s formula) and was solved blind again.
+
 ## v1.15.0 — 2026-12-23
 
 Six new PSAD situations with figures, for topics that had few computed types. Bank: 158 computed types.
