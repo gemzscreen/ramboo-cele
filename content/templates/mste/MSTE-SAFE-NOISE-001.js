@@ -29,7 +29,7 @@ export default {
     { rule: 'exposure between 50% and 250%', test: (v) => { const r = noiseDose(v); return r.D >= 50 && r.D <= 250; } },
   ],
 
-  stem: 'In one shift a worker spends {C1} h beside a concrete saw at {L1} dBA and {C2} h beside a rock drill at {L2} dBA. The rest of the shift is quiet. The site follows a limit of 8 h a day at 90 dBA, and the time allowed is cut in half for every 5 dBA above that.',
+  stem: 'In one shift a worker spends {C1} h beside a concrete saw at {L1} dBA and {C2} h beside a rock drill at {L2} dBA. Any other time in the shift is quiet. The site follows a limit of 8 h a day at 90 dBA, and the time allowed is cut in half for every 5 dBA above that.',
 
   figure: null,
   model: noiseDose,
@@ -54,7 +54,7 @@ export default {
     `Time allowed at a level L: T = 8/2<sup>(L − 90)/5</sup>.`,
     `At ${v.L1} dBA, T<sub>1</sub> = ${g(r.T1)} h. At ${v.L2} dBA, T<sub>2</sub> = ${g(r.T2)} h.`,
     `Each task uses up its share of the day: ${v.C1}/${g(r.T1)} + ${v.C2}/${g(r.T2)} = ${g(r.D / 100)}, or ${f(r.D)}% of the limit.`,
-    `A total above 100% means the worker is overexposed, even when each task alone is within its own limit.`,
+    `A total above 100% means the worker is overexposed. The shares are added because the ear gets both doses on the same day.`,
   ],
 
   refs: ['Mixed noise exposure: C1/T1 + C2/T2, with 8 h at 90 dBA and a 5 dBA exchange rate'],

@@ -20,7 +20,7 @@ export default {
   vars: {
     W: { min: 20, max: 80, step: 5, unit: 'kN' },
     th: { min: 30, max: 65, step: 5, unit: '°' },
-    SF: { min: 4, max: 6, step: 0.5, unit: '' },
+    SF: { min: 5, max: 6, step: 0.5, unit: '' },
   },
   constraints: [
     { rule: 'angle not equal to 45 degrees, where sine and cosine agree', test: (v) => v.th !== 45 },

@@ -25,7 +25,7 @@ export default {
     p: { min: 40, max: 75, step: 5, unit: '₱' },
   },
   constraints: [
-
+    { rule: 'the cost is exact to four significant figures', test: (v) => { const x = boardFeet(v).cost; return Math.abs(Number(x.toPrecision(4)) - x) < 1e-6; } },
   ],
 
   stem: 'A carpenter orders {n} pieces of {t} in × {w} in lumber, each {L} ft long, for roof framing. The supplier charges ₱{p} per board foot, based on these nominal sizes.',

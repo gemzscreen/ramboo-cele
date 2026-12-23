@@ -19,13 +19,14 @@ export default {
 
   vars: {
     Ll: { min: 1.2, max: 1.8, step: 0.1, unit: 'm' },
-    dd: { min: 0.6, max: 1.1, step: 0.1, unit: 'm' },
+    dd: { min: 0.6, max: 1, step: 0.1, unit: 'm' },
     hd: { min: 1.4, max: 1.6, step: 0.1, unit: 'm' },
     sm: { min: 0.6, max: 1, step: 0.1, unit: 'm' },
-    ha: { min: 0.3, max: 1.2, step: 0.1, unit: 'm' },
+    ha: { min: 1, max: 2, step: 0.1, unit: 'm' },
   },
   constraints: [
     { rule: 'the lanyard is long enough to reach the anchor from the ring', test: (v) => v.Ll >= Math.abs(v.hd - v.ha) },
+    { rule: 'free fall of the ring between 0.6 m and the usual limit of 1.8 m', test: (v) => v.Ll + v.hd - v.ha >= 0.6 && v.Ll + v.hd - v.ha <= 1.8 + 1e-9 },
   ],
 
   stem: 'A steel erector ties a {Ll} m lanyard to an anchor {ha} m above the working platform. In a fall the shock absorber can lengthen the lanyard by up to {dd} m. The ring at the back of the harness is {hd} m above the feet of the worker, and the feet must stop at least {sm} m above the nearest object below. Neglect the stretch of the harness.',
@@ -57,8 +58,8 @@ export default {
 
   refs: ['Fall arrest: total fall distance measured from the anchor'],
 
-  // Hand-solved: 1.8 + 1.0 + 1.5 + 0.9 - 0.6 = 4.6.
-  reference_instance: { vars: { Ll: 1.8, dd: 1, hd: 1.5, sm: 0.9, ha: 0.6 }, answers: ['4.60'] },
+  // Hand-solved: 1.6 + 1.0 + 1.5 + 0.9 = 5.0; 5.0 - 1.4 = 3.6.
+  reference_instance: { vars: { Ll: 1.6, dd: 1, hd: 1.5, sm: 0.9, ha: 1.4 }, answers: ['3.60'] },
 
   status: 'verified',
   bank_version: null,

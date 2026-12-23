@@ -41,8 +41,9 @@ export default {
       pick: 'air', unit: '%', sig: 3,
       distractors: [
         { name: 'usedOneSpecificGravityForAllSolids', value: (v, r) => 100 * (1 - v.D / (r.M / ((v.C + v.S + v.G) / 2650 + v.W / 1000))) },
-        { name: 'tookHalf', value: (v, r) => r.air / 2 },
-        { name: 'doubledIt', value: (v, r) => 2 * r.air },
+        { name: 'swappedTheSpecificGravities', value: (v, r) => 100 * Math.abs(1 - v.D / (r.M / (v.C / 2650 + v.W / 1000 + (v.S + v.G) / 3150))) },
+        { name: 'comparedWithOneCubicMetre', value: (v, r) => 100 * Math.abs(1 - r.V) },
+        { name: 'comparedWithOrdinaryConcrete', value: (v, r) => 100 * Math.abs(1 - v.D / 2400) },
         { name: 'leftOutTheCement', value: (v, r) => 100 * Math.abs(1 - v.D / ((r.M - v.C) / (r.V - v.C / 3150))) },
         { name: 'countedTheWaterAsVoids', value: (v, r) => 100 * (v.W / 1000 / r.V) },
       ],

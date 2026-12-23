@@ -17,8 +17,8 @@ export default {
   difficulty: 2,
 
   vars: {
-    P: { min: 1500, max: 3000, step: 500, unit: 'kgf' },
-    d: { min: 3.4, max: 5.6, step: 0.1, unit: 'mm' },
+    P: { min: 1500, max: 3000, step: 1500, unit: 'kgf' },
+    d: { min: 2.9, max: 5.6, step: 0.1, unit: 'mm' },
   },
   constraints: [
     { rule: 'hardness of structural steels, 110 to 220', test: (v) => { const x = brinellSteel(v).HB; return x >= 110 && x <= 220; } },
