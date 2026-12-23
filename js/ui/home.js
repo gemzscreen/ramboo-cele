@@ -1,0 +1,76 @@
+// Home: where the user stands and the shortest way back to work. The figures
+// come from js/engine/kpi.js; this file only draws them.
+import { computeKpis } from '../engine/kpi.js';
+import { outstandingMistakes, poolFor, SUBJECTS } from '../engine/exam.js';
+
+const NAMES = {
+  PSAD: 'Structural analysis and design',
+  MSTE: 'Mathematics, surveying and transportation',
+  HGE: 'Hydraulics and geotechnical engineering',
+};
+const DAY = 86400000;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+// Different days with a finished set in the last seven, today included.
+export function daysPractised(history, now) {
+  const start = new Date(now); start.setHours(0, 0, 0, 0);
+  const first = start.getTime() - 6 * DAY;
+  return new Set(history.filter((h) => h.at >= first && h.at <= now).map((h) => new Date(h.at).toDateString())).size;
+}
+
+export function mountHome(root, { templates, terms, lectures, liveCount, release, store, win, practice, missedTerms, go }) {
+  const topicNames = new Map(templates.map((t) => [t.topic_id, t.topic]));
+
+  function render() {
+    const history = store.getHistory();
+    const k = computeKpis(history, topicNames);
+    const mistakes = store.getMistakes();
+    const toFix = Object.fromEntries(SUBJECTS.map((s) => [s, outstandingMistakes(s, templates, mistakes)]));
+    const allToFix = SUBJECTS.reduce((n, s) => n + toFix[s], 0);
+    const { running, unfinished } = practice().status();
+    const open = running || unfinished;
+    const next = k.recommendations[0];
+
+    root.innerHTML = `
+      ${open ? `<div class="card home-open" data-role="home-open">
+        <p><strong>${running ? `Your ${open.subject} set is still running.` : `You have an unfinished ${open.subject} mock set.`}</strong> ${open.answered} of ${open.total} items answered.</p>
+        <button type="button" class="btn btn-primary" data-role="home-continue">${running ? 'Back to the set' : 'Resume'}</button>
+      </div>` : ''}
+      <div class="card home-stats">
+        ${history.length ? `<dl class="stat-row">
+          <div class="stat"><dt>Average score</dt><dd>${k.overall.percent}%</dd></div>
+          <div class="stat"><dt>Sets done</dt><dd>${k.overall.sets}</dd></div>
+          <div class="stat"><dt>Items to fix</dt><dd>${allToFix}</dd></div>
+          <div class="stat"><dt>Days this week</dt><dd>${daysPractised(history, win.Date.now())} / 7</dd></div>
+        </dl>
+        <p class="home-next"><strong>Next:</strong> ${next ? esc(next.text) : allToFix ? `Clear the ${plural(allToFix, 'item')} on your mistakes list.` : 'Try a longer set, or a mock set at full board length.'} <a href="#view-progress" data-go>See your progress</a></p>`
+        : '<p class="home-next"><strong>Start with a quick drill.</strong> Pick a subject below. Your scores and what to study next will show here after your first set.</p>'}
+      </div>
+      <h2 class="home-heading">Quick drill</h2>
+      <div class="home-grid home-subjects">${SUBJECTS.map((s) => {
+        const b = k.bySubject[s];
+        return `<div class="card home-subject">
+          <h3>${s}</h3>
+          <p>${NAMES[s]}</p>
+          <p class="home-score">${b.sets ? `<strong>${b.percent}%</strong> in ${plural(b.sets, 'set')}${toFix[s] ? `, ${toFix[s]} to fix` : ''}` : `${poolFor(s, templates).length} problem types`}</p>
+          <button type="button" class="btn btn-primary" data-start="${s}"${open && running ? ' disabled' : ''}>Start ${s}</button>
+        </div>`; }).join('')}
+      </div>
+      <h2 class="home-heading">Study</h2>
+      <div class="home-grid home-links">
+        <a class="card" href="#view-practice" data-go><strong>Exams and mock sets</strong><span>Choose the size, topics and mode</span></a>
+        <a class="card" href="#view-explore" data-go><strong>Lectures</strong><span>${lectures.length} topics with formulas and examples</span></a>
+        <a class="card" href="#live-figures" data-go><strong>Live ${liveCount === 1 ? 'figure' : 'figures'}</strong><span>${liveCount === 1 ? 'Move the load and watch the diagrams' : `${liveCount} figures you can move and change`}</span></a>
+        <a class="card" href="#view-terms" data-go><strong>Terms</strong><span>${missedTerms() ? `${plural(missedTerms(), 'missed term')} to review` : `${terms.length} definitions`}</span></a>
+      </div>
+      <p class="home-release">New in v${release.version}: ${release.title}. <a href="#version-history" data-go>Version history</a></p>`;
+
+    for (const b of root.querySelectorAll('[data-start]')) b.addEventListener('click', () => { go('#view-practice'); practice().startQuick(b.dataset.start); });
+    root.querySelector('[data-role="home-continue"]')?.addEventListener('click', () => { go('#view-practice'); practice().resume(); });
+    for (const a of root.querySelectorAll('[data-go]')) a.addEventListener('click', (e) => { e.preventDefault(); go(a.getAttribute('href')); });
+  }
+
+  render();
+  return { refresh: render };
+}

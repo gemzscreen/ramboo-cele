@@ -4,6 +4,18 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.6.0 — 2026-12-23
+
+Homepage, one theme button and a version history, from Gemz's review of the live app.
+
+- Home is the first tab: average, sets, items to fix, days practised this week, what to study next, a quick drill for each
+  subject, and the way back to a running or unfinished set. The greeting and clock moved there from Practice.
+- Auto, Day and Night are one button that goes from one to the next.
+- "Darkwiz Lab" in the app bar, the footer and the About page links to darkwizlab.com. The app name goes Home.
+- Version history on the About page (`content/releases.js`), linked from the version number, the footer and Home. Stage 2
+  checks it against this file, so a version bump needs an entry in both.
+- A link can name a section inside a tab, such as `#live-figures` or `#version-history`.
+
 ## v1.5.0 — 2026-12-23
 
 Eleven new MSTE items in the two topics where the bank was thinnest.

@@ -3,6 +3,8 @@ import { mountBeamLive } from './live/beamSimplePointLive.js';
 import { mountSampleProblem } from './ui/sampleProblem.js';
 import { mountPractice } from './ui/practice.js';
 import { mountProgress } from './ui/progress.js';
+import { mountHome } from './ui/home.js';
+import { mountReleases } from './ui/releases.js';
 import { mountGreeting } from './ui/greeting.js';
 import { mountLectures } from './ui/lectures.js';
 import { mountTerms } from './ui/terms.js';
@@ -11,6 +13,7 @@ import { mountTheme } from './ui/theme.js';
 import { TEMPLATES } from './engine/bank.js';
 import { TERMS } from '../content/terms/index.js';
 import { LECTURES } from '../content/lectures/index.js';
+import { RELEASES } from '../content/releases.js';
 import { createStore, browserStorage } from './engine/storage.js';
 
 // Wires the shell to a document. Takes the document as an argument so the
@@ -29,7 +32,6 @@ export function boot(doc) {
   const storage = browserStorage(win);
   const store = createStore(storage); // one store, shared by every screen
   handles.theme = mountTheme(doc, storage);
-  handles.views = mountViews(doc);
   const greeting = doc.getElementById('greeting');
   if (greeting) handles.greeting = mountGreeting(greeting, win);
   const practice = doc.getElementById('practice');
@@ -54,6 +56,20 @@ export function boot(doc) {
       },
     });
   }
+
+  const releases = doc.getElementById('releases');
+  if (releases) mountReleases(releases, RELEASES);
+
+  const home = doc.getElementById('home');
+  if (home) {
+    handles.home = mountHome(home, {
+      templates: TEMPLATES, terms: TERMS, lectures: LECTURES, liveCount: 1, release: RELEASES[0], store, win,
+      practice: () => handles.practice, missedTerms: () => handles.terms.store.missed().size,
+      go: (hash) => handles.views.go(hash),
+    });
+  }
+  // Last, so that an address such as #version-history finds its section filled.
+  handles.views = mountViews(doc, { onShow: (name) => { if (name === 'home') handles.home?.refresh(); } });
 
   const live = doc.getElementById('live-beam');
   if (live) mountBeamLive(live);

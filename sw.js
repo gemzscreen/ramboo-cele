@@ -4,7 +4,7 @@
 // that stored copy. Nothing else is stored and nothing is sent.
 // The version and the list are written by `npm run offline-list`; Stage 2
 // fails when they are out of date.
-const VERSION = '1.5.0';
+const VERSION = '1.6.0';
 const FILES = [
   './',
   'content/labels.js',
@@ -12,6 +12,7 @@ const FILES = [
   'content/lectures/index.js',
   'content/lectures/mste.js',
   'content/lectures/psad.js',
+  'content/releases.js',
   'content/templates/hge/HGE-BEAR-TERZ-001.js',
   'content/templates/hge/HGE-BUOY-BARGE-001.js',
   'content/templates/hge/HGE-CLASS-GI-001.js',
@@ -357,9 +358,11 @@ const FILES = [
   'js/theme-init.js',
   'js/ui/calculator.js',
   'js/ui/greeting.js',
+  'js/ui/home.js',
   'js/ui/lectures.js',
   'js/ui/practice.js',
   'js/ui/progress.js',
+  'js/ui/releases.js',
   'js/ui/sampleProblem.js',
   'js/ui/terms.js',
   'js/ui/theme.js',

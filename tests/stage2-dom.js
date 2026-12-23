@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { JSDOM } from 'jsdom';
+import { RELEASES } from '../content/releases.js';
+import { daysPractised } from '../js/ui/home.js';
 import { offlineFiles, offlineScript } from '../tools/offline-list.js';
 
 const REF_ATTRS = [
@@ -382,8 +384,8 @@ function shellFlow(doc, handles, root) {
     const views = [...doc.querySelectorAll('[data-view]')];
     const shown = () => views.filter((v) => !v.hidden).map((v) => v.dataset.view).join(',');
     const link = (name) => doc.querySelector(`[data-view-link="${name}"]`);
-    if (views.length !== 5) problems.push(`shell: ${views.length} views, expected 5`);
-    if (shown() !== 'practice' || link('practice').getAttribute('aria-current') !== 'page') problems.push(`shell: should open on Practice, shows "${shown()}"`);
+    if (views.length !== 6) problems.push(`shell: ${views.length} views, expected 6`);
+    if (shown() !== 'home' || link('home').getAttribute('aria-current') !== 'page') problems.push(`shell: should open on Home, shows "${shown()}"`);
     for (const v of views) {
       const a = link(v.dataset.view);
       if (!a) { problems.push(`shell: no tab for the ${v.dataset.view} view`); continue; }
@@ -394,20 +396,32 @@ function shellFlow(doc, handles, root) {
       if (!v.querySelector('h1')) problems.push(`shell: the ${v.dataset.view} view has no h1`);
     }
     handles.views.show('nonsense');
-    if (shown() !== 'practice') problems.push('shell: an unknown view name should fall back to Practice');
+    if (shown() !== 'home') problems.push('shell: an unknown view name should fall back to Home');
+    handles.views.go('#version-history');
+    if (shown() !== 'about') problems.push('shell: the version history link should open About');
+    const lab = [...doc.querySelectorAll('a[href="https://darkwizlab.com/"]')];
+    if (!lab.some((a) => a.closest('.foot')) || !lab.some((a) => a.closest('.appbar'))) problems.push('shell: Darkwiz Lab in the app bar and the footer should link to the site');
+
+    // Version history: same versions and dates as CHANGELOG.md, newest first.
+    const logged = [...fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8').matchAll(/^## v(\d+\.\d+\.\d+) — (\S+)/gm)].map((m) => `${m[1]} ${m[2]}`).filter((v) => !v.startsWith('0.0.'));
+    const listed = RELEASES.map((r) => `${r.version} ${r.date}`).filter((v) => !v.startsWith('0.0.'));
+    if (logged.join() !== listed.join()) problems.push(`versions: content/releases.js lists ${listed.join(', ')}; CHANGELOG.md has ${logged.join(', ')}`);
+    if (`v${RELEASES[0].version}` !== doc.getElementById('app-version').textContent) problems.push('versions: the newest entry is not the app version');
+    if (doc.querySelectorAll('#releases details').length !== RELEASES.length) problems.push('versions: the About page does not show them all');
 
     // Theme: Auto has no attribute; Day and Night set it, are remembered, and move the browser colour.
     const html = doc.documentElement;
-    const radio = (v) => doc.querySelector(`input[name="theme"][value="${v}"]`);
+    const theme = doc.getElementById('theme-button');
+    const says = (name) => theme.textContent.trim() === name && theme.getAttribute('aria-label').startsWith(`Theme: ${name}.`);
     const colours = () => [...doc.querySelectorAll('meta[name="theme-color"]')].map((m) => m.getAttribute('content')).join(',');
-    if (html.dataset.theme || !radio('auto').checked) problems.push('theme: should start on Auto');
+    if (html.dataset.theme || !says('Auto')) problems.push('theme: should start on Auto');
     const auto = colours();
-    radio('night').click();
-    if (html.dataset.theme !== 'night' || win.localStorage.getItem('ramboo-cele.theme') !== 'night' || colours() !== '#0f1318,#0f1318') problems.push('theme: Night was not applied, saved, or sent to the browser colour');
-    radio('day').click();
-    if (html.dataset.theme !== 'day' || colours() !== '#e6e9e4,#e6e9e4') problems.push('theme: Day was not applied');
-    radio('auto').click();
-    if (html.dataset.theme || colours() !== auto || win.localStorage.getItem('ramboo-cele.theme') !== 'auto') problems.push('theme: Auto should remove the forced theme');
+    theme.click();
+    if (html.dataset.theme !== 'day' || !says('Day') || colours() !== '#e6e9e4,#e6e9e4') problems.push('theme: Day was not applied');
+    theme.click();
+    if (html.dataset.theme !== 'night' || !says('Night') || win.localStorage.getItem('ramboo-cele.theme') !== 'night' || colours() !== '#0f1318,#0f1318') problems.push('theme: Night was not applied, saved, or sent to the browser colour');
+    theme.click();
+    if (html.dataset.theme || !says('Auto') || colours() !== auto || win.localStorage.getItem('ramboo-cele.theme') !== 'auto') problems.push('theme: Auto should remove the forced theme');
     const init = fs.readFileSync(path.join(root, 'js/theme-init.js'), 'utf8');
     if (!init.includes("'ramboo-cele.theme'")) problems.push('theme: js/theme-init.js must read the same storage key as js/ui/theme.js');
     const tokens = fs.readFileSync(path.join(root, 'css/tokens.css'), 'utf8');
@@ -518,6 +532,34 @@ function staticChecks(doc, root) {
 
 // Draft review page: every draft renders with its key and a hand-check that
 // agrees; decisions are saved, exported, and dropped when the draft changes.
+// Home: figures from the stored sets, a quick drill, and the way back to a running set.
+function homeFlow(doc, handles) {
+  const problems = [];
+  const home = doc.getElementById('home');
+  try {
+    const { store } = handles.practice;
+    const now = Date.now();
+    if (daysPractised([{ at: now }, { at: now - 1000 }, { at: now - 9 * 86400000 }], now) < 1 || daysPractised([{ at: now - 9 * 86400000 }], now) !== 0) problems.push('home: days practised is wrong');
+    store.clearHistory(); handles.views.show('home');
+    if (home.querySelector('.stat') || !/quick drill/.test(home.textContent)) problems.push('home: with no sets it should invite a first drill');
+    store.saveResult({ at: now, subject: 'HGE', drill: 'quick', mode: 'practice', correct: 1, total: 4, seconds: 60, topics: { 'hge.hydrostatics': { name: 'Hydrostatics', correct: 1, total: 4 } } });
+    handles.views.show('home');
+    const stats = [...home.querySelectorAll('.stat dd')].map((d) => d.textContent);
+    if (stats[0] !== '25%' || stats[1] !== '1' || stats[3] !== '1 / 7') problems.push(`home: figures read ${stats.join(', ')}`);
+    if (!/Review Hydrostatics/.test(home.querySelector('.home-next').textContent)) problems.push('home: should say what to study next');
+    for (const a of home.querySelectorAll('[data-go]')) if (!doc.getElementById(a.getAttribute('href').slice(1))) problems.push(`home: ${a.getAttribute('href')} leads nowhere`);
+    home.querySelector('[data-start="MSTE"]').click();
+    const s = handles.practice.getState();
+    if (handles.views.current !== 'practice' || s.view !== 'question' || s.subject !== 'MSTE') problems.push('home: Start MSTE did not start a drill');
+    handles.views.show('home');
+    if (!/MSTE set is still running/.test(home.textContent)) problems.push('home: should point back to the running set');
+    if (/NaN|undefined/.test(home.textContent)) problems.push('home: did not render cleanly');
+    home.querySelector('[data-role="home-continue"]').click();
+    if (handles.views.current !== 'practice' || handles.practice.getState().set !== s.set) problems.push('home: Back to the set lost the set');
+  } catch (err) { problems.push(`home flow: ${err.message}`); }
+  return problems;
+}
+
 async function reviewFlow(root) {
   const dom = new JSDOM(fs.readFileSync(path.join(root, 'review.html'), 'utf8'), { url: 'https://localhost/review.html' });
   const doc = dom.window.document;
@@ -644,6 +686,8 @@ export async function run(root) {
       failures.push(...progressFlow(doc, handles));
       checked++;
       failures.push(...shellFlow(doc, handles, root));
+      checked++;
+      failures.push(...homeFlow(doc, handles));
       checked++;
       const reviewed = await reviewFlow(root);
       failures.push(...reviewed.failures);
