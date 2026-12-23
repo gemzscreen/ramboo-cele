@@ -126,6 +126,14 @@ const LABELS = {
   'HGE-FLOW-PARALLEL-001': 'Total flow|Length of pipe 1|Diameter of pipe 1|Length of pipe 2|Diameter of pipe 2|Friction factor',
   'HGE-SOIL-DIRECT-001': 'Normal stress, test 1|Shear stress, test 1|Normal stress, test 2|Shear stress, test 2|Normal stress in the field',
   'HGE-SOIL-UNCONF-001': 'Diameter|Height|Shortening at failure|Load at failure',
+  'PSAD-TOS-OVERHANG-001': 'Span AB|Overhang|Uniform load|Load at the free end',
+  'PSAD-TOS-ARCH-001': 'Span|Rise|Distance of the load from A|Uniform load|Point load',
+  'PSAD-TOS-MOVING-001': 'Span|Heavier axle|Lighter axle|Axle spacing',
+  'PSAD-TOS-PORTAL-001': 'Horizontal load|Storey height|Bay width',
+  'PSAD-SOM-FILLED-001': 'Outside diameter|Wall thickness|Length|Load|Modulus of the concrete',
+  'PSAD-SOM-TEE-001': 'Flange width|Flange thickness|Web thickness|Web height|Bending moment',
+  'PSAD-STEEL-COMBINED-001': 'Factored load|Design compressive strength|Factored moment|Design flexural strength',
+  'PSAD-RC-TBEAM-001': 'Flange width|Flange thickness|Web width|Effective depth|Number of bars|Bar diameter|Concrete strength|Steel yield stress',
 };
 
 // { L: 'Span', a: 'Distance of load from A', … } for one template.
