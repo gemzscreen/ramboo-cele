@@ -20,8 +20,9 @@ The app keeps the following in your browser's own storage, on your device:
 - your answers, scores and timing;
 - an unfinished mock set, until you submit or discard it;
 - your mistake bank, the terms you missed, and the list of problems and terms you have already seen;
+- which live figure challenges you have solved;
 - your settings, such as theme;
-- a copy of the app's own files, so that it opens without a connection.
+- a copy of the app's own files, so that it opens quickly and without a connection.
 
 This information is **not sent to us or to anyone else**. We cannot see it.
 There are no accounts, so we do not ask for your name, email address or any

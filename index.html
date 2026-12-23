@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/figures.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="modulepreload" href="dist/app.js">
   <script src="js/theme-init.js"></script>
 </head>
 <body>
@@ -25,13 +26,14 @@
         <a class="eyebrow" href="https://darkwizlab.com/">Darkwiz Lab</a>
         <a id="app-title" class="brand-name" href="#view-home">Ramboo CELE App</a>
         <a id="app-version" class="version" href="#version-history" title="Version history"></a>
+        <button type="button" id="app-update" class="version version-new" hidden></button>
       </p>
       <button type="button" id="theme-button" class="theme-button">Theme</button>
     </div>
     <nav class="tabs" aria-label="Sections">
       <a href="#view-home" data-view-link="home">Home</a>
-      <a href="#view-practice" data-view-link="practice">Practice</a>
-      <a href="#view-terms" data-view-link="terms">Terms</a>
+      <a href="#view-live" data-view-link="live">Live</a>
+      <a href="#view-test" data-view-link="test">Test</a>
       <a href="#view-progress" data-view-link="progress">Progress</a>
       <a href="#view-explore" data-view-link="explore">Learn</a>
       <a href="#view-about" data-view-link="about">About</a>
@@ -47,19 +49,29 @@
       </section>
     </div>
 
-    <div id="view-practice" class="view" data-view="practice">
-      <section class="section" aria-labelledby="practice-title">
-        <h1 id="practice-title" class="section-title">Practice and exam</h1>
-        <p class="section-note">Board-style problems with new values every time.</p>
-        <div id="practice" class="card"></div>
+    <div id="view-live" class="view" data-view="live">
+      <section class="section" aria-labelledby="live-title">
+        <h1 id="live-title" class="section-title">Live figures</h1>
+        <p class="section-note">Open a figure, drag its handles, press play, and take the challenge. Everything redraws at once, from solvers like those behind the exam items.</p>
+        <div id="live" class="card"></div>
       </section>
     </div>
 
-    <div id="view-terms" class="view" data-view="terms">
-      <section class="section" aria-labelledby="terms-title">
-        <h1 id="terms-title" class="section-title">Terms</h1>
-        <p class="section-note">Definitions for the three subjects, written for this app. The choices are terms that are easily mixed up.</p>
-        <div id="terms" class="card"></div>
+    <div id="view-test" class="view" data-view="test">
+      <section class="section" aria-labelledby="test-title">
+        <h1 id="test-title" class="section-title">Test yourself</h1>
+        <nav class="subtabs" aria-label="Kinds of test">
+          <a href="#part-problems">Problem sets</a>
+          <a href="#part-terms">Terms</a>
+        </nav>
+        <div id="part-problems" data-part>
+          <p class="section-note">Drills, mock sets and full exams. Board-style problems with new values every time.</p>
+          <div id="practice" class="card"></div>
+        </div>
+        <div id="part-terms" data-part>
+          <p class="section-note">Definitions for the three subjects, written for this app. The choices are terms that are easily mixed up.</p>
+          <div id="terms" class="card"></div>
+        </div>
       </section>
     </div>
 
@@ -72,22 +84,20 @@
     </div>
 
     <div id="view-explore" class="view" data-view="explore">
-      <section class="section" aria-labelledby="lectures-title">
-        <h1 id="lectures-title" class="section-title">Lectures</h1>
-        <p class="section-note">The idea, the formulas and worked examples for every topic in the PRC program. Check code provisions against the NSCP before relying on them.</p>
-        <div id="lectures" class="card"></div>
-      </section>
-
-      <section id="live-figures" class="section" aria-labelledby="live-title">
-        <h2 id="live-title" class="section-title">Live figures</h2>
-        <p class="section-note">Pick a figure, then drag the round handle or move the sliders. Everything redraws at once, from solvers like those behind the exam items.</p>
-        <div id="live" class="card"></div>
-      </section>
-
-      <section class="section" aria-labelledby="sample-title">
-        <h2 id="sample-title" class="section-title">Problem types</h2>
-        <p class="section-note">Every problem type in the bank: pick one, draw new values or set your own, and see how the answers change.</p>
-        <div id="sample-problem" class="card"></div>
+      <section class="section" aria-labelledby="learn-title">
+        <h1 id="learn-title" class="section-title">Learn</h1>
+        <nav class="subtabs" aria-label="Ways to learn">
+          <a href="#part-lectures">Lectures</a>
+          <a href="#part-types">Problem types</a>
+        </nav>
+        <div id="part-lectures" data-part>
+          <p class="section-note">The idea, the formulas and worked examples for every topic in the PRC program. Check code provisions against the NSCP before relying on them.</p>
+          <div id="lectures" class="card"></div>
+        </div>
+        <div id="part-types" data-part>
+          <p class="section-note">Every problem type in the bank: find one, draw new values or set your own, and see how the answers change.</p>
+          <div id="sample-problem" class="card"></div>
+        </div>
       </section>
     </div>
 
@@ -174,6 +184,6 @@
     <p>&copy; <span id="copyright-year"></span> <a href="https://darkwizlab.com/">Darkwiz Lab</a> · <a href="#version-history">Version history</a> · <a href="privacy.html">Privacy</a></p>
   </footer>
 
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="dist/app.js"></script>
 </body>
 </html>

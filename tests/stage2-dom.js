@@ -6,12 +6,13 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { JSDOM } from 'jsdom';
 import { LIVE_FIGURES } from '../js/live/figures.js';
-import { settle } from '../js/ui/liveFigures.js';
+import { settle, numbersOf, meets } from '../js/live/explore.js';
+import { LIVE_CONTEXT } from '../js/live/context.js';
 import { TEMPLATES as BANK } from '../js/engine/bank.js';
 import { RELEASES } from '../content/releases.js';
 import { LECTURES } from '../content/lectures/index.js';
 import { daysPractised } from '../js/ui/home.js';
-import { offlineFiles, offlineScript } from '../tools/offline-list.js';
+import { BUNDLE, bundle, offlineFiles, offlineScript } from '../tools/offline-list.js';
 
 const REF_ATTRS = [
   ['link[href]', 'href'],
@@ -92,7 +93,7 @@ function lecturesFlow(doc, handles) {
     root.querySelector('[data-role="practise"]').click();
     const s = handles.practice.getState();
     if (s.subject !== 'HGE' || s.source !== 'topics' || [...s.topics].join() !== 'hge.hydrostatics') problems.push('lectures: Practise this topic did not set up the drill');
-    if (doc.defaultView.location.hash !== '#view-practice') problems.push('lectures: Practise this topic did not open Practice');
+    if (doc.defaultView.location.hash !== '#part-problems') problems.push('lectures: Practise this topic did not open the problem sets');
     handles.views.show('home'); // back to where the app opens
     for (const [name, value] of [['practice-source', 'all'], ['practice-subject', 'PSAD']]) doc.querySelector(`#practice input[name="${name}"][value="${value}"]`).click();
   } catch (err) { problems.push(`lectures flow: ${err.message}`); }
@@ -101,14 +102,26 @@ function lecturesFlow(doc, handles) {
 
 // Own values: a slider moves the stem, the answers and the solution together,
 // stops at the limits of the problem, and can be put back.
-function calculatorFlow(doc) {
+function calculatorFlow(doc, handles) {
   const problems = [];
   const win = doc.defaultView;
   const root = doc.getElementById('sample-problem');
   try {
-    const picker = root.querySelector('#sample-template');
-    picker.value = 'HGE-HYDRO-GATE-001';
-    picker.dispatchEvent(new win.Event('change', { bubbles: true }));
+    const sample = handles.sample;
+    const press = (role) => root.querySelector(`[data-role="${role}"]`).click();
+    const types = () => [...root.querySelectorAll('[data-type]')];
+    press('browse');
+    if (root.querySelector('.type-panel').hidden || types().length !== BANK.length) problems.push(`problem types: the list shows ${types().length} of ${BANK.length}`);
+    root.querySelector('[data-type-subject="HGE"]').click();
+    const search = root.querySelector('[data-role="type-search"]');
+    search.value = 'gate'; search.dispatchEvent(new win.Event('input', { bubbles: true }));
+    if (!types().length || types().some((b) => !b.dataset.type.startsWith('HGE-'))) problems.push('problem types: the search or the subject does not narrow the list');
+    root.querySelector('[data-type="HGE-HYDRO-GATE-001"]').click();
+    if (!root.querySelector('.type-panel').hidden || sample.getTemplate().id !== 'HGE-HYDRO-GATE-001') problems.push('problem types: a choice in the list did not open the problem');
+    press('type-next'); press('type-prev');
+    if (sample.getTemplate().id !== 'HGE-HYDRO-GATE-001') problems.push('problem types: next and previous do not lead back');
+    search.value = 'zzzz'; search.dispatchEvent(new win.Event('input', { bubbles: true }));
+    if (types().length || !/No problem type/.test(root.textContent)) problems.push('problem types: an empty search should say so');
     root.querySelector('[data-role="try-values"]').click();
     const slide = (name, value) => { const el = root.querySelector(`[data-var="${name}"]`); el.value = String(value); el.dispatchEvent(new win.Event('input', { bubbles: true })); };
     const first = root.querySelector('.calculator').textContent;
@@ -118,8 +131,7 @@ function calculatorFlow(doc) {
     if (root.querySelector('.calculator mark')?.textContent !== '1.5') problems.push('own values: the changed value should be marked in the text');
     root.querySelector('[data-role="restore"]').click();
     if (root.querySelector('.calculator').textContent !== first) problems.push('own values: the first values did not come back');
-    picker.value = 'HGE-REL-ROTATE-001';
-    picker.dispatchEvent(new win.Event('change', { bubbles: true }));
+    sample.choose('HGE-REL-ROTATE-001');
     root.querySelector('[data-role="try-values"]').click();
     // Whatever the drum height drawn, one end of the depth slider is out of reach.
     const stops = [1, 2.5].map((depth) => { slide('d', depth); return /stops here/.test(root.querySelector('[data-role="note"]').textContent); });
@@ -429,6 +441,10 @@ function shellFlow(doc, handles, root) {
       if (doc.querySelectorAll('.tabs [aria-current="page"]').length !== 1 || a.getAttribute('aria-current') !== 'page') problems.push(`shell: exactly the ${v.dataset.view} tab should be marked current`);
       if (!v.querySelector('h1')) problems.push(`shell: the ${v.dataset.view} view has no h1`);
     }
+    for (const [old, view, part] of [['#view-practice', 'test', 'part-problems'], ['#view-terms', 'test', 'part-terms'], ['#live-figures', 'live', null], ['#part-types', 'explore', 'part-types']]) {
+      handles.views.go(old);
+      if (shown() !== view || (part && (doc.getElementById(part).hidden || doc.querySelectorAll(`[data-view="${view}"] [data-part]:not([hidden])`).length !== 1))) problems.push(`shell: ${old} should open ${part || view}`);
+    }
     handles.views.show('nonsense');
     if (shown() !== 'home') problems.push('shell: an unknown view name should fall back to Home');
     handles.views.go('#version-history');
@@ -584,12 +600,12 @@ function homeFlow(doc, handles) {
     for (const a of home.querySelectorAll('[data-go]')) if (!doc.getElementById(a.getAttribute('href').slice(1))) problems.push(`home: ${a.getAttribute('href')} leads nowhere`);
     home.querySelector('[data-start="MSTE"]').click();
     const s = handles.practice.getState();
-    if (handles.views.current !== 'practice' || s.view !== 'question' || s.subject !== 'MSTE') problems.push('home: Start MSTE did not start a drill');
+    if (handles.views.current !== 'test' || s.view !== 'question' || s.subject !== 'MSTE') problems.push('home: Start MSTE did not start a drill');
     handles.views.show('home');
     if (!/MSTE set is still running/.test(home.textContent)) problems.push('home: should point back to the running set');
     if (/NaN|undefined/.test(home.textContent)) problems.push('home: did not render cleanly');
     home.querySelector('[data-role="home-continue"]').click();
-    if (handles.views.current !== 'practice' || handles.practice.getState().set !== s.set) problems.push('home: Back to the set lost the set');
+    if (handles.views.current !== 'test' || handles.practice.getState().set !== s.set) problems.push('home: Back to the set lost the set');
   } catch (err) { problems.push(`home flow: ${err.message}`); }
   return problems;
 }
@@ -599,6 +615,9 @@ function homeFlow(doc, handles) {
 function liveFlow(doc, handles) {
   const problems = [];
   const root = doc.getElementById('live');
+  const live = handles.live;
+  const extra = Object.keys(LIVE_CONTEXT).filter((id) => !LIVE_FIGURES.some((d) => d.id === id));
+  if (extra.length) problems.push(`live: context for figures that do not exist: ${extra.join(', ')}`);
   const topics = new Set(BANK.map((t) => `${t.subject} ${t.topic_id}`));
   for (const def of LIVE_FIGURES) {
     try {
@@ -622,11 +641,31 @@ function liveFlow(doc, handles) {
           if (off) { problems.push(`live ${def.id}: dragging ${g.dataset.drag} at ${JSON.stringify(v)} gives ${off} = ${back[off]}`); break; }
         }
       }
-      const key = keys[0]; const slider = root.querySelector(`#live-${key}`); const before = root.querySelector('.live-stats').textContent + root.querySelector('svg').outerHTML;
-      slider.value = String(def.vars[key].max); slider.dispatchEvent(new doc.defaultView.Event('input'));
-      if (before === root.querySelector('.live-stats').textContent + root.querySelector('svg').outerHTML) problems.push(`live ${def.id}: the first slider changes nothing`);
+      const context = LIVE_CONTEXT[def.id];
+      if (!context || context.seen.length < 40 || !context.rules.length) problems.push(`live ${def.id}: no note on where it is met, or no formula`);
+      if (/<(?!\/?(sub|sup)>)|&(?!amp;|gt;)/.test(def.look(def.start, def.solve(def.start)))) problems.push(`live ${def.id}: markup in the note`);
+      // The challenge can be met from its own answer, and the prediction is right about what follows.
+      for (let i = 0; i < 6; i++) {
+        root.querySelector('[data-role="challenge-new"]').click(); const c = live.getChallenge();
+        if (!c || !meets(numbersOf(def, c.answer)[c.stat], c.target)) { problems.push(`live ${def.id}: a challenge that cannot be met`); break; }
+        if (c.done) { problems.push(`live ${def.id}: a challenge that is already met`); break; }
+        root.querySelector('[data-role="predict-new"]')?.click(); const g = live.getGuess();
+        if (!g) { problems.push(`live ${def.id}: no prediction`); break; }
+        const [was, then] = [live.getVars(), g.after].map((x) => Math.abs(numbersOf(def, x)[g.stat]));
+        if ((then > was ? 'more' : then < was ? 'less' : 'same') !== g.answer) { problems.push(`live ${def.id}: a wrong prediction about ${g.label}`); break; }
+      }
+      const c = live.getChallenge(); live.change(c.answer);
+      if (!live.solved.has(def.id) || !root.querySelector('.lab-meter.is-done')) problems.push(`live ${def.id}: meeting the challenge is not marked`);
       root.querySelector('[data-role="live-reset"]').click();
-      if (JSON.stringify(handles.live.getVars()) !== JSON.stringify(def.start)) problems.push(`live ${def.id}: reset does not bring back the first values`);
+      root.querySelector(`[data-guess="${live.getGuess().answer}"]`).click();
+      if (!/^Right/.test(root.querySelector('[data-role="predict-now"]').textContent)) problems.push(`live ${def.id}: the right prediction is not accepted`);
+      root.querySelector('[data-role="live-reset"]').click();
+      if (!root.querySelector('.live-chart polyline')) problems.push(`live ${def.id}: the chart is empty`);
+      const key = keys[0]; const slider = root.querySelector(`#live-${key}`); const before = root.querySelector('.live-stats').textContent + root.querySelector('[data-role="figure"] svg').outerHTML;
+      slider.value = String(def.vars[key].max); slider.dispatchEvent(new doc.defaultView.Event('input'));
+      if (before === root.querySelector('.live-stats').textContent + root.querySelector('[data-role="figure"] svg').outerHTML) problems.push(`live ${def.id}: the first slider changes nothing`);
+      root.querySelector('[data-role="live-reset"]').click();
+      if (JSON.stringify(live.getVars()) !== JSON.stringify(def.start)) problems.push(`live ${def.id}: reset does not bring back the first values`);
     } catch (err) { problems.push(`live ${def.id}: ${err.message}`); }
   }
   return problems.slice(0, 12);
@@ -739,10 +778,20 @@ export async function run(root) {
         checked++;
         if (!after.has(el.getAttribute('for'))) failures.push(`after boot: for="${el.getAttribute('for')}" points at a missing id`);
       }
+      // What visitors download must be made from the sources as they are now.
+      const app = bundle(root);
+      if (!fs.existsSync(path.join(root, BUNDLE)) || fs.readFileSync(path.join(root, BUNDLE), 'utf8') !== app) failures.push(`${BUNDLE} is out of date: run "npm run offline-list"`);
+      // A newer stored version is offered, the running one is not.
+      let hear; const pretend = { document: doc, navigator: { serviceWorker: { addEventListener: (type, f) => { hear = f; }, register: () => Promise.resolve() } } };
+      main.keepOffline(pretend); hear({ data: { version: doc.getElementById('app-version').textContent.slice(1) } });
+      if (!doc.getElementById('app-update').hidden) failures.push('update: the running version is offered as new');
+      hear({ data: { version: '99.0.0' } });
+      if (doc.getElementById('app-update').hidden || !doc.getElementById('app-version').hidden) failures.push('update: a new version is not offered');
+      doc.getElementById('app-update').hidden = true; doc.getElementById('app-version').hidden = false;
       // Offline copy: sw.js must list this version's files, and each must exist.
-      if (fs.readFileSync(path.join(root, 'sw.js'), 'utf8') !== offlineScript(root)) failures.push('sw.js is out of date: run "npm run offline-list"');
+      if (fs.readFileSync(path.join(root, 'sw.js'), 'utf8') !== offlineScript(root, app)) failures.push('sw.js is out of date: run "npm run offline-list"');
       const offline = offlineFiles(root);
-      if (offline.length < 100) failures.push(`sw.js lists only ${offline.length} files`);
+      if (offline.length < 15) failures.push(`sw.js lists only ${offline.length} files`);
       for (const f of offline) if (!fs.existsSync(path.join(root, f))) failures.push(`sw.js lists ${f}, which does not exist`);
       const { mountPractice } = await import(pathToFileURL(path.join(root, 'js/ui/practice.js')).href);
       const { TEMPLATES } = await import(pathToFileURL(path.join(root, 'js/engine/bank.js')).href);
@@ -753,7 +802,7 @@ export async function run(root) {
       checked++;
       failures.push(...lecturesFlow(doc, handles));
       checked++;
-      failures.push(...calculatorFlow(doc));
+      failures.push(...calculatorFlow(doc, handles));
       checked += LIVE_FIGURES.length;
       failures.push(...liveFlow(doc, handles));
       checked++;

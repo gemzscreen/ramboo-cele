@@ -71,7 +71,7 @@ export function createStore(backend) {
     }
   }
 
-  // The Terms tab keeps its own record (terms.js); a backup carries it along.
+  // The Terms part of the Test page keeps its own record (terms.js); a backup carries it along.
   function readTerms() {
     try { const { missed, seen } = JSON.parse(backend.getItem(TERMS_KEY)); return Array.isArray(missed) && Array.isArray(seen) ? { terms: { missed, seen } } : {}; } catch { return {}; }
   }

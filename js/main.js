@@ -33,8 +33,8 @@ export function boot(doc) {
   const storage = browserStorage(win);
   const store = createStore(storage); // one store, shared by every screen
   // Links between the tabs: a topic's lecture, and a drill on a topic.
-  const openLecture = (topic) => { handles.views.go('#view-explore'); handles.lectures?.show(topic); };
-  const practise = (subject, topic) => { handles.practice?.chooseTopic(subject, topic); handles.views.go('#view-practice'); };
+  const openLecture = (topic) => { handles.views.go('#part-lectures'); handles.lectures?.show(topic); };
+  const practise = (subject, topic) => { handles.practice?.chooseTopic(subject, topic); handles.views.go('#part-problems'); };
   handles.theme = mountTheme(doc, storage);
   const greeting = doc.getElementById('greeting');
   if (greeting) handles.greeting = mountGreeting(greeting, win);
@@ -69,24 +69,46 @@ export function boot(doc) {
       go: (hash) => handles.views.go(hash), onLecture: openLecture,
     });
   }
+  // Drawn when first opened, to keep the start quick.
+  const later = (name, id, mount) => {
+    let made = null; const root = doc.getElementById(id);
+    Object.defineProperty(handles, name, { get: () => { if (!made && root) made = mount(root); return made; } });
+  };
+  later('live', 'live', (root) => mountLiveFigures(root, { onPractise: practise, storage }));
+  later('sample', 'sample-problem', (root) => mountSampleProblem(root, TEMPLATES));
+
   // Last, so that an address such as #version-history finds its section filled.
-  handles.views = mountViews(doc, { onShow: (name) => { if (name === 'home') handles.home?.refresh(); } });
-
-  const live = doc.getElementById('live');
-  if (live) handles.live = mountLiveFigures(live, { onPractise: practise });
-
-  const sample = doc.getElementById('sample-problem');
-  if (sample) mountSampleProblem(sample, TEMPLATES);
+  let shown = null;
+  const open = (name) => handles[name];
+  handles.views = mountViews(doc, { onShow: (name, part) => {
+    if (shown === 'live' && name !== 'live') handles.live.stop();
+    shown = name;
+    if (name === 'home') handles.home?.refresh();
+    if (name === 'live') open('live');
+    if (part === 'part-types') open('sample');
+  } });
 
   doc.documentElement.dataset.ready = 'true';
   return handles;
 }
 
-// Keeps a copy of the app for use without a connection (sw.js). The app works
-// the same when the browser does not allow it.
-function keepOffline(win) {
-  if (!('serviceWorker' in win.navigator)) return;
-  win.navigator.serviceWorker.register('sw.js').catch(() => {});
+// Keeps a copy of the app on the device for quick starts and offline use
+// (sw.js). The app works the same when the browser does not allow it. When a
+// newer version has been stored, the version mark becomes a button that opens
+// it; an unfinished mock is saved, so a reload does not lose it.
+export function keepOffline(win) {
+  const worker = win.navigator.serviceWorker;
+  if (!worker) return;
+  worker.addEventListener('message', ({ data }) => {
+    const button = win.document.getElementById('app-update');
+    if (!data || !data.version || data.version === APP_VERSION || !button) return;
+    button.textContent = `Open v${data.version}`;
+    button.title = `Version ${data.version} is ready. This reloads the page.`;
+    button.hidden = false;
+    win.document.getElementById('app-version').hidden = true;
+    button.addEventListener('click', () => win.location.reload(), { once: true });
+  });
+  worker.register('sw.js').catch(() => {});
 }
 
 if (typeof document !== 'undefined') {

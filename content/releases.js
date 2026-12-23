@@ -1,6 +1,12 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.32.0', date: '2026-12-23', title: 'A page for live figures, and a faster app', points: [
+    'Live figures have their own page beside Home: a gallery, play buttons, a challenge and a prediction for each figure, a chart of how a result changes, and where you meet it on a real job.',
+    'Problem types are found by search, subject or topic, in a list that uses the whole screen.',
+    'Practice is now called Test, with the terms inside it. Learn has two parts: lectures and problem types.',
+    'The app opens several times faster, and a new version is offered with a button.',
+  ] },
   { version: '1.31.0', date: '2026-12-23', title: 'Fifteen more MSTE items', points: [
     'Calculus, differential equations, statistics, numerical methods and physics.',
     'Economics, surveying, freeway flow and pavement loads.',

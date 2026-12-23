@@ -59,15 +59,15 @@ export function mountHome(root, { templates, terms, lectures, liveCount, release
       </div>
       <h2 class="home-heading">Study</h2>
       <div class="home-grid home-links">
-        <a class="card" href="#view-practice" data-go><strong>Exams and mock sets</strong><span>Choose the size, topics and mode</span></a>
-        <a class="card" href="#view-explore" data-go><strong>Lectures</strong><span>${lectures.length} topics with formulas and examples</span></a>
-        <a class="card" href="#live-figures" data-go><strong>Live figures</strong><span>${liveCount} figures to drag and change</span></a>
-        <a class="card" href="#view-terms" data-go><strong>Terms</strong><span>${missedTerms() ? `${plural(missedTerms(), 'missed term')} to review` : `${terms.length} definitions`}</span></a>
+        <a class="card" href="#part-problems" data-go><strong>Exams and mock sets</strong><span>Choose the size, topics and mode</span></a>
+        <a class="card" href="#part-lectures" data-go><strong>Lectures</strong><span>${lectures.length} topics with formulas and examples</span></a>
+        <a class="card" href="#view-live" data-go><strong>Live figures</strong><span>${liveCount} figures to drag and change</span></a>
+        <a class="card" href="#part-terms" data-go><strong>Terms</strong><span>${missedTerms() ? `${plural(missedTerms(), 'missed term')} to review` : `${terms.length} definitions`}</span></a>
       </div>
       <p class="home-release">New in v${release.version}: ${release.title}. <a href="#version-history" data-go>Version history</a></p>`;
 
-    for (const b of root.querySelectorAll('[data-start]')) b.addEventListener('click', () => { go('#view-practice'); practice().startQuick(b.dataset.start); });
-    root.querySelector('[data-role="home-continue"]')?.addEventListener('click', () => { go('#view-practice'); practice().resume(); });
+    for (const b of root.querySelectorAll('[data-start]')) b.addEventListener('click', () => { go('#part-problems'); practice().startQuick(b.dataset.start); });
+    root.querySelector('[data-role="home-continue"]')?.addEventListener('click', () => { go('#part-problems'); practice().resume(); });
     root.querySelector('[data-lecture-of]')?.addEventListener('click', (e) => onLecture(e.target.dataset.lectureOf));
     for (const a of root.querySelectorAll('[data-go]')) a.addEventListener('click', (e) => { e.preventDefault(); go(a.getAttribute('href')); });
   }

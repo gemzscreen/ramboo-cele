@@ -6,8 +6,9 @@ Part of the Darkwiz Lab family. See [`ROADMAP.md`](ROADMAP.md).
 
 ## Run it
 
-Plain HTML/CSS/JS ES modules, no build step. Serve the folder with any static
-server (ES modules do not load from `file://`):
+Plain HTML/CSS/JS ES modules. Visitors download one file, `dist/app.js`, made
+from them by `npm run offline-list`; run that after any change to the app. Then
+serve the folder with any static server (it does not load from `file://`):
 
 ```bash
 npx serve .
