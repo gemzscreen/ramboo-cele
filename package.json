@@ -1,6 +1,6 @@
 {
   "name": "ramboo-cele",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "private": true,
   "description": "Ramboo CELE App — original board-style CELE practice. The app itself has no build step; this file only serves the test harness.",
   "type": "module",

@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.15.0 — 2026-12-23
+
+Six new PSAD situations with figures, for topics that had few computed types. Bank: 158 computed types.
+
+- `PSAD-EM-LADDER-001`, `PSAD-EM-MAST-001`, `PSAD-EM-BANK-001`, `PSAD-PSC-LOSS-001`, `PSAD-CMT-FLEX-001`,
+  `PSAD-CODE-WIND-001`, each with its own solver and check. Figures in `js/figures/mechanics.js`.
+- An independent auditor solved 72 items without seeing the key, and agreed on all. Its notes were applied: exposure
+  coefficients now follow Exposure C for the height, banks stay within public-road superelevation, and stems are clearer.
+- The NSCP 2015 section numbers of the wind and prestress references still need a check against a printed code.
+
 ## v1.14.0 — 2026-12-23
 
 Eight new HGE situations with figures, for topics that had one computed type each. Bank: 152 computed types.

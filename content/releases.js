@@ -1,6 +1,9 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.15.0', date: '2026-12-23', title: 'Six more PSAD situations', points: [
+    'New problem types with figures: painter on a ladder, mast with two guy cables, vehicle on a banked curve, prestress losses, tensile tests of concrete, and wind on a building.',
+  ] },
   { version: '1.14.0', date: '2026-12-23', title: 'Eight more HGE situations', points: [
     'New problem types with figures: relative density of sand, stress below a point load, a block weighed in water, time of consolidation, falling-head test, wall with cohesive backfill, tank on a moving truck, and heave of a cut over artesian sand.',
   ] },
