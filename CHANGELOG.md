@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.13.0 — 2026-12-23
+
+A formula sheet for each subject, in the Learn tab.
+
+- All formulas of the lectures on one page (PSAD 64, MSTE 98, HGE 109), grouped by topic, with a search box.
+- Print button, with a print layout in three columns: two pages for PSAD, three each for MSTE and HGE on A4.
+- The prime in f'c is shown with the app's own font, without a gap.
+
 ## v1.12.0 — 2026-12-23
 
 Eight more Live Figures, 26 in all: PSAD 12, MSTE 5, HGE 9.
