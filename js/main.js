@@ -4,11 +4,13 @@ import { mountSampleProblem } from './ui/sampleProblem.js';
 import { mountPractice } from './ui/practice.js';
 import { mountProgress } from './ui/progress.js';
 import { mountGreeting } from './ui/greeting.js';
+import { mountLectures } from './ui/lectures.js';
 import { mountTerms } from './ui/terms.js';
 import { mountViews } from './ui/views.js';
 import { mountTheme } from './ui/theme.js';
 import { TEMPLATES } from './engine/bank.js';
 import { TERMS } from '../content/terms/index.js';
+import { LECTURES } from '../content/lectures/index.js';
 import { createStore, browserStorage } from './engine/storage.js';
 
 // Wires the shell to a document. Takes the document as an argument so the
@@ -41,6 +43,17 @@ export function boot(doc) {
 
   const terms = doc.getElementById('terms');
   if (terms) handles.terms = mountTerms(terms, { terms: TERMS, storage });
+
+  const lectures = doc.getElementById('lectures');
+  if (lectures) {
+    handles.lectures = mountLectures(lectures, {
+      lectures: LECTURES, templates: TEMPLATES, terms: TERMS,
+      onPractise(subject, topic) {
+        handles.practice?.chooseTopic(subject, topic);
+        win.location.hash = '#view-practice';
+      },
+    });
+  }
 
   const live = doc.getElementById('live-beam');
   if (live) mountBeamLive(live);

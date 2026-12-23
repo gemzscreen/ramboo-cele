@@ -289,6 +289,25 @@ export async function run(root) {
   }
   notes.push(`terms: ${TERMS.length} in ${new Set(TERMS.map((t) => t.group)).size} groups`);
 
+  // ---- Lectures ----
+  const { LECTURES } = await load(root, 'content/lectures/index.js');
+  checked++;
+  {
+    const bad = (msg) => failures.push(`lectures: ${msg}`);
+    const order = [...tax.topics.keys()].join(' ');
+    if (LECTURES.map((l) => l.topic_id).join(' ') !== order) bad('there must be one lecture per topic, in taxonomy order');
+    for (const l of LECTURES) {
+      if (l.idea.length < 2 || l.formulas.length < 4 || l.watch.length < 2) bad(`${l.topic_id}: too short`);
+      if (l.formulas.some((f) => f.length !== 3)) bad(`${l.topic_id}: a formula needs a name, a formula and a note`);
+      for (const text of [...l.idea, ...l.formulas.flat(), ...l.code, ...l.watch]) {
+        const plain = text.replace(/[_^]\{[^{}]*\}/g, '');
+        if (/[_^]/.test(plain)) bad(`${l.topic_id}: broken subscript or superscript in "${text}"`);
+        for (const [a, b] of ['()', '[]', '{}']) if (plain.split(a).length !== plain.split(b).length) bad(`${l.topic_id}: unbalanced ${a}${b} in "${text}"`);
+      }
+    }
+    notes.push(`lectures: ${LECTURES.length} topics, ${LECTURES.reduce((n, l) => n + l.formulas.length, 0)} formulas`);
+  }
+
   // ---- Templates ----
   const ids = new Set();
   for (const file of walk(root, 'content/templates', /\.js$/)) {

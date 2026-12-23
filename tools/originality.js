@@ -14,6 +14,7 @@ import { TEMPLATES } from '../js/engine/bank.js';
 import { buildInstance } from '../js/engine/generator.js';
 import { createRng } from '../js/engine/rng.js';
 import { TERMS } from '../content/terms/index.js';
+import { LECTURES } from '../content/lectures/index.js';
 
 const RUN = 8;
 const INSTANCES = 5;
@@ -47,5 +48,6 @@ for (const t of TEMPLATES) {
   }).flat());
 }
 for (const t of TERMS) compare(t.id, [t.def]);
-console.log(`${failed ? 'FAIL' : 'PASS'}  Stage 4 — Originality (${TEMPLATES.length} problem types and ${TERMS.length} terms against ${sources.length} papers, ${total} words)`);
+for (const l of LECTURES) compare(l.topic_id, [...l.idea, ...l.formulas.flat(), ...l.code, ...l.watch]);
+console.log(`${failed ? 'FAIL' : 'PASS'}  Stage 4 — Originality (${TEMPLATES.length} problem types, ${TERMS.length} terms and ${LECTURES.length} lectures against ${sources.length} papers, ${total} words)`);
 process.exit(failed ? 1 : 0);

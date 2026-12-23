@@ -54,6 +54,33 @@ function termsFlow(doc, handles) {
   return problems;
 }
 
+// Lectures: every topic opens cleanly, and its button sets up a drill on it.
+function lecturesFlow(doc, handles) {
+  const problems = [];
+  const root = doc.getElementById('lectures');
+  try {
+    let count = 0;
+    for (const subject of ['PSAD', 'MSTE', 'HGE']) {
+      root.querySelector(`input[value="${subject}"]`).click();
+      for (const id of [...root.querySelectorAll('[data-lecture]')].map((b) => b.dataset.lecture)) {
+        root.querySelector(`[data-lecture="${id}"]`).click();
+        count++;
+        if (!root.querySelector('.formula') || !root.querySelector('.solution-fold .solution li')) problems.push(`lectures: ${id} lacks formulas or a worked example`);
+        if (/NaN|undefined|[_^]\{/.test(root.textContent)) problems.push(`lectures: ${id} did not render cleanly`);
+        root.querySelector('[data-role="back"]').click();
+      }
+    }
+    if (count !== 39) problems.push(`lectures: ${count} topics opened, expected 39`);
+    handles.lectures.show('hge.hydrostatics');
+    root.querySelector('[data-role="practise"]').click();
+    const s = handles.practice.getState();
+    if (s.subject !== 'HGE' || s.source !== 'topics' || [...s.topics].join() !== 'hge.hydrostatics') problems.push('lectures: Practise this topic did not set up the drill');
+    if (doc.defaultView.location.hash !== '#view-practice') problems.push('lectures: Practise this topic did not open Practice');
+    for (const [name, value] of [['practice-source', 'all'], ['practice-subject', 'PSAD']]) doc.querySelector(`#practice input[name="${name}"][value="${value}"]`).click();
+  } catch (err) { problems.push(`lectures flow: ${err.message}`); }
+  return problems;
+}
+
 function practiceFlow(doc, handle, remount) {
   const problems = [];
   const root = doc.getElementById('practice');
@@ -580,6 +607,8 @@ export async function run(root) {
       failures.push(...practiceFlow(doc, handles && handles.practice, remount));
       checked++;
       failures.push(...termsFlow(doc, handles));
+      checked++;
+      failures.push(...lecturesFlow(doc, handles));
       checked++;
       failures.push(...progressFlow(doc, handles));
       checked++;

@@ -426,3 +426,21 @@ input[type="range"]::-moz-range-thumb {
 .term-list dd { margin: 0 0 var(--s3); color: var(--ink-soft); }
 
 .greeting { margin: 0 0 var(--s1); font-size: var(--text-sm); color: var(--ink-soft); }
+
+/* Lectures */
+.lecture-list { margin: 0; padding: 0; list-style: none; border-top: var(--border); }
+.lecture-list li { border-bottom: var(--border); }
+.lecture-list button { width: 100%; min-height: 44px; padding: var(--s2) 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.lecture-list button:hover { color: var(--shear); }
+.lecture > h2 { margin-top: 0; font-size: var(--text-lg); }
+.lecture > h2:focus { outline: none; }
+.lecture h3 { margin: var(--s5) 0 var(--s2); font-family: var(--font-display); font-size: var(--text-md); font-weight: 600; }
+.formula-list { margin: 0; }
+.formula-list > div { padding: var(--s2) 0; border-top: var(--border); }
+.formula-list dt { color: var(--ink-soft); }
+.formula-list dd { margin: 0; }
+.formula { display: block; font-size: 1.1em; font-weight: 600; overflow-wrap: anywhere; }
+.formula-list small { display: block; color: var(--ink-soft); font-size: var(--text-sm); }
+.lecture sub, .lecture sup { line-height: 0; }
+.lecture-answer { margin: 0; font-weight: 600; }
+#lectures .practice-bar .btn { margin-right: auto; margin-left: calc(-1 * var(--s3)); }

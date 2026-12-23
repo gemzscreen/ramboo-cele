@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.1.0 — 2026-12-23
+
+Lectures: one for each of the 39 PRC topics, in the tab now called Learn.
+
+- Each has the idea, the formulas (271 in all), code provisions where they matter, common mistakes, the
+  worked examples of that topic, and its terms. "Practise this topic" sets up a drill on it.
+- The worked examples are the hand-checked reference problems of the bank, solved by the same solvers.
+- An independent AI auditor checked every formula and statement; its eight findings are corrected. NSCP
+  section numbers were checked from knowledge of the code, not against the printed text.
+
 ## v1.0.0 — 2026-12-23
 
 First public release.

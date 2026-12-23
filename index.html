@@ -37,7 +37,7 @@
       <a href="#view-practice" data-view-link="practice">Practice</a>
       <a href="#view-terms" data-view-link="terms">Terms</a>
       <a href="#view-progress" data-view-link="progress">Progress</a>
-      <a href="#view-explore" data-view-link="explore">Explore</a>
+      <a href="#view-explore" data-view-link="explore">Learn</a>
       <a href="#view-about" data-view-link="about">About</a>
     </nav>
   </header>
@@ -69,8 +69,14 @@
     </div>
 
     <div id="view-explore" class="view" data-view="explore">
+      <section class="section" aria-labelledby="lectures-title">
+        <h1 id="lectures-title" class="section-title">Lectures</h1>
+        <p class="section-note">The idea, the formulas and worked examples for every topic in the PRC program. Check code provisions against the NSCP before relying on them.</p>
+        <div id="lectures" class="card"></div>
+      </section>
+
       <section class="section" aria-labelledby="live-title">
-        <h1 id="live-title" class="section-title">Live Figure</h1>
+        <h2 id="live-title" class="section-title">Live Figure</h2>
         <p class="section-note">Drag the load or move the sliders. Reactions, shear and moment redraw from the same solver that keys the exam items.</p>
         <div id="live-beam" class="card"></div>
       </section>
@@ -79,16 +85,6 @@
         <h2 id="sample-title" class="section-title">Problem types</h2>
         <p class="section-note">Every problem type in the bank: pick one, try new values, and reveal the key and solution.</p>
         <div id="sample-problem" class="card"></div>
-      </section>
-      <section class="section" aria-labelledby="lectures-title">
-        <h2 id="lectures-title" class="section-title">Lectures</h2>
-        <div class="card prose">
-          <p>
-            Lectures for PSAD, MSTE and HGE are planned for the next version:
-            theory, formulas, code references and worked examples for each topic.
-            Until then, the worked solution after every problem shows the method.
-          </p>
-        </div>
       </section>
     </div>
 
