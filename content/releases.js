@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.34.0', date: '2026-12-24', title: 'Ten more hydraulics and geotechnical situations', points: [
+    'Hydraulics: a moving U-tube, a hydrometer, a pipe bend, a turbine and a well.',
+    'Geotechnical: a footing with a moment, preloaded clay, a circular slip, a constant-head test and a plate load test.',
+  ] },
   { version: '1.33.0', date: '2026-12-24', title: 'A new look for exam day', points: [
     'Problems are laid out like a test booklet: the situation and figure beside the item on a computer, and more room on a phone.',
     'You shade your answers, and an answer sheet shows every item of the set.',

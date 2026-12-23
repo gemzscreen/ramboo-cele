@@ -287,6 +287,16 @@ import msteSurvReverse001 from '../../content/templates/mste/MSTE-SURV-REVERSE-0
 import msteSurvGrade001 from '../../content/templates/mste/MSTE-SURV-GRADE-001.js';
 import msteTransLane001 from '../../content/templates/mste/MSTE-TRANS-LANE-001.js';
 import msteHwyEsal001 from '../../content/templates/mste/MSTE-HWY-ESAL-001.js';
+import hgeBearEcc001 from '../../content/templates/hge/HGE-BEAR-ECC-001.js';
+import hgeRelUtube001 from '../../content/templates/hge/HGE-REL-UTUBE-001.js';
+import hgeBuoyHydrom001 from '../../content/templates/hge/HGE-BUOY-HYDROM-001.js';
+import hgeDynBend001 from '../../content/templates/hge/HGE-DYN-BEND-001.js';
+import hgeDynTurbine001 from '../../content/templates/hge/HGE-DYN-TURBINE-001.js';
+import hgeWsTable001 from '../../content/templates/hge/HGE-WS-TABLE-001.js';
+import hgeConsolOc001 from '../../content/templates/hge/HGE-CONSOL-OC-001.js';
+import hgeSlopeCirc001 from '../../content/templates/hge/HGE-SLOPE-CIRC-001.js';
+import hgePermConst001 from '../../content/templates/hge/HGE-PERM-CONST-001.js';
+import hgeSoilPlate001 from '../../content/templates/hge/HGE-SOIL-PLATE-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -508,6 +518,16 @@ export const TEMPLATES = [
   msteSurvGrade001,
   msteTransLane001,
   msteHwyEsal001,
+  hgeBearEcc001,
+  hgeRelUtube001,
+  hgeBuoyHydrom001,
+  hgeDynBend001,
+  hgeDynTurbine001,
+  hgeWsTable001,
+  hgeConsolOc001,
+  hgeSlopeCirc001,
+  hgePermConst001,
+  hgeSoilPlate001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
