@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.60.0 — 2026-12-24
+
+Ten more HGE situations, 528 computed types in all
+
+- **Hydraulics**: water hammer, impulse wheel, broad-crested weir, sewer partly full, triangular gate.
+- **Soils**: volume of a lump sealed in wax, water for a fill before rolling, seepage from a canal to a river.
+- **Foundations and walls**: drag of a settling fill on a pile, Rankine thrust of a rising backfill.
+- Each has a new figure. An independent auditor solved 60 items blind and agreed with all 60 keys. Its remarks are applied, among them a rule that keeps the fill problem below 90% saturation.
+
 ## v1.59.0 — 2026-12-24
 
 Ten more PSAD situations, 518 computed types in all

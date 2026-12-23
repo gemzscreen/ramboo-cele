@@ -1,6 +1,11 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.60.0', date: '2026-12-24', title: 'Ten more HGE situations', points: [
+    'Hydraulics: water hammer, impulse wheel, broad-crested weir, sewer partly full, triangular gate.',
+    'Soils: a lump sealed in wax, water for a fill, seepage from a canal to a river.',
+    'Foundations and walls: a fill that drags a pile down, a backfill that rises from the wall.',
+  ] },
   { version: '1.59.0', date: '2026-12-24', title: 'Ten more PSAD situations', points: [
     'Concrete: T-beam with a deep stress block, bar spacing against cracks, tendon bent at two points.',
     'Steel and structures: magnified moments of a column, cantilever with two sections.',

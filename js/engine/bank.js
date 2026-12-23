@@ -521,6 +521,16 @@ import psadCmtJoist001 from '../../content/templates/psad/PSAD-CMT-JOIST-001.js'
 import psadCmtDiagonal001 from '../../content/templates/psad/PSAD-CMT-DIAGONAL-001.js';
 import psadCodeCrack001 from '../../content/templates/psad/PSAD-CODE-CRACK-001.js';
 import psadEmWedge001 from '../../content/templates/psad/PSAD-EM-WEDGE-001.js';
+import hgeSoilWax001 from '../../content/templates/hge/HGE-SOIL-WAX-001.js';
+import hgeCompWetting001 from '../../content/templates/hge/HGE-COMP-WETTING-001.js';
+import hgeFlowHammer001 from '../../content/templates/hge/HGE-FLOW-HAMMER-001.js';
+import hgeDynBucket001 from '../../content/templates/hge/HGE-DYN-BUCKET-001.js';
+import hgeFlowCrest001 from '../../content/templates/hge/HGE-FLOW-CREST-001.js';
+import hgeFlowSewer001 from '../../content/templates/hge/HGE-FLOW-SEWER-001.js';
+import hgeLepRising001 from '../../content/templates/hge/HGE-LEP-RISING-001.js';
+import hgeHydroTriangle001 from '../../content/templates/hge/HGE-HYDRO-TRIANGLE-001.js';
+import hgeBearDrag001 from '../../content/templates/hge/HGE-BEAR-DRAG-001.js';
+import hgePermCanal001 from '../../content/templates/hge/HGE-PERM-CANAL-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -976,6 +986,16 @@ export const TEMPLATES = [
   psadCmtDiagonal001,
   psadCodeCrack001,
   psadEmWedge001,
+  hgeSoilWax001,
+  hgeCompWetting001,
+  hgeFlowHammer001,
+  hgeDynBucket001,
+  hgeFlowCrest001,
+  hgeFlowSewer001,
+  hgeLepRising001,
+  hgeHydroTriangle001,
+  hgeBearDrag001,
+  hgePermCanal001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
