@@ -340,6 +340,16 @@ import psadPscCrack001 from '../../content/templates/psad/PSAD-PSC-CRACK-001.js'
 import psadSteelBlock001 from '../../content/templates/psad/PSAD-STEEL-BLOCK-001.js';
 import psadFtgTrapez001 from '../../content/templates/psad/PSAD-FTG-TRAPEZ-001.js';
 import psadSteelPurlin001 from '../../content/templates/psad/PSAD-STEEL-PURLIN-001.js';
+import hgeLepClaycut001 from '../../content/templates/hge/HGE-LEP-CLAYCUT-001.js';
+import hgePermSheet001 from '../../content/templates/hge/HGE-PERM-SHEET-001.js';
+import hgeSoilVibro001 from '../../content/templates/hge/HGE-SOIL-VIBRO-001.js';
+import hgeSoilStokes001 from '../../content/templates/hge/HGE-SOIL-STOKES-001.js';
+import hgeFpBubble001 from '../../content/templates/hge/HGE-FP-BUBBLE-001.js';
+import hgeFpPiston001 from '../../content/templates/hge/HGE-FP-PISTON-001.js';
+import hgeLepCantwall001 from '../../content/templates/hge/HGE-LEP-CANTWALL-001.js';
+import hgeFlowLaminar001 from '../../content/templates/hge/HGE-FLOW-LAMINAR-001.js';
+import hgeHydroInvert001 from '../../content/templates/hge/HGE-HYDRO-INVERT-001.js';
+import hgeFlowSluice001 from '../../content/templates/hge/HGE-FLOW-SLUICE-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -614,6 +624,16 @@ export const TEMPLATES = [
   psadSteelBlock001,
   psadFtgTrapez001,
   psadSteelPurlin001,
+  hgeLepClaycut001,
+  hgePermSheet001,
+  hgeSoilVibro001,
+  hgeSoilStokes001,
+  hgeFpBubble001,
+  hgeFpPiston001,
+  hgeLepCantwall001,
+  hgeFlowLaminar001,
+  hgeHydroInvert001,
+  hgeFlowSluice001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

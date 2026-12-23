@@ -4,6 +4,18 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.40.0 — 2026-12-24
+
+Ten more hydraulics and geotechnical situations, each with a figure and three asks.
+
+- **Hydraulics**: a sluice gate with the jump after it, laminar oil flow, an inverted U-tube on a sloping pipe, an oil press, surface tension in a drop, a bubble and between plates.
+- **Geotechnical**: a braced cut in clay (Peck), heave beside a sheet pile (Terzaghi), sand made denser by vibration, Stokes settling, a cantilever retaining wall with a load behind it.
+- Most of them give a second problem to subtopics that had only one.
+- 347 computed problem types in all: 102 PSAD, 143 MSTE, 102 HGE.
+- Drawings in `js/figures/cutsAndChannels.js`.
+- An independent engineer solved 60 items blind: 60 of 60 agree. Limits, wording and some wrong choices were corrected after the review.
+- Stage 3 of the harness builds every combination of values on GitHub (about 3.9 million problems); a local run takes at most 5,000 for each type. `FULL=1` gives the full run anywhere.
+
 ## v1.39.0 — 2026-12-24
 
 Ten more structural situations, and fairer answer choices in every problem.
