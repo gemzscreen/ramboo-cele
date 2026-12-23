@@ -135,6 +135,17 @@ import psadSomFilled001 from '../../content/templates/psad/PSAD-SOM-FILLED-001.j
 import psadSomTee001 from '../../content/templates/psad/PSAD-SOM-TEE-001.js';
 import psadSteelCombined001 from '../../content/templates/psad/PSAD-STEEL-COMBINED-001.js';
 import psadRcTbeam001 from '../../content/templates/psad/PSAD-RC-TBEAM-001.js';
+import msteSafeLadder001 from '../../content/templates/mste/MSTE-SAFE-LADDER-001.js';
+import msteSafeNoise001 from '../../content/templates/mste/MSTE-SAFE-NOISE-001.js';
+import msteSafeFall001 from '../../content/templates/mste/MSTE-SAFE-FALL-001.js';
+import msteSafeSling001 from '../../content/templates/mste/MSTE-SAFE-SLING-001.js';
+import msteSafeScaff001 from '../../content/templates/mste/MSTE-SAFE-SCAFF-001.js';
+import msteMatFm001 from '../../content/templates/mste/MSTE-MAT-FM-001.js';
+import msteMatSg001 from '../../content/templates/mste/MSTE-MAT-SG-001.js';
+import msteMatFcr001 from '../../content/templates/mste/MSTE-MAT-FCR-001.js';
+import msteMatBrinell001 from '../../content/templates/mste/MSTE-MAT-BRINELL-001.js';
+import msteMatAir001 from '../../content/templates/mste/MSTE-MAT-AIR-001.js';
+import msteMatLumber001 from '../../content/templates/mste/MSTE-MAT-LUMBER-001.js';
 
 export const TEMPLATES = [
   psadBeamSs001, psadBeamSs002, psadTosPropped001, psadSteelCol001, psadSomTorsion001, psadRcBeam001,
@@ -180,6 +191,17 @@ export const TEMPLATES = [
   psadSomTee001,
   psadSteelCombined001,
   psadRcTbeam001,
+  msteSafeLadder001,
+  msteSafeNoise001,
+  msteSafeFall001,
+  msteSafeSling001,
+  msteSafeScaff001,
+  msteMatFm001,
+  msteMatSg001,
+  msteMatFcr001,
+  msteMatBrinell001,
+  msteMatAir001,
+  msteMatLumber001,
 ];
 
 export const templateById = (id) => TEMPLATES.find((t) => t.id === id);
