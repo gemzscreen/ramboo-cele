@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.38.0 — 2026-12-24
+
+Ten more hydraulics and geotechnical situations, each with a figure and three asks.
+
+- **Hydraulics**: a half-sphere cover under water, an ageing water main (Hazen-Williams), a tank in a hoist and on a ramp, an oil pipe tested with a water model, a floating wooden cylinder.
+- **Geotechnical**: a flow net under a dam, two drained triaxial tests, a square footing on clay, a sand-cone test, clay between two sand layers.
+- 327 computed problem types in all: 92 PSAD, 143 MSTE, 92 HGE.
+- Drawings in `js/figures/liquidAndSoil.js`.
+- An independent engineer solved 60 items blind: 60 of 60 agree. Limits were tightened so that soils cannot be over-saturated, flow nets are symmetrical and model pipes have a buildable length; wording corrected.
+
 ## v1.37.0 — 2026-12-24
 
 Six new live figures, 48 in all.

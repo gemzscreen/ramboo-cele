@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.38.0', date: '2026-12-24', title: 'Ten more hydraulics and geotechnical situations', points: [
+    'Hydraulics: a half-sphere cover under water, an old water main, a tank in a hoist, an oil pipe model and a floating cylinder.',
+    'Geotechnical: a flow net under a dam, two triaxial tests, a footing on clay, a sand-cone test and settling clay.',
+  ] },
   { version: '1.37.0', date: '2026-12-24', title: 'Six more live figures, 48 in all', points: [
     'Drive a car around a banked curve, shake a building until it resonates, and spin a tank until it spills.',
     'Shape a canal, check a retaining wall, and find where one method becomes cheaper than another.',

@@ -320,6 +320,16 @@ import msteTransLogit001 from '../../content/templates/mste/MSTE-TRANS-LOGIT-001
 import msteTransMoving001 from '../../content/templates/mste/MSTE-TRANS-MOVING-001.js';
 import msteQsPit001 from '../../content/templates/mste/MSTE-QS-PIT-001.js';
 import msteQsHaul001 from '../../content/templates/mste/MSTE-QS-HAUL-001.js';
+import hgeHydroDome001 from '../../content/templates/hge/HGE-HYDRO-DOME-001.js';
+import hgeFlowHazen001 from '../../content/templates/hge/HGE-FLOW-HAZEN-001.js';
+import hgeRelLift001 from '../../content/templates/hge/HGE-REL-LIFT-001.js';
+import hgeDynReynolds001 from '../../content/templates/hge/HGE-DYN-REYNOLDS-001.js';
+import hgePermDam001 from '../../content/templates/hge/HGE-PERM-DAM-001.js';
+import hgeSoilTwotests001 from '../../content/templates/hge/HGE-SOIL-TWOTESTS-001.js';
+import hgeBearClay001 from '../../content/templates/hge/HGE-BEAR-CLAY-001.js';
+import hgeCompCone001 from '../../content/templates/hge/HGE-COMP-CONE-001.js';
+import hgeConsolTime001 from '../../content/templates/hge/HGE-CONSOL-TIME-001.js';
+import hgeBuoyLog001 from '../../content/templates/hge/HGE-BUOY-LOG-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -574,6 +584,16 @@ export const TEMPLATES = [
   msteTransMoving001,
   msteQsPit001,
   msteQsHaul001,
+  hgeHydroDome001,
+  hgeFlowHazen001,
+  hgeRelLift001,
+  hgeDynReynolds001,
+  hgePermDam001,
+  hgeSoilTwotests001,
+  hgeBearClay001,
+  hgeCompCone001,
+  hgeConsolTime001,
+  hgeBuoyLog001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
