@@ -104,5 +104,10 @@ export function mountTerms(root, { terms, storage }) {
   }
 
   renderSetup();
-  return { store, getItem: () => (round ? round[q] : null) };
+  return {
+    store,
+    getItem: () => (round ? round[q] : null),
+    // The missed terms changed elsewhere (a restored backup): redraw the setup screen.
+    refresh() { if (root.querySelector('[data-role="start"]')) renderSetup(); },
+  };
 }

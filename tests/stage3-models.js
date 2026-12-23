@@ -221,7 +221,8 @@ export async function run(root) {
     if (got !== want) failures.push(`formatSig(${x}, ${sig}) = "${got}", expected "${want}"`);
   }
   if (!nearRoundingBoundary(72.25, 3) || nearRoundingBoundary(72.31, 3)) failures.push('nearRoundingBoundary misjudges 72.25 / 72.31');
-  const { buildInstance, sampleVars, allVarSets, isUsable, CHOICES_PER_ITEM } = await load(root, 'js/engine/generator.js');
+  const { buildInstance, sampleVars, allVarSets, isUsable, gridOf, CHOICES_PER_ITEM } = await load(root, 'js/engine/generator.js');
+  const { TEMPLATES } = await load(root, 'js/engine/bank.js');
 
   // ---- Models ----
   for (const file of walk(root, 'js/models', /\.js$/)) {
@@ -306,6 +307,32 @@ export async function run(root) {
       }
     }
     notes.push(`lectures: ${LECTURES.length} topics, ${LECTURES.reduce((n, l) => n + l.formulas.length, 0)} formulas`);
+  }
+
+  // ---- Own values ----
+  // From the reference values, each slider is taken through all its positions.
+  // The set must stay allowed, and the answers and solution must stay clean.
+  const { labelsOf, LABELLED } = await load(root, 'content/labels.js');
+  const { moveValue } = await load(root, 'js/engine/calculator.js');
+  checked++;
+  {
+    let positions = 0;
+    for (const id of LABELLED) if (!TEMPLATES.some((t) => t.id === id)) failures.push(`labels: ${id} is not in the bank`);
+    for (const t of TEMPLATES) {
+      const labels = Object.values(labelsOf(t));
+      if (labels.some((x) => !x) || new Set(labels).size !== labels.length) failures.push(`labels: ${t.id} needs one different name for each value`);
+      const start = t.reference_instance.vars;
+      for (const [name, spec] of Object.entries(t.vars)) {
+        for (const wanted of gridOf(spec)) {
+          const { vars, stopped } = moveValue(t, start, name, wanted);
+          positions++;
+          if (!t.constraints.every((c) => c.test(vars)) || stopped !== (vars[name] !== wanted)) { failures.push(`own values: ${t.id} with ${name} = ${wanted} is not handled`); break; }
+          const result = t.model(vars);
+          if (t.items.some((i) => !Number.isFinite(result[i.pick])) || /NaN|undefined|Infinity/.test(t.solution(vars, result).join(' '))) { failures.push(`own values: ${t.id} breaks at ${name} = ${wanted}`); break; }
+        }
+      }
+    }
+    notes.push(`own values: ${positions} slider positions`);
   }
 
   // ---- Templates ----
@@ -409,7 +436,6 @@ export async function run(root) {
   }
 
   // The bank must list every template file, and nothing else.
-  const { TEMPLATES } = await load(root, 'js/engine/bank.js');
   const banked = new Set(TEMPLATES.map((t) => t && t.id));
   for (const id of ids) if (!banked.has(id)) failures.push(`js/engine/bank.js: template ${id} exists but is not listed`);
   for (const id of banked) if (!ids.has(id)) failures.push(`js/engine/bank.js: lists ${id}, which has no valid template file`);

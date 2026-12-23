@@ -1,6 +1,7 @@
-// Preview of generated board-style problems: proves the template engine end to
-// end across the bank. The real exam screens arrive in Phase 1.
+// Every problem type of the bank, one at a time: new values, key and solution,
+// or the reader's own values.
 import { buildInstance } from '../engine/generator.js';
+import { offerCalculator } from './calculator.js';
 import { withUnit } from '../engine/format.js';
 import { createRng, randomSeed } from '../engine/rng.js';
 
@@ -44,8 +45,10 @@ export function mountSampleProblem(root, templates, seed = randomSeed()) {
       <div class="live-actions">
         <button type="button" class="btn btn-primary" data-role="new">New values</button>
         <button type="button" class="btn" data-role="reveal" aria-pressed="${revealed}">${revealed ? 'Hide answers' : 'Show answers'}</button>
-      </div>`;
+      </div>
+      <div data-role="calculator"></div>`;
 
+    offerCalculator(body.querySelector('[data-role="calculator"]'), template, instance.vars);
     body.querySelector('[data-role="new"]').addEventListener('click', () => generate(randomSeed()));
     body.querySelector('[data-role="reveal"]').addEventListener('click', () => { revealed = !revealed; render(); });
   }

@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.2.0 — 2026-12-23
+
+Try your own values: every one of the 117 problem types now has a slider for each value.
+
+- The text, figure, answers and solution follow, all from the solver that keys the exam items. It is in the
+  Learn tab, in the worked examples of the lectures, and after the solution of a problem in Practice mode.
+- A slider stops where a problem would leave the range its solution is checked for, and says so.
+- Missed and seen terms are now part of the backup file; older backups still restore.
+
 ## v1.1.0 — 2026-12-23
 
 Lectures: one for each of the 39 PRC topics, in the tab now called Learn.

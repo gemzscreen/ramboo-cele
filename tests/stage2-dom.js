@@ -81,6 +81,35 @@ function lecturesFlow(doc, handles) {
   return problems;
 }
 
+// Own values: a slider moves the stem, the answers and the solution together,
+// stops at the limits of the problem, and can be put back.
+function calculatorFlow(doc) {
+  const problems = [];
+  const win = doc.defaultView;
+  const root = doc.getElementById('sample-problem');
+  try {
+    const picker = root.querySelector('#sample-template');
+    picker.value = 'HGE-HYDRO-GATE-001';
+    picker.dispatchEvent(new win.Event('change', { bubbles: true }));
+    root.querySelector('[data-role="try-values"]').click();
+    const slide = (name, value) => { const el = root.querySelector(`[data-var="${name}"]`); el.value = String(value); el.dispatchEvent(new win.Event('input', { bubbles: true })); };
+    const first = root.querySelector('.calculator').textContent;
+    slide('b', 2); slide('h', 3); slide('d', 1.5); // the hand-solved reference case
+    const answers = [...root.querySelectorAll('[data-answer]')].map((el) => el.textContent).join(' | ');
+    if (answers !== '177 kN | 3.25 m | 103 kN') problems.push(`own values: the gate answers read "${answers}"`);
+    if (root.querySelector('.calculator mark')?.textContent !== '1.5') problems.push('own values: the changed value should be marked in the text');
+    root.querySelector('[data-role="restore"]').click();
+    if (root.querySelector('.calculator').textContent !== first) problems.push('own values: the first values did not come back');
+    picker.value = 'HGE-REL-ROTATE-001';
+    picker.dispatchEvent(new win.Event('change', { bubbles: true }));
+    root.querySelector('[data-role="try-values"]').click();
+    slide('N', 1e6);
+    slide('d', 0);
+    if (!/stops here/.test(root.querySelector('[data-role="note"]').textContent)) problems.push('own values: a limit should be explained');
+  } catch (err) { problems.push(`own values flow: ${err.message}`); }
+  return problems;
+}
+
 function practiceFlow(doc, handle, remount) {
   const problems = [];
   const root = doc.getElementById('practice');
@@ -609,6 +638,8 @@ export async function run(root) {
       failures.push(...termsFlow(doc, handles));
       checked++;
       failures.push(...lecturesFlow(doc, handles));
+      checked++;
+      failures.push(...calculatorFlow(doc));
       checked++;
       failures.push(...progressFlow(doc, handles));
       checked++;

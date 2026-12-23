@@ -1,6 +1,8 @@
 // Local progress: set history and the mistake bank. Everything stays in the
 // user's browser (docs/privacy-notice.md). The backend is injected so the
 // harness can test this without a browser; the app passes window.localStorage.
+import { TERMS_KEY } from './terms.js';
+
 const KEY = 'ramboo-cele.v1';
 // The unfinished mock set has its own key, so saving it every few seconds does
 // not rewrite the rest, and it stays out of backups.
@@ -8,6 +10,7 @@ const RUNNING_KEY = 'ramboo-cele.running';
 const MAX_HISTORY = 200;
 const MAX_MISTAKES = 500;
 const MAX_SEEN = 400;
+const MAX_TERMS = 2000;
 
 const empty = () => ({ version: 1, history: [], mistakes: [], seen: [] });
 
@@ -33,6 +36,8 @@ export function backupProblem(obj) {
     if (!(m && text(m.templateId, 60) && count(m.item) && Number.isFinite(m.seed))) return 'The backup file has a damaged mistake record.';
   }
   if ((obj.seen || []).some((k) => !text(k, 400))) return 'The backup file has a damaged problem record.';
+  // Missed and seen terms; backups made before v1.2.0 have none.
+  if (obj.terms !== undefined && !(obj.terms && ['missed', 'seen'].every((k) => Array.isArray(obj.terms[k]) && obj.terms[k].length <= MAX_TERMS && obj.terms[k].every((id) => text(id, 200))))) return 'The backup file has a damaged list of terms.';
   return null;
 }
 
@@ -64,6 +69,11 @@ export function createStore(backend) {
       memory = data; // private mode or quota full: keep it for this visit
       return false;
     }
+  }
+
+  // The Terms tab keeps its own record (terms.js); a backup carries it along.
+  function readTerms() {
+    try { const { missed, seen } = JSON.parse(backend.getItem(TERMS_KEY)); return Array.isArray(missed) && Array.isArray(seen) ? { terms: { missed, seen } } : {}; } catch { return {}; }
   }
 
   return {
@@ -115,7 +125,7 @@ export function createStore(backend) {
     // Reset KPIs: forgets the finished sets; mistakes and seen problems stay.
     clearHistory() { const data = read(); data.history = []; return write(data); },
     // Backup: everything the app keeps on this device, as one plain object.
-    exportData: (at = Date.now()) => ({ app: APP_ID, exported_at: new Date(at).toISOString(), ...read() }),
+    exportData: (at = Date.now()) => ({ app: APP_ID, exported_at: new Date(at).toISOString(), ...read(), ...readTerms() }),
     checkBackup: (obj) => backupProblem(obj),
     // Restore: replaces what is stored. Nothing is written unless the whole
     // backup is well formed.
@@ -128,6 +138,9 @@ export function createStore(backend) {
         mistakes: obj.mistakes.slice(-MAX_MISTAKES),
         seen: (obj.seen || []).slice(-MAX_SEEN),
       };
+      if (obj.terms) {
+        try { backend.setItem(TERMS_KEY, JSON.stringify({ missed: obj.terms.missed, seen: obj.terms.seen })); } catch { /* the terms are then left as they are */ }
+      }
       return { ok: true, saved: write(data), sets: data.history.length, mistakes: data.mistakes.length };
     },
     get persistent() { return memory === null && !!backend; },

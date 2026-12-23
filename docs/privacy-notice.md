@@ -66,8 +66,7 @@ erasure of personal information held about you, to receive a copy of it, and
 to lodge a complaint with the National Privacy Commission.
 
 Since the app holds your practice data only on your own device, you exercise
-most of these directly: view it in the app, export it with the backup feature
-(missed and seen terms are not in the backup yet), erase your results with "Reset KPIs", or erase
+most of these directly: view it in the app, export it with the backup feature, erase your results with "Reset KPIs", or erase
 everything by clearing the site's data in your browser.
 
 ## Changes to this notice

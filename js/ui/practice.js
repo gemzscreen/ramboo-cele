@@ -10,6 +10,7 @@ import { createTimer, formatClock } from '../engine/timer.js';
 import { withUnit } from '../engine/format.js';
 import { randomSeed } from '../engine/rng.js';
 import { TREND_SHARE, TREND_SITTINGS } from '../engine/trend.js';
+import { offerCalculator } from './calculator.js';
 import { templateById } from '../engine/bank.js';
 
 const SAVE_EVERY_MS = 5000;
@@ -288,7 +289,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
           <div class="choices">${choices}</div>
         </fieldset>
         ${exam ? '' : `<p class="practice-feedback${isChecked ? (answers[q] === it.answerIndex ? ' is-correct' : ' is-wrong') : ''}" role="status">${feedback}</p>`}
-        ${isChecked && unitDone ? `<div class="solution"><h3>Solution</h3><ol>${u.instance.solution.map((s) => `<li>${s}</li>`).join('')}</ol></div>` : ''}
+        ${isChecked && unitDone ? `<div class="solution"><h3>Solution</h3><ol>${u.instance.solution.map((s) => `<li>${s}</li>`).join('')}</ol></div><div data-role="calculator"></div>` : ''}
         ${isChecked && !unitDone ? '<p class="practice-info practice-later">The full solution appears after the last item of this situation.</p>' : ''}
         ${confirming ? `
           <div class="practice-confirm" role="alertdialog" aria-label="${endWord}?">
@@ -304,6 +305,8 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {} 
       `}`;
 
     paintClock(root.querySelector('[data-role="clock"]'));
+    const calculator = root.querySelector('[data-role="calculator"]');
+    if (calculator) offerCalculator(calculator, template, u.instance.vars);
     on('pause', () => { paused = !paused; if (paused) timer.pause(); else timer.start(); renderQuestion(); focusRole('pause'); });
     on('check', () => { answers[q] = selected; checked[q] = true; renderQuestion(); focusRole('next'); });
     on('next', () => { if (last) finish(); else goTo(q + 1); });
