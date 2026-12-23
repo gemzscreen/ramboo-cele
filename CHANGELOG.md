@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.28.0 — 2026-12-23
+
+Ten new HGE situations in the topics with the largest board share. Bank: 259 computed types, 72 of them HGE.
+
+- `HGE-HYDRO-MERCURY-001`, `HGE-HYDRO-ROUND-001`, `HGE-HYDRO-PARTITION-001`, `HGE-STRESS-CAPIL-001`, `HGE-STRESS-DRAWDOWN-001`,
+  `HGE-STRESS-SPREAD-001`, `HGE-SOIL-CU-001`, `HGE-SOIL-TUBE-001`, `HGE-FLOW-SIPHON-001`, `HGE-FLOW-SERIES-001`, each with its
+  solver, checks and figure (`js/figures/waterAndStress.js`).
+- An independent auditor solved 60 items without seeing the key and agreed on all. Its notes were applied. `HGE-HYDRO-PARTITION-001`
+  replaced one of the audited problems afterwards; it is checked by the harness only.
+
 ## v1.27.0 — 2026-12-23
 
 Fifteen new MSTE items in the topics with the largest board share. Bank: 249 computed types, 115 of them MSTE.

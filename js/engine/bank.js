@@ -252,6 +252,16 @@ import msteSurvSag001 from '../../content/templates/mste/MSTE-SURV-SAG-001.js';
 import msteTransYellow001 from '../../content/templates/mste/MSTE-TRANS-YELLOW-001.js';
 import msteEdaSize001 from '../../content/templates/mste/MSTE-EDA-SIZE-001.js';
 import msteHwyCbr001 from '../../content/templates/mste/MSTE-HWY-CBR-001.js';
+import hgeHydroMercury001 from '../../content/templates/hge/HGE-HYDRO-MERCURY-001.js';
+import hgeHydroRound001 from '../../content/templates/hge/HGE-HYDRO-ROUND-001.js';
+import hgeHydroPartition001 from '../../content/templates/hge/HGE-HYDRO-PARTITION-001.js';
+import hgeStressCapil001 from '../../content/templates/hge/HGE-STRESS-CAPIL-001.js';
+import hgeStressDrawdown001 from '../../content/templates/hge/HGE-STRESS-DRAWDOWN-001.js';
+import hgeStressSpread001 from '../../content/templates/hge/HGE-STRESS-SPREAD-001.js';
+import hgeSoilCu001 from '../../content/templates/hge/HGE-SOIL-CU-001.js';
+import hgeSoilTube001 from '../../content/templates/hge/HGE-SOIL-TUBE-001.js';
+import hgeFlowSiphon001 from '../../content/templates/hge/HGE-FLOW-SIPHON-001.js';
+import hgeFlowSeries001 from '../../content/templates/hge/HGE-FLOW-SERIES-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -438,6 +448,16 @@ export const TEMPLATES = [
   msteTransYellow001,
   msteEdaSize001,
   msteHwyCbr001,
+  hgeHydroMercury001,
+  hgeHydroRound001,
+  hgeHydroPartition001,
+  hgeStressCapil001,
+  hgeStressDrawdown001,
+  hgeStressSpread001,
+  hgeSoilCu001,
+  hgeSoilTube001,
+  hgeFlowSiphon001,
+  hgeFlowSeries001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
