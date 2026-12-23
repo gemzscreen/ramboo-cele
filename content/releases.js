@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.55.0', date: '2026-12-24', title: 'Faster first opening', points: [
+    'The app opens sooner on a first visit: the first download is less than a third of what it was.',
+    'The problems load right behind the home page. If you press Start before they arrive, the set begins by itself.',
+  ] },
   { version: '1.54.0', date: '2026-12-24', title: 'Ten more PSAD situations', points: [
     'Testing: an impact pendulum and a bucket of rodded gravel.',
     'Design: a strap footing at a lot line, a timber post, unbonded tendons, a lifting plate and an off-center load on a tube.',

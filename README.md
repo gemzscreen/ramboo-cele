@@ -6,7 +6,7 @@ Part of the Darkwiz Lab family. See [`ROADMAP.md`](ROADMAP.md).
 
 ## Run it
 
-Plain HTML/CSS/JS ES modules. Visitors download one file, `dist/app.js`, made
+Plain HTML/CSS/JS ES modules. Visitors download `dist/app.js`, then `dist/problems.js`, made
 from them by `npm run offline-list`; run that after any change to the app. Then
 serve the folder with any static server (it does not load from `file://`):
 

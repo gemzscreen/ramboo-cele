@@ -16,6 +16,7 @@ import { TERMS } from '../content/terms/index.js';
 import { LECTURES } from '../content/lectures/index.js';
 import { RELEASES } from '../content/releases.js';
 import { createStore, browserStorage } from './engine/storage.js';
+import { whenProblems } from './engine/problems.js';
 
 // Wires the shell to a document. Takes the document as an argument so the
 // harness (tests/stage2-dom.js) can boot the app against jsdom.
@@ -85,8 +86,11 @@ export function boot(doc) {
     shown = name;
     if (name === 'home') handles.home?.refresh();
     if (name === 'live') open('live');
-    if (part === 'part-types') open('sample');
+    if (part === 'part-types') whenProblems(() => open('sample'));
   } });
+
+  // An unfinished mock can be shown only when its problems are here.
+  handles.problemsReady = () => { if (store.getRunning()) { handles.practice?.refresh(); if (shown === 'home') handles.home?.refresh(); } };
 
   doc.documentElement.dataset.ready = 'true';
   return handles;
@@ -109,9 +113,4 @@ export function keepOffline(win) {
     button.addEventListener('click', () => win.location.reload(), { once: true });
   });
   worker.register('sw.js').catch(() => {});
-}
-
-if (typeof document !== 'undefined') {
-  boot(document);
-  keepOffline(window);
 }

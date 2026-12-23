@@ -12,7 +12,7 @@ import { TEMPLATES as BANK } from '../js/engine/bank.js';
 import { RELEASES } from '../content/releases.js';
 import { LECTURES } from '../content/lectures/index.js';
 import { daysPractised, daysUntil, EXAM_KEY } from '../js/ui/home.js';
-import { BUNDLE, bundle, offlineFiles, offlineScript } from '../tools/offline-list.js';
+import { BUNDLES, bundle, offlineFiles, offlineScript } from '../tools/offline-list.js';
 
 const REF_ATTRS = [
   ['link[href]', 'href'],
@@ -758,6 +758,29 @@ async function reviewFlow(root) {
   return { checked: checked + 1, failures: problems };
 }
 
+// While the problems are on their way: the screens work, a pressed Start waits
+// and then begins, and a failed download is told.
+async function waitingFlow(root, practiceOn) {
+  const failures = [];
+  const practice = practiceOn(new JSDOM('<div></div>').window.document.querySelector('div'));
+  const { problemsFollow, whenProblems } = await import(pathToFileURL(path.join(root, 'js/engine/problems.js')).href);
+  let arrive; let lose; const heard = [];
+  const on = { onWait: (waits) => heard.push(waits), onFail: () => heard.push('failed') };
+  const here = problemsFollow(() => new Promise((resolve) => { arrive = resolve; }), on);
+  practice.startQuick('MSTE');
+  if (practice.status().running) failures.push('waiting: a set began before its problems were here');
+  arrive(); await here;
+  if (practice.status().running?.subject !== 'MSTE') failures.push('waiting: the set did not begin when the problems came');
+  if (heard.join() !== 'true,false') failures.push(`waiting: the notes were ${heard}`);
+  heard.length = 0;
+  const gone = problemsFollow(() => new Promise((_, reject) => { lose = reject; }), on);
+  let ran = false; whenProblems(() => { ran = true; });
+  lose(new Error('offline')); await gone;
+  if (ran || heard.join() !== 'true,failed') failures.push(`waiting: a failed download gave ${heard}`);
+  await problemsFollow(() => Promise.resolve(), on); // whole again, for the checks after this
+  return failures;
+}
+
 export async function run(root) {
   const failures = [];
   let checked = 0;
@@ -793,8 +816,8 @@ export async function run(root) {
         if (!after.has(el.getAttribute('for'))) failures.push(`after boot: for="${el.getAttribute('for')}" points at a missing id`);
       }
       // What visitors download must be made from the sources as they are now.
-      const app = bundle(root);
-      if (!fs.existsSync(path.join(root, BUNDLE)) || fs.readFileSync(path.join(root, BUNDLE), 'utf8') !== app) failures.push(`${BUNDLE} is out of date: run "npm run offline-list"`);
+      const made = await bundle(root);
+      for (const file of BUNDLES) if (!fs.existsSync(path.join(root, file)) || fs.readFileSync(path.join(root, file), 'utf8') !== made[file]) failures.push(`${file} is out of date: run "npm run offline-list"`);
       // A newer stored version is offered, the running one is not.
       let hear; const pretend = { document: doc, navigator: { serviceWorker: { addEventListener: (type, f) => { hear = f; }, register: () => Promise.resolve() } } };
       main.keepOffline(pretend); hear({ data: { version: doc.getElementById('app-version').textContent.slice(1) } });
@@ -803,7 +826,7 @@ export async function run(root) {
       if (doc.getElementById('app-update').hidden || !doc.getElementById('app-version').hidden) failures.push('update: a new version is not offered');
       doc.getElementById('app-update').hidden = true; doc.getElementById('app-version').hidden = false;
       // Offline copy: sw.js must list this version's files, and each must exist.
-      if (fs.readFileSync(path.join(root, 'sw.js'), 'utf8') !== offlineScript(root, app)) failures.push('sw.js is out of date: run "npm run offline-list"');
+      if (fs.readFileSync(path.join(root, 'sw.js'), 'utf8') !== offlineScript(root, made)) failures.push('sw.js is out of date: run "npm run offline-list"');
       const offline = offlineFiles(root);
       if (offline.length < 15) failures.push(`sw.js lists only ${offline.length} files`);
       for (const f of offline) if (!fs.existsSync(path.join(root, f))) failures.push(`sw.js lists ${f}, which does not exist`);
@@ -829,6 +852,9 @@ export async function run(root) {
       const reviewed = await reviewFlow(root);
       failures.push(...reviewed.failures);
       checked += reviewed.checked;
+
+      failures.push(...await waitingFlow(root, remount));
+      checked++;
 
       const { APP_VERSION } = await import(pathToFileURL(path.join(root, 'js/version.js')).href);
       const shown = doc.getElementById('app-version')?.textContent;

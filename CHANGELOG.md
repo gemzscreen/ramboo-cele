@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.55.0 — 2026-12-24
+
+Faster first opening
+
+- The first file a new visitor needs is 194 KB instead of 700 KB (compressed). On a throttled phone test (4 Mbps, slow processor) the app could be used after 1.6 s instead of 2.7 s.
+- The app starts with the name, topic and size of each problem type. The whole problems follow in `dist/problems.js` right after the page is up.
+- Pressing Start, Resume, a lecture or a problem type before they arrive shows a short note and continues by itself. If the download fails, the note says so.
+- Each file stands on its own, so an older cached copy of one works with a newer copy of the other.
+- `npm run offline-list` writes both files. Stage 2 tests the wait and the failed download.
+
 ## v1.54.0 — 2026-12-24
 
 Ten more PSAD situations, 477 computed problem types
