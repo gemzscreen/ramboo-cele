@@ -350,6 +350,16 @@ import hgeLepCantwall001 from '../../content/templates/hge/HGE-LEP-CANTWALL-001.
 import hgeFlowLaminar001 from '../../content/templates/hge/HGE-FLOW-LAMINAR-001.js';
 import hgeHydroInvert001 from '../../content/templates/hge/HGE-HYDRO-INVERT-001.js';
 import hgeFlowSluice001 from '../../content/templates/hge/HGE-FLOW-SLUICE-001.js';
+import psadEmRoofthrow001 from '../../content/templates/psad/PSAD-EM-ROOFTHROW-001.js';
+import psadFtgMasonry001 from '../../content/templates/psad/PSAD-FTG-MASONRY-001.js';
+import psadPscHarped001 from '../../content/templates/psad/PSAD-PSC-HARPED-001.js';
+import psadRcHook001 from '../../content/templates/psad/PSAD-RC-HOOK-001.js';
+import psadRcSlendlimit001 from '../../content/templates/psad/PSAD-RC-SLENDLIMIT-001.js';
+import psadSomWarmstrut001 from '../../content/templates/psad/PSAD-SOM-WARMSTRUT-001.js';
+import psadCmtOffset001 from '../../content/templates/psad/PSAD-CMT-OFFSET-001.js';
+import psadCmtChbnet001 from '../../content/templates/psad/PSAD-CMT-CHBNET-001.js';
+import psadCmtGrain001 from '../../content/templates/psad/PSAD-CMT-GRAIN-001.js';
+import psadCmtSandsg001 from '../../content/templates/psad/PSAD-CMT-SANDSG-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -634,6 +644,16 @@ export const TEMPLATES = [
   hgeFlowLaminar001,
   hgeHydroInvert001,
   hgeFlowSluice001,
+  psadEmRoofthrow001,
+  psadFtgMasonry001,
+  psadPscHarped001,
+  psadRcHook001,
+  psadRcSlendlimit001,
+  psadSomWarmstrut001,
+  psadCmtOffset001,
+  psadCmtChbnet001,
+  psadCmtGrain001,
+  psadCmtSandsg001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
