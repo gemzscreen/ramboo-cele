@@ -155,6 +155,12 @@ import hgePermFall001 from '../../content/templates/hge/HGE-PERM-FALL-001.js';
 import hgeLepCohesive001 from '../../content/templates/hge/HGE-LEP-COHESIVE-001.js';
 import hgeRelTank001 from '../../content/templates/hge/HGE-REL-TANK-001.js';
 import hgeStressHeave001 from '../../content/templates/hge/HGE-STRESS-HEAVE-001.js';
+import psadEmLadder001 from '../../content/templates/psad/PSAD-EM-LADDER-001.js';
+import psadEmMast001 from '../../content/templates/psad/PSAD-EM-MAST-001.js';
+import psadEmBank001 from '../../content/templates/psad/PSAD-EM-BANK-001.js';
+import psadPscLoss001 from '../../content/templates/psad/PSAD-PSC-LOSS-001.js';
+import psadCmtFlex001 from '../../content/templates/psad/PSAD-CMT-FLEX-001.js';
+import psadCodeWind001 from '../../content/templates/psad/PSAD-CODE-WIND-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -244,6 +250,12 @@ export const TEMPLATES = [
   hgeLepCohesive001,
   hgeRelTank001,
   hgeStressHeave001,
+  psadEmLadder001,
+  psadEmMast001,
+  psadEmBank001,
+  psadPscLoss001,
+  psadCmtFlex001,
+  psadCodeWind001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
