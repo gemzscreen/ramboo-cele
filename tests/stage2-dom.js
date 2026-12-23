@@ -643,6 +643,7 @@ function liveFlow(doc, handles) {
       for (const k of keys) { const { min, max } = def.vars[k]; sets = sets.flatMap((s) => [min, min + 0.37 * (max - min), max].map((x) => ({ ...s, [k]: x }))); }
       for (const raw of sets) {
         const v = settle(def, raw); const r = def.solve(v);
+        if (JSON.stringify(settle(def, v)) !== JSON.stringify(v)) { problems.push(`live ${def.id}: ${JSON.stringify(v)} is not on the sliders`); break; }
         const all = `${def.figure(v, r)} ${def.stats(v, r).flat().join(' ')} ${def.look(v, r)}`;
         if (/NaN|undefined|Infinity/.test(all)) { problems.push(`live ${def.id}: broken at ${JSON.stringify(v)}`); break; }
         const box = doc.createElement('div'); box.innerHTML = def.figure(v, r);
