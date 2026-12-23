@@ -558,6 +558,23 @@ import psadCodeWallbeam001 from '../../content/templates/psad/PSAD-CODE-WALLBEAM
 import psadCodeTankwind001 from '../../content/templates/psad/PSAD-CODE-TANKWIND-001.js';
 import psadRcDowel001 from '../../content/templates/psad/PSAD-RC-DOWEL-001.js';
 import psadRcSway001 from '../../content/templates/psad/PSAD-RC-SWAY-001.js';
+import msteEdaMerge001 from '../../content/templates/mste/MSTE-EDA-MERGE-001.js';
+import msteEdaBoreholes001 from '../../content/templates/mste/MSTE-EDA-BOREHOLES-001.js';
+import msteEconBalance001 from '../../content/templates/mste/MSTE-ECON-BALANCE-001.js';
+import msteTransShock001 from '../../content/templates/mste/MSTE-TRANS-SHOCK-001.js';
+import msteHwyWiden001 from '../../content/templates/mste/MSTE-HWY-WIDEN-001.js';
+import msteMatBrick001 from '../../content/templates/mste/MSTE-MAT-BRICK-001.js';
+import mstePhysCarts001 from '../../content/templates/mste/MSTE-PHYS-CARTS-001.js';
+import mstePhysGastank001 from '../../content/templates/mste/MSTE-PHYS-GASTANK-001.js';
+import msteCmFloors001 from '../../content/templates/mste/MSTE-CM-FLOORS-001.js';
+import msteDeEuler001 from '../../content/templates/mste/MSTE-DE-EULER-001.js';
+import msteCalcSteepest001 from '../../content/templates/mste/MSTE-CALC-STEEPEST-001.js';
+import msteCalcWinch001 from '../../content/templates/mste/MSTE-CALC-WINCH-001.js';
+import msteSurvCutlot001 from '../../content/templates/mste/MSTE-SURV-CUTLOT-001.js';
+import msteSurvHorizon001 from '../../content/templates/mste/MSTE-SURV-HORIZON-001.js';
+import msteQsBackfill001 from '../../content/templates/mste/MSTE-QS-BACKFILL-001.js';
+import msteQsCutbars001 from '../../content/templates/mste/MSTE-QS-CUTBARS-001.js';
+import msteSafeAir001 from '../../content/templates/mste/MSTE-SAFE-AIR-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1050,6 +1067,23 @@ export const TEMPLATES = [
   psadCodeTankwind001,
   psadRcDowel001,
   psadRcSway001,
+  msteEdaMerge001,
+  msteEdaBoreholes001,
+  msteEconBalance001,
+  msteTransShock001,
+  msteHwyWiden001,
+  msteMatBrick001,
+  mstePhysCarts001,
+  mstePhysGastank001,
+  msteCmFloors001,
+  msteDeEuler001,
+  msteCalcSteepest001,
+  msteCalcWinch001,
+  msteSurvCutlot001,
+  msteSurvHorizon001,
+  msteQsBackfill001,
+  msteQsCutbars001,
+  msteSafeAir001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

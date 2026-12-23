@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.65.0 — 2026-12-24
+
+Seventeen more MSTE problems, 572 computed types
+
+- **Mathematics**: standard deviation of merged batches, least number of boreholes, Cauchy-Euler equation, steepest slope of a hill, work of a winch.
+- **Surveying and roads**: cutting a lot, light on the horizon, shock wave of a queue, widening of a curve.
+- **Construction and materials**: line of balance, backfill of a pipe trench, cutting bars, brick absorption, air for a manhole.
+- **Physics and economics**: impact of carts, warm gas tank, unpaid balance of a loan.
+- An independent auditor solved all of them blind, 34 of 34 agreed with the key, and the remarks were applied.
+
 ## v1.64.0 — 2026-12-24
 
 Six new live figures, 90 in all

@@ -11,7 +11,8 @@ import { figLiveCorner, loadPlace, figLiveTendon, bendPlace, figLiveWedge, wedge
 import { n3, range } from './parts.js';
 
 const minus = (s) => String(s).replace('-', '−');
-const inside = (x, side) => Math.min(0.34 * side, Math.max(-0.34 * side, x));
+// The farthest place is a whole slider step, so that settling twice changes nothing.
+const inside = (x, side) => { const end = Math.floor(17 * side + 1e-9) / 50; return Math.min(end, Math.max(-end, x)); };
 
 export const corner = {
   id: 'corner', name: 'Load near a corner', subject: 'PSAD', topic: 'psad.footings',
