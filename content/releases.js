@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.29.0', date: '2026-12-23', title: 'Four more live figures, 42 in all', points: [
+    'A hydraulic jump and a braced cut with its struts.',
+    'A least-squares line through five points, and the queue at a traffic signal.',
+  ] },
   { version: '1.28.0', date: '2026-12-23', title: 'Ten more HGE situations', points: [
     'A mercury U-tube, a round gate, a wall between two tanks, a siphon and two pipes in series.',
     'Capillary water in sand, a lowered water table, a load that spreads with depth, an undrained triaxial test and a tube sample.',
