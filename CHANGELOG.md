@@ -4,6 +4,13 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.125.0 — 2026-12-24
+
+Eight new HGE situations, 1006 computed problem types in all. An independent examiner solved 72 questions blind and all 72 agree. Their corrections to wording and assumptions are in.
+
+- Hydraulics: surge tank, backwater above a dam, sloping tube on a wide well, hydraulic jump held by blocks, silting of a reservoir
+- Geotechnics: falling level in a standpipe, settlement of one pile, trench held open by slurry
+
 ## v1.124.0 — 2026-12-24
 
 Eight new PSAD situations, 998 computed problem types in all. An independent examiner solved 72 questions blind and all 72 agree. Their corrections to wording, ranges and wrong choices are in.
