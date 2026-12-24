@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.84.0 — 2026-12-24
+
+Eight new situations in PSAD, 686 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, three figures and the wording of five problems were made sharper.
+
+- Steel: force at an angle to two welds, bearing plate of a beam on a concrete wall
+- Structures: two beams that cross and carry one load, fixed beam whose end sinks
+- Mechanics and strength of materials: step ladder with a tie, long rod that carries its own weight
+- Concrete and footings: construction joint in shear, footing of a road sign in the wind
+
 ## v1.83.0 — 2026-12-24
 
 Six more live figures, 120 in all. An independent examiner computed all 102 numbers again from the inputs and every one agrees. After that check, eleven texts were corrected or made sharper.

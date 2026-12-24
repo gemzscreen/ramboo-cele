@@ -681,6 +681,14 @@ import hgeFlowStep001 from '../../content/templates/hge/HGE-FLOW-STEP-001.js';
 import hgeSoilConepen001 from '../../content/templates/hge/HGE-SOIL-CONEPEN-001.js';
 import hgeStressPilegroup001 from '../../content/templates/hge/HGE-STRESS-PILEGROUP-001.js';
 import hgeSoilFlask001 from '../../content/templates/hge/HGE-SOIL-FLASK-001.js';
+import psadSteelWeldangle001 from '../../content/templates/psad/PSAD-STEEL-WELDANGLE-001.js';
+import psadSteelBearplate001 from '../../content/templates/psad/PSAD-STEEL-BEARPLATE-001.js';
+import psadTosCrossbeams001 from '../../content/templates/psad/PSAD-TOS-CROSSBEAMS-001.js';
+import psadTosSinkingend001 from '../../content/templates/psad/PSAD-TOS-SINKINGEND-001.js';
+import psadSomLongrod001 from '../../content/templates/psad/PSAD-SOM-LONGROD-001.js';
+import psadRcJoint001 from '../../content/templates/psad/PSAD-RC-JOINT-001.js';
+import psadEmStepladder001 from '../../content/templates/psad/PSAD-EM-STEPLADDER-001.js';
+import psadFtgSign001 from '../../content/templates/psad/PSAD-FTG-SIGN-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1296,6 +1304,14 @@ export const TEMPLATES = [
   hgeSoilConepen001,
   hgeStressPilegroup001,
   hgeSoilFlask001,
+  psadSteelWeldangle001,
+  psadSteelBearplate001,
+  psadTosCrossbeams001,
+  psadTosSinkingend001,
+  psadSomLongrod001,
+  psadRcJoint001,
+  psadEmStepladder001,
+  psadFtgSign001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
