@@ -4,6 +4,21 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.68.0 — 2026-12-24
+
+Ten more MSTE problems. Every answer comes from a solver, and an independent auditor solved twenty versions of them blind (20 of 20 agree).
+
+- Surveying: subtense bar
+- Safety: days without an injury that bring the frequency rate down
+- Calculus: camera that follows a hoist, second derivative of a curve with a parameter
+- Economics: second deposit and a change of rate
+- Physics: two loads over a heavy pulley
+- Transportation: drivers who divide themselves between two roads, speed before a skid that ended in a crash
+- Numerical methods: false position
+- Statistics: t test of two means
+
+The app has 592 computed problem types.
+
 ## v1.67.0 — 2026-12-24
 
 Six more live figures, 96 in all:

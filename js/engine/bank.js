@@ -585,6 +585,16 @@ import psadSomRosette001 from '../../content/templates/psad/PSAD-SOM-ROSETTE-001
 import psadSteelSlip001 from '../../content/templates/psad/PSAD-STEEL-SLIP-001.js';
 import psadFtgBearing001 from '../../content/templates/psad/PSAD-FTG-BEARING-001.js';
 import psadEmSpringstop001 from '../../content/templates/psad/PSAD-EM-SPRINGSTOP-001.js';
+import msteSurvSubtense001 from '../../content/templates/mste/MSTE-SURV-SUBTENSE-001.js';
+import msteSafeHoursneeded001 from '../../content/templates/mste/MSTE-SAFE-HOURSNEEDED-001.js';
+import msteCalcCamera001 from '../../content/templates/mste/MSTE-CALC-CAMERA-001.js';
+import msteCalcSecondparam001 from '../../content/templates/mste/MSTE-CALC-SECONDPARAM-001.js';
+import msteEconTworates001 from '../../content/templates/mste/MSTE-ECON-TWORATES-001.js';
+import mstePhysRopewheel001 from '../../content/templates/mste/MSTE-PHYS-ROPEWHEEL-001.js';
+import msteTransTworoads001 from '../../content/templates/mste/MSTE-TRANS-TWOROADS-001.js';
+import msteTransSkidcrash001 from '../../content/templates/mste/MSTE-TRANS-SKIDCRASH-001.js';
+import msteNumFalsepos001 from '../../content/templates/mste/MSTE-NUM-FALSEPOS-001.js';
+import msteEdaPooled001 from '../../content/templates/mste/MSTE-EDA-POOLED-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1104,6 +1114,16 @@ export const TEMPLATES = [
   psadSteelSlip001,
   psadFtgBearing001,
   psadEmSpringstop001,
+  msteSurvSubtense001,
+  msteSafeHoursneeded001,
+  msteCalcCamera001,
+  msteCalcSecondparam001,
+  msteEconTworates001,
+  mstePhysRopewheel001,
+  msteTransTworoads001,
+  msteTransSkidcrash001,
+  msteNumFalsepos001,
+  msteEdaPooled001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
