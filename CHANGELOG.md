@@ -4,6 +4,134 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.84.0 — 2026-12-24
+
+Eight new situations in PSAD, 686 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, three figures and the wording of five problems were made sharper.
+
+- Steel: force at an angle to two welds, bearing plate of a beam on a concrete wall
+- Structures: two beams that cross and carry one load, fixed beam whose end sinks
+- Mechanics and strength of materials: step ladder with a tie, long rod that carries its own weight
+- Concrete and footings: construction joint in shear, footing of a road sign in the wind
+
+## v1.83.0 — 2026-12-24
+
+Six more live figures, 120 in all. An independent examiner computed all 102 numbers again from the inputs and every one agrees. After that check, eleven texts were corrected or made sharper.
+
+- Load on two cables: drag the ring toward the ceiling and see the pulls grow
+- Stiff bar on two rods: which rod carries more, and when the hinge must hold the bar down
+- Lock gates: the push between the two leaves for any angle and water level
+- River over its bank: how much of a flood flows on the plain
+- Best size of an order: the cost of trips against the cost of storage
+- Boat across a river: aim it so that it lands at the pier
+
+## v1.82.0 — 2026-12-24
+
+Eight new situations in HGE, 678 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, the soil values of one problem were matched to each other and the wording of three problems was made sharper.
+
+- Hydrostatics and buoyancy: plate in a tank floor opened by a float, pair of lock gates, pipeline on the sea bed
+- Channels: river in flood over one bank, channel with a raised bed
+- Soil: cone penetration test, settlement of friction piles in clay, soil in a flask
+
+## v1.81.0 — 2026-12-24
+
+Twelve new single problems in MSTE, 670 computed problem types in all. An independent examiner solved 36 questions blind and all 36 answers agree. The wording of six problems was made sharper after the check.
+
+- Management and safety: crews for rows of houses, size of cement orders, mat under a crane outrigger, dust in a shift
+- Physics and materials: boat across a river, current of a three-phase motor, maturity of concrete
+- Economics and mathematics: best life of a machine, continuous interest, area of a shell, largest frame under an arch, chance that a delivery is accepted
+
+## v1.80.0 — 2026-12-24
+
+Eight new situations in PSAD, 658 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, one figure was corrected, and the values of two problems were limited to what the code allows.
+
+- Theory of structures and mechanics: truss that sticks out from a wall, beam with a moment at one support, load on two cables
+- Strength of materials: stiff bar on two rods, steel tire shrunk on a wheel
+- Steel, concrete and footings: bolts in tension and shear at once, beam with bars in two layers, largest column load by punching
+
+## v1.79.0 — 2026-12-24
+
+Eight new situations in HGE, 650 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. The wording of three questions was made sharper after the check.
+
+- Hydrostatics: manometer with two mercury loops, concrete seal of a cofferdam, platform on drums
+- Canal: hydraulic radius, discharge and Froude number of a trapezoidal section
+- Soil: raft in a basement, triaxial test with falling side pressure, two soils blended, clay that is preloaded
+
+## v1.78.0 — 2026-12-24
+
+Six more live figures, 114 in all. Each has its comment from the real world. An independent reviewer recomputed them and checked the texts, and four texts were corrected.
+
+- Car over a hill and through a dip
+- Two pipes in a bin
+- Shaft held at both ends
+- Marker post in a river
+- Sector (Tainter) gate
+- Shortest prop over a fence
+
+## v1.77.0 — 2026-12-24
+
+Eight new situations in PSAD, 642 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree.
+
+- Theory of structures: beam with a triangular load, frame with fixed feet
+- Steel: beam with cover plates, two angles with shear lag
+- Mechanics and strength of materials: car over a hill and through a dip, two pipes in a bin, shaft fixed at both ends
+- Concrete: continuous beam by the moment coefficients of NSCP 2015
+
+## v1.76.0 — 2026-12-24
+
+Eight new situations in HGE, 634 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree.
+
+- Hydrostatics: sector gate with its hinge at the water surface, tank wall with oil over water, gate on three beams with equal loads
+- Buoyancy: pole hinged at the bed of a pond
+- Pipe flow: short pipe with a valve and bends
+- Soil: clay below a lake that is drained, soft clay under a fill, clay that swells
+
+## v1.75.0 — 2026-12-24
+
+Twelve new single problems in MSTE, 626 computed problem types in all. An independent examiner solved 36 versions blind: 35 agreed, and the last one showed that the concrete for the crane bucket must be lifted in a whole number of buckets, which the answer now counts.
+
+- Construction management: overtime, cost of a machine hour, crane with a concrete bucket
+- Safety: force of a fall arrest, minutes of work in the heat
+- Physics: crate on a truck that brakes downhill, capacitors for the power factor, pole that falls over
+- Economics: number of payments of a debt, present worth after tax
+- Calculus: shortest prop over a fence, water rising in a sloping basin
+
+## v1.74.0 — 2026-12-24
+
+Six more live figures, 108 in all. Each has its comment from the real world, and an independent reviewer checked the texts.
+
+- Slide or tip? A crate pushed at any height
+- Gate that opens by itself when the water is high enough
+- Hydraulic jack: hand, lever and two pistons
+- Column on nine piles, away from the middle of the group
+- Earthquake on each floor by the static force procedure of NSCP 2015
+- Level between two rods, with a line of sight that is not quite level
+
+## v1.73.0 — 2026-12-24
+
+Eight more situations in PSAD, with twenty-four items. Every answer comes from a solver, and an independent auditor solved them blind.
+
+- cantilever method for a frame of two bays
+- beam with an internal hinge
+- three-bar truss: movement of the roller and of the top joint
+- composite floor beam with studs
+- bolted splice of the flanges of a beam
+- fixed beam at first yield and at plastic collapse
+- tied column with a given neutral axis
+- crate that slides or tips
+
+## v1.72.0 — 2026-12-24
+
+Eight more situations in HGE, with twenty-four items, in the topics that the board asks most. Every answer comes from a solver, and an independent auditor solved them blind.
+
+- hatch in a tank with compressed air: force, center of pressure, latch
+- gate that opens by itself when the water is high enough
+- hydraulic jack with a lever
+- wide fill on soft clay: effective stress and pore pressure, before and after
+- two parallel wall loads by Boussinesq
+- direct shear test: Mohr circle and principal stresses
+- saturated clay: dry unit weight, specific gravity and void ratio
+- long pipe with a nozzle: jet, discharge and power
+
 ## v1.71.0 — 2026-12-24
 
 Changes that Gemz asked for after using the app.

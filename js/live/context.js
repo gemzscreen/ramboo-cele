@@ -409,4 +409,76 @@ export const LIVE_CONTEXT = {
     seen: 'Comparing two cements, two suppliers or two curing methods from a few cylinders.',
     rules: ['t = (x̄<sub>1</sub> − x̄<sub>2</sub>)/[s<sub>p</sub>√(1/n<sub>1</sub> + 1/n<sub>2</sub>)]', 'Degrees of freedom: n<sub>1</sub> + n<sub>2</sub> − 2'],
   },
+  hill: {
+    seen: 'Vertical curves of roads and railways, speed humps, and the crest of a bridge, where cars that go too fast lose their grip.',
+    rules: ['On the hill: N = m(g cos φ − v²/R)', 'In the dip: N = m(g cos φ + v²/R)', 'Lift-off at the top: v² = gR'],
+  },
+  bin: {
+    seen: 'Pipes, logs and drums stacked between posts in a yard or on a truck. The posts must hold the push of the upper layer.',
+    rules: ['cos θ = (b − d)/d', 'Between the pipes: N = W₁/sin θ', 'On each wall: P = W₁/tan θ'],
+  },
+  twist: {
+    seen: 'A shaft with a gear between two locked couplings, or an edge beam that is twisted by a canopy and held by a column at each end.',
+    rules: ['T<sub>A</sub> + T<sub>B</sub> = T', 'Same turn: T<sub>A</sub>a = T<sub>B</sub>b', 'τ = 16T/(πd³)'],
+  },
+  post: {
+    seen: 'Marker posts of fish pens and channels, and floating booms that are tied to the bed of a river or a lake.',
+    rules: ['Moments about the anchor: wet length = L√s', 'sin θ = h/(L√s)', 'Pull = buoyant force − weight'],
+  },
+  sector: {
+    seen: 'Spillway gates of large dams. They are arcs so that a small hoist can lift them against deep water.',
+    rules: ['Level push = γby²/2', 'Upward push = weight of the water that the arc displaces', 'The resultant passes through the center of the arc'],
+  },
+  prop: {
+    seen: 'Placing a shore or a ladder over a barrier, and the longest pipe that can be carried around the corner of a corridor.',
+    rules: ['L = √(x² + a²)(x + b)/x', 'dL/dx = 0 gives x³ = a²b', 'L<sub>min</sub> = (a<sup>2/3</sup> + b<sup>2/3</sup>)<sup>3/2</sup>'],
+  },
+  crate: {
+    seen: 'Moving a cabinet, a refrigerator or a stack of hollow blocks, and checking formwork and water tanks for wind.',
+    rules: ['It slides at P = μW', 'It tips at P = Wb/(2y)', 'Limit height: y = b/(2μ)'],
+  },
+  tipgate: {
+    seen: 'Flood gates and spillway shutters that must open at night with nobody there, and the shutters on top of small dams.',
+    rules: ['F = γ y<sub>c</sub> A', 'Center of pressure below the middle: h²/(12y<sub>c</sub>)', 'It turns when the center of pressure reaches the shaft'],
+  },
+  jack: {
+    seen: 'Lifting a girder to change its bearing, prestressing, pile load tests, and the bottle jack in a truck.',
+    rules: ['p = W/A, the same in all the oil', 'Lift = P(L/c)(D/d)²', 'Rise in one stroke = s(d/D)²'],
+  },
+  piles: {
+    seen: 'Columns whose piles were driven out of place, and piers of bridges pushed by wind or an earthquake.',
+    rules: ['R = P/n ± M<sub>y</sub>x/Σx² ± M<sub>x</sub>y/Σy²', 'M = P × distance from the middle'],
+  },
+  floors: {
+    seen: 'Every building that is designed in the Philippines by the static force procedure of NSCP 2015.',
+    rules: ['F<sub>x</sub> = (V − F<sub>t</sub>)w<sub>x</sub>h<sub>x</sub>/Σwh', 'F<sub>t</sub> = 0.07TV when T is above 0.7 s, at most 0.25V', 'T = 0.0731h<sub>n</sub><sup>3/4</sup> for concrete frames'],
+  },
+  level: {
+    seen: 'Setting floor levels, sewer slopes and road grades, and checking an instrument that was dropped.',
+    rules: ['Rise = reading on A − reading on B', 'Error = tilt × (distance to A − distance to B)', 'Equal distances cancel the error'],
+  },
+  ring: {
+    seen: 'Lifting with slings, a lamp hung between two buildings, a power line with ice on it, and a truck pulled out of the mud with a rope.',
+    rules: ['T₁ cos α = T₂ cos β', 'T₁ sin α + T₂ sin β = W', 'T₁ = W cos β/sin(α + β)'],
+  },
+  rods: {
+    seen: 'A canopy or a walkway held by hangers from the roof, and a stiff pile cap on piles at different distances from its edge.',
+    rules: ['Moments about the hinge: F₁a + F₂b = PL', 'Straight bar: F₁/a = F₂/b', 'Stretch = Fs/(AE)'],
+  },
+  lock: {
+    seen: 'Ship locks on canals and rivers, and tide gates that close by themselves when the sea is higher than the river.',
+    rules: ['Net force: F = ½γℓ(H² − h²)', 'Height above the floor: (H³ − h³)/[3(H² − h²)]', 'Push between the leaves: N = F/(2 sin θ)'],
+  },
+  flood: {
+    seen: 'Rivers such as the Marikina and the Cagayan in a typhoon, when water leaves the channel and spreads over the low land beside it.',
+    rules: ['Each part: Q = (1/n)A(A/P)<sup>2/3</sup>√S', 'The water line between the parts is not wetted', 'Mean speed = ΣQ/ΣA'],
+  },
+  orders: {
+    seen: 'Cement, steel and fuel for a long project, where each delivery has a fixed cost and the store costs money too.',
+    rules: ['Yearly cost: C = DA/Q + QH/2', 'Least cost: Q = √(2DA/H)', 'At the best size both costs are equal'],
+  },
+  boat: {
+    seen: 'Ferries and survey boats that cross a river, and planes that must land in a side wind.',
+    rules: ['Speed across = v cos θ', 'Drift = (c − v sin θ)t', 'Straight across: sin θ = c/v'],
+  },
 };

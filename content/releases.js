@@ -1,6 +1,62 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.84.0', date: '2026-12-24', title: 'Eight new situations in PSAD', points: [
+    'Structures: two beams that cross, a fixed beam with a sinking end, a step ladder, and a long rod in a shaft.',
+    'Design: a force at an angle to welds, a bearing plate, a construction joint in shear, and the footing of a road sign.',
+  ] },
+  { version: '1.83.0', date: '2026-12-24', title: 'Six more live figures, 120 in all', points: [
+    'Structures: a load on two cables, and a stiff bar on two rods.',
+    'Water: lock gates, and a river that rises over its bank.',
+    'Mathematics and management: a boat across a river, and the best size of an order.',
+  ] },
+  { version: '1.82.0', date: '2026-12-24', title: 'Eight new situations in HGE', points: [
+    'Water: a float that opens a plate, a pair of lock gates, a pipeline on the sea bed, a river over its bank, and a raised channel bed.',
+    'Soil: a cone penetration test, friction piles in clay, and soil in a flask.',
+  ] },
+  { version: '1.81.0', date: '2026-12-24', title: 'Twelve new single problems in MSTE', points: [
+    'Management and safety: crews for rows of houses, cement orders, a crane mat, and dust in a shift.',
+    'Physics and materials: a boat across a river, the current of a motor, and the maturity of concrete.',
+    'Economics and mathematics: the best life of a machine, continuous interest, a shell, an arch, and a sample of bolts.',
+  ] },
+  { version: '1.80.0', date: '2026-12-24', title: 'Eight new situations in PSAD', points: [
+    'Structures: a truss that sticks out from a wall, a beam with a moment at one support, a load on two cables, and a stiff bar on two rods.',
+    'Design: bolts in tension and shear at once, a beam with bars in two layers, the punching load of a footing, and a shrunk steel tire.',
+  ] },
+  { version: '1.79.0', date: '2026-12-24', title: 'Eight new situations in HGE', points: [
+    'Water: a manometer with two mercury loops, the seal of a cofferdam, a platform on drums, and a trapezoidal canal.',
+    'Soil: a raft in a basement, a triaxial test with falling side pressure, a blend of two soils, and preloaded clay.',
+  ] },
+  { version: '1.78.0', date: '2026-12-24', title: 'Six more live figures, 114 in all', points: [
+    'Structures: a car over a hill, two pipes in a bin, and a shaft held at both ends.',
+    'Water and calculus: a marker post in a river, a sector gate, and the shortest prop over a fence.',
+  ] },
+  { version: '1.77.0', date: '2026-12-24', title: 'Eight new situations in PSAD', points: [
+    'Structures and mechanics: a triangular load, a frame with fixed feet, a car over a hill, two pipes in a bin, and a shaft fixed at both ends.',
+    'Design: cover plates on a steel beam, shear lag in two angles, and a continuous concrete beam by coefficients.',
+  ] },
+  { version: '1.76.0', date: '2026-12-24', title: 'Eight new situations in HGE', points: [
+    'Water: a sector gate, oil over water, a gate on three beams, a hinged pole, and a short pipe with a valve and bends.',
+    'Soil: clay below a lake, soft clay under a road fill, and clay that swells.',
+  ] },
+  { version: '1.75.0', date: '2026-12-24', title: 'Twelve new single problems in MSTE', points: [
+    'Construction management and safety: overtime, machine hour, crane bucket, fall arrest, and work in the heat.',
+    'Physics, economics and calculus: a crate on a braking truck, power factor, a falling pole, a debt, after-tax worth, a prop, and a basin.',
+  ] },
+  { version: '1.74.0', date: '2026-12-24', title: 'Six more live figures, 108 in all', points: [
+    'Structures: a crate that slides or tips, a column on nine piles, and the push of an earthquake on each floor.',
+    'Water and surveying: a gate that opens by itself, a hydraulic jack, and a level between two rods.',
+  ] },
+  { version: '1.73.0', date: '2026-12-24', title: 'Eight more situations in PSAD', points: [
+    'Structures: a frame by the cantilever method, a beam with an internal hinge, the movement of a truss and a beam that collapses with plastic hinges.',
+    'Design: a composite beam with studs, a bolted splice and a column with a given neutral axis. Mechanics: a crate that slides or tips.',
+    'The app has 614 computed problem types.',
+  ] },
+  { version: '1.72.0', date: '2026-12-24', title: 'Eight more situations in HGE', points: [
+    'Water: a hatch below compressed air, a gate that opens by itself, a lever jack and a pipe with a nozzle.',
+    'Soil: a fill on soft clay, two wall loads, the Mohr circle of a shear box test and a saturated clay.',
+    'The app has 606 computed problem types.',
+  ] },
   { version: '1.71.0', date: '2026-12-24', title: 'Figures that tell you what would really happen', points: [
     'All 102 live figures now say what the result means in the real world: the bridge collapses, the typhoon blows the tank over, the inspector rejects the fill.',
     'On a phone the drawing stays on the screen while you move the sliders.',
