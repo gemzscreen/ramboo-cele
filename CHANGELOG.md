@@ -4,6 +4,17 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.83.0 — 2026-12-24
+
+Six more live figures, 120 in all. An independent examiner computed all 102 numbers again from the inputs and every one agrees. After that check, eleven texts were corrected or made sharper.
+
+- Load on two cables: drag the ring toward the ceiling and see the pulls grow
+- Stiff bar on two rods: which rod carries more, and when the hinge must hold the bar down
+- Lock gates: the push between the two leaves for any angle and water level
+- River over its bank: how much of a flood flows on the plain
+- Best size of an order: the cost of trips against the cost of storage
+- Boat across a river: aim it so that it lands at the pier
+
 ## v1.82.0 — 2026-12-24
 
 Eight new situations in HGE, 678 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, the soil values of one problem were matched to each other and the wording of three problems was made sharper.

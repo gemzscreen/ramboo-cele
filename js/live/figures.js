@@ -31,6 +31,7 @@ import { bend, frame, well, bell, carts, sample } from './bendsAndBells.js';
 import { corner, tendon, wedge, sewer, hammer, eigen } from './cornersAndWaves.js';
 import { camera, pulley, roads, skid, chord, ttest } from './hoistsAndRoads.js';
 import { crate, tipgate, jack, piles, floors, level } from './cratesAndPiles.js';
+import { ring, rods, lock, flood, orders, boat } from './locksAndBoats.js';
 import { hill, bin, twist, post, sector, prop } from './hillsAndPosts.js';
 import { gauge, hinge, slide, caisson, rain, bulb } from './gaugesAndRain.js';
 import { drift, tank, wet, night, tree, uneven } from './swayAndSlopes.js';
@@ -151,4 +152,4 @@ const shot = {
   look: (v) => (v.h === 0 ? 'From ground level the range is largest at 45°, and two angles that add up to 90° give the same range.' : 'From a height, the best angle is below 45°: its tangent is the launch speed over the landing speed. The landing speed does not depend on the angle.'),
 };
 
-export const LIVE_FIGURES = [point, overhang, cantilever, twoSpan, truck, influence, truss, frame, hinge, cable, arch, mohr, gauge, torsion, twist, tee, bend, section, stirrups, interaction, prestress, tendon, footing, corner, plan, piles, column, bolts, drift, tank, sway, floors, haul, ladder, crate, bin, wedge, lot, curve, tree, bank, hill, sag, uneven, level, stopping, skid, traffic, queue, roads, wave, crane, shot, carts, pulley, slide, box, prop, path, normal, sample, fit, tangent, camera, integral, newton, chord, eigen, shake, horn, loan, costs, bell, ttest, gate, tipgate, sector, jack, dam, hull, post, tilt, caisson, spin, jet, pipe, hammer, reservoirs, channel, sewer, energy, jump, sluice, notch, pump, town, night, rain, well, phase, jar, stress, bulb, seepage, compaction, consolidation, strength, wall, stability, cut, bearing, slope, wet, slip];
+export const LIVE_FIGURES = [point, overhang, cantilever, twoSpan, truck, influence, truss, frame, hinge, cable, arch, mohr, gauge, torsion, twist, rods, tee, bend, section, stirrups, interaction, prestress, tendon, footing, corner, plan, piles, column, bolts, drift, tank, sway, floors, haul, ladder, crate, bin, ring, wedge, lot, curve, tree, bank, hill, sag, uneven, level, stopping, skid, traffic, queue, roads, wave, crane, shot, carts, boat, pulley, slide, box, prop, path, normal, sample, fit, tangent, camera, integral, newton, chord, eigen, shake, horn, loan, costs, orders, bell, ttest, gate, tipgate, sector, lock, jack, dam, hull, post, tilt, caisson, spin, jet, pipe, hammer, reservoirs, channel, flood, sewer, energy, jump, sluice, notch, pump, town, night, rain, well, phase, jar, stress, bulb, seepage, compaction, consolidation, strength, wall, stability, cut, bearing, slope, wet, slip];

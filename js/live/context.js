@@ -457,4 +457,28 @@ export const LIVE_CONTEXT = {
     seen: 'Setting floor levels, sewer slopes and road grades, and checking an instrument that was dropped.',
     rules: ['Rise = reading on A − reading on B', 'Error = tilt × (distance to A − distance to B)', 'Equal distances cancel the error'],
   },
+  ring: {
+    seen: 'Lifting with slings, a lamp hung between two buildings, a power line with ice on it, and a truck pulled out of the mud with a rope.',
+    rules: ['T₁ cos α = T₂ cos β', 'T₁ sin α + T₂ sin β = W', 'T₁ = W cos β/sin(α + β)'],
+  },
+  rods: {
+    seen: 'A canopy or a walkway held by hangers from the roof, and a stiff pile cap on piles at different distances from its edge.',
+    rules: ['Moments about the hinge: F₁a + F₂b = PL', 'Straight bar: F₁/a = F₂/b', 'Stretch = Fs/(AE)'],
+  },
+  lock: {
+    seen: 'Ship locks on canals and rivers, and tide gates that close by themselves when the sea is higher than the river.',
+    rules: ['Net force: F = ½γℓ(H² − h²)', 'Height above the floor: (H³ − h³)/[3(H² − h²)]', 'Push between the leaves: N = F/(2 sin θ)'],
+  },
+  flood: {
+    seen: 'Rivers such as the Marikina and the Cagayan in a typhoon, when water leaves the channel and spreads over the low land beside it.',
+    rules: ['Each part: Q = (1/n)A(A/P)<sup>2/3</sup>√S', 'The water line between the parts is not wetted', 'Mean speed = ΣQ/ΣA'],
+  },
+  orders: {
+    seen: 'Cement, steel and fuel for a long project, where each delivery has a fixed cost and the store costs money too.',
+    rules: ['Yearly cost: C = DA/Q + QH/2', 'Least cost: Q = √(2DA/H)', 'At the best size both costs are equal'],
+  },
+  boat: {
+    seen: 'Ferries and survey boats that cross a river, and planes that must land in a side wind.',
+    rules: ['Speed across = v cos θ', 'Drift = (c − v sin θ)t', 'Straight across: sin θ = c/v'],
+  },
 };

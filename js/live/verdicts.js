@@ -290,6 +290,26 @@ export const LIVE_VERDICTS = {
   loan: (v, r) => (r.total > 2 * v.P ? ['fail', `You pay for it ${n3(1 + r.total / v.P)} times`, `The bank gets ${n3(r.total / v.P)} times the loan in interest alone. Few families can carry this. A shorter term helps most.`]
     : r.total > 0.6 * v.P ? ['warn', 'The interest is heavy', `For every 100 pesos you borrow, you pay back ${n0(100 * (1 + r.total / v.P))}. If payments stop now, the bank can still claim ${n0(r.left)} thousand pesos.`]
       : ['ok', 'A loan you can live with', `For every 100 pesos you borrow, you pay back ${n0(100 * (1 + r.total / v.P))}.`]),
+  ring: (v, r) => { const T = Math.max(r.T1, r.T2); return T > 30 ? ['fail', 'A cable breaks', `It is taken to hold 30 kN and carries ${n3(T)}, although the load is only ${n3(v.W)} kN. Lower the ring or use longer cables.`]
+    : T > 20 ? ['warn', 'The cables are nearly at their limit', `The larger pull is ${n3(T)} kN of the 30 that a cable is taken to hold. A jerk when the load is lifted could break it.`]
+      : ['ok', 'The cables hold the load', `The larger pull is ${n3(T)} kN and each cable is taken to hold 30.`]; },
+  rods: (v, r) => (r.st > 250 ? ['fail', 'The far rod yields', `Its stress would be ${r.st < 251 ? r.st.toFixed(1) : n3(r.st)} MPa, over the 250 that the steel can take. It stretches for good, the near rod must take more, and the walkway sags.`]
+    : r.st > 150 ? ['warn', 'The far rod works hard', `Its stress is ${n3(r.st)} MPa of 250. A design would keep it below about 150, because a hanger that fails drops the walkway.`]
+      : ['ok', 'Both rods are safe', `The far rod has the larger stress, ${n3(r.st)} MPa of 250. The near rod helps less, because it is closer to the hinge.`]),
+  lock: (v, r) => (r.N > 3000 ? ['fail', 'The gates are crushed', `They are taken to stand a push of 3000 kN and get ${n3(r.N)}. The leaves buckle and the water rushes into the lock. Use a larger angle or a second pair of gates.`]
+    : r.N > 2000 ? ['warn', 'The gates are near their limit', `The push is ${n3(r.N)} kN of the 3000 that the gates are taken to stand. A ship that touches them could be enough.`]
+      : ['ok', 'The gates hold', `The push is ${n3(r.N)} kN and the gates are taken to stand 3000. To open them, the water must first be made level on both sides.`]),
+  flood: (v, r) => (r.y2 > 0.5 ? ['fail', 'The houses are flooded', `The water on the plain is ${n3(r.y2)} m deep and moves at ${n3(r.V2)} m/s. People must leave before this. A house belongs on higher ground or on posts.`]
+    : r.y2 > 0 ? ['warn', 'The river is over its bank', `There is ${n3(r.y2)} m of water on the plain. A small car can float in only 0.3 m, so do not drive through it. Leave now if the way is safe.`]
+      : 3 - v.y < 0.5 ? ['warn', 'The river is almost full', `Only ${n3(3 - v.y)} m of the bank is left. In a heavy rain a river can rise this much in an hour.`]
+        : ['ok', 'The river stays in its channel', `The water can still rise ${n3(3 - v.y)} m before it reaches the houses.`]),
+  orders: (v, r) => (v.Q / v.D > 0.25 && r.more < 25 ? ['warn', 'Cheap, but the cement gets old', `The last bags wait ${n3((12 * v.Q) / v.D)} months. Cement in bags should be used within about 3, before it gets damp and weak.`]
+    : r.more < 5 ? ['ok', 'A good size for the orders', `You pay at most ₱${n0(Math.max(1, Math.ceil(r.C - r.least)))} a year more than the least possible. Round the size to full trucks.`]
+    : r.more < 25 ? ['warn', v.Q < r.best ? 'Too many small orders' : 'Too much cement in the store', `This costs ₱${n0(r.C - r.least)} a year more than the best size.`]
+      : ['fail', 'Money is wasted', `This size costs ₱${n0(r.C - r.least)} a year more than the best one, ${v.Q < r.best ? 'most of it for papers and trucks' : 'and cement that waits too long gets hard in the bag'}.`]),
+  boat: (v, r) => { const d = Math.abs(r.d); return d <= 10 ? ['ok', 'The boat lands at the pier', `It crosses in ${n3(r.t)} s. The pier is 20 m long, so the boat may land up to 10 m to either side of its middle.`]
+    : d <= 60 ? ['warn', 'The boat misses the pier', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'} and must work its way back along the bank.`]
+      : ['fail', 'The boat lands far away', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'}. ${r.best === null ? 'The current is too fast for this boat. Wait until the river is calmer.' : 'Rocks or a bridge there could be dangerous. Aim better before you leave.'}`]; },
   costs: (v, r) => { const d = Math.abs(r.A - r.B); return d < 5 ? ['ok', 'Either choice is fine', 'The two methods cost about the same here. Choose the one that your crew knows.']
     : ['note', `The wrong choice costs ₱${n0(d)} thousand a month`, `For ${n0(v.n)} units, method ${r.A < r.B ? 'A' : 'B'} saves that much. A contractor who guesses can lose the profit of the whole job.`]; },
   bell: (v, r) => (3 - r.x < 1 ? ['fail', 'No room left to work', `The water inside is ${n3(r.x)} m deep, over a diver’s head, and only ${n3(3 - r.x)} m of air is left. Pump in more air.`]
