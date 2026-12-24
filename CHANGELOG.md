@@ -4,6 +4,13 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.97.0 — 2026-12-24
+
+Eight new situations in HGE, 782 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, givens and wording in seven problems were made clearer.
+
+- Soil: wall in an earthquake, clay treated with lime, footing with moments both ways, fill with stones, ring of clay in a consolidation test, creep of water below a dam
+- Water: pressure test of a pipeline, main that serves houses along its length
+
 ## v1.96.0 — 2026-12-24
 
 Eight new situations in PSAD, 774 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, the lintel, the timber strut and the beam depth problems were corrected in their wording, values and drawings.

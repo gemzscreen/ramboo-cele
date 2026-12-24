@@ -777,6 +777,14 @@ import psadRcMindepth001 from '../../content/templates/psad/PSAD-RC-MINDEPTH-001
 import psadPscCantilever001 from '../../content/templates/psad/PSAD-PSC-CANTILEVER-001.js';
 import psadTosHungspan001 from '../../content/templates/psad/PSAD-TOS-HUNGSPAN-001.js';
 import psadCodeLintel001 from '../../content/templates/psad/PSAD-CODE-LINTEL-001.js';
+import hgeLateralQuake001 from '../../content/templates/hge/HGE-LATERAL-QUAKE-001.js';
+import hgeClassLime001 from '../../content/templates/hge/HGE-CLASS-LIME-001.js';
+import hgeBearTwoways001 from '../../content/templates/hge/HGE-BEAR-TWOWAYS-001.js';
+import hgeCompStones001 from '../../content/templates/hge/HGE-COMP-STONES-001.js';
+import hgeConsolRing001 from '../../content/templates/hge/HGE-CONSOL-RING-001.js';
+import hgeSeepLane001 from '../../content/templates/hge/HGE-SEEP-LANE-001.js';
+import hgeFpPipetest001 from '../../content/templates/hge/HGE-FP-PIPETEST-001.js';
+import hgeWsEvendraw001 from '../../content/templates/hge/HGE-WS-EVENDRAW-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1488,6 +1496,14 @@ export const TEMPLATES = [
   psadPscCantilever001,
   psadTosHungspan001,
   psadCodeLintel001,
+  hgeLateralQuake001,
+  hgeClassLime001,
+  hgeBearTwoways001,
+  hgeCompStones001,
+  hgeConsolRing001,
+  hgeSeepLane001,
+  hgeFpPipetest001,
+  hgeWsEvendraw001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
