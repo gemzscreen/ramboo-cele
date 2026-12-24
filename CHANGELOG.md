@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.79.0 — 2026-12-24
+
+Eight new situations in HGE, 650 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. The wording of three questions was made sharper after the check.
+
+- Hydrostatics: manometer with two mercury loops, concrete seal of a cofferdam, platform on drums
+- Canal: hydraulic radius, discharge and Froude number of a trapezoidal section
+- Soil: raft in a basement, triaxial test with falling side pressure, two soils blended, clay that is preloaded
+
 ## v1.78.0 — 2026-12-24
 
 Six more live figures, 114 in all. Each has its comment from the real world. An independent reviewer recomputed them and checked the texts, and four texts were corrected.

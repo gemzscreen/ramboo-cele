@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.79.0', date: '2026-12-24', title: 'Eight new situations in HGE', points: [
+    'Water: a manometer with two mercury loops, the seal of a cofferdam, a platform on drums, and a trapezoidal canal.',
+    'Soil: a raft in a basement, a triaxial test with falling side pressure, a blend of two soils, and preloaded clay.',
+  ] },
   { version: '1.78.0', date: '2026-12-24', title: 'Six more live figures, 114 in all', points: [
     'Structures: a car over a hill, two pipes in a bin, and a shaft held at both ends.',
     'Water and calculus: a marker post in a river, a sector gate, and the shortest prop over a fence.',

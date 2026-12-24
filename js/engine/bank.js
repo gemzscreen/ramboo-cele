@@ -645,6 +645,14 @@ import psadEmHilltop001 from '../../content/templates/psad/PSAD-EM-HILLTOP-001.j
 import psadSomFixedshaft001 from '../../content/templates/psad/PSAD-SOM-FIXEDSHAFT-001.js';
 import psadRcCoeff001 from '../../content/templates/psad/PSAD-RC-COEFF-001.js';
 import psadEmPipes001 from '../../content/templates/psad/PSAD-EM-PIPES-001.js';
+import hgeHydroTwoloops001 from '../../content/templates/hge/HGE-HYDRO-TWOLOOPS-001.js';
+import hgeHydroSeal001 from '../../content/templates/hge/HGE-HYDRO-SEAL-001.js';
+import hgeStressBasement001 from '../../content/templates/hge/HGE-STRESS-BASEMENT-001.js';
+import hgeSoilUnload001 from '../../content/templates/hge/HGE-SOIL-UNLOAD-001.js';
+import hgeSoilBlend001 from '../../content/templates/hge/HGE-SOIL-BLEND-001.js';
+import hgeFlowCanal001 from '../../content/templates/hge/HGE-FLOW-CANAL-001.js';
+import hgeConsPreload001 from '../../content/templates/hge/HGE-CONS-PRELOAD-001.js';
+import hgeBuoyDrums001 from '../../content/templates/hge/HGE-BUOY-DRUMS-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1224,6 +1232,14 @@ export const TEMPLATES = [
   psadSomFixedshaft001,
   psadRcCoeff001,
   psadEmPipes001,
+  hgeHydroTwoloops001,
+  hgeHydroSeal001,
+  hgeStressBasement001,
+  hgeSoilUnload001,
+  hgeSoilBlend001,
+  hgeFlowCanal001,
+  hgeConsPreload001,
+  hgeBuoyDrums001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
