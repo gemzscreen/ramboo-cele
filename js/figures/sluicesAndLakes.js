@@ -16,7 +16,7 @@ export function figSectorGate({ R, q, b }) {
 export function figOilOverWaterWall({ a, s, c, b }) {
   const k = 190 / (a + c); const y = 50 + a * k;
   return svgFigure({ height: 290, label: `Tank with ${m(a)} m of oil on ${m(c)} m of water. The wall is ${m(b)} m long.`,
-    body: rect('fig-member', 120, 50, 260, n(a * k)) + rect('fig-water', 120, n(y), 260, n(c * k)) + line('fig-line-ink', 120, 34, 120, 240) + line('fig-line-ink', 120, 240, 380, 240) + line('fig-line-ink', 380, 34, 380, 240) + level(160, 50) + inkText(250, n(50 + (a * k) / 2 + 6), `oil, ${s}`, 'middle') + inkText(250, n(y + (c * k) / 2 + 6), 'water', 'middle') + verticalDimension({ x: 420, ys: [50, Math.round(y), 240], labels: [`${m(a)} m`, `${m(c)} m`] }) + dimText(380, 268, `wall ${m(b)} m long`, 'middle') });
+    body: rect('fig-member', 120, 50, 260, n(a * k)) + rect('fig-water', 120, n(y), 260, n(c * k)) + line('fig-line-ink', 120, 34, 120, 240) + line('fig-line-ink', 120, 240, 380, 240) + line('fig-line-ink', 380, 34, 380, 240) + level(160, 50) + inkText(250, n(50 + (a * k) / 2 + 6), `oil, specific gravity ${s}`, 'middle') + inkText(250, n(y + (c * k) / 2 + 6), 'water', 'middle') + verticalDimension({ x: 420, ys: [50, Math.round(y), 240], labels: [`${m(a)} m`, `${m(c)} m`] }) + dimText(380, 268, `wall ${m(b)} m long`, 'middle') });
 }
 
 export function figThreeBeamGate({ H, b }) {
@@ -37,20 +37,20 @@ export function figSoftClayFill({ G, z, PI, gf }) {
 }
 
 export function figSwellClay({ Gs, w1, w2 }) {
-  const f = 46; const box = (x, w, t) => rect('fig-water', x, n(190 - f - w * 2.7), 110, n(w * 2.7)) + rect('fig-member', x, 190 - f, 110, f) + inkText(x + 55, 190 - f / 2 + 6, 'solids', 'middle') + inkText(x + 55, n(190 - f - w * 1.35 + 6), 'water', 'middle') + dimText(x + 55, 214, t, 'middle') + inkText(x + 55, 238, `${w}% water`, 'middle');
+  const f = 66; const box = (x, w, t) => rect('fig-water', x, n(190 - f - w * 1.78), 110, n(w * 1.78)) + rect('fig-member', x, 190 - f, 110, f) + inkText(x + 55, 190 - f / 2 + 6, 'solids', 'middle') + inkText(x + 55, n(190 - f - w * 0.89 + 6), 'water', 'middle') + dimText(x + 55, 214, t, 'middle') + inkText(x + 55, 238, `${w}% water`, 'middle');
   return svgFigure({ height: 280, label: `Saturated clay with ${w1}% of water before and ${w2}% after swelling. Specific gravity of the solids ${Gs}.`,
-    body: box(120, w1, 'before') + box(350, w2, 'after') + line('fig-line-ink', 252, 150, 322, 150) + poly('fig-ink-fill', [[320, 145], [320, 155], [330, 150]]) + dimText(290, 268, `solids: specific gravity ${Gs}`, 'middle') });
+    body: box(120, w1, 'before') + box(350, w2, 'after') + line('fig-line-ink', 252, 150, 322, 150) + poly('fig-ink-fill', [[320, 145], [320, 155], [330, 150]]) + dimText(290, 268, `specific gravity of the solids ${Gs}`, 'middle') });
 }
 
 export function figFittingLosses({ H, L, D, kv, kb }) {
   return svgFigure({ height: 300, label: `Two tanks whose water levels differ by ${m(H)} m, joined by a pipe ${L} m long and ${D} mm wide with two bends and a valve.`,
     body: rect('fig-water', 40, 50, 110, 80) + line('fig-line-ink', 40, 34, 40, 130) + line('fig-line-ink', 40, 130, 150, 130) + line('fig-line-ink', 150, 34, 150, 130) + rect('fig-water', 440, 150, 110, 90) + line('fig-line-ink', 440, 134, 440, 240) + line('fig-line-ink', 440, 240, 550, 240) + line('fig-line-ink', 550, 134, 550, 240)
       + rect('fig-water', 150, 104, 100, 14) + rect('fig-water', 236, 104, 14, 114) + rect('fig-water', 236, 204, 204, 14) + line('fig-ink', 150, 104, 250, 104) + line('fig-ink', 150, 118, 236, 118) + line('fig-ink', 250, 104, 250, 204) + line('fig-ink', 236, 118, 236, 218) + line('fig-ink', 250, 204, 440, 204) + line('fig-ink', 236, 218, 440, 218)
-      + poly('fig-ink-fill', [[332, 198], [332, 224], [350, 211]]) + poly('fig-ink-fill', [[368, 198], [368, 224], [350, 211]]) + dimText(350, 188, `valve, ${m(kv)}`, 'middle') + dimText(262, 98, `bend, ${m(kb)}`) + dimText(224, 236, `bend, ${m(kb)}`, 'end') + inkText(300, 262, `pipe ${L} m, ${D} mm`, 'middle') + line('fig-guide', 150, 50, 420, 50) + verticalDimension({ x: 410, ys: [50, 150], labels: [`${m(H)} m`], side: 'left' }) + line('fig-guide', 400, 150, 440, 150) });
+      + poly('fig-ink-fill', [[332, 198], [332, 224], [350, 211]]) + poly('fig-ink-fill', [[368, 198], [368, 224], [350, 211]]) + dimText(350, 188, `valve, ${m(kv)}`, 'middle') + dimText(262, 134, `bend, ${m(kb)}`) + dimText(224, 236, `bend, ${m(kb)}`, 'end') + inkText(300, 262, `pipe ${L} m, ${D} mm`, 'middle') + line('fig-guide', 150, 50, 420, 50) + verticalDimension({ x: 410, ys: [50, 150], labels: [`${m(H)} m`], side: 'left' }) + line('fig-guide', 400, 150, 440, 150) });
 }
 
 export function figHingedPole({ L, h, s, A }) {
   const k = 330 / L; const t = Math.asin(h / (L * Math.sqrt(s))); const [x, y] = [110, 270]; const top = y - h * k; const [ex, ey] = [x + 330 * Math.cos(t), y - 330 * Math.sin(t)]; const o = Math.max(0, 34 - ey); const [sx, sy] = [6 * Math.sin(t), 6 * Math.cos(t)];
   return svgFigure({ height: Math.round(y + o + 40), label: `Pole ${m(L)} m long hinged at the bed of a pond ${m(h)} m deep.`,
-    body: rect('fig-water', 50, n(top + o), 440, n(h * k)) + ground(50, 540, Math.round(y + o)) + poly('fig-member', [[x - sx, y + o - sy], [ex - sx, ey + o - sy], [ex + sx, ey + o + sy], [x + sx, y + o + sy]]) + dot(x, y + o, 6) + level(80, top + o) + dimText(x - 4, n(y + o + 28), 'hinge', 'middle') + dimText(410, n(y + o - 14), `${A} cm², ${s}`, 'middle') + inkText(n(ex + 14), n(ey + o + 6), `${m(L)} m long`) + verticalDimension({ x: 500, ys: [Math.round(top + o), Math.round(y + o)], labels: [`${m(h)} m`] }) });
+    body: rect('fig-water', 50, n(top + o), 440, n(h * k)) + ground(50, 540, Math.round(y + o)) + poly('fig-member', [[x - sx, y + o - sy], [ex - sx, ey + o - sy], [ex + sx, ey + o + sy], [x + sx, y + o + sy]]) + dot(x, y + o, 6) + level(80, top + o) + dimText(x - 4, n(y + o + 28), 'hinge', 'middle') + dimText(368, n(y + o - 12), `area ${A} cm², specific gravity ${s}`, 'middle') + inkText(n(ex + 14), n(ey + o + 6), `${m(L)} m long`) + verticalDimension({ x: 500, ys: [Math.round(top + o), Math.round(y + o)], labels: [`${m(h)} m`] }) });
 }

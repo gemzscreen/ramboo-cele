@@ -629,6 +629,14 @@ import msteEconPayoff001 from '../../content/templates/mste/MSTE-ECON-PAYOFF-001
 import msteEconAftertax001 from '../../content/templates/mste/MSTE-ECON-AFTERTAX-001.js';
 import msteCalcProp001 from '../../content/templates/mste/MSTE-CALC-PROP-001.js';
 import msteCalcBasin001 from '../../content/templates/mste/MSTE-CALC-BASIN-001.js';
+import hgeHydroSector001 from '../../content/templates/hge/HGE-HYDRO-SECTOR-001.js';
+import hgeHydroTwoliquids001 from '../../content/templates/hge/HGE-HYDRO-TWOLIQUIDS-001.js';
+import hgeHydroThreebeams001 from '../../content/templates/hge/HGE-HYDRO-THREEBEAMS-001.js';
+import hgeStressLake001 from '../../content/templates/hge/HGE-STRESS-LAKE-001.js';
+import hgeSoilSoftfill001 from '../../content/templates/hge/HGE-SOIL-SOFTFILL-001.js';
+import hgeSoilSwell001 from '../../content/templates/hge/HGE-SOIL-SWELL-001.js';
+import hgeFlowFittings001 from '../../content/templates/hge/HGE-FLOW-FITTINGS-001.js';
+import hgeBuoyPole001 from '../../content/templates/hge/HGE-BUOY-POLE-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1192,6 +1200,14 @@ export const TEMPLATES = [
   msteEconAftertax001,
   msteCalcProp001,
   msteCalcBasin001,
+  hgeHydroSector001,
+  hgeHydroTwoliquids001,
+  hgeHydroThreebeams001,
+  hgeStressLake001,
+  hgeSoilSoftfill001,
+  hgeSoilSwell001,
+  hgeFlowFittings001,
+  hgeBuoyPole001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

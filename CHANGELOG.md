@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.76.0 — 2026-12-24
+
+Eight new situations in HGE, 634 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree.
+
+- Hydrostatics: sector gate with its hinge at the water surface, tank wall with oil over water, gate on three beams with equal loads
+- Buoyancy: pole hinged at the bed of a pond
+- Pipe flow: short pipe with a valve and bends
+- Soil: clay below a lake that is drained, soft clay under a fill, clay that swells
+
 ## v1.75.0 — 2026-12-24
 
 Twelve new single problems in MSTE, 626 computed problem types in all. An independent examiner solved 36 versions blind: 35 agreed, and the last one showed that the concrete for the crane bucket must be lifted in a whole number of buckets, which the answer now counts.
