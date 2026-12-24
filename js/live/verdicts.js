@@ -39,6 +39,28 @@ function girder(top, bottom) {
 
 export const LIVE_VERDICTS = {
   // ---------- PSAD ----------
+  hill: (v, r) => (r.top <= 0 ? ['fail', 'The car leaves the road at the top', 'For a moment nobody can steer or brake. If the road bends or a truck comes the other way, the driver can do nothing until the wheels are back on the ground.']
+    : r.a >= 9.81 * Math.cos(Math.PI / 6) ? ['fail', 'The car leaves the road on the slopes', 'The top would still hold it, but on the steep parts less of the weight presses on the road, so the wheels lift there first. Slow down before the hill.']
+    : v.V > 0.7 * r.Vf ? ['warn', 'Little grip at the top', `At the top the road carries only ${n3((100 * r.top) / r.W)}% of the weight, so braking there is much weaker. In the dip the springs carry ${n3((100 * r.dip) / r.W)}%.`]
+      : ['ok', 'The wheels keep their grip', `The road carries ${n3((100 * r.top) / r.W)}% of the weight at the top and ${n3((100 * r.dip) / r.W)}% in the dip. Whether the driver can see over the top in time is another check.`]),
+  bin: (v, r) => (r.P > 15 ? ['fail', 'The wall gives way', `It is taken to hold 15 kN and the pipe pushes with ${n3(r.P)}. The wall breaks, the upper pipe drops, and both can roll over whoever stands there.`]
+    : r.P > 10 ? ['warn', 'The wall is close to its limit', `The pipe pushes with ${n3(r.P)} kN of the 15 that the wall is taken to hold. A bump from a forklift could be enough.`]
+      : ['ok', 'The stack is safe', `Each wall is pushed with ${n3(r.P)} kN and is taken to hold 15.`]),
+  twist: (v, r) => ((r.s * Math.min(r.TA, r.TB)) / Math.max(r.TA, r.TB) > 145 ? ['fail', 'The whole shaft yields', `Mild steel yields in shear at about 145 MPa and both parts would go past it, up to ${n3(r.s)}. Neither can help the other. Use a thicker shaft.`]
+    : r.s > 145 ? ['fail', 'The shaft yields', `Mild steel yields in shear at about 145 MPa and this shaft would reach ${n3(r.s)}. The part next to the ${v.a <= 1.5 ? 'left' : 'right'} end stays twisted, and the other part has to take more.`]
+    : r.s > 99 ? ['warn', 'Over the usual design limit', `The shaft works at ${n3(r.s)} MPa and designers allow about 99. A sudden jam could twist it for good. ${v.a === 1.5 ? 'Use' : 'Move the torque toward the middle or use'} a thicker shaft.`]
+      : ['ok', 'The shaft holds', `It works at ${n3(r.s)} MPa, and mild steel yields in shear at about 145.`]),
+  post: (v, r) => (r.sunk ? ['fail', 'The marker is under water', 'Boats no longer see it and can hit it. In a flood this happens without anyone noticing. Use a longer post or a float on a chain.']
+    : r.q < 25 ? ['warn', 'The post lies almost flat', `It leans at only ${n3(r.q)}°. Its end is just ${n3(r.tip)} m above the water, so a boat at night may run into it.`]
+      : r.up && r.tip < 0.5 ? ['warn', 'Little of the post is left to see', `Only ${n3(r.tip)} m stands above the water. A little more rain in the hills and the marker is gone.`]
+        : ['ok', 'The marker can be seen', `Its end is ${n3(r.tip)} m above the water. The anchor must hold ${n3(r.T)} N${r.T < 400 ? ', less than the weight of a child' : ''}.`]),
+  sector: (v, r) => (r.F > 1500 ? ['fail', 'The hinge fails', `The hinge and its arms are taken to carry 1500 kN and the water pushes with ${n3(r.F)}. If the arms buckle, the gate is swept away and a wall of water runs downstream.`]
+    : r.F > 1000 ? ['warn', 'The hinge is close to its limit', `It carries ${n3(r.F)} kN of the 1500 that it is taken to hold. Rust or a dry hinge that grips has broken such gates. Open the gate before the flood comes.`]
+      : ['ok', 'The gate holds the water', `The hinge carries ${n3(r.F)} kN of the 1500 that it is taken to hold.`]),
+  prop: (v, r) => (r.least > 6 ? ['fail', 'No 6 m pipe can do it', `Even the best prop is ${n3(r.least)} m long, and steel pipes are sold in lengths of 6 m. Splice two pipes or prop the wall from another place.`]
+    : r.L > 6 ? ['fail', 'A 6 m pipe does not reach', `This place needs ${n3(r.L)} m. A 6 m pipe reaches if you move its foot toward the best place, ${n3(r.best)} m from the fence.`]
+      : r.L < r.least * 1.02 ? ['ok', 'About the shortest prop', `It is ${n3(r.L)} m long. A 6 m pipe leaves ${n3(6 - r.L)} m to cut off, and a shorter prop is also harder to buckle.`]
+        : ['warn', 'It reaches, but it is too long', `It is ${n3(r.L - r.least)} m longer than needed. A longer prop bends sideways more easily and wastes steel.`]),
   crate: (v, r) => (r.tips ? ['fail', 'The crate falls on its face', `At ${n3(r.P)} kN the back lifts off the floor before the crate slides. Whoever stands in front of it can be crushed. Push lower.`]
     : v.y > 0.8 * r.top ? ['warn', 'It slides, but it is about to tip', 'A crack in the floor that stops the front edge can tip it over. Push lower, and stop if the crate catches.']
       : ['ok', 'The crate slides safely', `It moves at ${n3(r.P)} kN, about the push of ${r.P <= 0.4 ? 'one person' : r.P <= 0.8 ? 'two people' : 'three or more people'}, and stays upright.`]),

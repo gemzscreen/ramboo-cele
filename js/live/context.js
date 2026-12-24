@@ -409,6 +409,30 @@ export const LIVE_CONTEXT = {
     seen: 'Comparing two cements, two suppliers or two curing methods from a few cylinders.',
     rules: ['t = (x̄<sub>1</sub> − x̄<sub>2</sub>)/[s<sub>p</sub>√(1/n<sub>1</sub> + 1/n<sub>2</sub>)]', 'Degrees of freedom: n<sub>1</sub> + n<sub>2</sub> − 2'],
   },
+  hill: {
+    seen: 'Vertical curves of roads and railways, speed humps, and the crest of a bridge, where cars that go too fast lose their grip.',
+    rules: ['On the hill: N = m(g cos φ − v²/R)', 'In the dip: N = m(g cos φ + v²/R)', 'Lift-off at the top: v² = gR'],
+  },
+  bin: {
+    seen: 'Pipes, logs and drums stacked between posts in a yard or on a truck. The posts must hold the push of the upper layer.',
+    rules: ['cos θ = (b − d)/d', 'Between the pipes: N = W₁/sin θ', 'On each wall: P = W₁/tan θ'],
+  },
+  twist: {
+    seen: 'A shaft with a gear between two locked couplings, or an edge beam that is twisted by a canopy and held by a column at each end.',
+    rules: ['T<sub>A</sub> + T<sub>B</sub> = T', 'Same turn: T<sub>A</sub>a = T<sub>B</sub>b', 'τ = 16T/(πd³)'],
+  },
+  post: {
+    seen: 'Marker posts of fish pens and channels, and floating booms that are tied to the bed of a river or a lake.',
+    rules: ['Moments about the anchor: wet length = L√s', 'sin θ = h/(L√s)', 'Pull = buoyant force − weight'],
+  },
+  sector: {
+    seen: 'Spillway gates of large dams. They are arcs so that a small hoist can lift them against deep water.',
+    rules: ['Level push = γby²/2', 'Upward push = weight of the water that the arc displaces', 'The resultant passes through the center of the arc'],
+  },
+  prop: {
+    seen: 'Placing a shore or a ladder over a barrier, and the longest pipe that can be carried around the corner of a corridor.',
+    rules: ['L = √(x² + a²)(x + b)/x', 'dL/dx = 0 gives x³ = a²b', 'L<sub>min</sub> = (a<sup>2/3</sup> + b<sup>2/3</sup>)<sup>3/2</sup>'],
+  },
   crate: {
     seen: 'Moving a cabinet, a refrigerator or a stack of hollow blocks, and checking formwork and water tanks for wind.',
     rules: ['It slides at P = μW', 'It tips at P = Wb/(2y)', 'Limit height: y = b/(2μ)'],

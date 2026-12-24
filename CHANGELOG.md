@@ -4,6 +4,17 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.78.0 — 2026-12-24
+
+Six more live figures, 114 in all. Each has its comment from the real world. An independent reviewer recomputed them and checked the texts, and four texts were corrected.
+
+- Car over a hill and through a dip
+- Two pipes in a bin
+- Shaft held at both ends
+- Marker post in a river
+- Sector (Tainter) gate
+- Shortest prop over a fence
+
 ## v1.77.0 — 2026-12-24
 
 Eight new situations in PSAD, 642 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree.
