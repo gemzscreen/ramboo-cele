@@ -409,4 +409,28 @@ export const LIVE_CONTEXT = {
     seen: 'Comparing two cements, two suppliers or two curing methods from a few cylinders.',
     rules: ['t = (x̄<sub>1</sub> − x̄<sub>2</sub>)/[s<sub>p</sub>√(1/n<sub>1</sub> + 1/n<sub>2</sub>)]', 'Degrees of freedom: n<sub>1</sub> + n<sub>2</sub> − 2'],
   },
+  crate: {
+    seen: 'Moving a cabinet, a refrigerator or a stack of hollow blocks, and checking formwork and water tanks for wind.',
+    rules: ['It slides at P = μW', 'It tips at P = Wb/(2y)', 'Limit height: y = b/(2μ)'],
+  },
+  tipgate: {
+    seen: 'Flood gates and spillway shutters that must open at night with nobody there, and the shutters on top of small dams.',
+    rules: ['F = γ y<sub>c</sub> A', 'Center of pressure below the middle: h²/(12y<sub>c</sub>)', 'It turns when the center of pressure reaches the shaft'],
+  },
+  jack: {
+    seen: 'Lifting a girder to change its bearing, prestressing, pile load tests, and the bottle jack in a truck.',
+    rules: ['p = W/A, the same in all the oil', 'Lift = P(L/c)(D/d)²', 'Rise in one stroke = s(d/D)²'],
+  },
+  piles: {
+    seen: 'Columns whose piles were driven out of place, and piers of bridges pushed by wind or an earthquake.',
+    rules: ['R = P/n ± M<sub>y</sub>x/Σx² ± M<sub>x</sub>y/Σy²', 'M = P × distance from the middle'],
+  },
+  floors: {
+    seen: 'Every building that is designed in the Philippines by the static force procedure of NSCP 2015.',
+    rules: ['F<sub>x</sub> = (V − F<sub>t</sub>)w<sub>x</sub>h<sub>x</sub>/Σwh', 'F<sub>t</sub> = 0.07TV when T is above 0.7 s, at most 0.25V', 'T = 0.0731h<sub>n</sub><sup>3/4</sup> for concrete frames'],
+  },
+  level: {
+    seen: 'Setting floor levels, sewer slopes and road grades, and checking an instrument that was dropped.',
+    rules: ['Rise = reading on A − reading on B', 'Error = tilt × (distance to A − distance to B)', 'Equal distances cancel the error'],
+  },
 };

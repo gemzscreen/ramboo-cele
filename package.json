@@ -1,6 +1,6 @@
 {
   "name": "ramboo-cele",
-  "version": "1.73.0",
+  "version": "1.74.0",
   "private": true,
   "description": "Ramboo CELE App — original board-style CELE practice. The sources are plain ES modules; npm run offline-list puts them into dist/app.js, the one file visitors download.",
   "type": "module",

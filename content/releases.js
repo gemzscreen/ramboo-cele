@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.74.0', date: '2026-12-24', title: 'Six more live figures, 108 in all', points: [
+    'Structures: a crate that slides or tips, a column on nine piles, and the push of an earthquake on each floor.',
+    'Water and surveying: a gate that opens by itself, a hydraulic jack, and a level between two rods.',
+  ] },
   { version: '1.73.0', date: '2026-12-24', title: 'Eight more situations in PSAD', points: [
     'Structures: a frame by the cantilever method, a beam with an internal hinge, the movement of a truss and a beam that collapses with plastic hinges.',
     'Design: a composite beam with studs, a bolted splice and a column with a given neutral axis. Mechanics: a crate that slides or tips.',

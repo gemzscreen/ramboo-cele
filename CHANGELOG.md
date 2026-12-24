@@ -4,6 +4,17 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.74.0 — 2026-12-24
+
+Six more live figures, 108 in all. Each has its comment from the real world, and an independent reviewer checked the texts.
+
+- Slide or tip? A crate pushed at any height
+- Gate that opens by itself when the water is high enough
+- Hydraulic jack: hand, lever and two pistons
+- Column on nine piles, away from the middle of the group
+- Earthquake on each floor by the static force procedure of NSCP 2015
+- Level between two rods, with a line of sight that is not quite level
+
 ## v1.73.0 — 2026-12-24
 
 Eight more situations in PSAD, with twenty-four items. Every answer comes from a solver, and an independent auditor solved them blind.

@@ -39,6 +39,18 @@ function girder(top, bottom) {
 
 export const LIVE_VERDICTS = {
   // ---------- PSAD ----------
+  crate: (v, r) => (r.tips ? ['fail', 'The crate falls on its face', `At ${n3(r.P)} kN the back lifts off the floor before the crate slides. Whoever stands in front of it can be crushed. Push lower.`]
+    : v.y > 0.8 * r.top ? ['warn', 'It slides, but it is about to tip', 'A crack in the floor that stops the front edge can tip it over. Push lower, and stop if the crate catches.']
+      : ['ok', 'The crate slides safely', `It moves at ${n3(r.P)} kN, about the push of ${r.P <= 0.4 ? 'one person' : r.P <= 0.8 ? 'two people' : 'three or more people'}, and stays upright.`]),
+  piles: (v, r) => (r.most > 900 ? v.x === 0 && v.y === 0 ? ['fail', 'All nine piles fail', `Each carries ${n3(r.most)} kN. They are taken to be safe for 600 and to fail at about 900. The column goes down with its cap, and the floors above crack.`]
+    : v.x === 0 || v.y === 0 ? ['fail', 'A row of piles fails', `Three edge piles carry ${n3(r.most)} kN each. They are taken to be safe for 600 and to fail at about 900. That side sinks and the cap tilts.`]
+    : ['fail', 'A corner pile fails', `It carries ${n3(r.most)} kN. The piles are taken to be safe for 600 and to fail at about 900. The corner sinks, the cap tilts, and the next piles take more than they can.`]
+    : r.least < 0 ? ['warn', 'A pile is in tension', `The least loaded pile is pulled up with ${n3(-r.least)} kN. Piles that are not tied into the cap let that corner lift.`]
+      : r.most > 600 ? ['warn', 'It would not pass the design check', `The most loaded pile carries ${n3(r.most)} kN, and 600 is taken as safe. It may stand for now, but the margin for an earthquake is used up.`]
+        : ['ok', 'The piles share the load', `The most loaded pile carries ${n3(r.most)} kN of the 600 that is taken as safe.`]),
+  floors: (v, r) => (r.safe < 1 ? ['fail', 'The building tips over', `The earthquake turns it with ${n3(r.M)} kN·m, more than its weight can hold. Unless piles hold down the back columns, it can fall on its side.`]
+    : r.safe < 1.5 ? ['warn', 'The back columns may lift', `The weight holds only ${n3(r.safe)} times the overturning moment. The columns on one side can go into tension, and those on the other side take far more load.`]
+      : ['ok', 'It will not overturn', `The weight holds ${n3(r.safe)} times the overturning moment. The columns of the ground floor still have to carry the whole ${n3(r.V)} kN of shear.`]),
   beam: (v, r) => against(r.Mmax, 100,
     ['The floor beam breaks', `The moment is ${n3(r.Mmax)} kN·m and this beam is taken to carry 100. The bottom bars yield, the cracks open wide under the load, and that part of the floor comes down.`],
     ['The beam holds, with little to spare', `It uses ${n3(r.Mmax)}% of a strength taken as 100 kN·m. A heavier machine, or the same load closer to midspan, could break it.`],
@@ -180,6 +192,9 @@ export const LIVE_VERDICTS = {
     : r.hit > 0 ? ['fail', `Crash at ${n0(r.hit)} km/h`, `It is a slow hit, like a fall from ${fall(u)} m. The car is damaged, and a person on foot is still badly hurt.`]
       : r.spare < v.V / 3.6 ? ['warn', 'The car stops just in time', `Only ${n3(r.spare)} m are left. A glance at the phone, one more second, would have ended in a crash.`]
         : ['ok', 'The car stops in time', `It stops ${n3(r.spare)} m before the obstacle.`]; },
+  level: (v, r) => { const e = Math.abs(r.err); return e > 15 ? ['fail', 'This level run must be repeated', `One setup is already wrong by ${n3(e)} mm. In a sewer of 80 m at a slope of 0.5% that is ${n3((100 * e) / 400)}% of the whole fall, and the next setups can add to it.`]
+    : e > 3.4 ? ['warn', 'Too large for good work', `The error is ${n3(e)} mm. Ordinary leveling allows about 12 mm times the root of the kilometers, which is 3.4 mm here.`]
+      : ['ok', 'Good leveling', e < 0.05 ? (v.t === 0 ? 'The error is zero because the line of sight is level.' : 'The error is zero, even though the instrument is out of adjustment.') : `The error is ${n3(e)} mm, inside the 3.4 mm that ordinary leveling allows for 80 m.`]; },
   skid: (v, r) => (v.V >= 30 ? ['fail', 'A serious crash', `The car still hit at ${n3(v.V)} km/h, like a fall from ${fall(v.V / 3.6)} m. The skid marks prove that it was doing ${n3(r.U)} km/h, whatever the driver says.`]
     : v.V > 0 ? ['warn', 'A crash that braking softened', `The car was doing ${n3(r.U)} km/h and hit at ${n3(v.V)}. The brakes took away ${n0((100 * r.lost) / (r.U * r.U))}% of the energy.`]
       : ['ok', 'The car stopped in time', `It was doing ${n3(r.U)} km/h, and the marks alone prove it.`]),
@@ -262,6 +277,13 @@ export const LIVE_VERDICTS = {
     : ['warn', 'Do not pay more for it yet', `The difference of ${n3(r.gap)} MPa may be luck. Test more cylinders before you change the mix for a whole building.`]),
 
   // ---------- HGE ----------
+  tipgate: (v, r) => (r.at === Infinity ? ['warn', 'It can never open by itself', 'The water only presses it harder on its stop. In a flood the river goes over the wall, unless somebody comes to turn the gate.']
+    : r.at < 0 ? ['fail', 'It cannot hold the water', 'The gate opens before the water reaches its top edge, so the canal behind it never fills. Raise the shaft.']
+      : r.M > 1e-9 ? ['note', 'The gate has opened', `The water stands above the opening level of ${n3(r.at)} m, so it runs out by itself. Nobody may stand in the channel below: the wave comes without warning.`]
+        : ['ok', 'The gate is shut and holds', `The water can still rise by ${n3(r.at - v.y)} m before the gate opens. That is the safety valve of the town upstream.`]),
+  jack: (v, r) => (r.p > 40 ? ['fail', 'This jack is too small for the load', `Carrying this load puts the oil at ${n3(r.p)} MPa, and this jack is taken to hold 40. The seals can burst and the load can drop. Use a larger piston.`]
+    : r.can < v.W ? ['warn', 'The load does not move', `This hand can lift ${n3(r.can)} kN and the load is ${v.W}. It takes ${n3(r.need)} N. Do not put a pipe over the lever: it can bend the pin or snap back.`]
+      : ['ok', 'The load goes up', `It takes ${n3(r.need)} N at the hand. Put blocks under the load as it rises. Nobody goes under a load that only a jack holds.`]),
   gate: (v, r) => against(r.Pstop, 150,
     ['The stop breaks and the gate bursts open', `The stop feels ${n3(r.Pstop)} kN and is taken to hold 150. The gate swings open at once, and the water floods everything downstream.`],
     ['The stop is close to its limit', `It feels ${n3(r.Pstop)} kN of the 150 it is taken to hold. If the river rises in a storm, the gate goes.`],
