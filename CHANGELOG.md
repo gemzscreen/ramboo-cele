@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.98.0 — 2026-12-24
+
+Sixteen new single problems in MSTE, 798 computed problem types in all. An independent examiner solved 48 questions blind and all 48 answers agree. After the check, givens and wording in thirteen problems were made clearer.
+
+- Mathematics: limit of a difference of two large lengths, value reached after a long time by the Laplace transform, exact equation, flood of a return period (Gumbel), routes on a street grid, Simpson's three-eighths rule
+- Physics: insulated hot pipe, lamp under water, fault in a buried cable
+- Transportation, construction and materials: signal green times, two mean speeds, overhaul, pumping out a flooded pit, hot asphalt, rusting sheet piles, drying boards
+
 ## v1.97.0 — 2026-12-24
 
 Eight new situations in HGE, 782 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, givens and wording in seven problems were made clearer.

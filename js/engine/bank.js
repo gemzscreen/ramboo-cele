@@ -785,6 +785,22 @@ import hgeConsolRing001 from '../../content/templates/hge/HGE-CONSOL-RING-001.js
 import hgeSeepLane001 from '../../content/templates/hge/HGE-SEEP-LANE-001.js';
 import hgeFpPipetest001 from '../../content/templates/hge/HGE-FP-PIPETEST-001.js';
 import hgeWsEvendraw001 from '../../content/templates/hge/HGE-WS-EVENDRAW-001.js';
+import msteCalcRootdiff001 from '../../content/templates/mste/MSTE-CALC-ROOTDIFF-001.js';
+import msteDeFinalvalue001 from '../../content/templates/mste/MSTE-DE-FINALVALUE-001.js';
+import msteDeExact001 from '../../content/templates/mste/MSTE-DE-EXACT-001.js';
+import msteEdaGumbel001 from '../../content/templates/mste/MSTE-EDA-GUMBEL-001.js';
+import msteEdaRoutes001 from '../../content/templates/mste/MSTE-EDA-ROUTES-001.js';
+import msteNmThreeeighths001 from '../../content/templates/mste/MSTE-NM-THREEEIGHTHS-001.js';
+import mstePhysPipeloss001 from '../../content/templates/mste/MSTE-PHYS-PIPELOSS-001.js';
+import mstePhysUnderwater001 from '../../content/templates/mste/MSTE-PHYS-UNDERWATER-001.js';
+import mstePhysCablefault001 from '../../content/templates/mste/MSTE-PHYS-CABLEFAULT-001.js';
+import msteQsOverhaul001 from '../../content/templates/mste/MSTE-QS-OVERHAUL-001.js';
+import msteCmDewater001 from '../../content/templates/mste/MSTE-CM-DEWATER-001.js';
+import msteTransSplit001 from '../../content/templates/mste/MSTE-TRANS-SPLIT-001.js';
+import msteTransTwomeans001 from '../../content/templates/mste/MSTE-TRANS-TWOMEANS-001.js';
+import msteMatHotasphalt001 from '../../content/templates/mste/MSTE-MAT-HOTASPHALT-001.js';
+import msteMatRust001 from '../../content/templates/mste/MSTE-MAT-RUST-001.js';
+import msteMatShrink001 from '../../content/templates/mste/MSTE-MAT-SHRINK-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1504,6 +1520,22 @@ export const TEMPLATES = [
   hgeSeepLane001,
   hgeFpPipetest001,
   hgeWsEvendraw001,
+  msteCalcRootdiff001,
+  msteDeFinalvalue001,
+  msteDeExact001,
+  msteEdaGumbel001,
+  msteEdaRoutes001,
+  msteNmThreeeighths001,
+  mstePhysPipeloss001,
+  mstePhysUnderwater001,
+  mstePhysCablefault001,
+  msteQsOverhaul001,
+  msteCmDewater001,
+  msteTransSplit001,
+  msteTransTwomeans001,
+  msteMatHotasphalt001,
+  msteMatRust001,
+  msteMatShrink001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
