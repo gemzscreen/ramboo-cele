@@ -649,4 +649,28 @@ export const LIVE_CONTEXT = {
     seen: 'Wet farmland and low road shoulders with a ditch every few dozen meters. After a week of rain the ground halfway between them is the softest.',
     rules: ['h² = H² + N(L/2)²/k', 'Each ditch gets NL/2 from each side', 'N and k in the same unit, such as m/day'],
   },
+  lift: {
+    seen: 'In a glass elevator you can watch the counterweight pass by. It goes down when you go up.',
+    rules: ['Side accelerating upward: T = m(g + a)', 'Side accelerating downward: T = m(g − a)', 'Ropes slip when T<sub>large</sub>/T<sub>small</sub> passes e<sup>μθ</sup>'],
+  },
+  hook: {
+    seen: 'Crane hooks and chain links. A hook is thickest on its back and widest at the inside, just where the stress is highest.',
+    rules: ['Neutral axis: r<sub>n</sub> = h/ln(r<sub>o</sub>/r<sub>i</sub>), e = R − r<sub>n</sub>', 'σ = P/A + M(r<sub>n</sub> − r)/(Aer)', 'Moment at the back: M = PR'],
+  },
+  train: {
+    seen: 'LRT and MRT lines in Metro Manila. The train hums up to speed, runs for a short while and is soon braking again.',
+    rules: ['Speeding up takes V/a and covers V²/(2a)', 'If V is reached: time = D/V + V/(2a) + V/(2b)', 'Distance = area below the speed line'],
+  },
+  basins: {
+    seen: 'Settling ponds in a row and flooded fields that are washed free of salt. The next pond gets worse before it gets better.',
+    rules: ['First: dm₁/dt = −km₁, k = Q/V', 'Second: dm₂/dt = km₁ − km₂', 'm₂ = Mkt e<sup>−kt</sup>, largest at t = 1/k'],
+  },
+  plug: {
+    seen: 'The rubber stopper of a bathtub and the ball or flap valve in a toilet tank. The valve in the tank floats once it is lifted and lets the water run.',
+    rules: ['Missing pressure: γH × area of the hole', 'Push down = γ(πd²/4)H − γV', 'V: only the part above the floor'],
+  },
+  seam: {
+    seen: 'Road fills across rice land and old river beds. A crack along the edge of the road and a bulge at the toe are early signs.',
+    rules: ['Push: P<sub>a</sub> = ½K<sub>a</sub>γH²', 'Hold: strength c × length nH', 'Safety: 2cn/(K<sub>a</sub>γH)'],
+  },
 };
