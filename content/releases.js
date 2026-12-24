@@ -1,6 +1,72 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.100.0', date: '2026-12-24', title: 'Eight new situations in PSAD', points: [
+    'Structures: a truss bridge under a moving load, a tower crane, and a column that holds its neighbors upright.',
+    'Materials: a key in a shaft, and a pull bar bent around a pipe.',
+    'Concrete, codes and testing: a beam at the edge of a floor, a column that the wind lifts, and a bar pulled out of concrete.',
+  ] },
+  { version: '1.99.0', date: '2026-12-24', title: 'Six new live figures', points: [
+    'A post held by a spring, a strut on a timber beam and a wall in an earthquake.',
+    'Water that creeps below a dam, light from under water and routes on a street grid.',
+  ] },
+  { version: '1.98.0', date: '2026-12-24', title: 'Sixteen new single problems in MSTE', points: [
+    'Mathematics: a limit, a Laplace transform, an exact equation, floods, street routes and the three-eighths rule.',
+    'Physics: an insulated pipe, a lamp under water and a damaged cable.',
+    'Transportation, construction and materials: signals, speeds, hauling, pumping, asphalt, rust and wood.',
+  ] },
+  { version: '1.97.0', date: '2026-12-24', title: 'Eight new situations in HGE', points: [
+    'Soil: a wall in an earthquake, clay treated with lime, a footing with moments both ways, a stony fill, a consolidation test, and seepage below a dam.',
+    'Water: a pressure test of a pipeline, and a main that serves houses along its length.',
+  ] },
+  { version: '1.96.0', date: '2026-12-24', title: 'Eight new situations in PSAD', points: [
+    'Mechanics: a post held by a spring, a cantilever loaded near the wall, and a beam with a hung span.',
+    'Design and codes: least depth of beams, a timber strut, a masonry lintel, a prestressed cantilever, and two uneven columns on one footing.',
+  ] },
+  { version: '1.95.0', date: '2026-12-24', title: 'Six new live figures', points: [
+    'Structures and soil: a forklift that may tip, sand drains that speed up settlement, and a rock held by bolts.',
+    'Water, roads and money: two pumps side by side, bus or car, and what a lower price really costs.',
+  ] },
+  { version: '1.94.0', date: '2026-12-24', title: 'Sixteen new single problems in MSTE', points: [
+    'Mathematics: a melting ball, a leaking tank, a reservoir level read backward, and three numerical methods.',
+    'Field work: the corner of a curve, the error of a height, curb inlets, a cement-treated base, a busy sidewalk and more.',
+  ] },
+  { version: '1.93.0', date: '2026-12-24', title: 'Eight new situations in HGE', points: [
+    'Soil: a rock block held by bolts, a layer of fill from trucks, sand drains, and a footing on sand above weaker clay.',
+    'Water: an intake dam for the dry season, two pumps side by side, a weir with a step, and a bridge on pontoons.',
+  ] },
+  { version: '1.92.0', date: '2026-12-24', title: 'Eight new situations in PSAD', points: [
+    'Mechanics: a forklift that may tip, a hole punched through steel, and a tied arch bridge.',
+    'Design and codes: the stem of a retaining wall, a gusset plate, a tendon that slips, a tank on a roof in an earthquake, and a cylinder test.',
+  ] },
+  { version: '1.91.0', date: '2026-12-24', title: 'Six more live figures', points: [
+    'Drag a rope around a bollard, the crown of an arch dam, the water in a tank on a truck, and the foot of a king post.',
+    'Also new: a curve through three points that you can move, and a road that wears out under overloaded trucks.',
+  ] },
+  { version: '1.90.0', date: '2026-12-24', title: 'Fourteen new single problems in MSTE', points: [
+    'New: concrete of a stair, roofing sheets, a crest curve, overloaded trucks, a blend of two asphalts, a cubic spline, a quarry, a rock cut, and six more.',
+    'Two problems that repeated older ones were taken out.',
+  ] },
+  { version: '1.89.0', date: '2026-12-24', title: 'Eight new situations in HGE', points: [
+    'Hydraulics: a panel held by props, the ring of an arch dam, a tank that fills and drains at once, a tank on a truck that spills, and a spinning pipe.',
+    'Geotechnics: an influence chart for stress, the loosest and densest state of sand, and the strength that clay gains under a fill.',
+  ] },
+  { version: '1.88.0', date: '2026-12-24', title: 'Eight new situations in PSAD', points: [
+    'Structures and mechanics: a timber beam with a king post, a braced frame, a band brake, and a glued joint that slants.',
+    'Design: the flange plates of a moment connection, a corbel, a precast plank with a topping, and a tower footing that is pulled up.',
+  ] },
+  { version: '1.87.0', date: '2026-12-24', title: 'Six more live figures, 126 in all', points: [
+    'Raise the water until a buried tank floats, move a mark through the focal point of a lens, and find the best height for a lamp.',
+    'Roll a wheel over a buried pipe, share a load between two beams that cross, and see the work of a winch as an area.',
+  ] },
+  { version: '1.86.0', date: '2026-12-24', title: 'Twelve new single problems in MSTE', points: [
+    'Construction: the best mix of two products, bid or not, light for night work, a panel in the wind, and a hoist.',
+    'Economics, mathematics and transportation: a discount for early payment, a water main in two stages, a winch and its chain, the strongest beam from a log, a control chart, a lens, and the buses of a route.',
+  ] },
+  { version: '1.85.0', date: '2026-12-24', title: 'Eight new situations in HGE', points: [
+    'Hydraulics: a mercury gauge between two pipes, a half-round shell under water, road culverts in a flood, a Pitot tube, and a buried tank that wants to float.',
+    'Soil: a wheel over a buried pipe, dense sand in a shear box, and earth from a borrow pit to a fill.',
+  ] },
   { version: '1.84.0', date: '2026-12-24', title: 'Eight new situations in PSAD', points: [
     'Structures: two beams that cross, a fixed beam with a sinking end, a step ladder, and a long rod in a shaft.',
     'Design: a force at an angle to welds, a bearing plate, a construction joint in shear, and the footing of a road sign.',

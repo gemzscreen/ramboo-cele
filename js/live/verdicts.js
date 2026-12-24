@@ -307,6 +307,88 @@ export const LIVE_VERDICTS = {
     : r.more < 5 ? ['ok', 'A good size for the orders', `You pay at most ₱${n0(Math.max(1, Math.ceil(r.C - r.least)))} a year more than the least possible. Round the size to full trucks.`]
     : r.more < 25 ? ['warn', v.Q < r.best ? 'Too many small orders' : 'Too much cement in the store', `This costs ₱${n0(r.C - r.least)} a year more than the best size.`]
       : ['fail', 'Money is wasted', `This size costs ₱${n0(r.C - r.least)} a year more than the best one, ${v.Q < r.best ? 'most of it for papers and trucks' : 'and cement that waits too long gets hard in the bag'}.`]),
+  sunk: (v, r) => (r.F === null ? ['ok', 'The tank sits on dry ground', 'The water table is not above the base, so nothing lifts it. Check again for the rainy season.']
+    : r.F < 1 ? ['fail', 'The tank floats out of the ground', `The water lifts with ${n3(r.U)} kN and only ${n3(r.hold)} kN hold the tank. It rises, breaks its pipes and tears the paving above it. Fill it with water at once, or lower the water table.`]
+      : r.F < 1.2 ? ['warn', 'The tank barely stays down', `The safety is ${n3(r.F)}, and 1.2 is taken as the least here. ${v.w < 0.05 ? 'The water is already at the ground surface, and little is left to hold the tank while it is empty.' : 'A little more water in the ground could lift the tank while it is empty.'}`]
+        : ['ok', 'The tank stays down', `The safety is ${n3(r.F)}, above the 1.2 that is taken as the least here, even with the tank empty.`]),
+  lens: (v, r) => (r.i === null ? ['note', 'No image anywhere', 'The rays leave side by side. Turned around, this is how a searchlight makes its beam: the lamp stands at the focal point.']
+    : r.i < 0 ? ['note', 'A magnifying glass', `The image is ${n3(r.M)} times as large as the mark. You see it through the lens, but a screen shows nothing.`]
+      : r.M > 1.02 ? ['note', 'A projector', `The image is ${n3(r.M)} times as large as the mark. The same light is spread over more area, so the image is dimmer.`]
+        : r.M < 0.98 ? ['note', 'A camera', `The image is only ${n3(r.M)} times as large as the mark. This is how a wide road fits on a small sensor.`]
+          : ['note', 'A copier at full size', 'The image is as large as the mark, and the screen is as near to the mark as it can ever be: four focal lengths.']),
+  lamp: (v, r) => (r.E < 20 ? ['fail', 'Too dark to work', `The worker gets ${n3(r.E)} lux. Holes, nails and edges are easy to miss. Stop the work or bring a second lamp.`]
+    : r.E < 50 ? ['warn', 'The light is weak', `The worker gets ${n3(r.E)} lux, and 50 lux is taken as the need for this work. ${v.h < 0.9 * r.best ? 'A higher mast would help.' : 'Bring the lamp nearer or use a stronger one.'}`]
+      : ['ok', 'Enough light', `The worker gets ${n3(r.E)} lux, and 50 lux is taken as the need here. Fine work such as reading a plan needs much more.`]),
+  wheel: (v, r) => (r.p > 100 ? ['fail', 'The pipe cracks', `The top of the pipe gets ${n3(r.p)} kPa. This pipe is taken to crack at 100 kPa. Water leaks out, washes the soil away and the road sinks.`]
+    : r.p > 70 ? ['warn', 'Little is left for a bump', `The pipe gets ${n3(r.p)} kPa of the 100 at which it is taken to crack. A truck that hits a hole in the road adds about 30% to its wheel load. Lay a steel plate over the pipe.`]
+      : r.ps + r.over > 100 ? ['warn', 'Safe only while the wheel stays away', `The pipe gets ${n3(r.p)} kPa now, but ${n3(r.ps + r.over)} kPa with the wheel straight above, and it is taken to crack at 100 kPa.`]
+      : ['ok', 'The pipe is safe', `The pipe gets ${n3(r.p)} kPa, and it is taken to crack at 100 kPa.`]),
+  cross: (v, r) => { const M = Math.max(r.M1, r.M2); const k = r.M1 >= r.M2 ? 1 : 2; const s = Math.min(v.L1, v.L2); const both = Math.abs(r.M1 - r.M2) < 0.05; return Math.min(r.M1, r.M2) > 133 ? ['fail', 'Both beams yield', `The larger moment is ${n3(M)} kN·m. These beams are taken to be 300 mm deep and to yield at 133 kN·m. Both bend for good, and neither can relieve the other.`]
+    : M > 133 ? ['fail', `Beam ${k} yields`, `Its moment is ${n3(M)} kN·m. These beams are taken to be 300 mm deep and to yield at 133 kN·m. The beam bends for good, and more of the load moves to the other beam.`]
+    : M > 80 || r.y > (1000 * s) / 360 ? ['warn', M > 80 ? 'Below the usual margin' : 'The floor feels soft', M > 80 ? `${both ? 'Each beam' : `Beam ${k}`} carries ${n3(M)} kN·m of the 133 at which it yields. Designers would stop near 80.` : `The beams sink ${n3(r.y)} mm, more than 1/360 of the shorter span. Tiles above may crack.`]
+      : ['ok', 'Both beams are safe', `The larger moment is ${n3(M)} kN·m, well below the 133 at which these beams are taken to yield.`]; },
+  winch: (v, r) => (r.T0 > 10 ? ['fail', 'The winch cannot start', `At the start the pull is ${n3(r.T0)} kN, and this winch is taken to slip above 10 kN. The block would run back down the shaft.`]
+    : r.T0 > 8 ? ['warn', 'The start is the hardest part', `The pull starts at ${n3(r.T0)} kN of the 10 at which this winch is taken to slip. Start slowly, because a jerk adds to it.`]
+      : ['ok', 'The winch lifts it', `The pull is largest at the start, ${n3(r.T0)} kN, and this winch is taken to slip only above 10 kN. A motor that delivers 2 kW would need about ${n3(r.all / 120)} minutes for all 60 m, with no losses.`]),
+  rope: (v, r) => (r.hold < 12 ? ['fail', 'The rope runs out', `This hand holds only ${n3(r.hold)} kN and the boat pulls with 12. The rope slides around the post and burns the hands. ${r.need <= 3 ? `Make at least ${(Math.ceil(20 * r.need - 1e-9) / 20).toFixed(2)} turns.` : 'Even three turns are not enough for this hand.'}`]
+    : r.hold < 18 ? ['warn', 'It holds, but only just', `The rope can hold ${n3(r.hold)} kN and the boat pulls with 12. One wave or some water on the rope can start the slide. Add half a turn.`]
+      : ['ok', 'One person holds the boat', `${n3(r.least)} N would be enough, about the weight of ${n3(r.least / 9.81)} kg. The post carries the rest.`]),
+  archdam: (v, r) => (r.f > 20 ? ['fail', 'The concrete is crushed', `The ring feels ${n3(r.f)} MPa, and this concrete is taken to crush at 20. The dam breaks and the water rushes down the valley.`]
+    : r.f > 5 ? ['warn', 'Too thin for a dam', `The ring feels ${n3(r.f)} MPa. It is taken to crush at 20, and 5 is taken as the most that is allowed because so many people live below. It needs ${(Math.ceil(10 * r.tn - 1e-9) / 10).toFixed(1)} m of thickness.`]
+      : ['ok', 'The ring is safe', `The ring feels ${n3(r.f)} MPa of the 5 that are taken as allowed. The rock at both ends must be just as good.`]),
+  spill: (v, r) => (r.V > 1e-6 ? ['fail', 'Water runs over the rear wall', `${n3(1000 * r.V)} L land on the road${v.a > 3 ? ', and few trucks can speed up this hard' : ''}. Drivers behind may skid. Fill the tank less, start gently or close the top.`]
+    : 1.5 - r.y1 < 0.15 ? ['warn', 'Close to the rim', `The water stands ${n3(1000 * (1.5 - r.y1))} mm below the rim at the rear. The first wave after a jerk can go over it.`]
+      : ['ok', 'The water stays in', `The water stands ${n3(1000 * (1.5 - r.y1))} mm below the rim at the rear. The spill would begin at ${n3(r.a0)} m/s².`]),
+  kingpost: (v, r) => (r.T > 200 ? ['fail', 'The rods stretch for good', `They pull with ${n3(r.T)} kN, and rods of 800 mm² are taken to yield at 200 kN. The post sinks and the beam must carry more of the load itself. With no help from the post it would bend with ${n3(r.M0)} kN·m. Make the post longer.`]
+    : r.s > 30 ? ['fail', 'The beam breaks', `The wood feels ${n3(r.s)} MPa and is taken to break at 30.`]
+      : r.s > 10 || r.T > 120 ? ['warn', 'Below the usual margin', r.s > 10 ? `The wood feels ${n3(r.s)} MPa. It is taken to break at 30, and 10 is taken as allowed.` : `The rods pull with ${n3(r.T)} kN of the 200 at which they are taken to yield. Designers would stop near 120.`]
+        : ['ok', 'The beam is safe', `The wood feels ${n3(r.s)} MPa of the 10 that are taken as allowed. ${r.s0 > 30 ? 'Without the post it would break.' : `Without the post it would feel ${n3(r.s0)} MPa.`}`]),
+  spline: (v, r) => (Math.abs(r.D) < 0.05 ? ['note', 'All three rules agree', 'The points lie on a straight line, so nothing is lost by drawing one.']
+    : r.gap < 0.05 ? ['note', 'Either curve will do', `The spline and the parabola differ by only ${n3(1000 * r.gap)} mm at 10 m, which hardly matters for earthwork. The straight line is ${n3(125 * Math.abs(r.D))} mm from the parabola.`]
+    : ['note', 'The rule changes the answer', `At 10 m the spline and the parabola differ by ${n3(1000 * r.gap)} mm, and the straight line is ${n3(125 * Math.abs(r.D))} mm from the parabola. On a road 10 m wide, 100 mm is one cubic metre of soil for each metre of road. Measure one more point in between.`]),
+  overload: (v, r) => (r.Y < 0.5 * v.n ? ['fail', 'The road breaks up early', `It lasts ${n3(r.Y)} years instead of ${v.n}. Cracks and potholes come first in the lane of the loaded trucks, and the town pays for a new road.`]
+    : r.Y < 0.8 * v.n ? ['warn', 'Years are lost', `It lasts ${n3(r.Y)} years instead of ${v.n}. A weighing station that turns heavy trucks away would save the difference.`]
+      : ['ok', 'Close to the design life', `It lasts ${n3(r.Y)} of the ${v.n} years.`]),
+  forklift: (v, r) => (r.Rr <= 0 ? ['fail', 'The forklift tips over', `At this distance it can hold ${n3(r.Pm)} kN at most. The rear wheels leave the floor and nobody can steer. Bring the load closer or take a larger truck.`]
+    : r.d < 3 ? ['warn', 'Safe only while it stands', `Braking at ${n3(r.d)} m/s² lifts the rear wheels, and a hard stop is taken as 3 m/s². ${v.hp <= 0.5 ? 'The load is too heavy or too far out to drive with.' : (9.81 * (36 - v.P * v.a)) / (28 + 0.5 * v.P) >= 3 ? 'Lower the load before you drive.' : 'Lowering the load helps, but it is still too heavy or too far out to drive with.'}`]
+      : v.hp > 1 ? ['ok', 'It will not tip forward', `Even a hard stop of 3 m/s² does not lift the rear wheels. Lower the load all the same, because a high load can tip the truck sideways in a turn.`]
+        : ['ok', 'Safe to drive', `The rear wheels still carry ${n3(r.Rr)} kN, and even a hard stop of 3 m/s² does not lift them.`]),
+  twopumps: (v, r) => (r.more < 25 ? ['warn', 'The second pump hardly helps', `It adds only ${n3(r.more)}%. The main loses much more head when the flow grows. Look at a wider main first.`]
+    : r.more < 45 ? ['note', 'Some gain, not double', `The second pump adds ${n3(r.more)}%. It also stands ready when the other one breaks down.`]
+      : ['ok', 'The second pump is worth it', `It adds ${n3(r.more)}%, since the main is wide enough for the larger flow.`]),
+  drains: (v, r) => (r.U >= 90 ? ['ok', 'Ready for the pavement', `${r.U > 99.9 ? 'Over 99.9' : n3(r.U)}% of the settlement is over after ${v.t} month${v.t === 1 ? '' : 's'}. Without drains it would be ${n3(r.Uv)}%.`]
+    : r.t0 <= 24 ? ['warn', 'Not ready yet', `Only ${n3(r.U)}% is over. With these drains 90% comes ${n3(r.t0)} months after the start. Closer drains or some extra fill would save time.`]
+      : ['fail', 'Too slow for a road project', `90% comes only after ${n3(r.t0 / 12)} years. A road that is paved now would sink and crack. Put the drains closer together.`]),
+  rock: (v, r) => (r.F < 1 ? ['fail', 'The rock slides onto the road', `The safety is ${n3(r.F)}. ${r.need > 0 ? `It needs ${n3(r.need)} kN of bolts in all to reach 1.5.${r.need > 2000 ? ' Drain the water as well.' : ''}` : ''}`]
+    : r.F < 1.5 - 1e-9 ? ['warn', 'It stands, but not safely', `The safety is ${n3(r.F)}, and 1.5 is wanted above a road. It needs ${n3(r.need)} kN of bolts in all${v.u > 0 ? ', or fewer if drain holes lower the water pressure' : ''}.`]
+      : ['ok', 'The rock stays', `The safety is ${n3(r.F)}. ${v.u > 0 ? 'Keep the drain holes clean all the same.' : 'Check it again with water in the crack, as in a storm.'}`]),
+  fare: (v, r) => (r.bus >= 60 ? ['ok', 'Most people take the bus', `Only ${Math.round(r.cars)} cars are needed for each 1000 people, instead of 800 if all of them drove.`]
+    : r.bus >= 35 ? ['note', 'People are undecided', `If the bus were 10 minutes faster, about ${Math.round(100 / (1 + Math.exp(-4 - r.Ub - 0.5)) - r.bus)} more people in every 100 would take it. A bus lane can make a real difference.`]
+      : ['warn', 'Most people drive', `${Math.round(r.cars)} cars are on the road for each 1000 people. At this fare the bus must take ${n3(r.same)} minutes or less to win half of them.`]),
+  price: (v, r) => (r.x > 100 ? ['fail', 'Sales would have to more than double', `Each piece leaves only ${n3(r.m1)} pesos instead of ${n3(r.m0)}. Few markets react this strongly to a cut of ${v.c}%.`]
+    : r.x > 25 ? ['warn', 'A risky cut', `A cut of ${v.c}% needs ${n3(r.x)}% more pieces sold only to stay where you are.`]
+      : ['ok', 'A cut that can pay', `${n3(r.x)}% more pieces sold are enough. Anything above that is extra profit.`]),
+  brace: (v, r) => (r.down ? ['fail', 'The post falls over', `The spring can hold up to ${n3(r.Pc)} kN. The brace must be stiffer than ${n3(v.P / 3)} kN/m, and much stiffer to keep the lean small.`]
+    : r.lean > 300 ? ['fail', 'It leans too far', `The load is ${n3((100 * v.P) / r.Pc)}% of the limit. The top has moved more than 300 mm. A real post would be lost by now.`]
+    : v.P > 0.5 * r.Pc ? ['warn', 'Too close to the limit', `The lean has grown from ${v.d0} to ${n3(r.lean)} mm. The last bit of load makes it grow very fast.`]
+      : ['ok', 'The post stands', `The load is ${n3((100 * v.P) / r.Pc)}% of the limit, and the spring needs only ${n3(r.Fs)} kN.`]),
+  grain: (v, r) => (v.N > r.Nm + 1e-9 ? ['fail', 'The strut crushes the beam', `At ${v.q}° the wood takes ${n3(r.Nm)} kN on this seat. Use a strut at least ${Math.ceil(r.dm - 1e-9)} mm deep, or put a steel plate below it.`]
+    : v.N > 0.9 * r.Nm ? ['warn', 'Just enough', `${n3((100 * v.N) / r.Nm)}% of the allowed push is used. A small gap in the notch would already be too much.`]
+      : ['ok', 'The wood can take it', `${n3((100 * v.N) / r.Nm)}% of the allowed push is used.`]),
+  quake: (v, r) => (v.kh === 0 ? (r.F >= 1.5 && r.T >= 1.5 ? ['ok', 'Safe while the ground is still', `Both values are above 1.5: sliding ${n3(r.F)} and overturning ${n3(r.T)}. Now shake it.`] : ['warn', 'Too light even without shaking', `Both values should be 1.5 or more. Sliding has ${n3(r.F)} and overturning ${n3(r.T)}.`])
+    : r.T < 1 ? ['fail', 'The wall tips over', `The safety against overturning is only ${n3(r.T)}. A thicker base is needed.`]
+      : r.F < 1 ? ['fail', 'The wall slides', `The safety against sliding is ${n3(r.F)}. The wall moves forward a little with every strong shake, and the road behind it drops.`]
+        : Math.min(r.F, r.T) < 1.1 ? ['warn', 'It barely holds', `Sliding has ${n3(r.F)} and overturning ${n3(r.T)}. At least 1.1 is usually wanted in an earthquake.`]
+          : ['ok', 'It does not slide or tip over', `Sliding has ${n3(r.F)} and overturning ${n3(r.T)}. Because an earthquake is short and rare, 1.1 is usually accepted. The pressure under the front edge needs its own check.`]),
+  creep: (v, r) => (r.R >= v.C - 1e-9 ? ['ok', 'The soil stays in place', `The ratio is ${n3(r.R)} and the soil needs ${v.C}. The water could be ${n3(r.hm)} m deep.`]
+    : r.R >= 0.8 * v.C ? ['warn', 'The way is a little short', `The ratio is ${n3(r.R)} and the soil needs ${v.C}. A sheet pile of ${n3(r.dn)} m would do.`]
+      : ['fail', 'Water may dig a pipe below the dam', `The ratio is only ${n3(r.R)}, and the soil needs ${v.C}. Use a sheet pile of ${n3(r.dn)} m or a longer base.`]),
+  dive: (v, r) => (!r.out ? ['note', 'The surface is a mirror', `At ${v.q}° all light goes back into the water. This ray never reaches the air. The lamp is seen only by light that crosses inside the bright circle.`]
+    : r.R > 15 ? ['note', 'Near the edge of the circle', `Already ${n3(r.R)}% of the light is sent back. The rest leaves almost flat over the water.`]
+      : ['ok', 'The light gets out', `${n3(100 - r.R)}% of the light leaves the water. From above, the lamp also looks closer to the surface than it is.`]),
+  blocks: (v, r) => (r.P >= 50 ? ['ok', 'A busy corner', `${n3(r.P)}% of all shortest routes pass here.`]
+    : r.P >= 15 ? ['note', 'A fair corner', `About ${Math.round(r.P)} of every 100 drivers would pass the store.`]
+      : ['warn', 'A quiet corner', `Only ${n3(r.P)}% of the routes pass here. Move the store closer to the straight way from yard to site.`]),
   boat: (v, r) => { const d = Math.abs(r.d); return d <= 10 ? ['ok', 'The boat lands at the pier', `It crosses in ${n3(r.t)} s. The pier is 20 m long, so the boat may land up to 10 m to either side of its middle.`]
     : d <= 60 ? ['warn', 'The boat misses the pier', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'} and must work its way back along the bank.`]
       : ['fail', 'The boat lands far away', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'}. ${r.best === null ? 'The current is too fast for this boat. Wait until the river is calmer.' : 'Rocks or a bridge there could be dangerous. Aim better before you leave.'}`]; },

@@ -4,6 +4,135 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.100.0 — 2026-12-24
+
+Eight new situations in PSAD, 806 computed problem types in all. An independent examiner solved 81 questions blind and all 81 answers agree. After the check, givens and wording in all eight problems were made clearer, and one problem was swapped for a new one because MSTE already had a similar one.
+
+- Structures: truss bridge under a moving load, crane that stands without anchors, column that holds its neighbors upright
+- Strength of materials: key in a shaft, pull bar bent around a pipe
+- Concrete, codes and testing: beam at the edge of a floor, column that the wind lifts, bar pulled out of concrete
+
+## v1.99.0 — 2026-12-24
+
+Six new live figures, 144 in all, and three new solvers. An independent examiner worked out all 80 numbers again and found no difference. After the check, texts in all six figures were corrected or made clearer, and the wall in an earthquake now also shows its safety against overturning.
+
+- PSAD: post held by a spring, strut on a timber beam
+- HGE: wall in an earthquake (Mononobe and Okabe), water that creeps below a dam (Lane)
+- MSTE: light from under water, routes on a street grid
+
+## v1.98.0 — 2026-12-24
+
+Sixteen new single problems in MSTE, 798 computed problem types in all. An independent examiner solved 48 questions blind and all 48 answers agree. After the check, givens and wording in thirteen problems were made clearer.
+
+- Mathematics: limit of a difference of two large lengths, value reached after a long time by the Laplace transform, exact equation, flood of a return period (Gumbel), routes on a street grid, Simpson's three-eighths rule
+- Physics: insulated hot pipe, lamp under water, fault in a buried cable
+- Transportation, construction and materials: signal green times, two mean speeds, overhaul, pumping out a flooded pit, hot asphalt, rusting sheet piles, drying boards
+
+## v1.97.0 — 2026-12-24
+
+Eight new situations in HGE, 782 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, givens and wording in seven problems were made clearer.
+
+- Soil: wall in an earthquake, clay treated with lime, footing with moments both ways, fill with stones, ring of clay in a consolidation test, creep of water below a dam
+- Water: pressure test of a pipeline, main that serves houses along its length
+
+## v1.96.0 — 2026-12-24
+
+Eight new situations in PSAD, 774 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, the lintel, the timber strut and the beam depth problems were corrected in their wording, values and drawings.
+
+- Mechanics: post held by a spring, cantilever loaded near the wall, beam with a hung span
+- Codes and design: least depth of beams, strut on timber at an angle to the grain, masonry lintel, prestressed cantilever, footing under two uneven columns
+
+## v1.95.0 — 2026-12-24
+
+Six new live figures, 138 in all. An independent examiner recalculated the numbers at 18 settings and all 72 agree. After the check, eleven texts and three drawings were corrected.
+
+- PSAD: forklift with a load
+- HGE: two pumps side by side, sand drains in clay, rock on a sloping crack
+- MSTE: bus or car, lower price
+
+## v1.94.0 — 2026-12-24
+
+Sixteen new single problems in MSTE, 766 computed problem types in all. An independent examiner solved 48 questions blind and all 48 answers agree. After the check, the wording of ten problems and the value ranges of four were corrected.
+
+- Mathematics: arctangent integral, melting ball, inverse interpolation, elimination in a band matrix, backward Euler
+- Statistics: 85th percentile speed, line through the origin
+- Surveying: land in the corner of a curve, error of a height, flat part of a crest curve
+- Roads and materials: curb inlets, cement-treated base, sidewalk width, voids in stone
+- Management: lower price at the same profit, accident rate of two projects
+
+## v1.93.0 — 2026-12-24
+
+Eight new situations in HGE, 750 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, unclear givens and closing remarks in seven problems were corrected.
+
+- Soil: rock block held by bolts, layer of fill from trucks, sand drains, footing on sand above a weaker clay
+- Water: intake dam for the dry season, two pumps side by side, weir with a step, bridge on pontoons
+
+## v1.92.0 — 2026-12-24
+
+Eight new situations in PSAD, 742 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, three figures, the readings of the cylinder test and the wording of two problems were corrected.
+
+- Mechanics: forklift with a load, hole punched through a plate, tied arch bridge
+- Concrete: stem of a retaining wall, tendon that slips at its anchor, modulus of elasticity from a cylinder
+- Steel and codes: gusset plate behind a brace, tank on a roof in an earthquake
+
+## v1.91.0 — 2026-12-24
+
+Six more live figures, 132 in all. An independent examiner recomputed about 169 numbers and all agree. After the check, eleven sentences were made clearer or more exact.
+
+- PSAD: rope around a bollard, beam with a king post
+- HGE: ring of an arch dam, water tank on a truck that speeds up
+- MSTE: curve through three points (spline, parabola and straight lines), life of a road with overloaded trucks
+
+## v1.90.0 — 2026-12-24
+
+Fourteen new single problems in MSTE, and two problems taken out because they repeated older ones (the merged batches and the heavy chain). 734 computed problem types in all. An independent examiner solved 42 questions blind and all 42 answers agree. After the check, the wording of six problems was corrected, and the bars that are weighed now match standard sizes.
+
+- Quantity surveying: concrete of a stair flight, roofing sheets, early estimate by size and index
+- Differential equations: curves that cross at right angles, overdamped gate, transform of a growing sine
+- Roads and traffic: crest curve for sight distance, overloaded trucks, green time for people on foot
+- Materials: blend of two asphalts, bar strength by weighing
+- Others: cubic spline, depletion of a quarry, explosive for a rock cut
+
+## v1.89.0 — 2026-12-24
+
+Eight new situations in HGE, 722 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, three figures and the wording of five solutions were corrected.
+
+- Hydraulics: panel on props, ring of an arch dam, tank with an inflow and a hole, tank on a truck that spills, spinning pipe
+- Geotechnics: influence chart for stress, loosest and densest sand in a mold, strength that clay gains under a fill
+
+## v1.88.0 — 2026-12-24
+
+Eight new situations in PSAD, 714 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, two figures and the wording of four problems were made sharper.
+
+- Structures: timber beam with a king post and rods, frame with one brace
+- Mechanics and strength of materials: band brake, slanting glued joint
+- Design: flange plates of a moment connection, corbel, plank with a topping, footing in uplift
+
+## v1.87.0 — 2026-12-24
+
+Six more live figures, 126 in all. An independent examiner recomputed 96 numbers and all 96 agree. Ten sentences were made sharper after the check.
+
+- Hydraulics and soil: buried tank that wants to float, wheel over a buried pipe
+- Structures: two beams that cross and share a load
+- Mathematics, physics and safety: lens and its image, lamp for night work, winch and a heavy chain
+
+## v1.86.0 — 2026-12-24
+
+Twelve new single problems in MSTE, 706 computed problem types in all. An independent examiner solved 36 questions blind and all 36 answers agree. After the check, some wrong choices were replaced and a few statements were made sharper.
+
+- Construction management and safety: two products from one plant, bid or not, light for night work, panel in the wind
+- Physics: converging lens, material hoist with a counterweight
+- Economics: discount for early payment, water main in two stages
+- Calculus, statistics and transportation: winch and chain, strongest beam from a log, control chart, bus fleet
+
+## v1.85.0 — 2026-12-24
+
+Eight new situations in HGE, 694 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, four figures and the wording of four problems were made sharper.
+
+- Hydrostatics and buoyancy: mercury gauge between two pipes, half-round shell under water, tank below the water table
+- Fluid flow: road culverts in a flood, Pitot tube with a mercury gauge
+- Soil: wheel over a buried pipe, dense sand in a shear box, earth from a borrow pit to a fill
+
 ## v1.84.0 — 2026-12-24
 
 Eight new situations in PSAD, 686 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, three figures and the wording of five problems were made sharper.

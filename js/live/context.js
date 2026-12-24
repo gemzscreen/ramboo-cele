@@ -481,4 +481,100 @@ export const LIVE_CONTEXT = {
     seen: 'Ferries and survey boats that cross a river, and planes that must land in a side wind.',
     rules: ['Speed across = v cos θ', 'Drift = (c − v sin θ)t', 'Straight across: sin θ = c/v'],
   },
+  sunk: {
+    seen: 'Septic tanks, swimming pools and basements that rise out of the ground after days of rain, most often when they have just been emptied.',
+    rules: ['Buoyancy = 9.81 × volume below the water', 'Soil below the water: γ′ = γ<sub>sat</sub> − 9.81', 'Safety = (tank + soil on the ledge)/buoyancy'],
+  },
+  lens: {
+    seen: 'Total stations, levels, site cameras and the reading glass on a vernier. Turning the focus knob moves a lens until the image is sharp.',
+    rules: ['1/f = 1/d + 1/i', 'M = i/d', 'i is negative when the image is in front of the lens'],
+  },
+  lamp: {
+    seen: 'Night pours, road repairs after dark, and tunnels. The safety officer checks the light with a meter before work starts.',
+    rules: ['E = I cos θ/s²', 'On level ground: E = I h/s³', 'Best height for a spot: h = d/√2'],
+  },
+  wheel: {
+    seen: 'Water pipes and drains below streets, and pipes that heavy trucks cross on a site before the pavement is built.',
+    rules: ['Soil: p = γz', 'Wheel: Δσ = 3Pz³/(2πR⁵), with R² = x² + z²'],
+  },
+  cross: {
+    seen: 'Grids of beams under a heavy machine, waffle slabs, and slabs that rest on four sides.',
+    rules: ['Equal sinking: P₁L₁³/I₁ = P₂L₂³/I₂', 'P₁ + P₂ = P', 'M = PL/4'],
+  },
+  winch: {
+    seen: 'Mine hoists, anchor chains of ships, and cranes that lift from deep shafts.',
+    rules: ['Pull = 9.81[m + w(L − y)]', 'Work = ∫ pull dy = 9.81[mh + w(Lh − h²/2)]'],
+  },
+  rope: {
+    seen: 'Ferries at a pier, tree cutters who lower heavy branches, and climbers who let a partner down with a rope around a metal device.',
+    rules: ['T₁ = T₂e<sup>μβ</sup>', 'β = 2πn, in radians', 'Least hand pull = W/e<sup>μβ</sup>'],
+  },
+  archdam: {
+    seen: 'Dams in narrow valleys with strong rock walls. The same idea holds round shafts, tunnels and cofferdams.',
+    rules: ['Push along the ring: T = pr', 'r = B/[2 sin(θ/2)]', 'Compression = T/t for a ring 1 m high'],
+  },
+  spill: {
+    seen: 'Water trucks, fish on the way to market in open tanks, and fuel tankers, which have inner walls to calm the liquid.',
+    rules: ['Slope of the surface: tan θ = a/g', 'No spill and no dry floor: rise at the rear = aL/(2g)', 'Push on the rear wall = γby²/2'],
+  },
+  kingpost: {
+    seen: 'Old timber floors that were made stronger from below, railway wagons, and glass roofs with thin rods under their beams.',
+    rules: ['Post: R = 5wL/8', 'Moment over the post: wL²/32', 'Push in the beam: N = RL/(4a)'],
+  },
+  spline: {
+    seen: 'Ground profiles between survey points, road design software, and the curves of a ship or a car body.',
+    rules: ['Middle bend: M = 3(y₀ − 2y₁ + y₂)/(2h²)', 'Spline halfway: (y₀ + y₁)/2 − Mh²/16', 'Parabola halfway: (y₀ + y₁)/2 − (y₀ − 2y₁ + y₂)/8'],
+  },
+  overload: {
+    seen: 'Quarry and logging roads, and highways near ports, where one lane is broken long before the other one.',
+    rules: ['Damage of one pass = (W/W₀)⁴', 'Life = design life/(mean damage of a truck)'],
+  },
+  forklift: {
+    seen: 'Warehouses, block plants and building sites. The heavy block at the rear of a forklift is there only to balance the load.',
+    rules: ['Balance over the front wheels: Pa = Wb at tipping', 'Rear wheels: R = (Wb − Pa)/L', 'Braking that tips it: d = g(Wb − Pa)/(Wh₁ + Ph₂), with h₁ and h₂ the heights of truck and load'],
+  },
+  twopumps: {
+    seen: 'Water supply stations, where one pump runs at night and a second one starts in the morning, and pumps in the basements of tall buildings.',
+    rules: ['Side by side: the flows add at the same head', 'Main: H = lift + kQ²', 'Power given to the water = γQH'],
+  },
+  drains: {
+    seen: 'Road fills on soft ground, container yards and airports on land taken from the sea. Flat plastic drains now do the work of the sand columns.',
+    rules: ['d<sub>e</sub> = 1.05s for triangles', 'U<sub>r</sub> = 1 − e<sup>−8T<sub>r</sub>/F</sup>', 'Both ways: 1 − U = (1 − U<sub>r</sub>)(1 − U<sub>v</sub>)'],
+  },
+  rock: {
+    seen: 'Mountain roads where steel plates and nuts dot the rock face, and small pipes stick out of it to let the water run away.',
+    rules: ['Down the crack: W sin θ', 'Friction: (W cos θ − uA + T) tan φ′', 'FS = (c′A + friction)/(W sin θ)'],
+  },
+  fare: {
+    seen: 'Studies for new bus lanes, train lines and fares, where planners guess how many drivers will leave the car at home.',
+    rules: ['Points: U = −0.05(minutes) − 0.02(pesos)', 'Share of the bus = 1/[1 + e<sup>U(car) − U(bus)</sup>]'],
+  },
+  price: {
+    seen: 'Sales in any store, and suppliers of cement, blocks and steel who lower a price to win a large order.',
+    rules: ['Left from each piece = price − cost to make it', 'Rise of the number sold = old rest/new rest − 1'],
+  },
+  brace: {
+    seen: 'Posts in formwork and scaffolds, and columns of steel frames before the roof braces are bolted on. A few loose braces have brought down whole buildings.',
+    rules: ['Load that topples it: P<sub>cr</sub> = kh', 'Lean: d = d₀/(1 − P/P<sub>cr</sub>)', 'Force in the spring = k(d − d₀)'],
+  },
+  grain: {
+    seen: 'Roof trusses in old churches and houses, where the sloping rafter sits in a notch of the level tie beam.',
+    rules: ['Hankinson: F<sub>θ</sub> = F<sub>c</sub>F<sub>c⊥</sub>/(F<sub>c</sub> sin²θ + F<sub>c⊥</sub> cos²θ)', 'Bearing stress = N/(bd)'],
+  },
+  quake: {
+    seen: 'Road walls, bridge abutments and quay walls. After strong earthquakes many of them stand a little farther forward or lean outward.',
+    rules: ['Mononobe and Okabe: P<sub>AE</sub> = ½K<sub>AE</sub>γH²', 'tan ψ = k<sub>h</sub>, with no vertical shaking', 'Sliding: FS = μW/(P<sub>AE</sub> + k<sub>h</sub>W)'],
+  },
+  creep: {
+    seen: 'Low dams and irrigation gates on sandy rivers. Small boils of sand and water below the dam are the first warning.',
+    rules: ['Weighted creep: L<sub>w</sub> = Σ upright + ⅓ Σ level', 'Ratio = L<sub>w</sub>/h, not less than the value for the soil'],
+  },
+  dive: {
+    seen: 'Lights in a swimming pool, a fish that sees the whole sky inside one bright circle, and glass fibers that carry the internet.',
+    rules: ['Refraction: n sin θ = sin θ<sub>air</sub>', 'Limit: sin θ<sub>c</sub> = 1/n', 'Radius of the circle = h tan θ<sub>c</sub>'],
+  },
+  blocks: {
+    seen: 'Delivery routes, traffic counts at corners, and the choice of a corner for a gas station or a sign.',
+    rules: ['Routes: C(east + north, east)', 'Past a corner = routes to it × routes from it', 'Chance = routes past it/all routes'],
+  },
 };
