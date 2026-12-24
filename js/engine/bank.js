@@ -841,6 +841,14 @@ import psadRcWallbeams001 from '../../content/templates/psad/PSAD-RC-WALLBEAMS-0
 import psadPscZerotension001 from '../../content/templates/psad/PSAD-PSC-ZEROTENSION-001.js';
 import psadFtgRound001 from '../../content/templates/psad/PSAD-FTG-ROUND-001.js';
 import psadCodeRoofunit001 from '../../content/templates/psad/PSAD-CODE-ROOFUNIT-001.js';
+import hgeWsSettlebasin001 from '../../content/templates/hge/HGE-WS-SETTLEBASIN-001.js';
+import hgeFlowGutter001 from '../../content/templates/hge/HGE-FLOW-GUTTER-001.js';
+import hgeBuoyLiftbag001 from '../../content/templates/hge/HGE-BUOY-LIFTBAG-001.js';
+import hgeConsolReadings001 from '../../content/templates/hge/HGE-CONSOL-READINGS-001.js';
+import hgeBearPullpile001 from '../../content/templates/hge/HGE-BEAR-PULLPILE-001.js';
+import hgeLepGabion001 from '../../content/templates/hge/HGE-LEP-GABION-001.js';
+import hgeStressTrenchpipe001 from '../../content/templates/hge/HGE-STRESS-TRENCHPIPE-001.js';
+import hgeWsTwowells001 from '../../content/templates/hge/HGE-WS-TWOWELLS-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1616,6 +1624,14 @@ export const TEMPLATES = [
   psadPscZerotension001,
   psadFtgRound001,
   psadCodeRoofunit001,
+  hgeWsSettlebasin001,
+  hgeFlowGutter001,
+  hgeBuoyLiftbag001,
+  hgeConsolReadings001,
+  hgeBearPullpile001,
+  hgeLepGabion001,
+  hgeStressTrenchpipe001,
+  hgeWsTwowells001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
