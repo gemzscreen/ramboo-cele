@@ -833,6 +833,14 @@ import mstePhysMirror001 from '../../content/templates/mste/MSTE-PHYS-MIRROR-001
 import msteQsWeldrods001 from '../../content/templates/mste/MSTE-QS-WELDRODS-001.js';
 import msteMatHotcore001 from '../../content/templates/mste/MSTE-MAT-HOTCORE-001.js';
 import msteSafeGamma001 from '../../content/templates/mste/MSTE-SAFE-GAMMA-001.js';
+import psadTosSpringprop001 from '../../content/templates/psad/PSAD-TOS-SPRINGPROP-001.js';
+import psadSomChanneltwist001 from '../../content/templates/psad/PSAD-SOM-CHANNELTWIST-001.js';
+import psadSomCoreshaft001 from '../../content/templates/psad/PSAD-SOM-CORESHAFT-001.js';
+import psadSteelSlotpipe001 from '../../content/templates/psad/PSAD-STEEL-SLOTPIPE-001.js';
+import psadRcWallbeams001 from '../../content/templates/psad/PSAD-RC-WALLBEAMS-001.js';
+import psadPscZerotension001 from '../../content/templates/psad/PSAD-PSC-ZEROTENSION-001.js';
+import psadFtgRound001 from '../../content/templates/psad/PSAD-FTG-ROUND-001.js';
+import psadCodeRoofunit001 from '../../content/templates/psad/PSAD-CODE-ROOFUNIT-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1600,6 +1608,14 @@ export const TEMPLATES = [
   msteQsWeldrods001,
   msteMatHotcore001,
   msteSafeGamma001,
+  psadTosSpringprop001,
+  psadSomChanneltwist001,
+  psadSomCoreshaft001,
+  psadSteelSlotpipe001,
+  psadRcWallbeams001,
+  psadPscZerotension001,
+  psadFtgRound001,
+  psadCodeRoofunit001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
