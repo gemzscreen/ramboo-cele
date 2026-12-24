@@ -769,6 +769,14 @@ import msteNmInverse001 from '../../content/templates/mste/MSTE-NM-INVERSE-001.j
 import msteNmBand001 from '../../content/templates/mste/MSTE-NM-BAND-001.js';
 import msteNmImplicit001 from '../../content/templates/mste/MSTE-NM-IMPLICIT-001.js';
 import msteTransWalkway001 from '../../content/templates/mste/MSTE-TRANS-WALKWAY-001.js';
+import psadSomSpringpost001 from '../../content/templates/psad/PSAD-SOM-SPRINGPOST-001.js';
+import psadSomPartload001 from '../../content/templates/psad/PSAD-SOM-PARTLOAD-001.js';
+import psadFtgTwocols001 from '../../content/templates/psad/PSAD-FTG-TWOCOLS-001.js';
+import psadCodeHankinson001 from '../../content/templates/psad/PSAD-CODE-HANKINSON-001.js';
+import psadRcMindepth001 from '../../content/templates/psad/PSAD-RC-MINDEPTH-001.js';
+import psadPscCantilever001 from '../../content/templates/psad/PSAD-PSC-CANTILEVER-001.js';
+import psadTosHungspan001 from '../../content/templates/psad/PSAD-TOS-HUNGSPAN-001.js';
+import psadCodeLintel001 from '../../content/templates/psad/PSAD-CODE-LINTEL-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1472,6 +1480,14 @@ export const TEMPLATES = [
   msteNmBand001,
   msteNmImplicit001,
   msteTransWalkway001,
+  psadSomSpringpost001,
+  psadSomPartload001,
+  psadFtgTwocols001,
+  psadCodeHankinson001,
+  psadRcMindepth001,
+  psadPscCantilever001,
+  psadTosHungspan001,
+  psadCodeLintel001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

@@ -4,6 +4,13 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.96.0 — 2026-12-24
+
+Eight new situations in PSAD, 774 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, the lintel, the timber strut and the beam depth problems were corrected in their wording, values and drawings.
+
+- Mechanics: post held by a spring, cantilever loaded near the wall, beam with a hung span
+- Codes and design: least depth of beams, strut on timber at an angle to the grain, masonry lintel, prestressed cantilever, footing under two uneven columns
+
 ## v1.95.0 — 2026-12-24
 
 Six new live figures, 138 in all. An independent examiner recalculated the numbers at 18 settings and all 72 agree. After the check, eleven texts and three drawings were corrected.
