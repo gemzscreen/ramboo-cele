@@ -79,7 +79,7 @@ export default {
     `Q = 3.86√${v.P}(1 − 0.01√${v.P}) = ${say(r.Q)} m³/min, or ${g((1000 * r.Q) / 60)} L/s.`,
     `Reserve: ${g(r.Q)}(60)(${v.h}) = ${say(r.V)} m³.`,
     `Day of most use: 1.8(${v.P},000)(${v.u})/86,400 = ${g(r.most / 86.4)} L/s.`,
-    `Main: ${g(r.most / 86.4)} + ${g((1000 * r.Q) / 60)} = ${say(r.main)} L/s. In a small town the fire decides the size of the main.`,
+    `Main: ${g(r.most / 86.4)} + ${g((1000 * r.Q) / 60)} = ${say(r.main)} L/s. Here the fire takes more than half of the flow in the main.`,
   ],
 
   refs: ['Water supply: fire flow and storage'],

@@ -18,12 +18,12 @@ export default {
   difficulty: 2,
 
   vars: {
-    V: { min: 90, max: 130, step: 5, unit: 'km/h' },
+    V: { min: 60, max: 90, step: 3, unit: 'km/h' },
     w: { min: 2, max: 8, step: 1, unit: 's' },
     a: { min: 2, max: 4, step: 0.2, unit: 'm/s²' },
   },
   constraints: [
-    { rule: 'the patrol car catches up within a speed that a car can reach', test: (v) => { let r; try { r = patrolChase(v); } catch { return false; } return r.U <= 240; } },
+    { rule: 'the patrol car catches up within a speed that a car can reach', test: (v) => { let r; try { r = patrolChase(v); } catch { return false; } return r.U <= 200; } },
   ],
 
   stem: 'A car passes a parked patrol car at a steady {V} km/h. The patrol car starts from rest {w} s later and follows on the same straight road with a constant acceleration of {a} m/s². The car keeps its speed. Neglect the lengths of the cars.',
@@ -83,8 +83,8 @@ export default {
 
   refs: ['Engineering mechanics: motion of two particles on a line'],
 
-  // Hand-solved: 25(16.5) − 156.25 = 256; t² = 25t + 100, t = 28.5; 57.02 m/s = 205.
-  reference_instance: { vars: { V: 90, w: 4, a: 2 }, answers: ['256', '28.5', '205'] },
+  // Hand-solved: 20(5 + 10) − 100 = 200; t² = 20t + 100, t = 24.1; 48.28 m/s = 174.
+  reference_instance: { vars: { V: 72, w: 5, a: 2 }, answers: ['200', '24.1', '174'] },
 
   status: 'verified',
   bank_version: null,

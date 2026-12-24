@@ -49,7 +49,7 @@ export default {
       ],
     },
     {
-      ask: 'How much more does the clay settle from the end of primary consolidation to year {T}?',
+      ask: 'Using the thickness and the void ratio at the end of primary consolidation, how much more does the clay settle from then until {T} years after the fill is placed?',
       pick: 's', unit: 'mm', sig: 3,
       distractors: [
         { name: 'leftOutVoidRatio', value: (v, r) => 1000 * v.C * r.Hp * Math.log10(v.T / v.t) },
@@ -59,10 +59,10 @@ export default {
         { name: 'gaveOneTenfold', value: (v, r) => r.ten },
         { name: 'tookHalf', value: (v, r) => r.s / 2 },
       ],
-      valid: (x, v, r) => x > 0 && Math.abs(x - r.s) >= 0.05 * Math.abs(r.s),
+      valid: (x, v, r) => x > 0 && Math.abs(x - r.s) >= 0.05 * Math.abs(r.s) && Math.abs(x - (r.s * v.H) / r.Hp) >= 0.05 * r.s, // also clear of the answer with the original thickness
     },
     {
-      ask: 'Determine the total settlement of the clay in year {T}.',
+      ask: 'Determine the total settlement of the clay {T} years after the fill is placed.',
       pick: 'all', unit: 'mm', sig: 3,
       distractors: [
         { name: 'leftOutSecondary', value: (v, r) => v.S },

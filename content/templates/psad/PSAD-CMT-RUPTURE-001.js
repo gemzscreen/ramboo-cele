@@ -30,7 +30,7 @@ export default {
     { rule: 'the beams are a little stronger than the code value, and alike', test: (v) => { let r; try { r = beamBreak(v); } catch { return false; } return r.over >= 1.06 && r.over <= 1.5 && Math.abs(v.P - v.Q) <= 4 && v.P !== v.Q; } },
   ],
 
-  stem: 'Two concrete beams, {b} mm wide and {d} mm deep, are tested on a span of {L} mm with two equal loads at the third points. The first beam breaks inside the middle third under a total load of {P} kN. The second breaks {x} mm outside the middle third under a total load of {Q} kN. The weight of the beams may be neglected. Cylinders of the same concrete have a strength of {fc} MPa.',
+  stem: 'Two concrete beams, {b} mm wide and {d} mm deep, are tested on a span of {L} mm with two equal loads at the third points. The first beam breaks inside the middle third under a total load of {P} kN. The second breaks {x} mm outside the middle third under a total load of {Q} kN. The weight of the beams may be neglected. Cylinders of the same normal-weight concrete have a strength of {fc} MPa.',
 
   figure: figBeamBreak,
   model: beamBreak,
@@ -45,8 +45,8 @@ export default {
         { name: 'tookHalf', value: (v, r) => r.R / 2 },
         { name: 'leftOutSectionFactor', value: (v, r) => r.R / 6 },
         { name: 'usedLoadForEachPoint', value: (v, r) => 2 * r.R },
-        { name: 'usedMomentOfThreeQuarters', value: (v, r) => 0.75 * r.R },
-        { name: 'usedQuarterPoints', value: (v, r) => 1.25 * r.R },
+        { name: 'usedQuarterPoints', value: (v, r) => 0.75 * r.R },
+        { name: 'usedWrongMomentArm', value: (v, r) => 1.25 * r.R },
       ],
     },
     {
@@ -56,7 +56,7 @@ export default {
         { name: 'usedWholeThird', value: (v, r) => (1000 * v.Q * v.L) / (v.b * v.d * v.d) },
         { name: 'addedDistance', value: (v, r) => (3000 * v.Q * (v.L / 3 + v.x)) / (v.b * v.d * v.d) },
         { name: 'usedWholeLoad', value: (v, r) => 2 * r.R2 },
-        { name: 'usedBreakDistanceOnly', value: (v, r) => (3000 * v.Q * (v.L / 2 - v.x)) / (v.b * v.d * v.d) },
+        { name: 'measuredFromMidspan', value: (v, r) => (3000 * v.Q * (v.L / 2 - v.x)) / (v.b * v.d * v.d) },
         { name: 'tookHalf', value: (v, r) => r.R2 / 2 },
         { name: 'usedCenterLoad', value: (v, r) => (1500 * v.Q * v.L) / (v.b * v.d * v.d) },
       ],
