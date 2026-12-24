@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.122.0', date: '2026-12-24', title: 'Sixteen new mathematics, surveying and construction problems', points: [
+    'Cement in a silo, the cheapest speed of a tugboat, oxygen in a river, levels by satellite and a drill hole to a tunnel.',
+    'A short traffic count, an escape ramp for trucks, a floor with beams, paint for steel and lifting by hand.',
+  ] },
   { version: '1.121.0', date: '2026-12-24', title: 'Eight new water and soil situations', points: [
     'A canal bend, a plate that hangs in a jet, a bulging aquarium window, a pressure tank and a pump on a mountain.',
     'A footing under a leaning load, a narrow fill between a wall and rock, and the clay liner of a landfill.',
