@@ -595,6 +595,12 @@ import msteTransTworoads001 from '../../content/templates/mste/MSTE-TRANS-TWOROA
 import msteTransSkidcrash001 from '../../content/templates/mste/MSTE-TRANS-SKIDCRASH-001.js';
 import msteNumFalsepos001 from '../../content/templates/mste/MSTE-NUM-FALSEPOS-001.js';
 import msteEdaPooled001 from '../../content/templates/mste/MSTE-EDA-POOLED-001.js';
+import hgeDynValve001 from '../../content/templates/hge/HGE-DYN-VALVE-001.js';
+import hgeConsLater001 from '../../content/templates/hge/HGE-CONS-LATER-001.js';
+import hgeWsFire001 from '../../content/templates/hge/HGE-WS-FIRE-001.js';
+import psadEmPatrol001 from '../../content/templates/psad/PSAD-EM-PATROL-001.js';
+import psadEmGirder001 from '../../content/templates/psad/PSAD-EM-GIRDER-001.js';
+import psadCmtRupture001 from '../../content/templates/psad/PSAD-CMT-RUPTURE-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1124,6 +1130,12 @@ export const TEMPLATES = [
   msteTransSkidcrash001,
   msteNumFalsepos001,
   msteEdaPooled001,
+  hgeDynValve001,
+  hgeConsLater001,
+  hgeWsFire001,
+  psadEmPatrol001,
+  psadEmGirder001,
+  psadCmtRupture001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

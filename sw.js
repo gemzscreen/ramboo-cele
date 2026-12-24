@@ -6,7 +6,7 @@
 // The version, the mark of the contents and the list are written by
 // `npm run offline-list`; Stage 2 fails when they are out of date.
 const VERSION = '1.69.0';
-const CONTENTS = 'e15c834dd150';
+const CONTENTS = '8e85c0ccb048';
 const FILES = [
   './',
   'css/base.css',
