@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.108.0 — 2026-12-24
+
+Eight new PSAD situations, 870 computed problem types in all. An independent examiner solved 72 items blind and all 72 agree. Their corrections to figures, wording and the thickness of the stair are in.
+
+- Girder without diagonals, two-span bridge warmed by the sun
+- Tapered rod, gate on two hinges, roller at a step
+- Crane runway beam, concrete stair, water tank with wound wires
+
 ## v1.107.0 — 2026-12-24
 
 Six new live figures, 156 in all. An independent examiner recomputed 144 numbers and all agree. Their corrections to comments and assumptions are in.
