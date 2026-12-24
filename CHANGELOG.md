@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.94.0 — 2026-12-24
+
+Sixteen new single problems in MSTE, 766 computed problem types in all. An independent examiner solved 48 questions blind and all 48 answers agree. After the check, the wording of ten problems and the value ranges of four were corrected.
+
+- Mathematics: arctangent integral, melting ball, inverse interpolation, elimination in a band matrix, backward Euler
+- Statistics: 85th percentile speed, line through the origin
+- Surveying: land in the corner of a curve, error of a height, flat part of a crest curve
+- Roads and materials: curb inlets, cement-treated base, sidewalk width, voids in stone
+- Management: lower price at the same profit, accident rate of two projects
+
 ## v1.93.0 — 2026-12-24
 
 Eight new situations in HGE, 750 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, unclear givens and closing remarks in seven problems were corrected.

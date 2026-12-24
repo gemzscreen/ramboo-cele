@@ -753,6 +753,22 @@ import hgeConsolDrains001 from '../../content/templates/hge/HGE-CONSOL-DRAINS-00
 import hgeBearTwolayers001 from '../../content/templates/hge/HGE-BEAR-TWOLAYERS-001.js';
 import hgeFlowStepweir001 from '../../content/templates/hge/HGE-FLOW-STEPWEIR-001.js';
 import hgeBuoyPontoons001 from '../../content/templates/hge/HGE-BUOY-PONTOONS-001.js';
+import msteIntArctan001 from '../../content/templates/mste/MSTE-INT-ARCTAN-001.js';
+import msteSafePooled001 from '../../content/templates/mste/MSTE-SAFE-POOLED-001.js';
+import msteHcCorner001 from '../../content/templates/mste/MSTE-HC-CORNER-001.js';
+import msteSurvHeighterr001 from '../../content/templates/mste/MSTE-SURV-HEIGHTERR-001.js';
+import msteVcFlatpart001 from '../../content/templates/mste/MSTE-VC-FLATPART-001.js';
+import msteDeIceball001 from '../../content/templates/mste/MSTE-DE-ICEBALL-001.js';
+import msteEconPricecut001 from '../../content/templates/mste/MSTE-ECON-PRICECUT-001.js';
+import msteEdaSpeed85001 from '../../content/templates/mste/MSTE-EDA-SPEED85-001.js';
+import msteEdaOrigin001 from '../../content/templates/mste/MSTE-EDA-ORIGIN-001.js';
+import msteHwyInlets001 from '../../content/templates/mste/MSTE-HWY-INLETS-001.js';
+import msteHwyCementbase001 from '../../content/templates/mste/MSTE-HWY-CEMENTBASE-001.js';
+import msteMatVoids001 from '../../content/templates/mste/MSTE-MAT-VOIDS-001.js';
+import msteNmInverse001 from '../../content/templates/mste/MSTE-NM-INVERSE-001.js';
+import msteNmBand001 from '../../content/templates/mste/MSTE-NM-BAND-001.js';
+import msteNmImplicit001 from '../../content/templates/mste/MSTE-NM-IMPLICIT-001.js';
+import msteTransWalkway001 from '../../content/templates/mste/MSTE-TRANS-WALKWAY-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1440,6 +1456,22 @@ export const TEMPLATES = [
   hgeBearTwolayers001,
   hgeFlowStepweir001,
   hgeBuoyPontoons001,
+  msteIntArctan001,
+  msteSafePooled001,
+  msteHcCorner001,
+  msteSurvHeighterr001,
+  msteVcFlatpart001,
+  msteDeIceball001,
+  msteEconPricecut001,
+  msteEdaSpeed85001,
+  msteEdaOrigin001,
+  msteHwyInlets001,
+  msteHwyCementbase001,
+  msteMatVoids001,
+  msteNmInverse001,
+  msteNmBand001,
+  msteNmImplicit001,
+  msteTransWalkway001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
