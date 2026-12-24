@@ -1033,6 +1033,14 @@ import psadSteelCastellated001 from '../../content/templates/psad/PSAD-STEEL-CAS
 import psadRcCoupling001 from '../../content/templates/psad/PSAD-RC-COUPLING-001.js';
 import psadCodeAnchor001 from '../../content/templates/psad/PSAD-CODE-ANCHOR-001.js';
 import psadPscLiftpile001 from '../../content/templates/psad/PSAD-PSC-LIFTPILE-001.js';
+import hgeConsolStonecol001 from '../../content/templates/hge/HGE-CONSOL-STONECOL-001.js';
+import hgeDynRampump001 from '../../content/templates/hge/HGE-DYN-RAMPUMP-001.js';
+import hgeWsSaltwell001 from '../../content/templates/hge/HGE-WS-SALTWELL-001.js';
+import hgePermWetfront001 from '../../content/templates/hge/HGE-PERM-WETFRONT-001.js';
+import hgeFlowCanalsurge001 from '../../content/templates/hge/HGE-FLOW-CANALSURGE-001.js';
+import hgeBuoyFloatdock001 from '../../content/templates/hge/HGE-BUOY-FLOATDOCK-001.js';
+import hgeBearBellpier001 from '../../content/templates/hge/HGE-BEAR-BELLPIER-001.js';
+import hgeSoilPressmeter001 from '../../content/templates/hge/HGE-SOIL-PRESSMETER-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -2000,6 +2008,14 @@ export const TEMPLATES = [
   psadRcCoupling001,
   psadCodeAnchor001,
   psadPscLiftpile001,
+  hgeConsolStonecol001,
+  hgeDynRampump001,
+  hgeWsSaltwell001,
+  hgePermWetfront001,
+  hgeFlowCanalsurge001,
+  hgeBuoyFloatdock001,
+  hgeBearBellpier001,
+  hgeSoilPressmeter001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
