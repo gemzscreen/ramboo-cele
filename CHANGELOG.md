@@ -4,6 +4,19 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.73.0 — 2026-12-24
+
+Eight more situations in PSAD, with twenty-four items. Every answer comes from a solver, and an independent auditor solved them blind.
+
+- cantilever method for a frame of two bays
+- beam with an internal hinge
+- three-bar truss: movement of the roller and of the top joint
+- composite floor beam with studs
+- bolted splice of the flanges of a beam
+- fixed beam at first yield and at plastic collapse
+- tied column with a given neutral axis
+- crate that slides or tips
+
 ## v1.72.0 — 2026-12-24
 
 Eight more situations in HGE, with twenty-four items, in the topics that the board asks most. Every answer comes from a solver, and an independent auditor solved them blind.

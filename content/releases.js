@@ -1,6 +1,11 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.73.0', date: '2026-12-24', title: 'Eight more situations in PSAD', points: [
+    'Structures: a frame by the cantilever method, a beam with an internal hinge, the movement of a truss and a beam that collapses with plastic hinges.',
+    'Design: a composite beam with studs, a bolted splice and a column with a given neutral axis. Mechanics: a crate that slides or tips.',
+    'The app has 614 computed problem types.',
+  ] },
   { version: '1.72.0', date: '2026-12-24', title: 'Eight more situations in HGE', points: [
     'Water: a hatch below compressed air, a gate that opens by itself, a lever jack and a pipe with a nozzle.',
     'Soil: a fill on soft clay, two wall loads, the Mohr circle of a shear box test and a saturated clay.',

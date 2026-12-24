@@ -609,6 +609,14 @@ import hgeStressLineload001 from '../../content/templates/hge/HGE-STRESS-LINELOA
 import hgeSoilBoxcircle001 from '../../content/templates/hge/HGE-SOIL-BOXCIRCLE-001.js';
 import hgeSoilSoaked001 from '../../content/templates/hge/HGE-SOIL-SOAKED-001.js';
 import hgeFlowNozzle001 from '../../content/templates/hge/HGE-FLOW-NOZZLE-001.js';
+import psadTosCantmethod001 from '../../content/templates/psad/PSAD-TOS-CANTMETHOD-001.js';
+import psadTosGerber001 from '../../content/templates/psad/PSAD-TOS-GERBER-001.js';
+import psadTosThreebar001 from '../../content/templates/psad/PSAD-TOS-THREEBAR-001.js';
+import psadSteelStuds001 from '../../content/templates/psad/PSAD-STEEL-STUDS-001.js';
+import psadSteelSplice001 from '../../content/templates/psad/PSAD-STEEL-SPLICE-001.js';
+import psadSomPlastic001 from '../../content/templates/psad/PSAD-SOM-PLASTIC-001.js';
+import psadRcGivenaxis001 from '../../content/templates/psad/PSAD-RC-GIVENAXIS-001.js';
+import psadEmCratetip001 from '../../content/templates/psad/PSAD-EM-CRATETIP-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1152,6 +1160,14 @@ export const TEMPLATES = [
   hgeSoilBoxcircle001,
   hgeSoilSoaked001,
   hgeFlowNozzle001,
+  psadTosCantmethod001,
+  psadTosGerber001,
+  psadTosThreebar001,
+  psadSteelStuds001,
+  psadSteelSplice001,
+  psadSomPlastic001,
+  psadRcGivenaxis001,
+  psadEmCratetip001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
