@@ -697,4 +697,28 @@ export const LIVE_CONTEXT = {
     seen: 'Crane barges at piers and at bridge sites. Watch the deck lean when the boom swings out to the side.',
     rules: ['GM = KB + BM − KG, BM = B²/(12T)', 'A hanging load acts at the tip of the boom', 'tan θ = wx/[(W + w)GM]'],
   },
+  tongs: {
+    seen: 'Ice tongs, log tongs and the clamps that lift curbstones and concrete blocks at a building site.',
+    rules: ['Chain: T = W/(2 cos α)', 'Moments about the pin of one arm give N', 'The jaws hold if μ is at least W/(2N)'],
+  },
+  thick: {
+    seen: 'Hydraulic cylinders of excavators and the pipes of high-pressure water jets.',
+    rules: ['σ at the inside = p(r<sub>o</sub>² + r<sub>i</sub>²)/(r<sub>o</sub>² − r<sub>i</sub>²)', 'σ at the outside = σ at the inside − p', 'Thin wall: σ = pr/t, for t up to about r/10'],
+  },
+  portal: {
+    seen: 'Steel frames of warehouses, covered courts and gas stations. The knees are the deepest part of the frame.',
+    rules: ['H = wL²/[4h(2k + 3)], k = (I<sub>beam</sub>/I<sub>column</sub>)(h/L)', 'Knee: M = Hh', 'Middle: M = wL²/8 − Hh'],
+  },
+  oxygen: {
+    seen: 'Rivers and esteros below a town. Fish are missing some way downstream of the outlet, not right beside it.',
+    rules: ['dD/dt = k₁L₀e<sup>−k₁t</sup> − k₂D', 'Lowest oxygen where k₁L = k₂D', 'Oxygen = saturation − D'],
+  },
+  bendflow: {
+    seen: 'River bends in a flood. The water stands higher at the outside bank, and that bank is the one that is washed away.',
+    rules: ['Difference of level: V²b/(gR)', 'Half of it above the mean level, half below', 'Froude number: V/√(gy)'],
+  },
+  flap: {
+    seen: 'A hanging sign that is hit by a water hose. Flap gates at the end of drain pipes swing open in a similar way.',
+    rules: ['Upright plate: F = ρAV²', 'Tilted plate: ρAV² cos θ at right angles to it', 'sin θ = 2ρAV²y/(WL), y = depth of the jet below the hinge'],
+  },
 };
