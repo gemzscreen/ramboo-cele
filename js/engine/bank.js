@@ -905,6 +905,14 @@ import psadSteelFilledpipe001 from '../../content/templates/psad/PSAD-STEEL-FILL
 import psadCodeRailing001 from '../../content/templates/psad/PSAD-CODE-RAILING-001.js';
 import psadFtgMatrows001 from '../../content/templates/psad/PSAD-FTG-MATROWS-001.js';
 import psadPscCamber001 from '../../content/templates/psad/PSAD-PSC-CAMBER-001.js';
+import hgePermDitches001 from '../../content/templates/hge/HGE-PERM-DITCHES-001.js';
+import hgePermLayereddam001 from '../../content/templates/hge/HGE-PERM-LAYEREDDAM-001.js';
+import hgeSlopeClayseam001 from '../../content/templates/hge/HGE-SLOPE-CLAYSEAM-001.js';
+import hgeBearTowerpull001 from '../../content/templates/hge/HGE-BEAR-TOWERPULL-001.js';
+import hgeHydroBallplug001 from '../../content/templates/hge/HGE-HYDRO-BALLPLUG-001.js';
+import hgeWsSandfilter001 from '../../content/templates/hge/HGE-WS-SANDFILTER-001.js';
+import hgeDynPropeller001 from '../../content/templates/hge/HGE-DYN-PROPELLER-001.js';
+import hgeFlowCanalend001 from '../../content/templates/hge/HGE-FLOW-CANALEND-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1744,6 +1752,14 @@ export const TEMPLATES = [
   psadCodeRailing001,
   psadFtgMatrows001,
   psadPscCamber001,
+  hgePermDitches001,
+  hgePermLayereddam001,
+  hgeSlopeClayseam001,
+  hgeBearTowerpull001,
+  hgeHydroBallplug001,
+  hgeWsSandfilter001,
+  hgeDynPropeller001,
+  hgeFlowCanalend001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
