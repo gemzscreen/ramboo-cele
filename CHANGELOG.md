@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.130.0 — 2026-12-24
+
+Sixteen new MSTE problems, 1054 computed problem types in all. An independent examiner solved 48 instances blind and all 48 agree. Their corrections to wording, solutions and value ranges are in.
+
+- Mathematics and data: the darkest point between two lamps, a fan that runs down, a road between two rivers and a moment from three measured deflections
+- Surveying and transportation: a tunnel direction from two shaft wires, a sight over a hill, trains at one platform and a critical crash rate
+- Physics, economy, highways and construction: a turning platform, waves that bend, a high or low dike, a stone ditch, an asphalt film, an overlay order, two crews on a pipeline and a ground fault
+
 ## v1.129.0 — 2026-12-24
 
 Eight new HGE situations, 1038 computed problem types in all. An independent examiner solved 72 instances blind and all 72 agree. Their corrections to wording, solutions and value ranges are in.
