@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.100.0 — 2026-12-24
+
+Eight new situations in PSAD, 806 computed problem types in all. An independent examiner solved 81 questions blind and all 81 answers agree. After the check, givens and wording in all eight problems were made clearer, and one problem was swapped for a new one because MSTE already had a similar one.
+
+- Structures: truss bridge under a moving load, crane that stands without anchors, column that holds its neighbors upright
+- Strength of materials: key in a shaft, pull bar bent around a pipe
+- Concrete, codes and testing: beam at the edge of a floor, column that the wind lifts, bar pulled out of concrete
+
 ## v1.99.0 — 2026-12-24
 
 Six new live figures, 144 in all, and three new solvers. An independent examiner worked out all 80 numbers again and found no difference. After the check, texts in all six figures were corrected or made clearer, and the wall in an earthquake now also shows its safety against overturning.

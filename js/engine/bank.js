@@ -801,6 +801,14 @@ import msteTransTwomeans001 from '../../content/templates/mste/MSTE-TRANS-TWOMEA
 import msteMatHotasphalt001 from '../../content/templates/mste/MSTE-MAT-HOTASPHALT-001.js';
 import msteMatRust001 from '../../content/templates/mste/MSTE-MAT-RUST-001.js';
 import msteMatShrink001 from '../../content/templates/mste/MSTE-MAT-SHRINK-001.js';
+import psadTosTrussline001 from '../../content/templates/psad/PSAD-TOS-TRUSSLINE-001.js';
+import psadSteelLeancol001 from '../../content/templates/psad/PSAD-STEEL-LEANCOL-001.js';
+import psadRcEdgebeam001 from '../../content/templates/psad/PSAD-RC-EDGEBEAM-001.js';
+import psadSomKeyshaft001 from '../../content/templates/psad/PSAD-SOM-KEYSHAFT-001.js';
+import psadEmTowercrane001 from '../../content/templates/psad/PSAD-EM-TOWERCRANE-001.js';
+import psadCmtBond001 from '../../content/templates/psad/PSAD-CMT-BOND-001.js';
+import psadSomOpenlink001 from '../../content/templates/psad/PSAD-SOM-OPENLINK-001.js';
+import psadCodeWindcol001 from '../../content/templates/psad/PSAD-CODE-WINDCOL-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1536,6 +1544,14 @@ export const TEMPLATES = [
   msteMatHotasphalt001,
   msteMatRust001,
   msteMatShrink001,
+  psadTosTrussline001,
+  psadSteelLeancol001,
+  psadRcEdgebeam001,
+  psadSomKeyshaft001,
+  psadEmTowercrane001,
+  psadCmtBond001,
+  psadSomOpenlink001,
+  psadCodeWindcol001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
