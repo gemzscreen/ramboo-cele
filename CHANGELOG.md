@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.81.0 — 2026-12-24
+
+Twelve new single problems in MSTE, 670 computed problem types in all. An independent examiner solved 36 questions blind and all 36 answers agree. The wording of six problems was made sharper after the check.
+
+- Management and safety: crews for rows of houses, size of cement orders, mat under a crane outrigger, dust in a shift
+- Physics and materials: boat across a river, current of a three-phase motor, maturity of concrete
+- Economics and mathematics: best life of a machine, continuous interest, area of a shell, largest frame under an arch, chance that a delivery is accepted
+
 ## v1.80.0 — 2026-12-24
 
 Eight new situations in PSAD, 658 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, one figure was corrected, and the values of two problems were limited to what the code allows.

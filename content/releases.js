@@ -1,6 +1,11 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.81.0', date: '2026-12-24', title: 'Twelve new single problems in MSTE', points: [
+    'Management and safety: crews for rows of houses, cement orders, a crane mat, and dust in a shift.',
+    'Physics and materials: a boat across a river, the current of a motor, and the maturity of concrete.',
+    'Economics and mathematics: the best life of a machine, continuous interest, a shell, an arch, and a sample of bolts.',
+  ] },
   { version: '1.80.0', date: '2026-12-24', title: 'Eight new situations in PSAD', points: [
     'Structures: a truss that sticks out from a wall, a beam with a moment at one support, a load on two cables, and a stiff bar on two rods.',
     'Design: bolts in tension and shear at once, a beam with bars in two layers, the punching load of a footing, and a shrunk steel tire.',
