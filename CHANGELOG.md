@@ -6,7 +6,7 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 
 ## v1.107.0 — 2026-12-24
 
-Six new live figures, 156 in all.
+Six new live figures, 156 in all. An independent examiner recomputed 144 numbers and all agree. Their corrections to comments and assumptions are in.
 
 - Beam with a late prop: a gap above the prop decides how much it carries
 - Road sign in the wind on a block of concrete, with the pressure on the soil

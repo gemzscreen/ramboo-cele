@@ -623,6 +623,6 @@ export const LIVE_CONTEXT = {
   },
   risk: {
     seen: 'Budgets of public works and house builders. A price with one number hides how unsure it is, and three numbers show it.',
-    rules: ['Top of the triangle: 2/(b − a)', 'Above the most likely cost: P = (b − x)²/[(b − a)(b − c)]', 'Mean: (a + b + c)/3'],
+    rules: ['Top of the triangle: 2/(b − a)', 'Chance to go over, x above c: (b − x)²/[(b − a)(b − c)]', 'x below c: 1 − (x − a)²/[(b − a)(c − a)]', 'Mean: (a + b + c)/3'],
   },
 };
