@@ -993,6 +993,14 @@ import msteQsFloorconcrete001 from '../../content/templates/mste/MSTE-QS-FLOORCO
 import msteCmLatefinish001 from '../../content/templates/mste/MSTE-CM-LATEFINISH-001.js';
 import msteSafeLiftbox001 from '../../content/templates/mste/MSTE-SAFE-LIFTBOX-001.js';
 import msteEdaMachinesup001 from '../../content/templates/mste/MSTE-EDA-MACHINESUP-001.js';
+import psadSomCurvedbar001 from '../../content/templates/psad/PSAD-SOM-CURVEDBAR-001.js';
+import psadSomCoilspring001 from '../../content/templates/psad/PSAD-SOM-COILSPRING-001.js';
+import psadTosSemirigid001 from '../../content/templates/psad/PSAD-TOS-SEMIRIGID-001.js';
+import psadEmDrumdrop001 from '../../content/templates/psad/PSAD-EM-DRUMDROP-001.js';
+import psadRcFlatplate001 from '../../content/templates/psad/PSAD-RC-FLATPLATE-001.js';
+import psadSteelLacing001 from '../../content/templates/psad/PSAD-STEEL-LACING-001.js';
+import psadCodeDrift001 from '../../content/templates/psad/PSAD-CODE-DRIFT-001.js';
+import psadPscBurst001 from '../../content/templates/psad/PSAD-PSC-BURST-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1920,6 +1928,14 @@ export const TEMPLATES = [
   msteCmLatefinish001,
   msteSafeLiftbox001,
   msteEdaMachinesup001,
+  psadSomCurvedbar001,
+  psadSomCoilspring001,
+  psadTosSemirigid001,
+  psadEmDrumdrop001,
+  psadRcFlatplate001,
+  psadSteelLacing001,
+  psadCodeDrift001,
+  psadPscBurst001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

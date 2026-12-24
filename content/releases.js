@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.124.0', date: '2026-12-24', title: 'Eight new structural situations', points: [
+    'The curved bar of a hook, a helical spring, a beam with elastic end connections and a bucket that unwinds its rope.',
+    'An interior panel of a flat plate, the lacing of a column, the drift of a storey and the anchor of a tendon.',
+  ] },
   { version: '1.123.0', date: '2026-12-24', title: 'Six new live figures', points: [
     'Drag lifting tongs, a thick pipe under pressure, a frame on two hinges and a plate that hangs in a jet.',
     'Watch the oxygen in a river below a sewer outlet, and the water that climbs the wall in a canal bend.',

@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.124.0 — 2026-12-24
+
+Eight new PSAD situations, 998 computed problem types in all. An independent examiner solved 72 questions blind and all 72 agree. Their corrections to wording, ranges and wrong choices are in.
+
+- Mechanics and materials: bucket on a drum, curved bar of a hook, helical spring
+- Structures and concrete: beam with elastic end connections, interior panel of a flat plate, end block of a post-tensioned beam
+- Steel and code: lacing of a built-up column, drift of a storey in an earthquake
+
 ## v1.123.0 — 2026-12-24
 
 Six new live figures, 180 in all. An independent examiner recomputed 169 numbers from their text: 167 agreed, and the two that did not (one rounding, one wording at a limit) are corrected. Their other corrections to the comments are in.
