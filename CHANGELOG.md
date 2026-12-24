@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.120.0 — 2026-12-24
+
+Eight new structural situations, 966 computed problem types in all. An independent examiner solved 72 items blind and all 72 agree. Their corrections to ranges, wording and wrong choices are in.
+
+- Mechanics and materials: tongs that lift a block, thick-walled pipe
+- Structures and codes: frame on two hinges, floor slab as a diaphragm in an earthquake
+- Concrete and foundations: deep beam as struts and a tie, web shear of a prestressed beam, plain concrete footing
+- Steel: tee hanger with prying
+
 ## v1.119.0 — 2026-12-24
 
 Six new live figures, 174 in all. An independent examiner recomputed all 410 numbers of 31 states and all agree. Their corrections to the comments and explanations are in.

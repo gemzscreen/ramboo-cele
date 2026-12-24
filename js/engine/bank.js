@@ -961,6 +961,14 @@ import msteMatAdmixwater001 from '../../content/templates/mste/MSTE-MAT-ADMIXWAT
 import msteQsSpiralbar001 from '../../content/templates/mste/MSTE-QS-SPIRALBAR-001.js';
 import msteCmSharefee001 from '../../content/templates/mste/MSTE-CM-SHAREFEE-001.js';
 import msteSafeEarplug001 from '../../content/templates/mste/MSTE-SAFE-EARPLUG-001.js';
+import psadSomThickpipe001 from '../../content/templates/psad/PSAD-SOM-THICKPIPE-001.js';
+import psadTosHingedportal001 from '../../content/templates/psad/PSAD-TOS-HINGEDPORTAL-001.js';
+import psadEmTongs001 from '../../content/templates/psad/PSAD-EM-TONGS-001.js';
+import psadRcStruttie001 from '../../content/templates/psad/PSAD-RC-STRUTTIE-001.js';
+import psadSteelTeehanger001 from '../../content/templates/psad/PSAD-STEEL-TEEHANGER-001.js';
+import psadCodeDiaphragm001 from '../../content/templates/psad/PSAD-CODE-DIAPHRAGM-001.js';
+import psadFtgPlainfooting001 from '../../content/templates/psad/PSAD-FTG-PLAINFOOTING-001.js';
+import psadPscWebshear001 from '../../content/templates/psad/PSAD-PSC-WEBSHEAR-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1856,6 +1864,14 @@ export const TEMPLATES = [
   msteQsSpiralbar001,
   msteCmSharefee001,
   msteSafeEarplug001,
+  psadSomThickpipe001,
+  psadTosHingedportal001,
+  psadEmTongs001,
+  psadRcStruttie001,
+  psadSteelTeehanger001,
+  psadCodeDiaphragm001,
+  psadFtgPlainfooting001,
+  psadPscWebshear001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

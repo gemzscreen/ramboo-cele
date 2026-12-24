@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.120.0', date: '2026-12-24', title: 'Eight new structural situations', points: [
+    'Tongs that lift a block, a thick-walled pipe, a frame on two hinges and a floor that carries earthquake force to the walls.',
+    'A deep beam as struts and a tie, a tee hanger with prying, a plain concrete footing and the web of a prestressed beam.',
+  ] },
   { version: '1.119.0', date: '2026-12-24', title: 'Six new live figures', points: [
     'Move the supports of a beam over three spans, turn a crank and its piston, and load a roundabout.',
     'Cool a hot rod, push a pile sideways and swing the crane of a floating barge.',
