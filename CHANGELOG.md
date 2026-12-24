@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.85.0 — 2026-12-24
+
+Eight new situations in HGE, 694 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, four figures and the wording of four problems were made sharper.
+
+- Hydrostatics and buoyancy: mercury gauge between two pipes, half-round shell under water, tank below the water table
+- Fluid flow: road culverts in a flood, Pitot tube with a mercury gauge
+- Soil: wheel over a buried pipe, dense sand in a shear box, earth from a borrow pit to a fill
+
 ## v1.84.0 — 2026-12-24
 
 Eight new situations in PSAD, 686 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, three figures and the wording of five problems were made sharper.

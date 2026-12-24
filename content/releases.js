@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.85.0', date: '2026-12-24', title: 'Eight new situations in HGE', points: [
+    'Hydraulics: a mercury gauge between two pipes, a half-round shell under water, road culverts in a flood, a Pitot tube, and a buried tank that wants to float.',
+    'Soil: a wheel over a buried pipe, dense sand in a shear box, and earth from a borrow pit to a fill.',
+  ] },
   { version: '1.84.0', date: '2026-12-24', title: 'Eight new situations in PSAD', points: [
     'Structures: two beams that cross, a fixed beam with a sinking end, a step ladder, and a long rod in a shaft.',
     'Design: a force at an angle to welds, a bearing plate, a construction joint in shear, and the footing of a road sign.',
