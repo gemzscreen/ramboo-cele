@@ -368,6 +368,27 @@ export const LIVE_VERDICTS = {
   price: (v, r) => (r.x > 100 ? ['fail', 'Sales would have to more than double', `Each piece leaves only ${n3(r.m1)} pesos instead of ${n3(r.m0)}. Few markets react this strongly to a cut of ${v.c}%.`]
     : r.x > 25 ? ['warn', 'A risky cut', `A cut of ${v.c}% needs ${n3(r.x)}% more pieces sold only to stay where you are.`]
       : ['ok', 'A cut that can pay', `${n3(r.x)}% more pieces sold are enough. Anything above that is extra profit.`]),
+  brace: (v, r) => (r.down ? ['fail', 'The post falls over', `The spring can hold up to ${n3(r.Pc)} kN. The brace must be stiffer than ${n3(v.P / 3)} kN/m, and much stiffer to keep the lean small.`]
+    : r.lean > 300 ? ['fail', 'It leans too far', `The load is ${n3((100 * v.P) / r.Pc)}% of the limit. The top has moved more than 300 mm. A real post would be lost by now.`]
+    : v.P > 0.5 * r.Pc ? ['warn', 'Too close to the limit', `The lean has grown from ${v.d0} to ${n3(r.lean)} mm. The last bit of load makes it grow very fast.`]
+      : ['ok', 'The post stands', `The load is ${n3((100 * v.P) / r.Pc)}% of the limit, and the spring needs only ${n3(r.Fs)} kN.`]),
+  grain: (v, r) => (v.N > r.Nm + 1e-9 ? ['fail', 'The strut crushes the beam', `At ${v.q}° the wood takes ${n3(r.Nm)} kN on this seat. Use a strut at least ${Math.ceil(r.dm - 1e-9)} mm deep, or put a steel plate below it.`]
+    : v.N > 0.9 * r.Nm ? ['warn', 'Just enough', `${n3((100 * v.N) / r.Nm)}% of the allowed push is used. A small gap in the notch would already be too much.`]
+      : ['ok', 'The wood can take it', `${n3((100 * v.N) / r.Nm)}% of the allowed push is used.`]),
+  quake: (v, r) => (v.kh === 0 ? (r.F >= 1.5 && r.T >= 1.5 ? ['ok', 'Safe while the ground is still', `Both values are above 1.5: sliding ${n3(r.F)} and overturning ${n3(r.T)}. Now shake it.`] : ['warn', 'Too light even without shaking', `Both values should be 1.5 or more. Sliding has ${n3(r.F)} and overturning ${n3(r.T)}.`])
+    : r.T < 1 ? ['fail', 'The wall tips over', `The safety against overturning is only ${n3(r.T)}. A thicker base is needed.`]
+      : r.F < 1 ? ['fail', 'The wall slides', `The safety against sliding is ${n3(r.F)}. The wall moves forward a little with every strong shake, and the road behind it drops.`]
+        : Math.min(r.F, r.T) < 1.1 ? ['warn', 'It barely holds', `Sliding has ${n3(r.F)} and overturning ${n3(r.T)}. At least 1.1 is usually wanted in an earthquake.`]
+          : ['ok', 'It does not slide or tip over', `Sliding has ${n3(r.F)} and overturning ${n3(r.T)}. Because an earthquake is short and rare, 1.1 is usually accepted. The pressure under the front edge needs its own check.`]),
+  creep: (v, r) => (r.R >= v.C - 1e-9 ? ['ok', 'The soil stays in place', `The ratio is ${n3(r.R)} and the soil needs ${v.C}. The water could be ${n3(r.hm)} m deep.`]
+    : r.R >= 0.8 * v.C ? ['warn', 'The way is a little short', `The ratio is ${n3(r.R)} and the soil needs ${v.C}. A sheet pile of ${n3(r.dn)} m would do.`]
+      : ['fail', 'Water may dig a pipe below the dam', `The ratio is only ${n3(r.R)}, and the soil needs ${v.C}. Use a sheet pile of ${n3(r.dn)} m or a longer base.`]),
+  dive: (v, r) => (!r.out ? ['note', 'The surface is a mirror', `At ${v.q}° all light goes back into the water. This ray never reaches the air. The lamp is seen only by light that crosses inside the bright circle.`]
+    : r.R > 15 ? ['note', 'Near the edge of the circle', `Already ${n3(r.R)}% of the light is sent back. The rest leaves almost flat over the water.`]
+      : ['ok', 'The light gets out', `${n3(100 - r.R)}% of the light leaves the water. From above, the lamp also looks closer to the surface than it is.`]),
+  blocks: (v, r) => (r.P >= 50 ? ['ok', 'A busy corner', `${n3(r.P)}% of all shortest routes pass here.`]
+    : r.P >= 15 ? ['note', 'A fair corner', `About ${Math.round(r.P)} of every 100 drivers would pass the store.`]
+      : ['warn', 'A quiet corner', `Only ${n3(r.P)}% of the routes pass here. Move the store closer to the straight way from yard to site.`]),
   boat: (v, r) => { const d = Math.abs(r.d); return d <= 10 ? ['ok', 'The boat lands at the pier', `It crosses in ${n3(r.t)} s. The pier is 20 m long, so the boat may land up to 10 m to either side of its middle.`]
     : d <= 60 ? ['warn', 'The boat misses the pier', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'} and must work its way back along the bank.`]
       : ['fail', 'The boat lands far away', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'}. ${r.best === null ? 'The current is too fast for this boat. Wait until the river is calmer.' : 'Rocks or a bridge there could be dangerous. Aim better before you leave.'}`]; },

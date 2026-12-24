@@ -553,4 +553,28 @@ export const LIVE_CONTEXT = {
     seen: 'Sales in any store, and suppliers of cement, blocks and steel who lower a price to win a large order.',
     rules: ['Left from each piece = price − cost to make it', 'Rise of the number sold = old rest/new rest − 1'],
   },
+  brace: {
+    seen: 'Posts in formwork and scaffolds, and columns of steel frames before the roof braces are bolted on. A few loose braces have brought down whole buildings.',
+    rules: ['Load that topples it: P<sub>cr</sub> = kh', 'Lean: d = d₀/(1 − P/P<sub>cr</sub>)', 'Force in the spring = k(d − d₀)'],
+  },
+  grain: {
+    seen: 'Roof trusses in old churches and houses, where the sloping rafter sits in a notch of the level tie beam.',
+    rules: ['Hankinson: F<sub>θ</sub> = F<sub>c</sub>F<sub>c⊥</sub>/(F<sub>c</sub> sin²θ + F<sub>c⊥</sub> cos²θ)', 'Bearing stress = N/(bd)'],
+  },
+  quake: {
+    seen: 'Road walls, bridge abutments and quay walls. After strong earthquakes many of them stand a little farther forward or lean outward.',
+    rules: ['Mononobe and Okabe: P<sub>AE</sub> = ½K<sub>AE</sub>γH²', 'tan ψ = k<sub>h</sub>, with no vertical shaking', 'Sliding: FS = μW/(P<sub>AE</sub> + k<sub>h</sub>W)'],
+  },
+  creep: {
+    seen: 'Low dams and irrigation gates on sandy rivers. Small boils of sand and water below the dam are the first warning.',
+    rules: ['Weighted creep: L<sub>w</sub> = Σ upright + ⅓ Σ level', 'Ratio = L<sub>w</sub>/h, not less than the value for the soil'],
+  },
+  dive: {
+    seen: 'Lights in a swimming pool, a fish that sees the whole sky inside one bright circle, and glass fibers that carry the internet.',
+    rules: ['Refraction: n sin θ = sin θ<sub>air</sub>', 'Limit: sin θ<sub>c</sub> = 1/n', 'Radius of the circle = h tan θ<sub>c</sub>'],
+  },
+  blocks: {
+    seen: 'Delivery routes, traffic counts at corners, and the choice of a corner for a gas station or a sign.',
+    rules: ['Routes: C(east + north, east)', 'Past a corner = routes to it × routes from it', 'Chance = routes past it/all routes'],
+  },
 };

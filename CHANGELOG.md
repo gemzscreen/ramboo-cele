@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.99.0 — 2026-12-24
+
+Six new live figures, 144 in all, and three new solvers. An independent examiner worked out all 80 numbers again and found no difference. After the check, texts in all six figures were corrected or made clearer, and the wall in an earthquake now also shows its safety against overturning.
+
+- PSAD: post held by a spring, strut on a timber beam
+- HGE: wall in an earthquake (Mononobe and Okabe), water that creeps below a dam (Lane)
+- MSTE: light from under water, routes on a street grid
+
 ## v1.98.0 — 2026-12-24
 
 Sixteen new single problems in MSTE, 798 computed problem types in all. An independent examiner solved 48 questions blind and all 48 answers agree. After the check, givens and wording in thirteen problems were made clearer.
