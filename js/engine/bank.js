@@ -1001,6 +1001,14 @@ import psadRcFlatplate001 from '../../content/templates/psad/PSAD-RC-FLATPLATE-0
 import psadSteelLacing001 from '../../content/templates/psad/PSAD-STEEL-LACING-001.js';
 import psadCodeDrift001 from '../../content/templates/psad/PSAD-CODE-DRIFT-001.js';
 import psadPscBurst001 from '../../content/templates/psad/PSAD-PSC-BURST-001.js';
+import hgeFlowSurgetank001 from '../../content/templates/hge/HGE-FLOW-SURGETANK-001.js';
+import hgeFlowBackwater001 from '../../content/templates/hge/HGE-FLOW-BACKWATER-001.js';
+import hgePermSlugtest001 from '../../content/templates/hge/HGE-PERM-SLUGTEST-001.js';
+import hgeBearPilesettle001 from '../../content/templates/hge/HGE-BEAR-PILESETTLE-001.js';
+import hgeLepSlurrytrench001 from '../../content/templates/hge/HGE-LEP-SLURRYTRENCH-001.js';
+import hgeWsSilting001 from '../../content/templates/hge/HGE-WS-SILTING-001.js';
+import hgeHydroSlopingtube001 from '../../content/templates/hge/HGE-HYDRO-SLOPINGTUBE-001.js';
+import hgeDynBaffle001 from '../../content/templates/hge/HGE-DYN-BAFFLE-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1936,6 +1944,14 @@ export const TEMPLATES = [
   psadSteelLacing001,
   psadCodeDrift001,
   psadPscBurst001,
+  hgeFlowSurgetank001,
+  hgeFlowBackwater001,
+  hgePermSlugtest001,
+  hgeBearPilesettle001,
+  hgeLepSlurrytrench001,
+  hgeWsSilting001,
+  hgeHydroSlopingtube001,
+  hgeDynBaffle001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
