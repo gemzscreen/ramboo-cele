@@ -4,6 +4,13 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.121.0 — 2026-12-24
+
+Eight new water and soil situations, 974 computed problem types in all. An independent examiner solved 72 items blind and all 72 agree. Their corrections to wording, figures and wrong choices are in.
+
+- Water: bend of a canal, plate that hangs in a jet, bulging aquarium window, pressure tank of a house, pump on a mountain
+- Soil: footing under a leaning load, narrow fill behind a wall, clay liner of a landfill
+
 ## v1.120.0 — 2026-12-24
 
 Eight new structural situations, 966 computed problem types in all. An independent examiner solved 72 items blind and all 72 agree. Their corrections to ranges, wording and wrong choices are in.
