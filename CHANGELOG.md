@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.110.0 — 2026-12-24
+
+Sixteen new MSTE problems, 894 computed problem types in all. An independent examiner solved 48 instances blind and all 48 agree. Their corrections to wording, wrong choices and solutions are in.
+
+- Mathematics: pipe flow by integration, error of a computed sag, light in a lake, sliding chain, midpoint method, pump life, survey of drivers
+- Physics and surveying: strain gauge in a bridge circuit, transformer, offsets from the long chord, truck on a long grade
+- Construction: price worth paying for a machine, sand around a pipe, lapped bars, asphalt paver, vibration of hand tools
+
 ## v1.109.0 — 2026-12-24
 
 Eight new HGE situations, 878 computed problem types in all. An independent examiner solved 72 items blind and all 72 agree. Their corrections to wording, assumptions and figures are in.
