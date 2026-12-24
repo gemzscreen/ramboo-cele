@@ -543,6 +543,33 @@ export const LIVE_VERDICTS = {
   flap: (v, r) => (r.q > 30 ? ['note', 'The plate swings far out', `It rests at ${n3(r.q)}°. The jet pushes on it with ${n3(r.Fn)} N there, less than the ${n3(r.F)} N on an upright plate.`]
     : r.q < 5 ? ['note', 'The plate hardly moves', `It rests at ${n3(r.q)}°. A light plate would show the speed of the jet better.`]
       : ['ok', 'The plate finds its balance', `It rests at ${n3(r.q)}°. A force of ${n3(r.P)} N at its lower edge would hold it upright.`]),
+  curved: (v, r) => (+r.si.toPrecision(3) > 250 ? ['fail', 'The inside of the bar yields', `The formula gives ${n3(r.si)} MPa there, more than the 250 MPa of common steel.`]
+    : +r.si.toPrecision(3) > 150 ? ['warn', 'Less safety than usual', `The inside carries ${n3(r.si)} MPa, and 150 MPa is taken as the limit here.`]
+      : +(r.si / r.line).toPrecision(3) < 1.1 ? ['note', 'Almost a straight beam', `For this gentle curve the straight-beam formula is only ${n3(100 * (1 - r.line / r.si))}% below the true value.`]
+        : ['ok', 'The bar is strong enough', `The inside carries ${n3(r.si)} MPa. The straight-beam formula would show only ${n3(r.line)} MPa.`]),
+  coil: (v, r) => (r.left <= 0 ? ['fail', 'The coils touch', 'The spring is closed and acts like a solid block. A thicker wire or smaller coils would keep it open.']
+    : +r.tau.toPrecision(3) > 600 ? ['fail', 'The spring does not come back fully', `The shear stress is ${n3(r.tau)} MPa, and 600 MPa is taken as the limit of the spring steel here.`]
+      : +r.tau.toPrecision(3) > 400 ? ['warn', 'High stress for many cycles', `The wire carries ${n3(r.tau)} MPa. If the load comes and goes many times, it could break by fatigue.`]
+        : +r.y.toPrecision(3) < 5 ? ['note', 'A very stiff spring', `It shortens only ${n3(r.y)} mm. Under a slow machine, such a stiff spring would hardly keep the shaking from the floor.`]
+          : ['ok', 'The spring works well', `It shortens ${n3(r.y)} mm, and the wire carries ${n3(r.tau)} MPa. The limit for many cycles is taken as 400 MPa here.`]),
+  joints: (v, r) => (+r.s.toPrecision(3) > 250 ? ['fail', 'The beam yields', `Its largest moment of ${n3(r.M)} kN·m would give ${n3(r.s)} MPa, more than the 250 MPa of common steel.`]
+    : +r.s.toPrecision(3) > 150 ? ['warn', 'Less safety than usual', `The bending stress is ${n3(r.s)} MPa, and 150 MPa is taken as the limit here.${+r.y.toPrecision(3) > +r.lim.toPrecision(3) ? ` It also sags ${n3(r.y)} mm, more than L/360 = ${n3(r.lim)} mm.` : ''}`]
+      : +r.y.toPrecision(3) > +r.lim.toPrecision(3) ? ['warn', 'The beam sags too much', `It sags ${n3(r.y)} mm. L/360, the usual limit for live load, is ${n3(r.lim)} mm.`]
+        : r.part > 90 ? ['note', 'Nearly fixed', `The ends carry ${n3(r.part)}% of the moment of a fixed beam. The columns must be able to take it.`]
+          : r.part < 25 ? ['note', 'Nearly a simple beam', `The ends carry only ${n3(r.part)}% of the moment of a fixed beam.`]
+            : ['ok', 'The beam is safe', `The bending stress is ${n3(r.s)} MPa. The connections take ${n3(r.part)}% of the moment of a fixed beam.`]),
+  surge: (v, r) => (+r.z.toPrecision(3) > 8 ? ['fail', 'Water runs over the tank', `It would rise ${n3(r.z)} m, and the wall is only 8 m above the lake. A diameter of ${n3(r.Dn)} m would only just keep it in, and ${n3((r.Dn * 8) / 6)} m would leave two meters dry.`]
+    : +r.z.toPrecision(3) > 6 ? ['warn', 'Little wall left above the water', `The water rises ${n3(r.z)} m. Two meters should stay dry here, so 6 m is the limit.`]
+      : +r.z.toPrecision(3) < 2 ? ['note', 'A larger tank than needed', `The water rises only ${n3(r.z)} m. For the rise alone, a smaller tank would do.`]
+        : ['ok', 'The tank is large enough', `The water rises ${n3(r.z)} m and stays ${n3(8 - r.z)} m below the top.`]),
+  slurry: (v, r) => (+r.FS.toPrecision(3) < 1 ? ['fail', 'The trench closes', `The safety is ${n3(r.FS)}. The clay pushes the slurry out of the trench.`]
+    : +r.FS.toPrecision(3) < 1.5 ? ['warn', 'Not safe enough', `The safety is ${n3(r.FS)}, and 1.5 is wanted here. Heavier slurry or a shallower trench would help.`]
+      : v.H <= r.Hc ? ['note', 'It could stand without slurry', `In theory uncracked clay holds itself up to ${n3(r.Hc)} m, but only for a short time. Cracks at the top make this depth smaller. Nobody may enter such a trench without braces.`]
+        : ['ok', 'The slurry holds the trench', `The safety is ${n3(r.FS)}. Without slurry the trench would close below about ${n3(r.Hc)} m.`]),
+  fall: (v, r) => (r.left < 0 ? ['fail', 'The worker hits the floor', `The feet need ${n3(1.5 + r.y)} m below the harness, and only ${n3(v.f)} m are there.`]
+    : +r.a.toPrecision(3) > 30 ? ['warn', 'Too far to the side', `The line stands ${n3(r.a)}° from the vertical, and 30° is a common limit. The worker would swing at ${n3(r.v)} m/s${+r.left.toPrecision(3) < 1 ? `, with only ${n3(r.left)} m left under the feet` : ''}.`]
+      : +r.left.toPrecision(3) < 1 ? ['warn', 'Little space under the feet', `Only ${n3(r.left)} m would be left, and 1 m is wanted here. The line also stretches.`]
+        : ['ok', 'A small swing', `The line stands ${n3(r.a)}° from the vertical. The worker would drop ${n3(r.y)} m and reach ${n3(r.v)} m/s.`]),
   boat: (v, r) => { const d = Math.abs(r.d); return d <= 10 ? ['ok', 'The boat lands at the pier', `It crosses in ${n3(r.t)} s. The pier is 20 m long, so the boat may land up to 10 m to either side of its middle.`]
     : d <= 60 ? ['warn', 'The boat misses the pier', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'} and must work its way back along the bank.`]
       : ['fail', 'The boat lands far away', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'}. ${r.best === null ? 'The current is too fast for this boat. Wait until the river is calmer.' : 'Rocks or a bridge there could be dangerous. Aim better before you leave.'}`]; },

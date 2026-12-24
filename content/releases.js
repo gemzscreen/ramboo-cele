@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.127.0', date: '2026-12-24', title: 'Six new live figures', points: [
+    'Drag a strongly curved bar, a coil spring and a beam whose end connections give a little.',
+    'Watch the water swing in a surge tank, slurry hold a deep trench open and a worker swing on a lifeline.',
+  ] },
   { version: '1.126.0', date: '2026-12-24', title: 'Sixteen new mathematics, surveying and construction problems', points: [
     'Two boats on crossing courses, rain that fades, a fall with air drag, a crash at a corner and the draft of a chimney.',
     'A loan with a large last payment, a higher fare, a curve past an old tree, a crack measured by sound and a swing fall.',

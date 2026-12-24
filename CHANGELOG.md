@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.127.0 — 2026-12-24
+
+Six new live figures, 186 in all. An independent examiner recomputed 169 numbers from their text and all 169 agree. Their corrections to the comments are in.
+
+- Structures and materials: a strongly curved bar, a coil spring and a beam whose end connections give a little
+- Water and soil: a surge tank after a sudden closure and a trench kept open by slurry
+- Site safety: a worker who swings on a lifeline
+
 ## v1.126.0 — 2026-12-24
 
 Sixteen new MSTE problems, 1022 computed problem types in all. An independent examiner solved 48 instances blind and all 48 agree. Their corrections to wording, ranges and wrong choices are in.
