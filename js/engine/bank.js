@@ -849,6 +849,22 @@ import hgeBearPullpile001 from '../../content/templates/hge/HGE-BEAR-PULLPILE-00
 import hgeLepGabion001 from '../../content/templates/hge/HGE-LEP-GABION-001.js';
 import hgeStressTrenchpipe001 from '../../content/templates/hge/HGE-STRESS-TRENCHPIPE-001.js';
 import hgeWsTwowells001 from '../../content/templates/hge/HGE-WS-TWOWELLS-001.js';
+import msteCalcFueldip001 from '../../content/templates/mste/MSTE-CALC-FUELDIP-001.js';
+import msteCalcLampheight001 from '../../content/templates/mste/MSTE-CALC-LAMPHEIGHT-001.js';
+import msteDeSinking001 from '../../content/templates/mste/MSTE-DE-SINKING-001.js';
+import msteMatFatigue001 from '../../content/templates/mste/MSTE-MAT-FATIGUE-001.js';
+import msteEdaPaired001 from '../../content/templates/mste/MSTE-EDA-PAIRED-001.js';
+import msteEdaTriangle001 from '../../content/templates/mste/MSTE-EDA-TRIANGLE-001.js';
+import msteNmWavelength001 from '../../content/templates/mste/MSTE-NM-WAVELENGTH-001.js';
+import mstePhysConveyor001 from '../../content/templates/mste/MSTE-PHYS-CONVEYOR-001.js';
+import msteSurvGrid001 from '../../content/templates/mste/MSTE-SURV-GRID-001.js';
+import msteTransBerths001 from '../../content/templates/mste/MSTE-TRANS-BERTHS-001.js';
+import msteEconRentahead001 from '../../content/templates/mste/MSTE-ECON-RENTAHEAD-001.js';
+import msteQsFenceposts001 from '../../content/templates/mste/MSTE-QS-FENCEPOSTS-001.js';
+import msteQsRiprap001 from '../../content/templates/mste/MSTE-QS-RIPRAP-001.js';
+import msteCmRaindays001 from '../../content/templates/mste/MSTE-CM-RAINDAYS-001.js';
+import msteSafeExittime001 from '../../content/templates/mste/MSTE-SAFE-EXITTIME-001.js';
+import msteHwyNightsag001 from '../../content/templates/mste/MSTE-HWY-NIGHTSAG-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1632,6 +1648,22 @@ export const TEMPLATES = [
   hgeLepGabion001,
   hgeStressTrenchpipe001,
   hgeWsTwowells001,
+  msteCalcFueldip001,
+  msteCalcLampheight001,
+  msteDeSinking001,
+  msteMatFatigue001,
+  msteEdaPaired001,
+  msteEdaTriangle001,
+  msteNmWavelength001,
+  mstePhysConveyor001,
+  msteSurvGrid001,
+  msteTransBerths001,
+  msteEconRentahead001,
+  msteQsFenceposts001,
+  msteQsRiprap001,
+  msteCmRaindays001,
+  msteSafeExittime001,
+  msteHwyNightsag001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

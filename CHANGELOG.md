@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.106.0 — 2026-12-24
+
+Sixteen new MSTE singles, 862 computed problem types in all. An independent examiner solved 48 items blind and all 48 agree. Their corrections to choices and wording are in.
+
+- Fuel on a dipstick, best height of a lamp, sinking sensor, wavelength by repeated steps
+- Fatigue life under two kinds of trucks, paired t test, triangular distribution
+- Belt conveyor power, volume from a grid of levels, use of berths, rent paid ahead
+- Concrete for fence posts, riprap, rain days, time to empty a floor, sag curve at night
+
 ## v1.105.0 — 2026-12-24
 
 Eight new HGE situations, 846 computed problem types in all. An independent examiner solved 72 items blind and all 72 agree. Their corrections to figures and wording are in.
