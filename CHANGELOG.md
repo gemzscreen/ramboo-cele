@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.86.0 — 2026-12-24
+
+Twelve new single problems in MSTE, 706 computed problem types in all. An independent examiner solved 36 questions blind and all 36 answers agree. After the check, some wrong choices were replaced and a few statements were made sharper.
+
+- Construction management and safety: two products from one plant, bid or not, light for night work, panel in the wind
+- Physics: converging lens, material hoist with a counterweight
+- Economics: discount for early payment, water main in two stages
+- Calculus, statistics and transportation: winch and chain, strongest beam from a log, control chart, bus fleet
+
 ## v1.85.0 — 2026-12-24
 
 Eight new situations in HGE, 694 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, four figures and the wording of four problems were made sharper.

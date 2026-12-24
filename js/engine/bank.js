@@ -697,6 +697,18 @@ import hgeStressWheel001 from '../../content/templates/hge/HGE-STRESS-WHEEL-001.
 import hgeSoilDensebox001 from '../../content/templates/hge/HGE-SOIL-DENSEBOX-001.js';
 import hgeSoilFillearth001 from '../../content/templates/hge/HGE-SOIL-FILLEARTH-001.js';
 import hgeBuoySunkentank001 from '../../content/templates/hge/HGE-BUOY-SUNKENTANK-001.js';
+import msteCmTwomixes001 from '../../content/templates/mste/MSTE-CM-TWOMIXES-001.js';
+import msteCmBidornot001 from '../../content/templates/mste/MSTE-CM-BIDORNOT-001.js';
+import msteSafeLamp001 from '../../content/templates/mste/MSTE-SAFE-LAMP-001.js';
+import msteSafeWindpanel001 from '../../content/templates/mste/MSTE-SAFE-WINDPANEL-001.js';
+import mstePhysLens001 from '../../content/templates/mste/MSTE-PHYS-LENS-001.js';
+import mstePhysHoist001 from '../../content/templates/mste/MSTE-PHYS-HOIST-001.js';
+import msteEconEarlypay001 from '../../content/templates/mste/MSTE-ECON-EARLYPAY-001.js';
+import msteEconStages001 from '../../content/templates/mste/MSTE-ECON-STAGES-001.js';
+import msteCalcChain001 from '../../content/templates/mste/MSTE-CALC-CHAIN-001.js';
+import msteCalcLogbeam001 from '../../content/templates/mste/MSTE-CALC-LOGBEAM-001.js';
+import msteEdaControlchart001 from '../../content/templates/mste/MSTE-EDA-CONTROLCHART-001.js';
+import msteTransBusfleet001 from '../../content/templates/mste/MSTE-TRANS-BUSFLEET-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1328,6 +1340,18 @@ export const TEMPLATES = [
   hgeSoilDensebox001,
   hgeSoilFillearth001,
   hgeBuoySunkentank001,
+  msteCmTwomixes001,
+  msteCmBidornot001,
+  msteSafeLamp001,
+  msteSafeWindpanel001,
+  mstePhysLens001,
+  mstePhysHoist001,
+  msteEconEarlypay001,
+  msteEconStages001,
+  msteCalcChain001,
+  msteCalcLogbeam001,
+  msteEdaControlchart001,
+  msteTransBusfleet001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
