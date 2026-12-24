@@ -673,4 +673,28 @@ export const LIVE_CONTEXT = {
     seen: 'Road fills across rice land and old river beds. A crack along the edge of the road and a bulge at the toe are early signs.',
     rules: ['Push: P<sub>a</sub> = ½K<sub>a</sub>γH²', 'Hold: strength c × length nH', 'Safety: 2cn/(K<sub>a</sub>γH)'],
   },
+  spans: {
+    seen: 'Bridges and floor beams that run over several supports. A truck on one span lifts the next span a little.',
+    rules: ['M<sub>B</sub> = (w₁L₁³ + w₂L₂³)/[4(2L₁ + 3L₂)]', 'Three equal spans, all loaded: M = wL²/10', 'Load every second span for the largest midspan moment'],
+  },
+  crank: {
+    seen: 'Engines of tricycles, air compressors and piston pumps for water. The piston slows down, stops and comes back.',
+    rules: ['Pin: v = rω', 'x = r(1 − cos θ) + l(1 − cos φ), l sin φ = r sin θ', 'v<sub>P</sub> = v sin(θ + φ)/cos φ'],
+  },
+  circle: {
+    seen: 'Town plazas and rotundas where the road goes around a monument. One steady stream in the circle can hold up a whole side road.',
+    rules: ['Capacity: c = 1130e<sup>−0.0010v<sub>c</sub></sup>', 'Saturation: x = v/c', 'Keep x below about 0.85'],
+  },
+  fin: {
+    seen: 'The handle of a frying pan and the cooling fins of a motorcycle engine. The far end is cooler than the near one.',
+    rules: ['θ″ = m²θ', 'θ = θ₀ cosh m(L − x)/cosh mL', 'Heat: tanh mL times that of an endless rod'],
+  },
+  pushed: {
+    seen: 'Lamp posts, road signs and fence posts after a typhoon. Those with a short foot lean, and the soil in front of them is heaped up.',
+    rules: ['Sand pushes back with 3K<sub>p</sub>γz', 'H = γDL³K<sub>p</sub>/[2(e + L)]', 'Largest moment: M = P(e + 2f/3)'],
+  },
+  barge: {
+    seen: 'Crane barges at piers and at bridge sites. Watch the deck lean when the boom swings out to the side.',
+    rules: ['GM = KB + BM − KG, BM = B²/(12T)', 'A hanging load acts at the tip of the boom', 'tan θ = wx/[(W + w)GM]'],
+  },
 };

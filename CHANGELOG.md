@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.119.0 — 2026-12-24
+
+Six new live figures, 174 in all. An independent examiner recomputed all 410 numbers of 31 states and all agree. Their corrections to the comments and explanations are in.
+
+- Structures: beam over three spans with live load in three patterns, short pile pushed sideways
+- Mathematics and physics: crank and piston, rod that cools along its length
+- Transportation: entry of a roundabout
+- Hydraulics: crane on a floating barge
+
 ## v1.118.0 — 2026-12-24
 
 Sixteen new MSTE problems, 958 computed problem types in all. An independent examiner solved 48 instances blind and all 48 agree. Their corrections to wording, wrong choices and printing are in.

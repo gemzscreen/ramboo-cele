@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.119.0', date: '2026-12-24', title: 'Six new live figures', points: [
+    'Move the supports of a beam over three spans, turn a crank and its piston, and load a roundabout.',
+    'Cool a hot rod, push a pile sideways and swing the crane of a floating barge.',
+  ] },
   { version: '1.118.0', date: '2026-12-24', title: 'Sixteen new mathematics, surveying and construction problems', points: [
     'A bowl-shaped roof, water on a sagged roof, a lifting magnet, a hot rod, a wind turbine and a lot with one side not measured.',
     'A roundabout, a pavement slab, an admixture, the spiral of a column, a shared saving and ear plugs.',
