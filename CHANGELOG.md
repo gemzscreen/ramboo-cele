@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.109.0 — 2026-12-24
+
+Eight new HGE situations, 878 computed problem types in all. An independent examiner solved 72 items blind and all 72 agree. Their corrections to wording, assumptions and figures are in.
+
+- Plasticity chart, water between glass plates, plate on an oil film
+- Barge with a half-full tank, jet pump, water for a town with leaking pipes
+- Two footings on clay, retaining wall with a key
+
 ## v1.108.0 — 2026-12-24
 
 Eight new PSAD situations, 870 computed problem types in all. An independent examiner solved 72 items blind and all 72 agree. Their corrections to figures, wording and the thickness of the stair are in.

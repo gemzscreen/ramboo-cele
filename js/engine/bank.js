@@ -873,6 +873,14 @@ import psadSteelRunway001 from '../../content/templates/psad/PSAD-STEEL-RUNWAY-0
 import psadRcStair001 from '../../content/templates/psad/PSAD-RC-STAIR-001.js';
 import psadPscRingwires001 from '../../content/templates/psad/PSAD-PSC-RINGWIRES-001.js';
 import psadTosWarmtop001 from '../../content/templates/psad/PSAD-TOS-WARMTOP-001.js';
+import hgeClassAline001 from '../../content/templates/hge/HGE-CLASS-ALINE-001.js';
+import hgeFpPlates001 from '../../content/templates/hge/HGE-FP-PLATES-001.js';
+import hgeFpOildisc001 from '../../content/templates/hge/HGE-FP-OILDISC-001.js';
+import hgeBuoyLoosewater001 from '../../content/templates/hge/HGE-BUOY-LOOSEWATER-001.js';
+import hgeWsTownpump001 from '../../content/templates/hge/HGE-WS-TOWNPUMP-001.js';
+import hgeConsTwofoot001 from '../../content/templates/hge/HGE-CONS-TWOFOOT-001.js';
+import hgeDynJetpump001 from '../../content/templates/hge/HGE-DYN-JETPUMP-001.js';
+import hgeLepBasekey001 from '../../content/templates/hge/HGE-LEP-BASEKEY-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1680,6 +1688,14 @@ export const TEMPLATES = [
   psadRcStair001,
   psadPscRingwires001,
   psadTosWarmtop001,
+  hgeClassAline001,
+  hgeFpPlates001,
+  hgeFpOildisc001,
+  hgeBuoyLoosewater001,
+  hgeWsTownpump001,
+  hgeConsTwofoot001,
+  hgeDynJetpump001,
+  hgeLepBasekey001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
