@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.117.0 — 2026-12-24
+
+Eight new HGE situations, 942 computed problem types in all. An independent examiner solved 72 items blind and all 72 agree. Their corrections to wording, limits and wrong choices are in.
+
+- Piles and slopes: short pile pushed sideways, pile load test, berm at the toe of a slope, wall with two layers of sand
+- Water in soil and rock: packer test, stones on a river bed
+- Water supply and floating bodies: slow mixing basin, crane barge
+
 ## v1.116.0 — 2026-12-24
 
 Eight new PSAD situations, 934 computed problem types in all. An independent examiner solved 72 items blind and all 72 agree. Their corrections to wording, code limits and wrong choices are in.
