@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.90.0', date: '2026-12-24', title: 'Fourteen new single problems in MSTE', points: [
+    'New: concrete of a stair, roofing sheets, a crest curve, overloaded trucks, a blend of two asphalts, a cubic spline, a quarry, a rock cut, and six more.',
+    'Two problems that repeated older ones were taken out.',
+  ] },
   { version: '1.89.0', date: '2026-12-24', title: 'Eight new situations in HGE', points: [
     'Hydraulics: a panel held by props, the ring of an arch dam, a tank that fills and drains at once, a tank on a truck that spills, and a spinning pipe.',
     'Geotechnics: an influence chart for stress, the loosest and densest state of sand, and the strength that clay gains under a fill.',

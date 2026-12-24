@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.90.0 — 2026-12-24
+
+Fourteen new single problems in MSTE, and two problems taken out because they repeated older ones (the merged batches and the heavy chain). 734 computed problem types in all. An independent examiner solved 42 questions blind and all 42 answers agree. After the check, the wording of six problems was corrected, and the bars that are weighed now match standard sizes.
+
+- Quantity surveying: concrete of a stair flight, roofing sheets, early estimate by size and index
+- Differential equations: curves that cross at right angles, overdamped gate, transform of a growing sine
+- Roads and traffic: crest curve for sight distance, overloaded trucks, green time for people on foot
+- Materials: blend of two asphalts, bar strength by weighing
+- Others: cubic spline, depletion of a quarry, explosive for a rock cut
+
 ## v1.89.0 — 2026-12-24
 
 Eight new situations in HGE, 722 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, three figures and the wording of five solutions were corrected.

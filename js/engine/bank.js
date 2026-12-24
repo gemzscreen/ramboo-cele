@@ -558,7 +558,6 @@ import psadCodeWallbeam001 from '../../content/templates/psad/PSAD-CODE-WALLBEAM
 import psadCodeTankwind001 from '../../content/templates/psad/PSAD-CODE-TANKWIND-001.js';
 import psadRcDowel001 from '../../content/templates/psad/PSAD-RC-DOWEL-001.js';
 import psadRcSway001 from '../../content/templates/psad/PSAD-RC-SWAY-001.js';
-import msteEdaMerge001 from '../../content/templates/mste/MSTE-EDA-MERGE-001.js';
 import msteEdaBoreholes001 from '../../content/templates/mste/MSTE-EDA-BOREHOLES-001.js';
 import msteEconBalance001 from '../../content/templates/mste/MSTE-ECON-BALANCE-001.js';
 import msteTransShock001 from '../../content/templates/mste/MSTE-TRANS-SHOCK-001.js';
@@ -705,7 +704,6 @@ import mstePhysLens001 from '../../content/templates/mste/MSTE-PHYS-LENS-001.js'
 import mstePhysHoist001 from '../../content/templates/mste/MSTE-PHYS-HOIST-001.js';
 import msteEconEarlypay001 from '../../content/templates/mste/MSTE-ECON-EARLYPAY-001.js';
 import msteEconStages001 from '../../content/templates/mste/MSTE-ECON-STAGES-001.js';
-import msteCalcChain001 from '../../content/templates/mste/MSTE-CALC-CHAIN-001.js';
 import msteCalcLogbeam001 from '../../content/templates/mste/MSTE-CALC-LOGBEAM-001.js';
 import msteEdaControlchart001 from '../../content/templates/mste/MSTE-EDA-CONTROLCHART-001.js';
 import msteTransBusfleet001 from '../../content/templates/mste/MSTE-TRANS-BUSFLEET-001.js';
@@ -725,6 +723,20 @@ import hgeRelSpinpipe001 from '../../content/templates/hge/HGE-REL-SPINPIPE-001.
 import hgeStressChart001 from '../../content/templates/hge/HGE-STRESS-CHART-001.js';
 import hgeSoilMoldsand001 from '../../content/templates/hge/HGE-SOIL-MOLDSAND-001.js';
 import hgeSoilStrengthgain001 from '../../content/templates/hge/HGE-SOIL-STRENGTHGAIN-001.js';
+import msteQsStair001 from '../../content/templates/mste/MSTE-QS-STAIR-001.js';
+import msteQsRoof001 from '../../content/templates/mste/MSTE-QS-ROOF-001.js';
+import msteQsScale001 from '../../content/templates/mste/MSTE-QS-SCALE-001.js';
+import msteDeOrtho001 from '../../content/templates/mste/MSTE-DE-ORTHO-001.js';
+import msteDeOverdamp001 from '../../content/templates/mste/MSTE-DE-OVERDAMP-001.js';
+import msteDeTsine001 from '../../content/templates/mste/MSTE-DE-TSINE-001.js';
+import msteHwyCrestsight001 from '../../content/templates/mste/MSTE-HWY-CRESTSIGHT-001.js';
+import msteHwyAxle001 from '../../content/templates/mste/MSTE-HWY-AXLE-001.js';
+import msteMatBlendpen001 from '../../content/templates/mste/MSTE-MAT-BLENDPEN-001.js';
+import msteMatBarweigh001 from '../../content/templates/mste/MSTE-MAT-BARWEIGH-001.js';
+import msteNmSpline001 from '../../content/templates/mste/MSTE-NM-SPLINE-001.js';
+import msteTransPedcross001 from '../../content/templates/mste/MSTE-TRANS-PEDCROSS-001.js';
+import msteEconDepletion001 from '../../content/templates/mste/MSTE-ECON-DEPLETION-001.js';
+import msteCmBlast001 from '../../content/templates/mste/MSTE-CM-BLAST-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1217,7 +1229,6 @@ export const TEMPLATES = [
   psadCodeTankwind001,
   psadRcDowel001,
   psadRcSway001,
-  msteEdaMerge001,
   msteEdaBoreholes001,
   msteEconBalance001,
   msteTransShock001,
@@ -1364,7 +1375,6 @@ export const TEMPLATES = [
   mstePhysHoist001,
   msteEconEarlypay001,
   msteEconStages001,
-  msteCalcChain001,
   msteCalcLogbeam001,
   msteEdaControlchart001,
   msteTransBusfleet001,
@@ -1384,6 +1394,20 @@ export const TEMPLATES = [
   hgeStressChart001,
   hgeSoilMoldsand001,
   hgeSoilStrengthgain001,
+  msteQsStair001,
+  msteQsRoof001,
+  msteQsScale001,
+  msteDeOrtho001,
+  msteDeOverdamp001,
+  msteDeTsine001,
+  msteHwyCrestsight001,
+  msteHwyAxle001,
+  msteMatBlendpen001,
+  msteMatBarweigh001,
+  msteNmSpline001,
+  msteTransPedcross001,
+  msteEconDepletion001,
+  msteCmBlast001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
