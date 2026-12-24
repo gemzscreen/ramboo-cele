@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.116.0 — 2026-12-24
+
+Eight new PSAD situations, 934 computed problem types in all. An independent examiner solved 72 items blind and all 72 agree. Their corrections to wording, code limits and wrong choices are in.
+
+- Structures and mechanics: beam over three spans, strip of two metals, crank and rod of an air compressor
+- Concrete and steel: column in shear with compression and uplift, slender web of a plate girder with stiffeners
+- Codes, footings and prestress: gap between two buildings, ring footing of a water tower, prestressed beam over two spans
+
 ## v1.115.0 — 2026-12-24
 
 Six new live figures, 168 in all. An independent examiner recomputed all 403 numbers in the figures and their comments, and all agree. Their corrections to wording and limits are in.

@@ -929,6 +929,14 @@ import msteQsRoofsheets001 from '../../content/templates/mste/MSTE-QS-ROOFSHEETS
 import msteCmCashgap001 from '../../content/templates/mste/MSTE-CM-CASHGAP-001.js';
 import msteEconBestpipe001 from '../../content/templates/mste/MSTE-ECON-BESTPIPE-001.js';
 import msteSafeVapors001 from '../../content/templates/mste/MSTE-SAFE-VAPORS-001.js';
+import psadTosThreespans001 from '../../content/templates/psad/PSAD-TOS-THREESPANS-001.js';
+import psadSomBimetal001 from '../../content/templates/psad/PSAD-SOM-BIMETAL-001.js';
+import psadEmCrank001 from '../../content/templates/psad/PSAD-EM-CRANK-001.js';
+import psadRcColumnshear001 from '../../content/templates/psad/PSAD-RC-COLUMNSHEAR-001.js';
+import psadSteelGirderweb001 from '../../content/templates/psad/PSAD-STEEL-GIRDERWEB-001.js';
+import psadCodeSeparation001 from '../../content/templates/psad/PSAD-CODE-SEPARATION-001.js';
+import psadFtgRingfooting001 from '../../content/templates/psad/PSAD-FTG-RINGFOOTING-001.js';
+import psadPscTwospans001 from '../../content/templates/psad/PSAD-PSC-TWOSPANS-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1792,6 +1800,14 @@ export const TEMPLATES = [
   msteCmCashgap001,
   msteEconBestpipe001,
   msteSafeVapors001,
+  psadTosThreespans001,
+  psadSomBimetal001,
+  psadEmCrank001,
+  psadRcColumnshear001,
+  psadSteelGirderweb001,
+  psadCodeSeparation001,
+  psadFtgRingfooting001,
+  psadPscTwospans001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
