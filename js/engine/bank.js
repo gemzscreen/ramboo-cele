@@ -897,6 +897,14 @@ import msteQsPipebed001 from '../../content/templates/mste/MSTE-QS-PIPEBED-001.j
 import msteQsLapbars001 from '../../content/templates/mste/MSTE-QS-LAPBARS-001.js';
 import msteCmPaver001 from '../../content/templates/mste/MSTE-CM-PAVER-001.js';
 import msteSafeVibration001 from '../../content/templates/mste/MSTE-SAFE-VIBRATION-001.js';
+import psadTosLoadtest001 from '../../content/templates/psad/PSAD-TOS-LOADTEST-001.js';
+import psadSomHalfring001 from '../../content/templates/psad/PSAD-SOM-HALFRING-001.js';
+import psadEmElevator001 from '../../content/templates/psad/PSAD-EM-ELEVATOR-001.js';
+import psadRcBearingwall001 from '../../content/templates/psad/PSAD-RC-BEARINGWALL-001.js';
+import psadSteelFilledpipe001 from '../../content/templates/psad/PSAD-STEEL-FILLEDPIPE-001.js';
+import psadCodeRailing001 from '../../content/templates/psad/PSAD-CODE-RAILING-001.js';
+import psadFtgMatrows001 from '../../content/templates/psad/PSAD-FTG-MATROWS-001.js';
+import psadPscCamber001 from '../../content/templates/psad/PSAD-PSC-CAMBER-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1728,6 +1736,14 @@ export const TEMPLATES = [
   msteQsLapbars001,
   msteCmPaver001,
   msteSafeVibration001,
+  psadTosLoadtest001,
+  psadSomHalfring001,
+  psadEmElevator001,
+  psadRcBearingwall001,
+  psadSteelFilledpipe001,
+  psadCodeRailing001,
+  psadFtgMatrows001,
+  psadPscCamber001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

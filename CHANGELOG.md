@@ -4,6 +4,22 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.112.0 — 2026-12-24
+
+Eight new PSAD situations, 902 computed problem types in all. An independent examiner solved 72 items blind and all 72 agree. Their corrections to wrong choices, wording and limits are in.
+
+- Footbridge known from two load tests, lifting ring as a curved beam, elevator with a counterweight
+- Bearing wall by the simplified formula, concrete-filled pipe column, railing of a balcony
+- Mat under three rows of columns, camber of a beam with a parabolic tendon
+
+## v1.111.0 — 2026-12-24
+
+Six new live figures, 162 in all. An independent examiner recomputed 293 displayed numbers and all agree. Their corrections to the comments are in.
+
+- Pole held by a guy, pipe that gets hot between two walls
+- Load that swings on a crane, value of a machine by three ways of depreciation and on the market
+- Siphon over a hill, water between two ditches
+
 ## v1.110.0 — 2026-12-24
 
 Sixteen new MSTE problems, 894 computed problem types in all. An independent examiner solved 48 instances blind and all 48 agree. Their corrections to wording, wrong choices and solutions are in.
