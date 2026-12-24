@@ -937,6 +937,14 @@ import psadSteelGirderweb001 from '../../content/templates/psad/PSAD-STEEL-GIRDE
 import psadCodeSeparation001 from '../../content/templates/psad/PSAD-CODE-SEPARATION-001.js';
 import psadFtgRingfooting001 from '../../content/templates/psad/PSAD-FTG-RINGFOOTING-001.js';
 import psadPscTwospans001 from '../../content/templates/psad/PSAD-PSC-TWOSPANS-001.js';
+import hgeBearSidepush001 from '../../content/templates/hge/HGE-BEAR-SIDEPUSH-001.js';
+import hgeBearPiletest001 from '../../content/templates/hge/HGE-BEAR-PILETEST-001.js';
+import hgePermPackertest001 from '../../content/templates/hge/HGE-PERM-PACKERTEST-001.js';
+import hgeFlowRiverstones001 from '../../content/templates/hge/HGE-FLOW-RIVERSTONES-001.js';
+import hgeWsMixbasin001 from '../../content/templates/hge/HGE-WS-MIXBASIN-001.js';
+import hgeLepTwosands001 from '../../content/templates/hge/HGE-LEP-TWOSANDS-001.js';
+import hgeBuoyCranebarge001 from '../../content/templates/hge/HGE-BUOY-CRANEBARGE-001.js';
+import hgeSlopeToeberm001 from '../../content/templates/hge/HGE-SLOPE-TOEBERM-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1808,6 +1816,14 @@ export const TEMPLATES = [
   psadCodeSeparation001,
   psadFtgRingfooting001,
   psadPscTwospans001,
+  hgeBearSidepush001,
+  hgeBearPiletest001,
+  hgePermPackertest001,
+  hgeFlowRiverstones001,
+  hgeWsMixbasin001,
+  hgeLepTwosands001,
+  hgeBuoyCranebarge001,
+  hgeSlopeToeberm001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
