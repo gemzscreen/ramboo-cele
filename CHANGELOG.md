@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.105.0 — 2026-12-24
+
+Eight new HGE situations, 846 computed problem types in all. An independent examiner solved 72 items blind and all 72 agree. Their corrections to figures and wording are in.
+
+- Settling basin, street gutter, block lifted by an air bag
+- Final settlement from readings, pile that is pulled up, gabion wall
+- Load on a pipe in a trench, two wells near each other
+
 ## v1.104.0 — 2026-12-24
 
 Eight new PSAD situations, 838 computed problem types in all. An independent examiner solved 72 items blind and all 72 agree. Their corrections to figures and wording are in.
