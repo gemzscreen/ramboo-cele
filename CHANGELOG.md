@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.77.0 — 2026-12-24
+
+Eight new situations in PSAD, 642 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree.
+
+- Theory of structures: beam with a triangular load, frame with fixed feet
+- Steel: beam with cover plates, two angles with shear lag
+- Mechanics and strength of materials: car over a hill and through a dip, two pipes in a bin, shaft fixed at both ends
+- Concrete: continuous beam by the moment coefficients of NSCP 2015
+
 ## v1.76.0 — 2026-12-24
 
 Eight new situations in HGE, 634 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree.

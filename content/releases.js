@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.77.0', date: '2026-12-24', title: 'Eight new situations in PSAD', points: [
+    'Structures and mechanics: a triangular load, a frame with fixed feet, a car over a hill, two pipes in a bin, and a shaft fixed at both ends.',
+    'Design: cover plates on a steel beam, shear lag in two angles, and a continuous concrete beam by coefficients.',
+  ] },
   { version: '1.76.0', date: '2026-12-24', title: 'Eight new situations in HGE', points: [
     'Water: a sector gate, oil over water, a gate on three beams, a hinged pole, and a short pipe with a valve and bends.',
     'Soil: clay below a lake, soft clay under a road fill, and clay that swells.',
