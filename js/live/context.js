@@ -481,4 +481,28 @@ export const LIVE_CONTEXT = {
     seen: 'Ferries and survey boats that cross a river, and planes that must land in a side wind.',
     rules: ['Speed across = v cos θ', 'Drift = (c − v sin θ)t', 'Straight across: sin θ = c/v'],
   },
+  sunk: {
+    seen: 'Septic tanks, swimming pools and basements that rise out of the ground after days of rain, most often when they have just been emptied.',
+    rules: ['Buoyancy = 9.81 × volume below the water', 'Soil below the water: γ′ = γ<sub>sat</sub> − 9.81', 'Safety = (tank + soil on the ledge)/buoyancy'],
+  },
+  lens: {
+    seen: 'Total stations, levels, site cameras and the reading glass on a vernier. Turning the focus knob moves a lens until the image is sharp.',
+    rules: ['1/f = 1/d + 1/i', 'M = i/d', 'i is negative when the image is in front of the lens'],
+  },
+  lamp: {
+    seen: 'Night pours, road repairs after dark, and tunnels. The safety officer checks the light with a meter before work starts.',
+    rules: ['E = I cos θ/s²', 'On level ground: E = I h/s³', 'Best height for a spot: h = d/√2'],
+  },
+  wheel: {
+    seen: 'Water pipes and drains below streets, and pipes that heavy trucks cross on a site before the pavement is built.',
+    rules: ['Soil: p = γz', 'Wheel: Δσ = 3Pz³/(2πR⁵), with R² = x² + z²'],
+  },
+  cross: {
+    seen: 'Grids of beams under a heavy machine, waffle slabs, and slabs that rest on four sides.',
+    rules: ['Equal sinking: P₁L₁³/I₁ = P₂L₂³/I₂', 'P₁ + P₂ = P', 'M = PL/4'],
+  },
+  winch: {
+    seen: 'Mine hoists, anchor chains of ships, and cranes that lift from deep shafts.',
+    rules: ['Pull = 9.81[m + w(L − y)]', 'Work = ∫ pull dy = 9.81[mh + w(Lh − h²/2)]'],
+  },
 };

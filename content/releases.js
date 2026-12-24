@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.87.0', date: '2026-12-24', title: 'Six more live figures, 126 in all', points: [
+    'Raise the water until a buried tank floats, move a mark through the focal point of a lens, and find the best height for a lamp.',
+    'Roll a wheel over a buried pipe, share a load between two beams that cross, and see the work of a winch as an area.',
+  ] },
   { version: '1.86.0', date: '2026-12-24', title: 'Twelve new single problems in MSTE', points: [
     'Construction: the best mix of two products, bid or not, light for night work, a panel in the wind, and a hoist.',
     'Economics, mathematics and transportation: a discount for early payment, a water main in two stages, a winch and its chain, the strongest beam from a log, a control chart, a lens, and the buses of a route.',

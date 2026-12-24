@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.87.0 — 2026-12-24
+
+Six more live figures, 126 in all. An independent examiner recomputed 96 numbers and all 96 agree. Ten sentences were made sharper after the check.
+
+- Hydraulics and soil: buried tank that wants to float, wheel over a buried pipe
+- Structures: two beams that cross and share a load
+- Mathematics, physics and safety: lens and its image, lamp for night work, winch and a heavy chain
+
 ## v1.86.0 — 2026-12-24
 
 Twelve new single problems in MSTE, 706 computed problem types in all. An independent examiner solved 36 questions blind and all 36 answers agree. After the check, some wrong choices were replaced and a few statements were made sharper.
