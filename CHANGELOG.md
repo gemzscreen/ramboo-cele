@@ -4,6 +4,19 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.70.0 — 2026-12-24
+
+Six more situations, with eighteen items. Every answer comes from a solver, and an independent auditor solved them blind.
+
+- patrol car that starts after a speeding car: gap, time and speed
+- welded girder with unequal flanges: centroid, moment of inertia, section modulus
+- bending test of concrete beams: modulus of rupture inside and outside the middle third
+- model of a valve at the same Reynolds number
+- secondary compression of a clay layer
+- fire flow, reserve and main of a town
+
+The app has 598 computed problem types.
+
 ## v1.69.0 — 2026-12-24
 
 Six more live figures for MSTE, 102 in all:
