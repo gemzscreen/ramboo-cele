@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.80.0 — 2026-12-24
+
+Eight new situations in PSAD, 658 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, one figure was corrected, and the values of two problems were limited to what the code allows.
+
+- Theory of structures and mechanics: truss that sticks out from a wall, beam with a moment at one support, load on two cables
+- Strength of materials: stiff bar on two rods, steel tire shrunk on a wheel
+- Steel, concrete and footings: bolts in tension and shear at once, beam with bars in two layers, largest column load by punching
+
 ## v1.79.0 — 2026-12-24
 
 Eight new situations in HGE, 650 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. The wording of three questions was made sharper after the check.
