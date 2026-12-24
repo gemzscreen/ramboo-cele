@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.122.0 — 2026-12-24
+
+Sixteen new MSTE problems, 990 computed problem types in all. An independent examiner solved 48 instances blind and all 48 agree. Their corrections to wording, ranges and wrong choices are in.
+
+- Mathematics: cement in a silo, cheapest speed of a tugboat, oxygen in a river, two equations by Newton, outliers by quartiles, mixers that break down
+- Physics and surveying: air conditioner, bars in a short circuit, levels by satellite, drill hole to a tunnel
+- Roads and construction: short traffic count, escape ramp for trucks, paint film, floor with beams, late finish, lifting by hand
+
 ## v1.121.0 — 2026-12-24
 
 Eight new water and soil situations, 974 computed problem types in all. An independent examiner solved 72 items blind and all 72 agree. Their corrections to wording, figures and wrong choices are in.
