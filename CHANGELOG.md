@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.115.0 — 2026-12-24
+
+Six new live figures, 168 in all. An independent examiner recomputed all 403 numbers in the figures and their comments, and all agree. Their corrections to wording and limits are in.
+
+- Structures: elevator with a counterweight, hook as a curved beam
+- Mathematics and transportation: city train between stations, salt in two basins in a row
+- Hydraulics and soils: ball that closes a hole in a tank, embankment on a thin clay seam
+
 ## v1.114.0 — 2026-12-24
 
 Sixteen new MSTE problems, 926 computed problem types in all. An independent examiner solved 48 instances blind and all 48 agree. Their corrections to wording, wrong choices and rounding are in.

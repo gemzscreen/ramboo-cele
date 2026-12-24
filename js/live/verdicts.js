@@ -470,6 +470,32 @@ export const LIVE_VERDICTS = {
     : r.h > 2.005 ? ['warn', 'The roots stand in water', `Only ${n3(3 - r.h)} m of soil stays dry halfway between the ditches. For 1 m, keep them ${n3(r.Lm)} m apart.`]
       : v.L < 0.5 * r.Lm ? ['note', 'More ditches than needed', `They could be ${n3(r.Lm)} m apart and still keep 1 m of soil dry.`]
         : ['ok', 'The field stays dry enough', `Halfway between the ditches ${n3(3 - r.h)} m of soil stays dry.`]),
+  lift: (v, r) => (+r.k.toPrecision(3) > 1.9 ? ['fail', 'The ropes slip on the wheel', `The forces have a ratio of ${n3(r.k)}, and the grooves can hold 1.9. ${Math.max(1000 + v.p, v.m) / Math.min(1000 + v.p, v.m) > 1.9 ? 'The heavier side runs away until the safety brake catches it.' : 'The wheel cannot give this acceleration. Start and stop more gently.'}`]
+    : r.k > 1.6 ? ['warn', 'Close to slipping', `The ratio of the forces is ${n3(r.k)}, and 1.9 is the limit. A wet or worn wheel holds less.`]
+      : Math.abs(1000 + v.p - v.m) <= 100 ? ['ok', 'Well balanced', 1000 + v.p === v.m ? 'The two sides have the same mass, so the motor only has to overcome friction at a steady speed.' : `The two sides differ by only ${Math.abs(1000 + v.p - v.m)} kg, so the motor has little to do at a steady speed.`]
+        : r.N < 0 ? ['note', 'The counterweight pulls the car up', `At a steady speed upward the motor must brake with ${n3(-r.N)} kW. Many modern drives send this power back to the building.`]
+          : ['ok', 'The ropes hold', `At a steady 2 m/s upward the motor gives ${n3(r.N)} kW. Without the counterweight it would be ${n3(((1000 + v.p) * 9.81 * 2) / 1000)} kW.`]),
+  hook: (v, r) => (+r.si.toPrecision(3) > 250 ? ['fail', 'The steel yields inside', `The inner face would reach ${n3(r.si)} MPa, and this steel yields at 250 MPa. The hook starts to open.`]
+    : +r.si.toPrecision(3) > 165 ? ['warn', 'Above the allowable stress', `The inner face carries ${n3(r.si)} MPa, and 165 MPa is allowed here. Make the bar deeper.`]
+      : r.si < 40 ? ['note', 'Much stronger than needed', `The largest stress is only ${n3(r.si)} MPa. A smaller bar would do.`]
+        : ['ok', 'The hook holds', `The inner face carries ${n3(r.si)} MPa, and 165 MPa is allowed here.`]),
+  train: (v, r) => (!r.full ? ['warn', 'The top speed is never reached', `The train gets only to ${n3(3.6 * r.u)} km/h. A faster train would gain nothing on this distance.`]
+    : r.t2 - r.t1 < 15 ? ['note', 'It hardly runs at top speed', `Only ${n3(r.t2 - r.t1)} s of the ride are at ${v.V} km/h. A higher top speed would save little time.`]
+      : r.Vm > 0.7 * v.V ? ['ok', 'The distance suits the speed', `The mean speed is ${n3((100 * r.Vm) / v.V)}% of the top speed.`]
+        : ['note', 'The stop costs much time', `The mean speed is only ${n3((100 * r.Vm) / v.V)}% of the top speed.`]),
+  basins: (v, r) => { const c = +(r.m2 / 120).toPrecision(3); const best = Math.max(0, v.M / Math.E / 120); return v.t === 0 ? ['note', 'The salt is still in the first basin', 'Drag the time and watch it move on.']
+    : c > 0.4 ? ['warn', 'The water tastes salty', `The water that leaves holds ${n3(c)} g of salt in a liter. The taste becomes bad above about 0.4 g.`]
+      : v.t < r.tm && best > 0.4 ? ['note', 'It will get worse first', `Now the water that leaves holds ${n3(c)} g/L. At ${n3(r.tm)} h after the start it will reach ${n3(best)} g/L.`]
+        : ['ok', 'The water that leaves is fresh enough', `It holds ${n3(c)} g of salt in a liter, and the taste becomes bad above about 0.4 g.`]; },
+  plug: (v, r) => (r.P <= 0 ? ['fail', 'The ball floats up and the water runs out', `The water lifts with ${n3(-r.F / 1000)} kN, and the ball weighs only ${n3(r.W / 1000)} kN. Use a heavier ball or a wider hole.`]
+    : r.P < 200 ? ['warn', 'The ball hardly holds', `A pull of only ${n3(r.P)} N is enough to lift it. The lower the water, the weaker the hold.`]
+      : v.s < 1 ? ['note', 'Once lifted, it stays up', `It takes ${n3(r.P / 1000)} kN to lift the ball. Then water gets below it, and since it is lighter than water, it floats. It closes the hole again only when the water is so low that the ball sits back in it.`]
+        : ['ok', 'The hole stays closed', `It takes ${n3(r.P / 1000)} kN to lift the ball. It is heavier than water, so it sinks back when it is let go.`]),
+  seam: (v, r) => (v.n * Math.tan((32 * Math.PI) / 180) < 1 ? ['fail', 'The sand face itself slides', `The slope is steeper than the friction angle of 32°. Dry sand needs a little more than 1.6 m outward for each meter down.`]
+    : r.FS < 1 ? ['fail', 'The side slides out on the seam', `The fill pushes with ${n3(r.Pa)} kN, and the seam holds only ${n3(r.R)} kN on each meter.`]
+      : +r.FS.toPrecision(3) < 1.5 ? ['warn', 'Below the usual safety', `The safety is ${n3(r.FS)}, and 1.5 is wanted. A slope of 1 to ${n3(r.nn)} would do.`]
+        : r.FS > 3 ? ['note', 'Flatter than the seam needs', `The safety is ${n3(r.FS)}. A steeper side would save land and fill, but the sand itself needs more than 1 to 1.6.`]
+          : ['ok', 'The embankment stands', `The safety against sliding on the seam is ${n3(r.FS)}.`]),
   boat: (v, r) => { const d = Math.abs(r.d); return d <= 10 ? ['ok', 'The boat lands at the pier', `It crosses in ${n3(r.t)} s. The pier is 20 m long, so the boat may land up to 10 m to either side of its middle.`]
     : d <= 60 ? ['warn', 'The boat misses the pier', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'} and must work its way back along the bank.`]
       : ['fail', 'The boat lands far away', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'}. ${r.best === null ? 'The current is too fast for this boat. Wait until the river is calmer.' : 'Rocks or a bridge there could be dangerous. Aim better before you leave.'}`]; },
