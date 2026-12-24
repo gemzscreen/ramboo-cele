@@ -349,6 +349,25 @@ export const LIVE_VERDICTS = {
   overload: (v, r) => (r.Y < 0.5 * v.n ? ['fail', 'The road breaks up early', `It lasts ${n3(r.Y)} years instead of ${v.n}. Cracks and potholes come first in the lane of the loaded trucks, and the town pays for a new road.`]
     : r.Y < 0.8 * v.n ? ['warn', 'Years are lost', `It lasts ${n3(r.Y)} years instead of ${v.n}. A weighing station that turns heavy trucks away would save the difference.`]
       : ['ok', 'Close to the design life', `It lasts ${n3(r.Y)} of the ${v.n} years.`]),
+  forklift: (v, r) => (r.Rr <= 0 ? ['fail', 'The forklift tips over', `At this distance it can hold ${n3(r.Pm)} kN at most. The rear wheels leave the floor and nobody can steer. Bring the load closer or take a larger truck.`]
+    : r.d < 3 ? ['warn', 'Safe only while it stands', `Braking at ${n3(r.d)} m/s² lifts the rear wheels, and a hard stop is taken as 3 m/s². ${v.hp <= 0.5 ? 'The load is too heavy or too far out to drive with.' : (9.81 * (36 - v.P * v.a)) / (28 + 0.5 * v.P) >= 3 ? 'Lower the load before you drive.' : 'Lowering the load helps, but it is still too heavy or too far out to drive with.'}`]
+      : v.hp > 1 ? ['ok', 'It will not tip forward', `Even a hard stop of 3 m/s² does not lift the rear wheels. Lower the load all the same, because a high load can tip the truck sideways in a turn.`]
+        : ['ok', 'Safe to drive', `The rear wheels still carry ${n3(r.Rr)} kN, and even a hard stop of 3 m/s² does not lift them.`]),
+  twopumps: (v, r) => (r.more < 25 ? ['warn', 'The second pump hardly helps', `It adds only ${n3(r.more)}%. The main loses much more head when the flow grows. Look at a wider main first.`]
+    : r.more < 45 ? ['note', 'Some gain, not double', `The second pump adds ${n3(r.more)}%. It also stands ready when the other one breaks down.`]
+      : ['ok', 'The second pump is worth it', `It adds ${n3(r.more)}%, since the main is wide enough for the larger flow.`]),
+  drains: (v, r) => (r.U >= 90 ? ['ok', 'Ready for the pavement', `${r.U > 99.9 ? 'Over 99.9' : n3(r.U)}% of the settlement is over after ${v.t} month${v.t === 1 ? '' : 's'}. Without drains it would be ${n3(r.Uv)}%.`]
+    : r.t0 <= 24 ? ['warn', 'Not ready yet', `Only ${n3(r.U)}% is over. With these drains 90% comes ${n3(r.t0)} months after the start. Closer drains or some extra fill would save time.`]
+      : ['fail', 'Too slow for a road project', `90% comes only after ${n3(r.t0 / 12)} years. A road that is paved now would sink and crack. Put the drains closer together.`]),
+  rock: (v, r) => (r.F < 1 ? ['fail', 'The rock slides onto the road', `The safety is ${n3(r.F)}. ${r.need > 0 ? `It needs ${n3(r.need)} kN of bolts in all to reach 1.5.${r.need > 2000 ? ' Drain the water as well.' : ''}` : ''}`]
+    : r.F < 1.5 - 1e-9 ? ['warn', 'It stands, but not safely', `The safety is ${n3(r.F)}, and 1.5 is wanted above a road. It needs ${n3(r.need)} kN of bolts in all${v.u > 0 ? ', or fewer if drain holes lower the water pressure' : ''}.`]
+      : ['ok', 'The rock stays', `The safety is ${n3(r.F)}. ${v.u > 0 ? 'Keep the drain holes clean all the same.' : 'Check it again with water in the crack, as in a storm.'}`]),
+  fare: (v, r) => (r.bus >= 60 ? ['ok', 'Most people take the bus', `Only ${Math.round(r.cars)} cars are needed for each 1000 people, instead of 800 if all of them drove.`]
+    : r.bus >= 35 ? ['note', 'People are undecided', `If the bus were 10 minutes faster, about ${Math.round(100 / (1 + Math.exp(-4 - r.Ub - 0.5)) - r.bus)} more people in every 100 would take it. A bus lane can make a real difference.`]
+      : ['warn', 'Most people drive', `${Math.round(r.cars)} cars are on the road for each 1000 people. At this fare the bus must take ${n3(r.same)} minutes or less to win half of them.`]),
+  price: (v, r) => (r.x > 100 ? ['fail', 'Sales would have to more than double', `Each piece leaves only ${n3(r.m1)} pesos instead of ${n3(r.m0)}. Few markets react this strongly to a cut of ${v.c}%.`]
+    : r.x > 25 ? ['warn', 'A risky cut', `A cut of ${v.c}% needs ${n3(r.x)}% more pieces sold only to stay where you are.`]
+      : ['ok', 'A cut that can pay', `${n3(r.x)}% more pieces sold are enough. Anything above that is extra profit.`]),
   boat: (v, r) => { const d = Math.abs(r.d); return d <= 10 ? ['ok', 'The boat lands at the pier', `It crosses in ${n3(r.t)} s. The pier is 20 m long, so the boat may land up to 10 m to either side of its middle.`]
     : d <= 60 ? ['warn', 'The boat misses the pier', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'} and must work its way back along the bank.`]
       : ['fail', 'The boat lands far away', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'}. ${r.best === null ? 'The current is too fast for this boat. Wait until the river is calmer.' : 'Rocks or a bridge there could be dangerous. Aim better before you leave.'}`]; },

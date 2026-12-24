@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.95.0', date: '2026-12-24', title: 'Six new live figures', points: [
+    'Structures and soil: a forklift that may tip, sand drains that speed up settlement, and a rock held by bolts.',
+    'Water, roads and money: two pumps side by side, bus or car, and what a lower price really costs.',
+  ] },
   { version: '1.94.0', date: '2026-12-24', title: 'Sixteen new single problems in MSTE', points: [
     'Mathematics: a melting ball, a leaking tank, a reservoir level read backward, and three numerical methods.',
     'Field work: the corner of a curve, the error of a height, curb inlets, a cement-treated base, a busy sidewalk and more.',

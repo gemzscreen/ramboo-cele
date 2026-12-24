@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.95.0 — 2026-12-24
+
+Six new live figures, 138 in all. An independent examiner recalculated the numbers at 18 settings and all 72 agree. After the check, eleven texts and three drawings were corrected.
+
+- PSAD: forklift with a load
+- HGE: two pumps side by side, sand drains in clay, rock on a sloping crack
+- MSTE: bus or car, lower price
+
 ## v1.94.0 — 2026-12-24
 
 Sixteen new single problems in MSTE, 766 computed problem types in all. An independent examiner solved 48 questions blind and all 48 answers agree. After the check, the wording of ten problems and the value ranges of four were corrected.

@@ -529,4 +529,28 @@ export const LIVE_CONTEXT = {
     seen: 'Quarry and logging roads, and highways near ports, where one lane is broken long before the other one.',
     rules: ['Damage of one pass = (W/W₀)⁴', 'Life = design life/(mean damage of a truck)'],
   },
+  forklift: {
+    seen: 'Warehouses, block plants and building sites. The heavy block at the rear of a forklift is there only to balance the load.',
+    rules: ['Balance over the front wheels: Pa = Wb at tipping', 'Rear wheels: R = (Wb − Pa)/L', 'Braking that tips it: d = g(Wb − Pa)/(Wh₁ + Ph₂), with h₁ and h₂ the heights of truck and load'],
+  },
+  twopumps: {
+    seen: 'Water supply stations, where one pump runs at night and a second one starts in the morning, and pumps in the basements of tall buildings.',
+    rules: ['Side by side: the flows add at the same head', 'Main: H = lift + kQ²', 'Power given to the water = γQH'],
+  },
+  drains: {
+    seen: 'Road fills on soft ground, container yards and airports on land taken from the sea. Flat plastic drains now do the work of the sand columns.',
+    rules: ['d<sub>e</sub> = 1.05s for triangles', 'U<sub>r</sub> = 1 − e<sup>−8T<sub>r</sub>/F</sup>', 'Both ways: 1 − U = (1 − U<sub>r</sub>)(1 − U<sub>v</sub>)'],
+  },
+  rock: {
+    seen: 'Mountain roads where steel plates and nuts dot the rock face, and small pipes stick out of it to let the water run away.',
+    rules: ['Down the crack: W sin θ', 'Friction: (W cos θ − uA + T) tan φ′', 'FS = (c′A + friction)/(W sin θ)'],
+  },
+  fare: {
+    seen: 'Studies for new bus lanes, train lines and fares, where planners guess how many drivers will leave the car at home.',
+    rules: ['Points: U = −0.05(minutes) − 0.02(pesos)', 'Share of the bus = 1/[1 + e<sup>U(car) − U(bus)</sup>]'],
+  },
+  price: {
+    seen: 'Sales in any store, and suppliers of cement, blocks and steel who lower a price to win a large order.',
+    rules: ['Left from each piece = price − cost to make it', 'Rise of the number sold = old rest/new rest − 1'],
+  },
 };
