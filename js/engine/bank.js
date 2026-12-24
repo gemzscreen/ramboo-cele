@@ -1041,6 +1041,22 @@ import hgeFlowCanalsurge001 from '../../content/templates/hge/HGE-FLOW-CANALSURG
 import hgeBuoyFloatdock001 from '../../content/templates/hge/HGE-BUOY-FLOATDOCK-001.js';
 import hgeBearBellpier001 from '../../content/templates/hge/HGE-BEAR-BELLPIER-001.js';
 import hgeSoilPressmeter001 from '../../content/templates/hge/HGE-SOIL-PRESSMETER-001.js';
+import msteCalcTwolamps001 from '../../content/templates/mste/MSTE-CALC-TWOLAMPS-001.js';
+import msteDeRundown001 from '../../content/templates/mste/MSTE-DE-RUNDOWN-001.js';
+import msteSurvShaftwires001 from '../../content/templates/mste/MSTE-SURV-SHAFTWIRES-001.js';
+import msteSurvSighthill001 from '../../content/templates/mste/MSTE-SURV-SIGHTHILL-001.js';
+import msteTransTraingap001 from '../../content/templates/mste/MSTE-TRANS-TRAINGAP-001.js';
+import msteTransCritrate001 from '../../content/templates/mste/MSTE-TRANS-CRITRATE-001.js';
+import msteEconDikechoice001 from '../../content/templates/mste/MSTE-ECON-DIKECHOICE-001.js';
+import msteEdaTworivers001 from '../../content/templates/mste/MSTE-EDA-TWORIVERS-001.js';
+import mstePhysTurntable001 from '../../content/templates/mste/MSTE-PHYS-TURNTABLE-001.js';
+import mstePhysWavebend001 from '../../content/templates/mste/MSTE-PHYS-WAVEBEND-001.js';
+import msteNmMomentlevels001 from '../../content/templates/mste/MSTE-NM-MOMENTLEVELS-001.js';
+import msteHwyStoneditch001 from '../../content/templates/mste/MSTE-HWY-STONEDITCH-001.js';
+import msteHwyFilm001 from '../../content/templates/mste/MSTE-HWY-FILM-001.js';
+import msteQsOverlay001 from '../../content/templates/mste/MSTE-QS-OVERLAY-001.js';
+import msteCmCrewlag001 from '../../content/templates/mste/MSTE-CM-CREWLAG-001.js';
+import msteSafeGroundfault001 from '../../content/templates/mste/MSTE-SAFE-GROUNDFAULT-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -2016,6 +2032,22 @@ export const TEMPLATES = [
   hgeBuoyFloatdock001,
   hgeBearBellpier001,
   hgeSoilPressmeter001,
+  msteCalcTwolamps001,
+  msteDeRundown001,
+  msteSurvShaftwires001,
+  msteSurvSighthill001,
+  msteTransTraingap001,
+  msteTransCritrate001,
+  msteEconDikechoice001,
+  msteEdaTworivers001,
+  mstePhysTurntable001,
+  mstePhysWavebend001,
+  msteNmMomentlevels001,
+  msteHwyStoneditch001,
+  msteHwyFilm001,
+  msteQsOverlay001,
+  msteCmCrewlag001,
+  msteSafeGroundfault001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
