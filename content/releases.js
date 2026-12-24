@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.103.0', date: '2026-12-24', title: 'Six new live figures, 150 in all', points: [
+    'Move the trolley of a tower crane, climb a step ladder, lengthen the strips behind a wall or narrow a stream below a bridge.',
+    'Fly a survey drone and find the smallest lot for a building.',
+  ] },
   { version: '1.102.0', date: '2026-12-24', title: 'Sixteen new single problems in MSTE', points: [
     'Mathematics, surveying and transportation: the smallest lot, a coasting barge, a survey drone, a railway curve and a runway.',
     'Economics, physics, materials and safety: missed deposits, a road mirror, heat in a thick pour and gamma rays.',

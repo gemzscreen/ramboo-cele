@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.103.0 — 2026-12-24
+
+Six new live figures, 150 in all. An independent examiner recomputed 120 numbers and all agree. The examiner also found that the lowest strip of the held wall carried too little when the height is not a whole number of steps; that is fixed. Many explanations are clearer.
+
+- PSAD: tower crane, step ladder with a chain
+- HGE: wall held by strips, bridge that narrows a stream
+- MSTE: survey drone, smallest lot for a building
+
 ## v1.102.0 — 2026-12-24
 
 Sixteen new single problems in MSTE, 830 computed problem types in all. An independent examiner solved 48 questions blind and all 48 answers agree. After the check, numbers and wording in seven of the problems were made more realistic or clearer.

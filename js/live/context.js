@@ -577,4 +577,28 @@ export const LIVE_CONTEXT = {
     seen: 'Delivery routes, traffic counts at corners, and the choice of a corner for a gas station or a sign.',
     rules: ['Routes: C(east + north, east)', 'Past a corner = routes to it × routes from it', 'Chance = routes past it/all routes'],
   },
+  tower: {
+    seen: 'Above every high-rise site. The concrete blocks at the end of the short arm are the counterweight, and boards along the long arm show the load allowed at each reach.',
+    rules: ['About the front edge of the base: ΣM = 0 when it tips', 'Tipping load falls with 1/(reach − half the base)', 'Without a load: the same about the rear edge', 'Moment in the mast = Pr − (Cc − Jj)'],
+  },
+  steps: {
+    seen: 'In every home and paint shop. The chain or folding bar between the legs looks unimportant until someone leaves it open.',
+    rules: ['Whole ladder: ΣM about one foot gives the other foot', 'One leg about the hinge: R<sub>B</sub>a = T(h − t)'],
+  },
+  strips: {
+    seen: 'Walls of gray panels, often cross-shaped, at flyover ramps and bridge ends. The strips are hidden in the fill behind them.',
+    rules: ['Pull: T = K<sub>a</sub>γz s<sub>v</sub>s<sub>h</sub>', 'Hold: 2wL<sub>e</sub>γz tan δ', 'Behind the wedge: L<sub>e</sub> = L − (H − z) tan(45° − φ/2)'],
+  },
+  narrows: {
+    seen: 'Old bridges with thick piers, and culverts below roads. In a flood the water stands higher before them than behind them.',
+    rules: ['Same energy: y + V²/(2g)', 'Smallest opening: b = Q/√(gy<sub>c</sub>³) with y<sub>c</sub> = ⅔E', 'A choked opening flows at the critical depth'],
+  },
+  drone: {
+    seen: 'Surveys of quarries, road jobs and flooded towns. The software joins hundreds of photos into one map with heights.',
+    rules: ['Ground in a photo = H × sensor/focal length', 'Move = ground × (1 − overlap)', 'Time = move/speed'],
+  },
+  plot: {
+    seen: 'House lots with setbacks. The building code asks for open strips at the front, the sides and the rear.',
+    rules: ['Lot: S = (w + 2a)(A/w + 2b), with side strips a, front and rear strips b', 'Least where dS/dw = 0: w = √(aA/b)'],
+  },
 };
