@@ -817,6 +817,22 @@ import hgePermStandpipes001 from '../../content/templates/hge/HGE-PERM-STANDPIPE
 import hgeDynSprinkler001 from '../../content/templates/hge/HGE-DYN-SPRINKLER-001.js';
 import hgeSlopeQuake001 from '../../content/templates/hge/HGE-SLOPE-QUAKE-001.js';
 import hgeConsolRamp001 from '../../content/templates/hge/HGE-CONSOL-RAMP-001.js';
+import msteCalcLotmargin001 from '../../content/templates/mste/MSTE-CALC-LOTMARGIN-001.js';
+import msteCalcPolar001 from '../../content/templates/mste/MSTE-CALC-POLAR-001.js';
+import msteDeCoast001 from '../../content/templates/mste/MSTE-DE-COAST-001.js';
+import msteDeBernoulli001 from '../../content/templates/mste/MSTE-DE-BERNOULLI-001.js';
+import msteEdaSumload001 from '../../content/templates/mste/MSTE-EDA-SUMLOAD-001.js';
+import msteSurvNeedle001 from '../../content/templates/mste/MSTE-SURV-NEEDLE-001.js';
+import msteSurvPhoto001 from '../../content/templates/mste/MSTE-SURV-PHOTO-001.js';
+import msteSurvDrone001 from '../../content/templates/mste/MSTE-SURV-DRONE-001.js';
+import msteTransRailcant001 from '../../content/templates/mste/MSTE-TRANS-RAILCANT-001.js';
+import msteTransRunway001 from '../../content/templates/mste/MSTE-TRANS-RUNWAY-001.js';
+import msteEconMissed001 from '../../content/templates/mste/MSTE-ECON-MISSED-001.js';
+import mstePhysRadiant001 from '../../content/templates/mste/MSTE-PHYS-RADIANT-001.js';
+import mstePhysMirror001 from '../../content/templates/mste/MSTE-PHYS-MIRROR-001.js';
+import msteQsWeldrods001 from '../../content/templates/mste/MSTE-QS-WELDRODS-001.js';
+import msteMatHotcore001 from '../../content/templates/mste/MSTE-MAT-HOTCORE-001.js';
+import msteSafeGamma001 from '../../content/templates/mste/MSTE-SAFE-GAMMA-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1568,6 +1584,22 @@ export const TEMPLATES = [
   hgeDynSprinkler001,
   hgeSlopeQuake001,
   hgeConsolRamp001,
+  msteCalcLotmargin001,
+  msteCalcPolar001,
+  msteDeCoast001,
+  msteDeBernoulli001,
+  msteEdaSumload001,
+  msteSurvNeedle001,
+  msteSurvPhoto001,
+  msteSurvDrone001,
+  msteTransRailcant001,
+  msteTransRunway001,
+  msteEconMissed001,
+  mstePhysRadiant001,
+  mstePhysMirror001,
+  msteQsWeldrods001,
+  msteMatHotcore001,
+  msteSafeGamma001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

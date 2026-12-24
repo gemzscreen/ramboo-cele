@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.102.0 — 2026-12-24
+
+Sixteen new single problems in MSTE, 830 computed problem types in all. An independent examiner solved 48 questions blind and all 48 answers agree. After the check, numbers and wording in seven of the problems were made more realistic or clearer.
+
+- Mathematics: smallest lot around a building, pond with a polar outline, barge that coasts, Bernoulli equation, total mass of many bags
+- Surveying and transportation: old compass reading, leaning image on an air photo, survey drone, railway curve, runway length
+- Economics, physics, estimating, materials and safety: missed deposits, radiated heat, road mirror, welding electrodes, heat in a thick pour, gamma rays
+
 ## v1.101.0 — 2026-12-24
 
 Eight new situations in HGE, 814 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, givens and wording in all but one of the problems were made clearer.

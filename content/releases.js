@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.102.0', date: '2026-12-24', title: 'Sixteen new single problems in MSTE', points: [
+    'Mathematics, surveying and transportation: the smallest lot, a coasting barge, a survey drone, a railway curve and a runway.',
+    'Economics, physics, materials and safety: missed deposits, a road mirror, heat in a thick pour and gamma rays.',
+  ] },
   { version: '1.101.0', date: '2026-12-24', title: 'Eight new situations in HGE', points: [
     'Soil: a wall held by steel strips, a driven pile, water in a sand layer, a slope in an earthquake, and a fill raised slowly on clay.',
     'Water: a canal that narrows at a bridge, a tank pulled up a ramp, and a sprinkler.',
