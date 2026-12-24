@@ -1,6 +1,11 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.72.0', date: '2026-12-24', title: 'Eight more situations in HGE', points: [
+    'Water: a hatch below compressed air, a gate that opens by itself, a lever jack and a pipe with a nozzle.',
+    'Soil: a fill on soft clay, two wall loads, the Mohr circle of a shear box test and a saturated clay.',
+    'The app has 606 computed problem types.',
+  ] },
   { version: '1.71.0', date: '2026-12-24', title: 'Figures that tell you what would really happen', points: [
     'All 102 live figures now say what the result means in the real world: the bridge collapses, the typhoon blows the tank over, the inspector rejects the fill.',
     'On a phone the drawing stays on the screen while you move the sliders.',

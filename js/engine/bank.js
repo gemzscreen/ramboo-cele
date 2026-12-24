@@ -601,6 +601,14 @@ import hgeWsFire001 from '../../content/templates/hge/HGE-WS-FIRE-001.js';
 import psadEmPatrol001 from '../../content/templates/psad/PSAD-EM-PATROL-001.js';
 import psadEmGirder001 from '../../content/templates/psad/PSAD-EM-GIRDER-001.js';
 import psadCmtRupture001 from '../../content/templates/psad/PSAD-CMT-RUPTURE-001.js';
+import hgeHydroHatch001 from '../../content/templates/hge/HGE-HYDRO-HATCH-001.js';
+import hgeHydroTipgate001 from '../../content/templates/hge/HGE-HYDRO-TIPGATE-001.js';
+import hgeHydroJack001 from '../../content/templates/hge/HGE-HYDRO-JACK-001.js';
+import hgeStressFill001 from '../../content/templates/hge/HGE-STRESS-FILL-001.js';
+import hgeStressLineload001 from '../../content/templates/hge/HGE-STRESS-LINELOAD-001.js';
+import hgeSoilBoxcircle001 from '../../content/templates/hge/HGE-SOIL-BOXCIRCLE-001.js';
+import hgeSoilSoaked001 from '../../content/templates/hge/HGE-SOIL-SOAKED-001.js';
+import hgeFlowNozzle001 from '../../content/templates/hge/HGE-FLOW-NOZZLE-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1136,6 +1144,14 @@ export const TEMPLATES = [
   psadEmPatrol001,
   psadEmGirder001,
   psadCmtRupture001,
+  hgeHydroHatch001,
+  hgeHydroTipgate001,
+  hgeHydroJack001,
+  hgeStressFill001,
+  hgeStressLineload001,
+  hgeSoilBoxcircle001,
+  hgeSoilSoaked001,
+  hgeFlowNozzle001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

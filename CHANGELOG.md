@@ -4,6 +4,19 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.72.0 — 2026-12-24
+
+Eight more situations in HGE, with twenty-four items, in the topics that the board asks most. Every answer comes from a solver, and an independent auditor solved them blind.
+
+- hatch in a tank with compressed air: force, center of pressure, latch
+- gate that opens by itself when the water is high enough
+- hydraulic jack with a lever
+- wide fill on soft clay: effective stress and pore pressure, before and after
+- two parallel wall loads by Boussinesq
+- direct shear test: Mohr circle and principal stresses
+- saturated clay: dry unit weight, specific gravity and void ratio
+- long pipe with a nozzle: jet, discharge and power
+
 ## v1.71.0 — 2026-12-24
 
 Changes that Gemz asked for after using the app.
