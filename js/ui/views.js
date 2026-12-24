@@ -5,7 +5,7 @@
 // link may also name a section inside a view, such as #version-history.
 const MOVED = { 'view-practice': 'part-problems', 'view-terms': 'part-terms', 'live-figures': 'view-live' }; // addresses before v1.32.0
 
-export function mountViews(doc, { onShow = () => {} } = {}) {
+export function mountViews(doc, { onShow = () => {}, onSection = () => {} } = {}) {
   const win = doc.defaultView;
   const views = [...doc.querySelectorAll('[data-view]')];
   const links = [...doc.querySelectorAll('[data-view-link]')];
@@ -38,13 +38,14 @@ export function mountViews(doc, { onShow = () => {} } = {}) {
     const target = find(win.location.hash);
     if (!target || !target.closest('[data-view]')) { show(null); return; }
     reveal(target);
+    onSection(target.id);
     if (!target.matches('[data-view]')) (target.matches('[data-part]') ? target.closest('[data-view]') : target).scrollIntoView?.();
   }
   function go(hash) {
     const target = find(hash);
     if (win.location.hash === hash) follow();
     else win.location.hash = hash;
-    if (target) reveal(target);
+    if (target) { reveal(target); onSection(target.id); }
   }
 
   // Show on click (before the browser follows the link, so the target exists

@@ -17,6 +17,7 @@
 .fig-load line { stroke: var(--load); stroke-width: 3; }
 .fig-load polygon { fill: var(--load); }
 .fig-load text { fill: var(--load); font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+.fig-load.is-off { opacity: 0.35; }
 .fig-handle { fill: var(--paper); stroke: var(--load); stroke-width: 3; }
 .fig-load[data-drag] { cursor: grab; }
 .is-dragging .fig-load[data-drag] { cursor: grabbing; }

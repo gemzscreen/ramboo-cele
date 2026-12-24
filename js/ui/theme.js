@@ -1,6 +1,9 @@
-// Theme button: one button that goes from Auto to Day to Night and back. Auto
-// follows the OS; Day and Night set data-theme on <html> (css/tokens.css). The
-// choice is kept on the device.
+// Theme button: one button that goes from Auto to Day to Night and back. Auto is
+// Day from sunrise to sunset and Night after it, and changes while the page is
+// open. The theme is data-theme on <html> (css/tokens.css); the choice is kept
+// on the device.
+import { sunIsUp, nextChange, placeHere } from '../engine/sun.js';
+
 export const THEME_KEY = 'ramboo-cele.theme'; // same key in js/theme-init.js
 export const THEMES = ['auto', 'day', 'night'];
 const NAMES = { auto: 'Auto', day: 'Day', night: 'Night' };
@@ -17,19 +20,21 @@ export function mountTheme(doc, storage) {
   };
   const button = doc.getElementById('theme-button');
   const metas = [...doc.querySelectorAll('meta[name="theme-color"]')];
-  const defaults = metas.map((m) => m.getAttribute('content'));
+  const win = doc.defaultView; const clock = () => win.Date.now();
   let current = 'auto';
   const after = (theme) => THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
 
   function apply(theme) {
     current = theme;
-    if (theme === 'auto') delete doc.documentElement.dataset.theme;
-    else doc.documentElement.dataset.theme = theme;
-    metas.forEach((m, i) => m.setAttribute('content', theme === 'auto' ? defaults[i] : PAGE[theme]));
+    const place = placeHere(new Date(clock()));
+    const look = theme === 'auto' ? (sunIsUp(clock(), place) ? 'day' : 'night') : theme;
+    if (doc.documentElement.dataset.theme !== look) doc.documentElement.dataset.theme = look;
+    for (const m of metas) m.setAttribute('content', PAGE[look]);
     if (button) {
       button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[theme]}</svg><span>${NAMES[theme]}</span>`;
       button.setAttribute('aria-label', `Theme: ${NAMES[theme]}. Change to ${NAMES[after(theme)]}`);
-      button.title = `Theme: ${NAMES[theme]}`;
+      const change = theme === 'auto' ? nextChange(clock(), place) : null;
+      button.title = `Theme: ${NAMES[theme]}${change ? `. ${look === 'day' ? 'Night' : 'Day'} starts at ${new Date(change).toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' })}` : ''}`;
     }
   }
 
@@ -41,5 +46,9 @@ export function mountTheme(doc, storage) {
 
   if (button) button.addEventListener('click', () => set(after(current)));
   apply(read());
+  // Sunrise and sunset pass while the page is open, or while the phone sleeps.
+  const follow = () => { if (current === 'auto') apply('auto'); };
+  win.setInterval(follow, 60000);
+  doc.addEventListener('visibilitychange', () => { if (!doc.hidden) follow(); });
   return { get: () => current, set };
 }

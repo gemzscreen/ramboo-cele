@@ -24,16 +24,15 @@ export const section = {
 };
 
 export const truss = {
-  id: 'truss', name: 'Truss with a moving load', subject: 'PSAD', topic: 'psad.theory-of-structures',
-  hint: 'Drag the load along the bottom chord.',
-  vars: { x: range('Load position', 0, 20, 0.1, 'm'), P: range('Load P', 10, 120, 5, 'kN'), s: range('Panel length', 4, 5, 0.1, 'm'), h: range('Height', 4, 6, 0.1, 'm') },
-  start: { x: 8, P: 60, s: 4, h: 4 },
-  tidy: (v) => ({ ...v, x: Math.min(v.x, Number((4 * v.s).toFixed(1))) }),
+  id: 'truss', name: 'Truss with a moving truck', subject: 'PSAD', topic: 'psad.theory-of-structures',
+  hint: 'Drag the front wheel. The rear wheel follows 4.3 m behind it.',
+  vars: { x: range('Front wheel at', 0, 24.3, 0.1, 'm'), P1: range('Front wheel load', 10, 150, 1, 'kN'), P2: range('Rear wheel load', 10, 150, 1, 'kN'), s: range('Panel length', 4, 5, 0.1, 'm'), h: range('Height', 4, 6, 0.1, 'm') },
+  start: { x: 12.3, P1: 18, P2: 71, s: 4, h: 4 },
+  tidy: (v) => ({ ...v, x: Math.min(v.x, Number((4 * v.s + 4.3).toFixed(1))) }),
   solve: prattTrussMoving, figure: figLiveTruss,
   drag: { load: (x, y, v) => ({ x: deckX(x, v) }) },
   stats: (v, r) => [['Left reaction', `${n3(r.RA)} kN`], ['Right reaction', `${n3(r.RB)} kN`], ['Top chord', `${n3(r.members.U1U2)} kN`, 'moment'], ['Left diagonal', `${n3(r.members.U1L2)} kN`, r.members.U1L2 < 0 ? 'moment' : 'shear']],
-  look: (v, r) => (r.members.U1L2 * r.members.U3L2 < -1e-6 ? 'Blue is tension, red is compression. One diagonal is now in compression: a moving load can reverse the force in a web member.'
-    : 'Blue is tension, red is compression, and a thicker line carries more. The bottom chord is in tension and the top chord in compression wherever the load is.'),
+  look: (v, r) => `Blue is tension, red is compression. ${v.x < r.d ? 'Only the front wheel is on the bridge.' : v.x > 4 * v.s ? 'The front wheel has left the bridge, and only the rear one counts.' : r.members.U1L2 * r.members.U3L2 < -1e-6 ? 'One diagonal is now in compression: a moving truck can reverse the force in a web member.' : 'The bottom chord is in tension and the top chord in compression wherever the truck is.'} The wheels stay 4.3 m apart, the usual spacing of a design truck. At the start they are 18 and 71 kN, one side of a truck with axles of 36 and 142 kN.`,
 };
 
 export const column = {

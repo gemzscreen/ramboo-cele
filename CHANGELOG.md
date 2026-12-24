@@ -4,6 +4,20 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.71.0 — 2026-12-24
+
+Changes that Gemz asked for after using the app.
+
+- Home: the sample live figure has its own sheet and title, "Try a live figure", so that on a phone it no longer looks like part of HGE
+- Tabs with icons and cut corners, like the index tabs of a drawing set; the Study links and the parts of a page follow them
+- Live figures say what the result means in the real world: the bridge collapses, the typhoon blows the tank over, the inspector rejects the fill. All 102 figures have these comments, with the strength that is assumed (`js/live/verdicts.js`)
+- Live figures on a phone: the drawing and its comment stay on the screen while the sliders are moved
+- Truss with a moving truck: two wheel loads 4.3 m apart that move together, each with its own weight; a wheel off the bridge is not counted
+- Progress in charts: where you stand against the 75% mark, scores set by set, the topics that give the most points, speed against the board, and the last four weeks. The tables are one tap away
+- Auto theme: day from sunrise to sunset, computed on the device from its clock and time zone, and it changes while the app is open
+- About: the version history is folded behind one button
+
+
 ## v1.70.0 — 2026-12-24
 
 Six more situations, with eighteen items. Every answer comes from a solver, and an independent auditor solved them blind.

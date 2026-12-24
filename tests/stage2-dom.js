@@ -8,7 +8,9 @@ import { JSDOM } from 'jsdom';
 import { LIVE_FIGURES } from '../js/live/figures.js';
 import { settle, numbersOf, meets } from '../js/live/explore.js';
 import { LIVE_CONTEXT } from '../js/live/context.js';
+import { LIVE_VERDICTS, LEVELS } from '../js/live/verdicts.js';
 import { TEMPLATES as BANK } from '../js/engine/bank.js';
+import { sunIsUp, placeOf, placeHere, nextChange, PLACES } from '../js/engine/sun.js';
 import { RELEASES } from '../content/releases.js';
 import { LECTURES } from '../content/lectures/index.js';
 import { daysPractised, daysUntil, EXAM_KEY } from '../js/ui/home.js';
@@ -378,6 +380,7 @@ function progressFlow(doc, handles) {
     const topicSum = topicRows.reduce((a, tr) => a + Number(tr.lastElementChild.textContent.match(/\/ (\d+)/)[1]), 0);
     const topicsDone = new Set(history.flatMap((h) => Object.keys(h.topics || {}))).size; // one row per topic practised
     if (topicRows.length !== topicsDone || topicsDone < 3 || topicSum !== total) problems.push(`progress: topic table has ${topicRows.length} rows covering ${topicSum} items, expected ${topicsDone} rows (at least 3) and ${total} items`);
+    if (root.querySelectorAll('.chart').length !== 6 || !$('.trend-dot') || root.querySelectorAll('.days li').length !== 28 || root.querySelectorAll('[aria-labelledby="chart-standing"] .bar-row').length !== 4) problems.push('progress: a chart is missing');
     if (!$('[data-role="advice"] li')) problems.push('progress: no study recommendations after sets with wrong answers');
     const weak = $('[data-role="advice"] [data-practise]');
     if (weak) { // depends on the scores of the random sets above
@@ -457,6 +460,10 @@ function shellFlow(doc, handles, root) {
     const listed = RELEASES.map((r) => `${r.version} ${r.date}`).filter((v) => !v.startsWith('0.0.'));
     if (logged.join() !== listed.join()) problems.push(`versions: content/releases.js lists ${listed.join(', ')}; CHANGELOG.md has ${logged.join(', ')}`);
     if (`v${RELEASES[0].version}` !== doc.getElementById('app-version').textContent) problems.push('versions: the newest entry is not the app version');
+    const list = doc.getElementById('release-list'); const toggle = doc.querySelector('[data-role="releases-open"]');
+    if (list.hidden || toggle.getAttribute('aria-expanded') !== 'true') problems.push('versions: the version history link should open the list');
+    toggle.click(); if (!list.hidden) problems.push('versions: the list does not fold'); toggle.click();
+    doc.querySelector('[data-role="releases-older"]').click(); if (doc.querySelector('[data-role="releases-rest"]').hidden) problems.push('versions: the older versions do not show');
     if (doc.querySelectorAll('#releases details').length !== RELEASES.length) problems.push('versions: the About page does not show them all');
 
     // Theme: Auto has no attribute; Day and Night set it, are remembered, and move the browser colour.
@@ -464,16 +471,27 @@ function shellFlow(doc, handles, root) {
     const theme = doc.getElementById('theme-button');
     const says = (name) => theme.textContent.trim() === name && theme.getAttribute('aria-label').startsWith(`Theme: ${name}.`);
     const colours = () => [...doc.querySelectorAll('meta[name="theme-color"]')].map((m) => m.getAttribute('content')).join(',');
-    if (html.dataset.theme || !says('Auto')) problems.push('theme: should start on Auto');
-    const auto = colours();
+    const sun = () => (sunIsUp(win.Date.now(), placeHere()) ? 'day' : 'night');
+    const auto = { day: '#e6e9e4,#e6e9e4', night: '#0f1318,#0f1318' };
+    if (html.dataset.theme !== sun() || !says('Auto') || colours() !== auto[sun()]) problems.push('theme: should start on Auto, by the sun');
     theme.click();
     if (html.dataset.theme !== 'day' || !says('Day') || colours() !== '#e6e9e4,#e6e9e4') problems.push('theme: Day was not applied');
     theme.click();
     if (html.dataset.theme !== 'night' || !says('Night') || win.localStorage.getItem('ramboo-cele.theme') !== 'night' || colours() !== '#0f1318,#0f1318') problems.push('theme: Night was not applied, saved, or sent to the browser colour');
     theme.click();
-    if (html.dataset.theme || !says('Auto') || colours() !== auto || win.localStorage.getItem('ramboo-cele.theme') !== 'auto') problems.push('theme: Auto should remove the forced theme');
+    if (html.dataset.theme !== sun() || !says('Auto') || colours() !== auto[sun()] || win.localStorage.getItem('ramboo-cele.theme') !== 'auto') problems.push('theme: Auto should go back to the sun');
     const init = fs.readFileSync(path.join(root, 'js/theme-init.js'), 'utf8');
     if (!init.includes("'ramboo-cele.theme'")) problems.push('theme: js/theme-init.js must read the same storage key as js/ui/theme.js');
+    // The copy of the sun in theme-init.js gives the same theme as js/engine/sun.js, anywhere and at any time.
+    for (let i = 0; i < 400; i++) {
+      const at = Date.UTC(2026, 0, 1) + i * 37 * 3600000 + i * 60000 * 13; const zone = [...Object.keys(PLACES), 'Africa/Lagos'][i % 21]; const offset = -60;
+      const page = { dataset: {} };
+      new Function('window', 'document', 'Intl', 'Date', init)({ localStorage: { getItem: () => 'auto' } }, { documentElement: page }, { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: zone }) }) }, class { getTime() { return at; } getTimezoneOffset() { return offset; } });
+      if (page.dataset.theme !== (sunIsUp(at, placeOf(zone, offset)) ? 'day' : 'night')) { problems.push(`theme: js/theme-init.js and js/engine/sun.js differ for ${zone} at ${new Date(at).toISOString()}`); break; }
+    }
+    // Manila, 24 December 2026: sunrise at about 6:17 AM and sunset at about 5:32 PM.
+    const manila = PLACES['Asia/Manila']; const rise = nextChange(Date.UTC(2026, 11, 23, 16), manila); const set = nextChange(rise + 3600000, manila);
+    if (Math.abs(rise - Date.UTC(2026, 11, 23, 22, 17)) > 240000 || Math.abs(set - Date.UTC(2026, 11, 24, 9, 32)) > 240000) problems.push('theme: sunrise or sunset in Manila is off by more than 4 minutes');
     const tokens = fs.readFileSync(path.join(root, 'css/tokens.css'), 'utf8');
     const vars = (block) => [...block.matchAll(/(--[a-z-]+):\s*([^;]+);/g)].map((m) => `${m[1]}=${m[2].trim()}`).sort().join('|');
     const media = tokens.match(/:root:not\(\[data-theme="day"\]\) \{([^}]*)\}/);
@@ -597,7 +615,7 @@ function homeFlow(doc, handles) {
     if (home.querySelector('.home-days strong')?.textContent !== '40' || !doc.defaultView.localStorage.getItem(EXAM_KEY)) problems.push('home: the exam date is not shown or not kept');
     enter('');
     if (doc.defaultView.localStorage.getItem(EXAM_KEY) !== null || !/When is your exam/.test(home.textContent)) problems.push('home: the exam date cannot be cleared');
-    if (!home.querySelector('.home-beam svg [data-drag]')) problems.push('home: no beam to play with');
+    if (!home.querySelector('.home-beam svg [data-drag]') || !/live figure/i.test(home.querySelector('.home-beam h2')?.textContent) || !home.querySelector('.home-beam .verdict-text')?.textContent) problems.push('home: no labelled beam to play with');
     store.clearHistory(); handles.views.show('home');
     if (home.querySelector('.stat') || !/quick drill/.test(home.textContent)) problems.push('home: with no sets it should invite a first drill');
     store.saveResult({ at: now, subject: 'HGE', drill: 'quick', mode: 'practice', correct: 1, total: 4, seconds: 60, topics: { 'hge.hydrostatics': { name: 'Hydrostatics', correct: 1, total: 4 } } });
@@ -632,6 +650,8 @@ function liveFlow(doc, handles) {
   const live = handles.live;
   const extra = Object.keys(LIVE_CONTEXT).filter((id) => !LIVE_FIGURES.some((d) => d.id === id));
   if (extra.length) problems.push(`live: context for figures that do not exist: ${extra.join(', ')}`);
+  const strays = Object.keys(LIVE_VERDICTS).filter((id) => !LIVE_FIGURES.some((d) => d.id === id));
+  if (strays.length) problems.push(`live: verdicts for figures that do not exist: ${strays.join(', ')}`);
   const topics = new Set(BANK.map((t) => `${t.subject} ${t.topic_id}`));
   for (const def of LIVE_FIGURES) {
     try {
@@ -645,6 +665,9 @@ function liveFlow(doc, handles) {
         const v = settle(def, raw); const r = def.solve(v);
         if (JSON.stringify(settle(def, v)) !== JSON.stringify(v)) { problems.push(`live ${def.id}: ${JSON.stringify(v)} is not on the sliders`); break; }
         const all = `${def.figure(v, r)} ${def.stats(v, r).flat().join(' ')} ${def.look(v, r)}`;
+        // What it means in the real world: a known level, a headline that fits a phone and a whole sentence, at any values.
+        const [level, head, note] = LIVE_VERDICTS[def.id](v, def.solve(v));
+        if (!LEVELS[level] || !head || head.length > 52 || note.length < 25 || note.length > 240 || !/[.?!]$/.test(note) || /NaN|undefined|Infinity|\bnull\b|\[object|<|&/.test(head + note)) { problems.push(`live ${def.id}: verdict "${level} | ${head} | ${note}" at ${JSON.stringify(v)}`); break; }
         if (/NaN|undefined|Infinity/.test(all)) { problems.push(`live ${def.id}: broken at ${JSON.stringify(v)}`); break; }
         const box = doc.createElement('div'); box.innerHTML = def.figure(v, r);
         const names = [...box.querySelectorAll('[data-drag]')].map((g) => g.dataset.drag);

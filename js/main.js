@@ -6,6 +6,7 @@ import { mountPractice } from './ui/practice.js';
 import { mountProgress } from './ui/progress.js';
 import { mountHome } from './ui/home.js';
 import { mountReleases } from './ui/releases.js';
+import { icon } from './ui/icons.js';
 import { mountGreeting } from './ui/greeting.js';
 import { mountLectures } from './ui/lectures.js';
 import { mountTerms } from './ui/terms.js';
@@ -60,7 +61,8 @@ export function boot(doc) {
   }
 
   const releases = doc.getElementById('releases');
-  if (releases) mountReleases(releases, RELEASES);
+  if (releases) handles.releases = mountReleases(releases, RELEASES);
+  for (const a of doc.querySelectorAll('[data-view-link]')) a.insertAdjacentHTML('afterbegin', icon(a.dataset.viewLink));
 
   const home = doc.getElementById('home');
   if (home) {
@@ -87,7 +89,7 @@ export function boot(doc) {
     if (name === 'home') handles.home?.refresh();
     if (name === 'live') open('live');
     if (part === 'part-types') whenProblems(() => open('sample'));
-  } });
+  }, onSection: (id) => { if (id === 'version-history') handles.releases?.open(true); } });
 
   // An unfinished mock can be shown only when its problems are here.
   handles.problemsReady = () => { if (store.getRunning()) { handles.practice?.refresh(); if (shown === 'home') handles.home?.refresh(); } };
