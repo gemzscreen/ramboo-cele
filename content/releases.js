@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.70.0', date: '2026-12-24', title: 'Six more situations', points: [
+    'Mechanics and materials: a patrol car that gives chase, a girder with unequal flanges and a bending test of concrete.',
+    'Water and soil: the model of a valve, clay that goes on settling and the fire flow of a town.',
+  ] },
   { version: '1.69.0', date: '2026-12-24', title: 'Six more live figures for MSTE', points: [
     'Mathematics: a camera that follows a hoist, chords toward a root and a t test of two concrete mixes.',
     'Physics and roads: two loads over a heavy pulley, two roads to the city and a skid before a crash.',
