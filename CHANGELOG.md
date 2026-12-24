@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.132.0 — 2026-12-24
+
+Eight new PSAD situations, 1062 computed problem types in all. An independent examiner solved 72 instances blind. 66 agreed at once, and the other six agreed after the examiner corrected a slip of their own. Their corrections to wording, drawings and value ranges are in.
+
+- Footings and codes: a concrete ring under a tank, a footing that turns and solar panels in a typhoon
+- Mechanics, structures and materials: a winch brake, a truss with camber and a post that can buckle two ways
+- Steel and concrete: a tie that carries a floor and a beam with a long duct opening
+
 ## v1.131.0 — 2026-12-24
 
 Six new live figures, 192 in all. An independent examiner recomputed 108 shown numbers and all 108 agree. Their corrections to the drawings and explanations are in.
