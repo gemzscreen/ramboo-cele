@@ -505,4 +505,28 @@ export const LIVE_CONTEXT = {
     seen: 'Mine hoists, anchor chains of ships, and cranes that lift from deep shafts.',
     rules: ['Pull = 9.81[m + w(L − y)]', 'Work = ∫ pull dy = 9.81[mh + w(Lh − h²/2)]'],
   },
+  rope: {
+    seen: 'Ferries at a pier, tree cutters who lower heavy branches, and climbers who let a partner down with a rope around a metal device.',
+    rules: ['T₁ = T₂e<sup>μβ</sup>', 'β = 2πn, in radians', 'Least hand pull = W/e<sup>μβ</sup>'],
+  },
+  archdam: {
+    seen: 'Dams in narrow valleys with strong rock walls. The same idea holds round shafts, tunnels and cofferdams.',
+    rules: ['Push along the ring: T = pr', 'r = B/[2 sin(θ/2)]', 'Compression = T/t for a ring 1 m high'],
+  },
+  spill: {
+    seen: 'Water trucks, fish on the way to market in open tanks, and fuel tankers, which have inner walls to calm the liquid.',
+    rules: ['Slope of the surface: tan θ = a/g', 'No spill and no dry floor: rise at the rear = aL/(2g)', 'Push on the rear wall = γby²/2'],
+  },
+  kingpost: {
+    seen: 'Old timber floors that were made stronger from below, railway wagons, and glass roofs with thin rods under their beams.',
+    rules: ['Post: R = 5wL/8', 'Moment over the post: wL²/32', 'Push in the beam: N = RL/(4a)'],
+  },
+  spline: {
+    seen: 'Ground profiles between survey points, road design software, and the curves of a ship or a car body.',
+    rules: ['Middle bend: M = 3(y₀ − 2y₁ + y₂)/(2h²)', 'Spline halfway: (y₀ + y₁)/2 − Mh²/16', 'Parabola halfway: (y₀ + y₁)/2 − (y₀ − 2y₁ + y₂)/8'],
+  },
+  overload: {
+    seen: 'Quarry and logging roads, and highways near ports, where one lane is broken long before the other one.',
+    rules: ['Damage of one pass = (W/W₀)⁴', 'Life = design life/(mean damage of a truck)'],
+  },
 };

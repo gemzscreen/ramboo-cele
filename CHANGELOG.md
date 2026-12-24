@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.91.0 — 2026-12-24
+
+Six more live figures, 132 in all. An independent examiner recomputed about 169 numbers and all agree. After the check, eleven sentences were made clearer or more exact.
+
+- PSAD: rope around a bollard, beam with a king post
+- HGE: ring of an arch dam, water tank on a truck that speeds up
+- MSTE: curve through three points (spline, parabola and straight lines), life of a road with overloaded trucks
+
 ## v1.90.0 — 2026-12-24
 
 Fourteen new single problems in MSTE, and two problems taken out because they repeated older ones (the merged batches and the heavy chain). 734 computed problem types in all. An independent examiner solved 42 questions blind and all 42 answers agree. After the check, the wording of six problems was corrected, and the bars that are weighed now match standard sizes.

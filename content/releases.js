@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.91.0', date: '2026-12-24', title: 'Six more live figures', points: [
+    'Drag a rope around a bollard, the crown of an arch dam, the water in a tank on a truck, and the foot of a king post.',
+    'Also new: a curve through three points that you can move, and a road that wears out under overloaded trucks.',
+  ] },
   { version: '1.90.0', date: '2026-12-24', title: 'Fourteen new single problems in MSTE', points: [
     'New: concrete of a stair, roofing sheets, a crest curve, overloaded trucks, a blend of two asphalts, a cubic spline, a quarry, a rock cut, and six more.',
     'Two problems that repeated older ones were taken out.',
