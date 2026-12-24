@@ -601,4 +601,28 @@ export const LIVE_CONTEXT = {
     seen: 'House lots with setbacks. The building code asks for open strips at the front, the sides and the rear.',
     rules: ['Lot: S = (w + 2a)(A/w + 2b), with side strips a, front and rear strips b', 'Least where dS/dw = 0: w = √(aA/b)'],
   },
+  shore: {
+    seen: 'Steel posts under old floors and under fresh concrete beams. Workers turn the screw at the top until the post is tight, and that closes the gap.',
+    rules: ['Sag with no prop: 5wL⁴/(384EI)', 'Beam meets the prop: 5wL⁴/(384EI) − RL³/(48EI) = gap + R/k', 'Rigid prop, no gap: R = ⅝wL'],
+  },
+  sign: {
+    seen: 'Large signs along expressways and billboards beside them. After a typhoon some of them lie flat with their block of concrete still attached.',
+    rules: ['e = M/W', 'Whole base in contact: e ≤ B/6, q = (P/A)(1 + 6e/B)', 'Partly lifted: contact 3(B/2 − e), q = 2W/(contact × L)'],
+  },
+  gabion: {
+    seen: 'Along mountain roads and river banks. Look for wire boxes full of stones, set back in steps, often with plants that grow through them.',
+    rules: ['Unit weight: γ(1 − voids)', 'Push: P<sub>a</sub> = ½K<sub>a</sub>γH², at H/3', 'Sliding: 0.6W/P<sub>a</sub>, overturning: M<sub>W</sub>/(P<sub>a</sub>H/3)'],
+  },
+  pair: {
+    seen: 'Subdivisions and factories that drill their own wells side by side. When a neighbor starts a new pump, the old well may run low.',
+    rules: ['One well: s = Q ln(R/r)/(2πkb)', 'Several wells: add the drawdowns', 'k in m/day needs Q in m³/day: 1 L/s = 86.4 m³/day'],
+  },
+  lights: {
+    seen: 'Dips on dark provincial roads. The far side of the dip stays black until the car has almost reached the bottom.',
+    rules: ['Light ends in the curve: L = AS²/(120 + 3.5S)', 'Light ends beyond it: L = 2S − (120 + 3.5S)/A', 'Stopping: Vt + V²/(2a), with V in m/s'],
+  },
+  risk: {
+    seen: 'Budgets of public works and house builders. A price with one number hides how unsure it is, and three numbers show it.',
+    rules: ['Top of the triangle: 2/(b − a)', 'Chance to go over, x above c: (b − x)²/[(b − a)(b − c)]', 'x below c: 1 − (x − a)²/[(b − a)(c − a)]', 'Mean: (a + b + c)/3'],
+  },
 };
