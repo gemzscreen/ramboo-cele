@@ -945,6 +945,22 @@ import hgeWsMixbasin001 from '../../content/templates/hge/HGE-WS-MIXBASIN-001.js
 import hgeLepTwosands001 from '../../content/templates/hge/HGE-LEP-TWOSANDS-001.js';
 import hgeBuoyCranebarge001 from '../../content/templates/hge/HGE-BUOY-CRANEBARGE-001.js';
 import hgeSlopeToeberm001 from '../../content/templates/hge/HGE-SLOPE-TOEBERM-001.js';
+import msteCalcBowlroof001 from '../../content/templates/mste/MSTE-CALC-BOWLROOF-001.js';
+import msteCalcRoofpond001 from '../../content/templates/mste/MSTE-CALC-ROOFPOND-001.js';
+import msteDeMagnet001 from '../../content/templates/mste/MSTE-DE-MAGNET-001.js';
+import msteDeHotrod001 from '../../content/templates/mste/MSTE-DE-HOTROD-001.js';
+import msteEdaThreeplants001 from '../../content/templates/mste/MSTE-EDA-THREEPLANTS-001.js';
+import msteNmPlategrid001 from '../../content/templates/mste/MSTE-NM-PLATEGRID-001.js';
+import mstePhysWindturbine001 from '../../content/templates/mste/MSTE-PHYS-WINDTURBINE-001.js';
+import mstePhysTankheater001 from '../../content/templates/mste/MSTE-PHYS-TANKHEATER-001.js';
+import msteSurvEdmline001 from '../../content/templates/mste/MSTE-SURV-EDMLINE-001.js';
+import msteSurvLastside001 from '../../content/templates/mste/MSTE-SURV-LASTSIDE-001.js';
+import msteTransRoundabout001 from '../../content/templates/mste/MSTE-TRANS-ROUNDABOUT-001.js';
+import msteHwySlabstiff001 from '../../content/templates/mste/MSTE-HWY-SLABSTIFF-001.js';
+import msteMatAdmixwater001 from '../../content/templates/mste/MSTE-MAT-ADMIXWATER-001.js';
+import msteQsSpiralbar001 from '../../content/templates/mste/MSTE-QS-SPIRALBAR-001.js';
+import msteCmSharefee001 from '../../content/templates/mste/MSTE-CM-SHAREFEE-001.js';
+import msteSafeEarplug001 from '../../content/templates/mste/MSTE-SAFE-EARPLUG-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1824,6 +1840,22 @@ export const TEMPLATES = [
   hgeLepTwosands001,
   hgeBuoyCranebarge001,
   hgeSlopeToeberm001,
+  msteCalcBowlroof001,
+  msteCalcRoofpond001,
+  msteDeMagnet001,
+  msteDeHotrod001,
+  msteEdaThreeplants001,
+  msteNmPlategrid001,
+  mstePhysWindturbine001,
+  mstePhysTankheater001,
+  msteSurvEdmline001,
+  msteSurvLastside001,
+  msteTransRoundabout001,
+  msteHwySlabstiff001,
+  msteMatAdmixwater001,
+  msteQsSpiralbar001,
+  msteCmSharefee001,
+  msteSafeEarplug001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

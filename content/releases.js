@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.118.0', date: '2026-12-24', title: 'Sixteen new mathematics, surveying and construction problems', points: [
+    'A bowl-shaped roof, water on a sagged roof, a lifting magnet, a hot rod, a wind turbine and a lot with one side not measured.',
+    'A roundabout, a pavement slab, an admixture, the spiral of a column, a shared saving and ear plugs.',
+  ] },
   { version: '1.117.0', date: '2026-12-24', title: 'Eight new hydraulics and soil situations', points: [
     'A pile pushed sideways, a pile load test, a berm that holds a slope, and a wall with two layers of sand.',
     'Water pressed into rock, stones on a river bed, a mixing basin of a water plant, and a crane barge.',
