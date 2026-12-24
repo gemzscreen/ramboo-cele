@@ -745,6 +745,14 @@ import psadSteelWhitmore001 from '../../content/templates/psad/PSAD-STEEL-WHITMO
 import psadPscSlip001 from '../../content/templates/psad/PSAD-PSC-SLIP-001.js';
 import psadCodeRooftank001 from '../../content/templates/psad/PSAD-CODE-ROOFTANK-001.js';
 import psadCmtChord001 from '../../content/templates/psad/PSAD-CMT-CHORD-001.js';
+import hgeSlopeRockblock001 from '../../content/templates/hge/HGE-SLOPE-ROCKBLOCK-001.js';
+import hgeCompLayer001 from '../../content/templates/hge/HGE-COMP-LAYER-001.js';
+import hgeWsDryseason001 from '../../content/templates/hge/HGE-WS-DRYSEASON-001.js';
+import hgeDynTwinpumps001 from '../../content/templates/hge/HGE-DYN-TWINPUMPS-001.js';
+import hgeConsolDrains001 from '../../content/templates/hge/HGE-CONSOL-DRAINS-001.js';
+import hgeBearTwolayers001 from '../../content/templates/hge/HGE-BEAR-TWOLAYERS-001.js';
+import hgeFlowStepweir001 from '../../content/templates/hge/HGE-FLOW-STEPWEIR-001.js';
+import hgeBuoyPontoons001 from '../../content/templates/hge/HGE-BUOY-PONTOONS-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1424,6 +1432,14 @@ export const TEMPLATES = [
   psadPscSlip001,
   psadCodeRooftank001,
   psadCmtChord001,
+  hgeSlopeRockblock001,
+  hgeCompLayer001,
+  hgeWsDryseason001,
+  hgeDynTwinpumps001,
+  hgeConsolDrains001,
+  hgeBearTwolayers001,
+  hgeFlowStepweir001,
+  hgeBuoyPontoons001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
