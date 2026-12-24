@@ -721,4 +721,28 @@ export const LIVE_CONTEXT = {
     seen: 'A hanging sign that is hit by a water hose. Flap gates at the end of drain pipes swing open in a similar way.',
     rules: ['Upright plate: F = ρAV²', 'Tilted plate: ρAV² cos θ at right angles to it', 'sin θ = 2ρAV²y/(WL), y = depth of the jet below the hinge'],
   },
+  curved: {
+    seen: 'Crane hooks, chain links, clamps and the frames of punching machines. Cracks in a hook usually start at the inside.',
+    rules: ['r<sub>n</sub> = h/ln(r<sub>o</sub>/r<sub>i</sub>) for a rectangle', 'σ = P/A + M(r<sub>n</sub> − r)/(Aer), M = PR', 'e = R − r<sub>n</sub>'],
+  },
+  coil: {
+    seen: 'Springs of trucks and motorcycles, valve springs, and the isolators under pumps and generators.',
+    rules: ['y = 8PD³n/(Gd⁴)', 'τ = [8PD/(πd³)][1 + d/(2D)]', 'Stiffness: k = Gd⁴/(8D³n)'],
+  },
+  joints: {
+    seen: 'Bolted beam-to-column connections of steel buildings, with angles on the web or plates at the end of the beam.',
+    rules: ['M at the ends = (wL²/12)/[1 + 2EI/(kL)]', 'Ends and middle together: wL²/8', 'y = 5wL⁴/(384EI) − ML²/(8EI)'],
+  },
+  surge: {
+    seen: 'Tall open tanks near hydroelectric plants, at the end of a long tunnel that comes from the reservoir.',
+    rules: ['Rise: z = V(D<sub>t</sub>/D<sub>s</sub>)√(L/g)', 'Period: T = 2π(D<sub>s</sub>/D<sub>t</sub>)√(L/g)', 'Both without friction'],
+  },
+  slurry: {
+    seen: 'Diaphragm walls of deep basements and subway stations. The grabs dig through bentonite slurry, and concrete replaces it later.',
+    rules: ['Empty trench: H = 4c/γ', 'With slurry: F = 4c/[(γ − γ<sub>s</sub>)H]', 'Clay with φ = 0: σ = γz − 2c'],
+  },
+  fall: {
+    seen: 'Roof and steel workers who walk far to the side of the point where their lifeline is tied.',
+    rules: ['Line: L = √(h² + x²)', 'Drop: y = L − h', 'Speed: v = √(2gy)'],
+  },
 };
