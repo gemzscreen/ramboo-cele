@@ -4,6 +4,13 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.89.0 — 2026-12-24
+
+Eight new situations in HGE, 722 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, three figures and the wording of five solutions were corrected.
+
+- Hydraulics: panel on props, ring of an arch dam, tank with an inflow and a hole, tank on a truck that spills, spinning pipe
+- Geotechnics: influence chart for stress, loosest and densest sand in a mold, strength that clay gains under a fill
+
 ## v1.88.0 — 2026-12-24
 
 Eight new situations in PSAD, 714 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, two figures and the wording of four problems were made sharper.

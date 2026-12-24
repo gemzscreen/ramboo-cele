@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.89.0', date: '2026-12-24', title: 'Eight new situations in HGE', points: [
+    'Hydraulics: a panel held by props, the ring of an arch dam, a tank that fills and drains at once, a tank on a truck that spills, and a spinning pipe.',
+    'Geotechnics: an influence chart for stress, the loosest and densest state of sand, and the strength that clay gains under a fill.',
+  ] },
   { version: '1.88.0', date: '2026-12-24', title: 'Eight new situations in PSAD', points: [
     'Structures and mechanics: a timber beam with a king post, a braced frame, a band brake, and a glued joint that slants.',
     'Design: the flange plates of a moment connection, a corbel, a precast plank with a topping, and a tower footing that is pulled up.',
