@@ -444,6 +444,32 @@ export const LIVE_VERDICTS = {
       : r.p === 0 ? ['note', 'More money than the worst case', `Even the highest cost is ₱${v.b.toFixed(1)} million. The rest could be used elsewhere.`]
         : r.p < 5 ? ['note', 'Very safe, but much money is tied up', `The cost goes over it in only ${n3(r.p)}% of the cases. ₱${n3(r.x80)} million would be enough in 8 of 10 cases.`]
         : ['ok', 'A sound budget', `The cost goes over it in only ${n3(r.p)}% of the cases.`]),
+  guy: (v, r) => (r.F < 1 ? ['fail', 'The block is pulled out of the ground', `The guy pulls up with ${n3(r.U)} kN, and the block weighs 30 kN. The guy is overloaded too. Move the block farther from the pole.`]
+    : r.T > 20 ? ['fail', 'The guy is overloaded', `It carries ${n3(r.T) === '20.0' ? 'just over 20' : n3(r.T)} kN, and this wire rope may carry 20 kN.`]
+      : r.T > 15 ? ['warn', 'The guy is close to its limit', `It carries ${n3(r.T)} kN of the 20 kN that are allowed.`]
+          : r.q < 45 ? ['note', 'Safe, but it needs much land', `With a flat guy the force is only ${n3(r.T)} kN. In a street, people may trip over it.`]
+            : ['ok', 'The pole stands', `The guy carries ${n3(r.T)} kN of the 20 kN that are allowed.`]),
+  heat: (v, r) => (r.bows ? ['fail', 'The pipe bows sideways', `At ${n3(r.sb)} MPa it can no longer stay straight. A gap a little over ${n3(Math.max(0, r.d - (r.sb * v.L) / 200))} mm${r.s0 < 4 * r.sb ? ', or a guide in the middle,' : ''} would prevent that.${r.s0 < 4 * r.sb ? '' : ' One guide in the middle would not be enough.'}`]
+    : r.s0 > 0.7 * r.sb ? ['warn', 'Close to bowing', `The stress is ${n3(r.s)} MPa, and the pipe bows at ${n3(r.sb)} MPa.`]
+      : r.s0 > 0 ? ['ok', 'The pipe stays straight', `It pushes on each wall with ${n3(r.P)} kN, and the walls must be able to take that.`]
+        : v.T === 0 ? ['note', 'Nothing has changed yet', 'Make the pipe warmer and watch the gap.']
+          : ['ok', 'The gap is large enough', `The pipe needs ${n3(r.d)} mm, and there are ${v.g.toFixed(1)} mm. The gap closes when the pipe is ${n3(r.Tc)} °C warmer.`]),
+  swing: (v, r) => (r.F > 60 ? ['fail', 'The rope is overloaded', `It carries ${n3(r.F)} kN, and this rope may carry 60 kN. At rest it would be only ${n3(r.W)} kN.`]
+    : v.q > 15 ? ['warn', 'A dangerous swing', `The load sweeps over ${n3(2 * r.x)} m and passes the lowest point at ${n3(r.v)} m/s. Nobody may stand there.`]
+      : v.q > 5 ? ['warn', 'Wait until it is quiet', `The load moves ${n3(r.x)} m to each side. It cannot be set down safely.`]
+        : ['ok', 'The load is almost quiet', `The rope carries only ${n3(100 * (r.F / r.W - 1))}% more than the weight.`]),
+  book: (v, r) => (v.t === 0 ? ['note', 'The machine is new', 'All four values start at the first cost.']
+    : v.t > v.n ? ['note', 'Older than its life in the books', `The books keep it at ₱${v.S.toFixed(1)} million. The market now pays about ₱${n3(r.mk)} million.`]
+      : r.mk < 0.8 * r.sl ? ['warn', 'The straight line is too kind', `The books say ₱${n3(r.sl)} million, but a buyer pays only ₱${n3(r.mk)} million. A sale now shows a loss.`]
+        : r.mk > r.sl ? ['note', 'Worth more than the books say', `With the straight line, a sale now shows a gain of ₱${n3(r.mk - r.sl)} million.`]
+          : ['ok', 'The books and the market are not far apart', `The straight line gives ₱${n3(r.sl)} million, and a buyer pays ₱${n3(r.mk)} million.`]),
+  siphon: (v, r) => (r.p > 8 ? ['fail', 'The siphon breaks', `The summit would need a suction of ${n3(r.p) === '8.00' ? 'just over 8' : n3(r.p)} m. Bubbles fill the pipe there and the flow stops. Keep the summit below ${n3(r.zm)} m.`]
+    : r.p > 6 ? ['warn', 'Close to breaking', `The suction at the summit is ${n3(r.p)} m, and 8 m is the limit. Air that comes out of the water must be removed from time to time.`]
+        : ['ok', 'The siphon runs', `It carries ${n3(r.Q)} L/s without a pump. The pipe must be filled once to start it.`]),
+  ditch: (v, r) => (r.h >= 3 ? ['fail', 'The field floods', `The rain cannot leave fast enough. Ditches ${n3(r.Lm)} m apart would keep the upper meter of soil dry.`]
+    : r.h > 2.005 ? ['warn', 'The roots stand in water', `Only ${n3(3 - r.h)} m of soil stays dry halfway between the ditches. For 1 m, keep them ${n3(r.Lm)} m apart.`]
+      : v.L < 0.5 * r.Lm ? ['note', 'More ditches than needed', `They could be ${n3(r.Lm)} m apart and still keep 1 m of soil dry.`]
+        : ['ok', 'The field stays dry enough', `Halfway between the ditches ${n3(3 - r.h)} m of soil stays dry.`]),
   boat: (v, r) => { const d = Math.abs(r.d); return d <= 10 ? ['ok', 'The boat lands at the pier', `It crosses in ${n3(r.t)} s. The pier is 20 m long, so the boat may land up to 10 m to either side of its middle.`]
     : d <= 60 ? ['warn', 'The boat misses the pier', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'} and must work its way back along the bank.`]
       : ['fail', 'The boat lands far away', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'}. ${r.best === null ? 'The current is too fast for this boat. Wait until the river is calmer.' : 'Rocks or a bridge there could be dangerous. Aim better before you leave.'}`]; },

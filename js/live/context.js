@@ -625,4 +625,28 @@ export const LIVE_CONTEXT = {
     seen: 'Budgets of public works and house builders. A price with one number hides how unsure it is, and three numbers show it.',
     rules: ['Top of the triangle: 2/(b − a)', 'Chance to go over, x above c: (b − x)²/[(b − a)(b − c)]', 'x below c: 1 − (x − a)²/[(b − a)(c − a)]', 'Mean: (a + b + c)/3'],
   },
+  guy: {
+    seen: 'Electric poles at the end of a line or at a bend. Look for the slanted wire on the side away from the cables, often with a yellow cover near the ground.',
+    rules: ['Horizontal part of the guy force = the pull', 'Force in the guy: T = H/cos θ, θ from the ground', 'Upward pull on the block: U = Hh/a'],
+  },
+  heat: {
+    seen: 'Steam pipes with large U-shaped loops, and rails with small gaps or strong ties. Both keep the heat from pushing things out of line.',
+    rules: ['Free growth: αLΔT', 'Held between walls: σ = E(αLΔT − gap)/L', 'It bows at σ = π²E/(L/r)²'],
+  },
+  swing: {
+    seen: 'Loads below a tower crane when the operator stops the boom too fast. Workers hold a tag line to keep the load quiet.',
+    rules: ['Speed at the bottom: v = √[2gL(1 − cos θ)]', 'Force there: mg(3 − 2 cos θ)', 'Small swings: 2π√(L/g) for there and back'],
+  },
+  book: {
+    seen: 'Backhoes and trucks that a contractor sells after a few years. The price in the books and the price a buyer pays are seldom the same.',
+    rules: ['Straight line: (C − S)/n each year', 'Sum of digits, year j: (n − j + 1)/[n(n + 1)/2] of C − S', 'Double declining: 2/n of what is left'],
+  },
+  siphon: {
+    seen: 'A hose that empties a drum over its rim, and pipes that draw water from a reservoir over the top of a dam without a pump.',
+    rules: ['Drop to the outlet = V²/2g + all losses', 'Suction at the summit = its height + V²/2g + losses on the way up', 'Keep the suction below about 8 m of water'],
+  },
+  ditch: {
+    seen: 'Wet farmland and low road shoulders with a ditch every few dozen meters. After a week of rain the ground halfway between them is the softest.',
+    rules: ['h² = H² + N(L/2)²/k', 'Each ditch gets NL/2 from each side', 'N and k in the same unit, such as m/day'],
+  },
 };
