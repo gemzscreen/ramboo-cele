@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.118.0 — 2026-12-24
+
+Sixteen new MSTE problems, 958 computed problem types in all. An independent examiner solved 48 instances blind and all 48 agree. Their corrections to wording, wrong choices and printing are in.
+
+- Mathematics: bowl-shaped roof, water on a sagged roof, current in a lifting magnet, rod heated at one end, concrete from three plants, plate on a coarse grid
+- Physics and surveying: wind turbine, tank heater, corrections of a long distance, lot with one side not measured
+- Roads and construction: roundabout, stiffness of a pavement slab, concrete with an admixture, spiral of a round column, shared saving, ear plugs
+
 ## v1.117.0 — 2026-12-24
 
 Eight new HGE situations, 942 computed problem types in all. An independent examiner solved 72 items blind and all 72 agree. Their corrections to wording, limits and wrong choices are in.
