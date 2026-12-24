@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.123.0 — 2026-12-24
+
+Six new live figures, 180 in all. An independent examiner recomputed 169 numbers from their text: 167 agreed, and the two that did not (one rounding, one wording at a limit) are corrected. Their other corrections to the comments are in.
+
+- Structures: lifting tongs, thick pipe under pressure, frame on two hinges
+- Mathematics: oxygen in a river below an outlet
+- Hydraulics: water in a canal bend, plate that hangs in a jet
+
 ## v1.122.0 — 2026-12-24
 
 Sixteen new MSTE problems, 990 computed problem types in all. An independent examiner solved 48 instances blind and all 48 agree. Their corrections to wording, ranges and wrong choices are in.

@@ -521,6 +521,28 @@ export const LIVE_VERDICTS = {
     : +r.q.toPrecision(3) > 5 ? ['warn', 'Too much heel for the crane', `The heel is ${n3(r.q)}°, and 5° is taken as the limit here. A leaning crane can lose its load or its boom.`]
       : r.q > 3 ? ['note', 'A clear lean', `The heel is ${n3(r.q)}°. Loose things on the deck must be tied down.`]
         : ['ok', 'The barge stays nearly level', `The heel is ${n3(r.q)}°, and the low edge of the deck is ${n3(r.low)} m above the water.`]),
+  tongs: (v, r) => (+r.FS.toPrecision(3) < 1 ? ['fail', 'The block slips out', `The jaws need a friction of ${n3(r.mu)}, and only ${n3(v.m)} is present. Rougher pads or flatter chains would hold it.`]
+    : +r.FS.toPrecision(3) < 1.5 ? ['warn', 'The block holds, but with little safety', `The safety against slipping is ${n3(r.FS)}, and at least 1.5 is wanted here. A wet or dusty block could fall.`]
+      : v.q > 50 ? ['note', 'A strong grip, but a high pull', `Each chain carries ${n3(r.T)} kN, although the block weighs only 10 kN.`]
+        : ['ok', 'The tongs hold the block', `The safety against slipping is ${n3(r.FS)}. Even so, nobody may stand under the block.`]),
+  thick: (v, r) => (+r.Y.toPrecision(3) > 250 ? ['fail', 'The inside of the wall yields', `The hoop stress and the pressure together reach ${n3(r.Y)} MPa, more than the 250 MPa of common steel.`]
+    : +r.Y.toPrecision(3) > 150 ? ['warn', 'Less safety than usual', `The hoop stress and the pressure together reach ${n3(r.Y)} MPa. The steel yields at 250 MPa, and 150 MPa is taken as the limit here.`]
+      : v.t > r.a ? ['note', 'A very thick wall', `The outside carries only ${n3(r.so)} MPa. More steel there helps little.`]
+        : ['ok', 'The pipe is safe against yielding', `The hoop stress and the pressure together reach ${n3(r.Y)} MPa, and 150 MPa is taken as the limit here.`]),
+  portal: (v, r) => (r.Mk > r.Mm ? ['note', 'The knees carry the most', `They carry ${n3(r.Mk)} kN·m. Deep corners would be a good choice for this frame.`]
+    : r.Mm > 2.5 * r.Mk ? ['note', 'The beam carries most of the moment', `Its middle carries ${n3(r.Mm)} kN·m, and the knees only ${n3(r.Mk)} kN·m. Stiffer columns would take more.`]
+      : ['ok', 'The knees help the beam', `A simple beam would have ${n3(r.Mk + r.Mm)} kN·m in its middle. The frame has ${n3(r.Mm)} kN·m.`]),
+  oxygen: (v, r) => (r.Oc <= 0 ? ['fail', 'Part of the river has no oxygen', 'Fish cannot live there. The sewage must be treated better before it goes in.']
+    : +r.Oc.toPrecision(3) < 5 ? ['warn', 'Too little oxygen for fish', `The lowest value is ${n3(r.Oc)} mg/L after ${n3(r.tc)} days. A river for fishing should keep at least 5 mg/L.`]
+      : ['ok', 'The river stays healthy', `The lowest value is ${n3(r.Oc)} mg/L after ${n3(r.tc)} days, and at least 5 mg/L is wanted.`]),
+  bendflow: (v, r) => (+r.out.toPrecision(3) > 2 ? ['fail', 'Water runs over the outside wall', `It would stand ${n3(r.out)} m high there, and the wall is 2 m high.`]
+    : +r.Fr.toPrecision(3) >= 1 ? ['warn', 'The flow is too fast for this formula', `The Froude number is ${n3(r.Fr)}. Slanting waves can rise higher than the ${n3(1000 * r.d)} mm shown.`]
+      : +(2 - r.out).toPrecision(3) < 0.3 ? ['warn', 'Little wall left above the water', `Only ${n3(1000 * (2 - r.out))} mm of the outside wall stays dry, and at least 300 mm is wanted here.`]
+        : r.d < 0.03 ? ['note', 'The bend hardly matters', `The difference of level is only ${n3(1000 * r.d)} mm.`]
+          : ['ok', 'The walls are high enough', `At the outside ${n3(1000 * (2 - r.out))} mm of the wall stays dry, and at least 300 mm is wanted here.`]),
+  flap: (v, r) => (r.q > 30 ? ['note', 'The plate swings far out', `It rests at ${n3(r.q)}°. The jet pushes on it with ${n3(r.Fn)} N there, less than the ${n3(r.F)} N on an upright plate.`]
+    : r.q < 5 ? ['note', 'The plate hardly moves', `It rests at ${n3(r.q)}°. A light plate would show the speed of the jet better.`]
+      : ['ok', 'The plate finds its balance', `It rests at ${n3(r.q)}°. A force of ${n3(r.P)} N at its lower edge would hold it upright.`]),
   boat: (v, r) => { const d = Math.abs(r.d); return d <= 10 ? ['ok', 'The boat lands at the pier', `It crosses in ${n3(r.t)} s. The pier is 20 m long, so the boat may land up to 10 m to either side of its middle.`]
     : d <= 60 ? ['warn', 'The boat misses the pier', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'} and must work its way back along the bank.`]
       : ['fail', 'The boat lands far away', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'}. ${r.best === null ? 'The current is too fast for this boat. Wait until the river is calmer.' : 'Rocks or a bridge there could be dangerous. Aim better before you leave.'}`]; },
