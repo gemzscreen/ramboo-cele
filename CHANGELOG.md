@@ -4,6 +4,37 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.104.0 — 2026-12-24
+
+Eight new PSAD situations, 838 computed problem types in all. An independent examiner solved 72 items blind and all 72 agree. Their corrections to figures and wording are in.
+
+- Beam on an elastic prop, channel loaded beside its shear center, steel tube on a metal core
+- Pipe with a slotted end, wall that carries roof beams, prestressed beam with no tension
+- Round footing of a mast, water chiller in an earthquake
+
+## v1.103.0 — 2026-12-24
+
+Six new live figures, 150 in all. An independent examiner recomputed 120 numbers and all agree. The examiner also found that the lowest strip of the held wall carried too little when the height is not a whole number of steps; that is fixed. Many explanations are clearer.
+
+- PSAD: tower crane, step ladder with a chain
+- HGE: wall held by strips, bridge that narrows a stream
+- MSTE: survey drone, smallest lot for a building
+
+## v1.102.0 — 2026-12-24
+
+Sixteen new single problems in MSTE, 830 computed problem types in all. An independent examiner solved 48 questions blind and all 48 answers agree. After the check, numbers and wording in seven of the problems were made more realistic or clearer.
+
+- Mathematics: smallest lot around a building, pond with a polar outline, barge that coasts, Bernoulli equation, total mass of many bags
+- Surveying and transportation: old compass reading, leaning image on an air photo, survey drone, railway curve, runway length
+- Economics, physics, estimating, materials and safety: missed deposits, radiated heat, road mirror, welding electrodes, heat in a thick pour, gamma rays
+
+## v1.101.0 — 2026-12-24
+
+Eight new situations in HGE, 814 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, givens and wording in all but one of the problems were made clearer.
+
+- Soil: wall held by steel strips, pile driven by a hammer, water in a sand layer between clays, slope in an earthquake, fill that is raised slowly on clay
+- Water: canal that narrows at a bridge, tank pulled up a ramp, sprinkler with two arms
+
 ## v1.100.0 — 2026-12-24
 
 Eight new situations in PSAD, 806 computed problem types in all. An independent examiner solved 81 questions blind and all 81 answers agree. After the check, givens and wording in all eight problems were made clearer, and one problem was swapped for a new one because MSTE already had a similar one.

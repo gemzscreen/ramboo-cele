@@ -809,6 +809,38 @@ import psadEmTowercrane001 from '../../content/templates/psad/PSAD-EM-TOWERCRANE
 import psadCmtBond001 from '../../content/templates/psad/PSAD-CMT-BOND-001.js';
 import psadSomOpenlink001 from '../../content/templates/psad/PSAD-SOM-OPENLINK-001.js';
 import psadCodeWindcol001 from '../../content/templates/psad/PSAD-CODE-WINDCOL-001.js';
+import hgeLepStrips001 from '../../content/templates/hge/HGE-LEP-STRIPS-001.js';
+import hgeFlowPiers001 from '../../content/templates/hge/HGE-FLOW-PIERS-001.js';
+import hgeRelRamptank001 from '../../content/templates/hge/HGE-REL-RAMPTANK-001.js';
+import hgeBearDrive001 from '../../content/templates/hge/HGE-BEAR-DRIVE-001.js';
+import hgePermStandpipes001 from '../../content/templates/hge/HGE-PERM-STANDPIPES-001.js';
+import hgeDynSprinkler001 from '../../content/templates/hge/HGE-DYN-SPRINKLER-001.js';
+import hgeSlopeQuake001 from '../../content/templates/hge/HGE-SLOPE-QUAKE-001.js';
+import hgeConsolRamp001 from '../../content/templates/hge/HGE-CONSOL-RAMP-001.js';
+import msteCalcLotmargin001 from '../../content/templates/mste/MSTE-CALC-LOTMARGIN-001.js';
+import msteCalcPolar001 from '../../content/templates/mste/MSTE-CALC-POLAR-001.js';
+import msteDeCoast001 from '../../content/templates/mste/MSTE-DE-COAST-001.js';
+import msteDeBernoulli001 from '../../content/templates/mste/MSTE-DE-BERNOULLI-001.js';
+import msteEdaSumload001 from '../../content/templates/mste/MSTE-EDA-SUMLOAD-001.js';
+import msteSurvNeedle001 from '../../content/templates/mste/MSTE-SURV-NEEDLE-001.js';
+import msteSurvPhoto001 from '../../content/templates/mste/MSTE-SURV-PHOTO-001.js';
+import msteSurvDrone001 from '../../content/templates/mste/MSTE-SURV-DRONE-001.js';
+import msteTransRailcant001 from '../../content/templates/mste/MSTE-TRANS-RAILCANT-001.js';
+import msteTransRunway001 from '../../content/templates/mste/MSTE-TRANS-RUNWAY-001.js';
+import msteEconMissed001 from '../../content/templates/mste/MSTE-ECON-MISSED-001.js';
+import mstePhysRadiant001 from '../../content/templates/mste/MSTE-PHYS-RADIANT-001.js';
+import mstePhysMirror001 from '../../content/templates/mste/MSTE-PHYS-MIRROR-001.js';
+import msteQsWeldrods001 from '../../content/templates/mste/MSTE-QS-WELDRODS-001.js';
+import msteMatHotcore001 from '../../content/templates/mste/MSTE-MAT-HOTCORE-001.js';
+import msteSafeGamma001 from '../../content/templates/mste/MSTE-SAFE-GAMMA-001.js';
+import psadTosSpringprop001 from '../../content/templates/psad/PSAD-TOS-SPRINGPROP-001.js';
+import psadSomChanneltwist001 from '../../content/templates/psad/PSAD-SOM-CHANNELTWIST-001.js';
+import psadSomCoreshaft001 from '../../content/templates/psad/PSAD-SOM-CORESHAFT-001.js';
+import psadSteelSlotpipe001 from '../../content/templates/psad/PSAD-STEEL-SLOTPIPE-001.js';
+import psadRcWallbeams001 from '../../content/templates/psad/PSAD-RC-WALLBEAMS-001.js';
+import psadPscZerotension001 from '../../content/templates/psad/PSAD-PSC-ZEROTENSION-001.js';
+import psadFtgRound001 from '../../content/templates/psad/PSAD-FTG-ROUND-001.js';
+import psadCodeRoofunit001 from '../../content/templates/psad/PSAD-CODE-ROOFUNIT-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1552,6 +1584,38 @@ export const TEMPLATES = [
   psadCmtBond001,
   psadSomOpenlink001,
   psadCodeWindcol001,
+  hgeLepStrips001,
+  hgeFlowPiers001,
+  hgeRelRamptank001,
+  hgeBearDrive001,
+  hgePermStandpipes001,
+  hgeDynSprinkler001,
+  hgeSlopeQuake001,
+  hgeConsolRamp001,
+  msteCalcLotmargin001,
+  msteCalcPolar001,
+  msteDeCoast001,
+  msteDeBernoulli001,
+  msteEdaSumload001,
+  msteSurvNeedle001,
+  msteSurvPhoto001,
+  msteSurvDrone001,
+  msteTransRailcant001,
+  msteTransRunway001,
+  msteEconMissed001,
+  mstePhysRadiant001,
+  mstePhysMirror001,
+  msteQsWeldrods001,
+  msteMatHotcore001,
+  msteSafeGamma001,
+  psadTosSpringprop001,
+  psadSomChanneltwist001,
+  psadSomCoreshaft001,
+  psadSteelSlotpipe001,
+  psadRcWallbeams001,
+  psadPscZerotension001,
+  psadFtgRound001,
+  psadCodeRoofunit001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

@@ -389,6 +389,32 @@ export const LIVE_VERDICTS = {
   blocks: (v, r) => (r.P >= 50 ? ['ok', 'A busy corner', `${n3(r.P)}% of all shortest routes pass here.`]
     : r.P >= 15 ? ['note', 'A fair corner', `About ${Math.round(r.P)} of every 100 drivers would pass the store.`]
       : ['warn', 'A quiet corner', `Only ${n3(r.P)}% of the routes pass here. Move the store closer to the straight way from yard to site.`]),
+  tower: (v, r) => (r.Fb < 1 ? ['fail', 'It falls backward without a load', `The counterweight is too heavy for the base. Without a load the safety is only ${n3(r.Fb)}.`]
+    : r.F < 1 ? ['fail', 'The crane tips over', `At ${v.r} m it tips at ${n3(r.Pt)} kN, and only ${n3(r.Pt / 1.5)} kN is allowed. Bring the trolley in or split the load.`]
+      : r.F < 1.5 ? ['warn', 'Over the allowed load', `It stands, but the safety is ${n3(r.F)}. A gust of wind or a sudden stop could tip it. The dashed curve is the limit with a safety of 1.5.`]
+        : r.Fb < 1.5 ? ['warn', 'Weak to the back', `The load is safe, but without a load the safety is only ${n3(r.Fb)}. A storm from the front could push it over.`]
+          : ['ok', 'Safe both ways', `The safety is ${n3(r.F)} with the load and ${n3(r.Fb)} without one.`]),
+  steps: (v, r) => (r.T > 1 ? ['fail', 'The chain breaks', `It pulls with ${n3(r.T)} kN, and this light chain holds 1 kN. The ladder would slide open. Fix the chain lower or set the feet closer.`]
+    : r.T > 0.7 ? ['warn', 'The chain is close to its limit', `It pulls with ${n3(r.T)} kN of the 1 kN that it can hold.`]
+    : v.s > 0.75 ? ['warn', 'Too high on the ladder', 'The chain is strong enough, but near the top your hands have nothing to grip. Stay off the top steps.']
+      : v.a < 0.4 ? ['warn', 'The feet are too close', 'The chain has little to do, but a small push at the top would tip the ladder over.']
+        : ['ok', 'The ladder holds', `The chain needs ${n3(100 * r.T)}% of its 1 kN.`]),
+  strips: (v, r) => (r.Fp < 1 ? ['fail', 'The strips slip out', `At least one strip has too little length behind the wedge. The safety is ${n3(r.Fp)}. Use longer strips.`]
+    : r.Fb < 1 ? ['fail', 'The strips tear', `The deepest strip pulls with ${n3(r.T)} kN, more than its steel can take. Use more rows.`]
+      : Math.min(r.Fp, r.Fb) < 1.5 ? ['warn', 'Below the usual safety', `Slipping out has ${n3(r.Fp)} and yielding ${n3(r.Fb)}. Both should be 1.5 or more.`]
+        : v.L < 0.7 * v.H - 1e-9 ? ['note', 'Strong enough, but short', `The strips hold. Designers still use at least 0.7 of the height, ${n3(0.7 * v.H)} m here, so that the whole block does not slide.`]
+          : ['ok', 'The wall holds itself', `Slipping out has ${n3(r.Fp)} and yielding ${n3(r.Fb)}. The whole block must also be checked for sliding, overturning and the pressure below it.`]),
+  narrows: (v, r) => (r.y1 > 3 ? ['fail', 'The stream leaves its banks', `The water before the bridge is ${n3(r.y1)} m deep, and the banks are 3 m high. The opening must be wider.`]
+    : r.choked ? ['warn', 'The bridge holds the water back', `The water rises ${n3(r.rise)} m before the bridge. With an opening of ${n3(r.bm)} m it would not.${r.V2 > 3 ? ` At ${n3(r.V2)} m/s it can also dig out the bed.` : ''}`]
+      : r.V2 > 3 ? ['warn', 'No rise, but fast water', `At ${n3(r.V2)} m/s the water can dig out the bed at the bridge walls.`]
+        : v.b >= 8 ? ['note', 'No bridge walls in the water', `The stream keeps its full width. This flow needs at least ${n3(r.bm)} m.`]
+          : ['ok', 'The water passes freely', `The opening is wider than the ${n3(r.bm)} m that this flow needs.`]),
+  drone: (v, r) => (r.t < 2 - 1e-9 ? ['fail', 'The camera cannot keep up', `It would need a photo every ${n3(r.t)} s, and this one takes 2 s to save. Fly slower or higher, or accept less overlap.`]
+    : v.p < 60 ? ['warn', 'Too little overlap', 'Below 60% many points show up in only two photos, so parts of the map may have holes or weak heights.']
+      : ['ok', 'A good flight', `One photo every ${n3(r.t)} s, and each point shows up in ${n3(r.s)} photos on average.`]),
+  plot: (v, r) => (r.extra < 0.5 ? ['ok', 'The best shape', `The lot is within half a percent of the smallest one, ${n3(r.best.S)} m².`]
+    : r.extra < 5 ? ['note', 'Close to the best', `The lot is ${n3(r.extra)}% larger than needed. A width of ${n3(r.best.w)} m would be best.`]
+      : ['warn', 'The lot is larger than needed', `You buy ${n3(r.S - r.best.S)} m² more than you need. A building ${n3(r.best.w)} m wide needs the least land.`]),
   boat: (v, r) => { const d = Math.abs(r.d); return d <= 10 ? ['ok', 'The boat lands at the pier', `It crosses in ${n3(r.t)} s. The pier is 20 m long, so the boat may land up to 10 m to either side of its middle.`]
     : d <= 60 ? ['warn', 'The boat misses the pier', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'} and must work its way back along the bank.`]
       : ['fail', 'The boat lands far away', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'}. ${r.best === null ? 'The current is too fast for this boat. Wait until the river is calmer.' : 'Rocks or a bridge there could be dangerous. Aim better before you leave.'}`]; },

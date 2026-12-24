@@ -1,6 +1,22 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.104.0', date: '2026-12-24', title: 'Eight new structural situations', points: [
+    'Beam on an elastic prop, channel that twists, tube on a metal core and a pipe with a slotted end.',
+    'Wall under roof beams, prestressed beam with no tension, round footing and a chiller in an earthquake.',
+  ] },
+  { version: '1.103.0', date: '2026-12-24', title: 'Six new live figures, 150 in all', points: [
+    'Move the trolley of a tower crane, climb a step ladder, lengthen the strips behind a wall or narrow a stream below a bridge.',
+    'Fly a survey drone and find the smallest lot for a building.',
+  ] },
+  { version: '1.102.0', date: '2026-12-24', title: 'Sixteen new single problems in MSTE', points: [
+    'Mathematics, surveying and transportation: the smallest lot, a coasting barge, a survey drone, a railway curve and a runway.',
+    'Economics, physics, materials and safety: missed deposits, a road mirror, heat in a thick pour and gamma rays.',
+  ] },
+  { version: '1.101.0', date: '2026-12-24', title: 'Eight new situations in HGE', points: [
+    'Soil: a wall held by steel strips, a driven pile, water in a sand layer, a slope in an earthquake, and a fill raised slowly on clay.',
+    'Water: a canal that narrows at a bridge, a tank pulled up a ramp, and a sprinkler.',
+  ] },
   { version: '1.100.0', date: '2026-12-24', title: 'Eight new situations in PSAD', points: [
     'Structures: a truss bridge under a moving load, a tower crane, and a column that holds its neighbors upright.',
     'Materials: a key in a shaft, and a pull bar bent around a pipe.',
