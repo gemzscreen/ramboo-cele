@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.107.0', date: '2026-12-24', title: 'Six more live figures', points: [
+    'Beam with a late prop, road sign in the wind and a gabion wall.',
+    'Two wells near each other, headlights in a dip at night and the risk of a budget.',
+  ] },
   { version: '1.106.0', date: '2026-12-24', title: 'Sixteen new MSTE problems', points: [
     'Fuel on a dipstick, best height of a lamp, sinking sensor, wavelength, fatigue under trucks, paired test, triangular distribution and conveyor power.',
     'Volume from a grid, use of berths, rent paid ahead, fence posts, riprap, rain days, time to empty a floor and sag curves at night.',

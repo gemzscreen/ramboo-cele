@@ -415,6 +415,34 @@ export const LIVE_VERDICTS = {
   plot: (v, r) => (r.extra < 0.5 ? ['ok', 'The best shape', `The lot is within half a percent of the smallest one, ${n3(r.best.S)} m².`]
     : r.extra < 5 ? ['note', 'Close to the best', `The lot is ${n3(r.extra)}% larger than needed. A width of ${n3(r.best.w)} m would be best.`]
       : ['warn', 'The lot is larger than needed', `You buy ${n3(r.S - r.best.S)} m² more than you need. A building ${n3(r.best.w)} m wide needs the least land.`]),
+  shore: (v, r) => { const M = Math.max(r.Mp, Math.abs(r.M)); return M > 180 ? ['fail', 'The beam is overloaded', `Its moment is ${n3(M)} kN·m, and this beam may carry 180 kN·m.${v.g > 0 ? ' Close the gap or use a stiffer prop.' : ' Use a stiffer prop or a lighter load.'}`]
+    : r.R === 0 ? ['warn', 'The prop does nothing', `The beam sags only ${n3(r.d)} mm and never reaches it. Anyone who counts on this prop is wrong.`]
+      : r.d > 8000 / 360 ? ['warn', 'The beam sags too much', `It sags ${n3(r.d)} mm. The usual limit of L/360 is ${n3(8000 / 360)} mm, and tiles above it may crack.`]
+        : r.M < 0 ? ['note', 'It bends upward over the prop', `Over the prop the moment is ${n3(r.M)} kN·m. A steel beam does not mind, but a concrete beam needs top bars there.`]
+          : ['ok', 'The prop helps', `It takes ${n3(r.R)} kN of the ${n3(8 * v.w)} kN on the beam, and the sag is ${n3(r.d)} mm.`]; },
+  sign: (v, r) => (r.tips ? ['fail', 'The sign falls over', `The moment of the wind, ${n3(r.M)} kN·m, is more than the weight can hold. Use a wider block.`]
+    : r.q > 150 ? ['fail', 'The soil gives way', `The pressure at the edge is ${n3(r.q)} kPa, and this soil may carry 150 kPa.`]
+      : r.F < 1.5 ? ['warn', 'Too close to tipping', `The safety is ${n3(r.F)}, and 1.5 is the usual least value.`]
+        : r.c < v.B - 1e-9 ? ['note', 'It stands, but one edge lifts', `Only ${n3((100 * r.c) / v.B)}% of the block presses on the soil. For a short gust many designers accept this.`]
+          : ['ok', 'The sign stands firm', `The whole block presses on the soil, with ${n3(r.q)} kPa at most.`]),
+  gabion: (v, r) => (r.x <= 0 ? ['fail', 'The wall tips over', `Its safety against overturning is ${n3(r.Fo)}. The lowest layer must be wider.`]
+    : r.Fs < 1 ? ['fail', 'The wall slides away', `Friction can hold ${n3(0.6 * r.W)} kN, and the sand pushes with ${n3(r.Pa)} kN.`]
+      : r.qt > 200 ? ['fail', 'The soil under the toe gives way', `The pressure is ${n3(r.qt)} kPa, and this soil may carry 200 kPa.`]
+        : r.Fs < 1.5 || r.Fo < 2 ? ['warn', 'Below the usual safety', `Sliding has ${n3(r.Fs)} and overturning ${n3(r.Fo)}. The usual least values are 1.5 and 2.`]
+          : r.e < 0 ? ['note', 'Safe, but wider than needed', `The heel presses harder than the toe. A narrower wall would save stone.`]
+            : ['ok', 'The wall stands', `Sliding has ${n3(r.Fs)} and overturning ${n3(r.Fo)}.`]),
+  pair: (v, r) => (Math.max(r.sa, r.sb) > 10 ? ['fail', 'The water falls below the top of the sand', 'The wells draw too much. Air enters the sand, the flow drops, and the simple formula no longer holds.']
+    : v.Qb === 0 ? ['note', 'Only well A is pumped', `Well B still drops ${n3(r.sb)} m. A well that nobody uses is a good place to measure the level.`]
+      : r.ab > 0.25 * r.sa ? ['warn', 'The wells steal from each other', `${n3((100 * r.ab) / r.sa)}% of the drawdown in well A comes from well B. Move them farther apart.`]
+        : ['ok', 'The wells share the water well', `Well B causes only ${n3((100 * r.ab) / r.sa)}% of the drawdown in well A.`]),
+  lights: (v, r) => (r.S < 0.8 * r.D ? ['fail', 'The driver cannot stop in time', `The light reaches ${n3(r.S)} m, and stopping takes ${n3(r.D)} m. An object on the road would be hit.`]
+    : r.S < r.D ? ['warn', 'The light is a little short', `It misses ${n3(r.D - r.S)} m. A curve of ${n3(r.Lm)} m or a lower speed would do.`]
+      : v.L > 1.5 * r.Lm ? ['note', 'Longer than the lights need', `${r.Lm > 0 ? `A curve of ${n3(r.Lm)} m would be enough for the lights.` : 'Any curve would do for the lights.'} Comfort and drainage may still ask for more or less.`]
+        : ['ok', 'The driver can stop in time', `The light reaches ${n3(r.S)} m, more than the ${n3(r.D)} m needed.`]),
+  risk: (v, r) => (r.p >= 50 ? ['fail', 'The money will probably run out', `The cost passes this budget in ${n3(r.p)}% of the cases. The mean cost alone is ₱${n3(r.m)} million.`]
+    : r.p > 20 ? ['warn', 'A risky budget', `The cost passes it in ${n3(r.p)}% of the cases. With ₱${n3(r.x80)} million it would be 20%.`]
+      : r.p === 0 ? ['note', 'More money than the worst case', `Even the highest cost is ₱${v.b.toFixed(1)} million. The rest could be used elsewhere.`]
+        : ['ok', 'A sound budget', `Only ${n3(r.p)}% of the cases pass it.`]),
   boat: (v, r) => { const d = Math.abs(r.d); return d <= 10 ? ['ok', 'The boat lands at the pier', `It crosses in ${n3(r.t)} s. The pier is 20 m long, so the boat may land up to 10 m to either side of its middle.`]
     : d <= 60 ? ['warn', 'The boat misses the pier', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'} and must work its way back along the bank.`]
       : ['fail', 'The boat lands far away', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'}. ${r.best === null ? 'The current is too fast for this boat. Wait until the river is calmer.' : 'Rocks or a bridge there could be dangerous. Aim better before you leave.'}`]; },

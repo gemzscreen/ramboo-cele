@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.107.0 — 2026-12-24
+
+Six new live figures, 156 in all.
+
+- Beam with a late prop: a gap above the prop decides how much it carries
+- Road sign in the wind on a block of concrete, with the pressure on the soil
+- Gabion wall in steps, two wells that draw from the same sand
+- Headlights in a dip at night, risk of a budget from three guesses
+
 ## v1.106.0 — 2026-12-24
 
 Sixteen new MSTE singles, 862 computed problem types in all. An independent examiner solved 48 items blind and all 48 agree. Their corrections to choices and wording are in.
