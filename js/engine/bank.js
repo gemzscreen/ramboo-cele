@@ -737,6 +737,14 @@ import msteNmSpline001 from '../../content/templates/mste/MSTE-NM-SPLINE-001.js'
 import msteTransPedcross001 from '../../content/templates/mste/MSTE-TRANS-PEDCROSS-001.js';
 import msteEconDepletion001 from '../../content/templates/mste/MSTE-ECON-DEPLETION-001.js';
 import msteCmBlast001 from '../../content/templates/mste/MSTE-CM-BLAST-001.js';
+import psadEmForklift001 from '../../content/templates/psad/PSAD-EM-FORKLIFT-001.js';
+import psadSomPunch001 from '../../content/templates/psad/PSAD-SOM-PUNCH-001.js';
+import psadTosTiedarch001 from '../../content/templates/psad/PSAD-TOS-TIEDARCH-001.js';
+import psadRcWallstem001 from '../../content/templates/psad/PSAD-RC-WALLSTEM-001.js';
+import psadSteelWhitmore001 from '../../content/templates/psad/PSAD-STEEL-WHITMORE-001.js';
+import psadPscSlip001 from '../../content/templates/psad/PSAD-PSC-SLIP-001.js';
+import psadCodeRooftank001 from '../../content/templates/psad/PSAD-CODE-ROOFTANK-001.js';
+import psadCmtChord001 from '../../content/templates/psad/PSAD-CMT-CHORD-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1408,6 +1416,14 @@ export const TEMPLATES = [
   msteTransPedcross001,
   msteEconDepletion001,
   msteCmBlast001,
+  psadEmForklift001,
+  psadSomPunch001,
+  psadTosTiedarch001,
+  psadRcWallstem001,
+  psadSteelWhitmore001,
+  psadPscSlip001,
+  psadCodeRooftank001,
+  psadCmtChord001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

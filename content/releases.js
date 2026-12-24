@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.92.0', date: '2026-12-24', title: 'Eight new situations in PSAD', points: [
+    'Mechanics: a forklift that may tip, a hole punched through steel, and a tied arch bridge.',
+    'Design and codes: the stem of a retaining wall, a gusset plate, a tendon that slips, a tank on a roof in an earthquake, and a cylinder test.',
+  ] },
   { version: '1.91.0', date: '2026-12-24', title: 'Six more live figures', points: [
     'Drag a rope around a bollard, the crown of an arch dam, the water in a tank on a truck, and the foot of a king post.',
     'Also new: a curve through three points that you can move, and a road that wears out under overloaded trucks.',

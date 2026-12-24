@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.92.0 — 2026-12-24
+
+Eight new situations in PSAD, 742 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, three figures, the readings of the cylinder test and the wording of two problems were corrected.
+
+- Mechanics: forklift with a load, hole punched through a plate, tied arch bridge
+- Concrete: stem of a retaining wall, tendon that slips at its anchor, modulus of elasticity from a cylinder
+- Steel and codes: gusset plate behind a brace, tank on a roof in an earthquake
+
 ## v1.91.0 — 2026-12-24
 
 Six more live figures, 132 in all. An independent examiner recomputed about 169 numbers and all agree. After the check, eleven sentences were made clearer or more exact.
