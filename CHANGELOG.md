@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.75.0 — 2026-12-24
+
+Twelve new single problems in MSTE, 626 computed problem types in all. An independent examiner solved 36 versions blind: 35 agreed, and the last one showed that the concrete for the crane bucket must be lifted in a whole number of buckets, which the answer now counts.
+
+- Construction management: overtime, cost of a machine hour, crane with a concrete bucket
+- Safety: force of a fall arrest, minutes of work in the heat
+- Physics: crate on a truck that brakes downhill, capacitors for the power factor, pole that falls over
+- Economics: number of payments of a debt, present worth after tax
+- Calculus: shortest prop over a fence, water rising in a sloping basin
+
 ## v1.74.0 — 2026-12-24
 
 Six more live figures, 108 in all. Each has its comment from the real world, and an independent reviewer checked the texts.

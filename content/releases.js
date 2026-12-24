@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.75.0', date: '2026-12-24', title: 'Twelve new single problems in MSTE', points: [
+    'Construction management and safety: overtime, machine hour, crane bucket, fall arrest, and work in the heat.',
+    'Physics, economics and calculus: a crate on a braking truck, power factor, a falling pole, a debt, after-tax worth, a prop, and a basin.',
+  ] },
   { version: '1.74.0', date: '2026-12-24', title: 'Six more live figures, 108 in all', points: [
     'Structures: a crate that slides or tips, a column on nine piles, and the push of an earthquake on each floor.',
     'Water and surveying: a gate that opens by itself, a hydraulic jack, and a level between two rods.',

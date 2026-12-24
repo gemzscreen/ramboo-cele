@@ -617,6 +617,18 @@ import psadSteelSplice001 from '../../content/templates/psad/PSAD-STEEL-SPLICE-0
 import psadSomPlastic001 from '../../content/templates/psad/PSAD-SOM-PLASTIC-001.js';
 import psadRcGivenaxis001 from '../../content/templates/psad/PSAD-RC-GIVENAXIS-001.js';
 import psadEmCratetip001 from '../../content/templates/psad/PSAD-EM-CRATETIP-001.js';
+import msteCmOvertime001 from '../../content/templates/mste/MSTE-CM-OVERTIME-001.js';
+import msteCmMachinehour001 from '../../content/templates/mste/MSTE-CM-MACHINEHOUR-001.js';
+import msteCmBucket001 from '../../content/templates/mste/MSTE-CM-BUCKET-001.js';
+import msteSafeArrest001 from '../../content/templates/mste/MSTE-SAFE-ARREST-001.js';
+import msteSafeHeat001 from '../../content/templates/mste/MSTE-SAFE-HEAT-001.js';
+import mstePhysBedcrate001 from '../../content/templates/mste/MSTE-PHYS-BEDCRATE-001.js';
+import mstePhysCapacitor001 from '../../content/templates/mste/MSTE-PHYS-CAPACITOR-001.js';
+import mstePhysPole001 from '../../content/templates/mste/MSTE-PHYS-POLE-001.js';
+import msteEconPayoff001 from '../../content/templates/mste/MSTE-ECON-PAYOFF-001.js';
+import msteEconAftertax001 from '../../content/templates/mste/MSTE-ECON-AFTERTAX-001.js';
+import msteCalcProp001 from '../../content/templates/mste/MSTE-CALC-PROP-001.js';
+import msteCalcBasin001 from '../../content/templates/mste/MSTE-CALC-BASIN-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1168,6 +1180,18 @@ export const TEMPLATES = [
   psadSomPlastic001,
   psadRcGivenaxis001,
   psadEmCratetip001,
+  msteCmOvertime001,
+  msteCmMachinehour001,
+  msteCmBucket001,
+  msteSafeArrest001,
+  msteSafeHeat001,
+  mstePhysBedcrate001,
+  mstePhysCapacitor001,
+  mstePhysPole001,
+  msteEconPayoff001,
+  msteEconAftertax001,
+  msteCalcProp001,
+  msteCalcBasin001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
