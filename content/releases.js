@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.131.0', date: '2026-12-24', title: 'Six new live figures', points: [
+    'A rail on ballast, a leaf spring and stone columns in soft clay.',
+    'A well near the coast, a walk on a turning platform and the darkest point between two lamps.',
+  ] },
   { version: '1.130.0', date: '2026-12-24', title: 'Sixteen new MSTE problems', points: [
     'A sight over a hill, trains at one platform, a road between two rivers and waves that bend.',
     'A high or low dike, a stone ditch, two crews on a pipeline and a machine with a ground fault.',

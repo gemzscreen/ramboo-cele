@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.131.0 — 2026-12-24
+
+Six new live figures, 192 in all. An independent examiner recomputed 108 shown numbers and all 108 agree. Their corrections to the drawings and explanations are in.
+
+- PSAD: a rail on ballast and a leaf spring
+- HGE: a well near the coast and stone columns in soft clay
+- MSTE: a walk on a turning platform and the darkest point between two lamps
+
 ## v1.130.0 — 2026-12-24
 
 Sixteen new MSTE problems, 1054 computed problem types in all. An independent examiner solved 48 instances blind and all 48 agree. Their corrections to wording, solutions and value ranges are in.

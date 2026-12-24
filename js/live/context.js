@@ -745,4 +745,28 @@ export const LIVE_CONTEXT = {
     seen: 'Roof and steel workers who walk far to the side of the point where their lifeline is tied.',
     rules: ['Line: L = √(h² + x²)', 'Drop: y = L − h', 'Speed: v = √(2gy)'],
   },
+  track: {
+    seen: 'Railway tracks, crane rails on the ground, and long footings that carry columns on soil.',
+    rules: ['β = [k/(4EI)]<sup>1/4</sup>', 'y = Pβ/(2k), M = P/(4β)', 'Sleeper: Q = kys'],
+  },
+  leaves: {
+    seen: 'The rear axles of trucks and jeepneys, and trailers. The longest leaf is on top and carries the eyes at the ends.',
+    rules: ['σ = 3PL/(2nbt²)', 'y = 3PL³/(8Enbt³)', 'Stiffness: P/y'],
+  },
+  coast: {
+    seen: 'Towns on small islands and along the coast, where wells turned salty after years of heavy pumping.',
+    rules: ['1000(z + h) = ρ<sub>s</sub>z', 'z = 40h for sea water of 1025 kg/m³', 'Rise under the well: 40 times the drawdown'],
+  },
+  stones: {
+    seen: 'Road fills, tanks and warehouses on soft clay near rivers and the sea. A vibrating probe pushes the stone into the ground.',
+    rules: ['Share: a = (πD²/4)/(0.866s²)', 'Clay: σ<sub>c</sub> = q/[1 + (n − 1)a]', 'S = S₀/[1 + (n − 1)a]'],
+  },
+  platform: {
+    seen: 'Playground platforms, skaters who pull in their arms, and slewing cranes: a load pulled closer to the mast tends to turn faster.',
+    rules: ['I<sub>1</sub>ω<sub>1</sub> = I<sub>2</sub>ω<sub>2</sub>', 'I = ½MR² + mr²', 'Friction factor: μ = ω²r/g'],
+  },
+  darkest: {
+    seen: 'Lamps along tunnels, corridors, parking areas and footpaths, where the space between two lamps must not be too dark.',
+    rules: ['E = I/x² from each lamp', 'x/(d − x) = ∛(I<sub>1</sub>/I<sub>2</sub>)', 'Least light: (∛I<sub>1</sub> + ∛I<sub>2</sub>)³/d²'],
+  },
 };
