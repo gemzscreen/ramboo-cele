@@ -809,6 +809,14 @@ import psadEmTowercrane001 from '../../content/templates/psad/PSAD-EM-TOWERCRANE
 import psadCmtBond001 from '../../content/templates/psad/PSAD-CMT-BOND-001.js';
 import psadSomOpenlink001 from '../../content/templates/psad/PSAD-SOM-OPENLINK-001.js';
 import psadCodeWindcol001 from '../../content/templates/psad/PSAD-CODE-WINDCOL-001.js';
+import hgeLepStrips001 from '../../content/templates/hge/HGE-LEP-STRIPS-001.js';
+import hgeFlowPiers001 from '../../content/templates/hge/HGE-FLOW-PIERS-001.js';
+import hgeRelRamptank001 from '../../content/templates/hge/HGE-REL-RAMPTANK-001.js';
+import hgeBearDrive001 from '../../content/templates/hge/HGE-BEAR-DRIVE-001.js';
+import hgePermStandpipes001 from '../../content/templates/hge/HGE-PERM-STANDPIPES-001.js';
+import hgeDynSprinkler001 from '../../content/templates/hge/HGE-DYN-SPRINKLER-001.js';
+import hgeSlopeQuake001 from '../../content/templates/hge/HGE-SLOPE-QUAKE-001.js';
+import hgeConsolRamp001 from '../../content/templates/hge/HGE-CONSOL-RAMP-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1552,6 +1560,14 @@ export const TEMPLATES = [
   psadCmtBond001,
   psadSomOpenlink001,
   psadCodeWindcol001,
+  hgeLepStrips001,
+  hgeFlowPiers001,
+  hgeRelRamptank001,
+  hgeBearDrive001,
+  hgePermStandpipes001,
+  hgeDynSprinkler001,
+  hgeSlopeQuake001,
+  hgeConsolRamp001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

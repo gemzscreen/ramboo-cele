@@ -4,6 +4,13 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.101.0 — 2026-12-24
+
+Eight new situations in HGE, 814 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, givens and wording in all but one of the problems were made clearer.
+
+- Soil: wall held by steel strips, pile driven by a hammer, water in a sand layer between clays, slope in an earthquake, fill that is raised slowly on clay
+- Water: canal that narrows at a bridge, tank pulled up a ramp, sprinkler with two arms
+
 ## v1.100.0 — 2026-12-24
 
 Eight new situations in PSAD, 806 computed problem types in all. An independent examiner solved 81 questions blind and all 81 answers agree. After the check, givens and wording in all eight problems were made clearer, and one problem was swapped for a new one because MSTE already had a similar one.
