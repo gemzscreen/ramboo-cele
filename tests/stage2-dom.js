@@ -473,7 +473,9 @@ function shellFlow(doc, handles, root) {
     const colours = () => [...doc.querySelectorAll('meta[name="theme-color"]')].map((m) => m.getAttribute('content')).join(',');
     const sun = () => (sunIsUp(win.Date.now(), placeHere()) ? 'day' : 'night');
     const auto = { day: '#e6e9e4,#e6e9e4', night: '#0f1318,#0f1318' };
-    if (html.dataset.theme !== sun() || !says('Auto') || colours() !== auto[sun()]) problems.push('theme: should start on Auto, by the sun');
+    // The page looks at the sun when it opens and once a minute, so a sunset during this run may not show yet.
+    const start = [sun(), sunIsUp(win.Date.now() - 600000, placeHere()) ? 'day' : 'night'].find((look) => look === html.dataset.theme);
+    if (!start || !says('Auto') || colours() !== auto[start]) problems.push('theme: should start on Auto, by the sun');
     theme.click();
     if (html.dataset.theme !== 'day' || !says('Day') || colours() !== '#e6e9e4,#e6e9e4') problems.push('theme: Day was not applied');
     theme.click();
