@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.82.0 — 2026-12-24
+
+Eight new situations in HGE, 678 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, the soil values of one problem were matched to each other and the wording of three problems was made sharper.
+
+- Hydrostatics and buoyancy: plate in a tank floor opened by a float, pair of lock gates, pipeline on the sea bed
+- Channels: river in flood over one bank, channel with a raised bed
+- Soil: cone penetration test, settlement of friction piles in clay, soil in a flask
+
 ## v1.81.0 — 2026-12-24
 
 Twelve new single problems in MSTE, 670 computed problem types in all. An independent examiner solved 36 questions blind and all 36 answers agree. The wording of six problems was made sharper after the check.

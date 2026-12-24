@@ -673,6 +673,14 @@ import msteCalcDish001 from '../../content/templates/mste/MSTE-CALC-DISH-001.js'
 import msteCalcArchbox001 from '../../content/templates/mste/MSTE-CALC-ARCHBOX-001.js';
 import msteEdaAccept001 from '../../content/templates/mste/MSTE-EDA-ACCEPT-001.js';
 import msteMatMaturity001 from '../../content/templates/mste/MSTE-MAT-MATURITY-001.js';
+import hgeHydroFloatvalve001 from '../../content/templates/hge/HGE-HYDRO-FLOATVALVE-001.js';
+import hgeHydroLockgates001 from '../../content/templates/hge/HGE-HYDRO-LOCKGATES-001.js';
+import hgeBuoyPipeline001 from '../../content/templates/hge/HGE-BUOY-PIPELINE-001.js';
+import hgeFlowFloodplain001 from '../../content/templates/hge/HGE-FLOW-FLOODPLAIN-001.js';
+import hgeFlowStep001 from '../../content/templates/hge/HGE-FLOW-STEP-001.js';
+import hgeSoilConepen001 from '../../content/templates/hge/HGE-SOIL-CONEPEN-001.js';
+import hgeStressPilegroup001 from '../../content/templates/hge/HGE-STRESS-PILEGROUP-001.js';
+import hgeSoilFlask001 from '../../content/templates/hge/HGE-SOIL-FLASK-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1280,6 +1288,14 @@ export const TEMPLATES = [
   msteCalcArchbox001,
   msteEdaAccept001,
   msteMatMaturity001,
+  hgeHydroFloatvalve001,
+  hgeHydroLockgates001,
+  hgeBuoyPipeline001,
+  hgeFlowFloodplain001,
+  hgeFlowStep001,
+  hgeSoilConepen001,
+  hgeStressPilegroup001,
+  hgeSoilFlask001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
