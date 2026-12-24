@@ -29,8 +29,8 @@ export function figLiveSection(v, r) {
   return svgFigure({ height: yb + 44, label: `Concrete beam section ${v.b} mm wide with ${v.As} square millimeters of steel at a depth of ${v.d} mm. Neutral axis at ${n3(r.c)} mm, steel strain ${r.epsT.toFixed(4)}.`, body: out.join('') });
 }
 
-// ---------- Truss with a moving load ----------
-const TR = { x: 80, p: 120, y: 236 };
+// ---------- Truss with a truck: two wheel loads at a fixed distance ----------
+const TR = { x: 120, p: 96, y: 212 };
 export const deckX = (px, v) => ((px - TR.x) / TR.p) * v.s;
 export function figLiveTruss(v, r) {
   const { x, p, y } = TR; const top = y - (p * v.h) / v.s;
@@ -42,15 +42,18 @@ export function figLiveTruss(v, r) {
     out.push(`<line class="${zero ? 'fig-thin' : F > 0 ? 'fig-tension' : 'fig-compression'}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"${zero ? '' : ` stroke-width="${(2 + (7 * Math.abs(F)) / big).toFixed(1)}"`}/>`);
     if (zero || ['L1L2', 'L2L3'].includes(name)) continue;
     const mx = (a[0] + b[0]) / 2; const my = (a[1] + b[1]) / 2; const cls = F > 0 ? 'fig-shear-text' : 'fig-moment-text'; const t = n3(F);
-    const post = { L0U1: [-12, 0, 'end'], L4U3: [12, 0, 'start'], U1L2: [12, -4, 'start'], U3L2: [-12, -4, 'end'], U1U2: [0, -12, 'middle'], U2U3: [0, -12, 'middle'], U1L1: [-8, 40, 'end'], U3L3: [8, 40, 'start'], L0L1: [14, 26, 'middle'], L3L4: [-14, 26, 'middle'] }[name];
+    const post = { L0U1: [-12, 0, 'end'], L4U3: [12, 0, 'start'], U1L2: [6, 27, 'end'], U3L2: [-6, 27, 'start'], U1U2: [0, -12, 'middle'], U2U3: [0, -12, 'middle'], U1L1: [-8, 40, 'end'], U3L3: [8, 40, 'start'], L0L1: [8, -10, 'middle'], L3L4: [-8, -10, 'middle'] }[name];
     if (['U1L1', 'U3L3'].includes(name)) continue;
     words.push(tag(cls, mx + post[0], my + post[1], t, post[2]));
   }
   for (const j of ['L0', 'L1', 'L2', 'L3', 'L4', 'U1', 'U2', 'U3']) out.push(`<circle class="fig-hole" cx="${at(j)[0]}" cy="${at(j)[1]}" r="5"/>`);
-  const px = x + (v.x / v.s) * p;
-  out.push(...words, line('fig-dim', x, y + 104, x + 4 * p, y + 104), dimText(x + 2 * p, y + 130, `4 panels of ${v.s.toFixed(1)} m`, 'middle'),
-    `<g class="fig-load">${line('', px, y + 36, px, y + 66).replace(' class=""', '')}<polygon points="${px},${y + 84} ${px - 7},${y + 68} ${px + 7},${y + 68}"/><text x="${px > 420 ? px - 18 : px + 18}" y="${y + 80}" text-anchor="${px > 420 ? 'end' : 'start'}">${v.P} kN</text></g>`, handle('load', px, y + 34));
-  return svgFigure({ height: y + 142, label: `Pratt truss of four panels with a ${v.P} kN load ${v.x.toFixed(1)} m from the left support. Largest member force ${n3(big)} kN.`, body: out.join('') });
+  const X = (m) => x + (m / v.s) * p; const front = X(v.x); const rear = X(v.x - r.d); const yw = y + 62; const deck = [x, x + 4 * p];
+  // The arrows hang below the deck, joined by the truck, so that the member forces stay readable.
+  const wheel = (px, P, side) => { const off = px < deck[0] - 0.5 || px > deck[1] + 0.5; return `<g class="fig-load${off ? ' is-off' : ''}">${line('', px, y + 8, px, y + 30).replace(' class=""', '')}<polygon points="${px},${y + 46} ${px - 7},${y + 30} ${px + 7},${y + 30}"/><text x="${px + side * 16}" y="${y + 38}" text-anchor="${side < 0 ? 'end' : 'start'}">${P} kN</text></g>`; };
+  out.push(line('fig-thin', 8, y + 1, x, y + 1), line('fig-thin', x + 4 * p, y + 1, 632, y + 1), ...words, wheel(rear, v.P2, -1), wheel(front, v.P1, 1),
+    line('fig-dim', rear, yw, front, yw), line('fig-dim', rear, yw - 6, rear, yw + 6), line('fig-dim', front, yw - 6, front, yw + 6), dimText((rear + front) / 2, yw + 24, `${r.d} m`, 'middle'),
+    line('fig-dim', x, y + 112, x + 4 * p, y + 112), dimText(x + 2 * p, y + 138, `4 panels of ${v.s.toFixed(1)} m`, 'middle'), handle('load', front, y + 8));
+  return svgFigure({ height: y + 150, label: `Pratt truss of four panels under a truck. The front wheel load of ${v.P1} kN is ${v.x.toFixed(1)} m from the left support and the rear one of ${v.P2} kN is ${r.d} m behind it. Largest member force ${n3(big)} kN.`, body: out.join('') });
 }
 
 // ---------- Column curve ----------

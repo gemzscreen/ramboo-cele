@@ -1,7 +1,9 @@
-// Progress: KPI dashboard from the stored set history, study recommendations,
+// Progress: charts from the stored set history (js/ui/progressCharts.js), study recommendations,
 // Reset KPIs, and backup export / restore. All figures come from
 // js/engine/kpi.js; this file only draws them.
 import { computeKpis, MIN_ITEMS_FOR_ADVICE } from '../engine/kpi.js';
+import { standing, trend, nearestSet, setSays, gains, paces, days } from './progressCharts.js';
+import { scoreTrend } from '../engine/progress.js';
 import { outstandingMistakes, SUBJECTS } from '../engine/exam.js';
 
 // Names saved in a restored backup come from outside the app.
@@ -40,6 +42,21 @@ export function mountProgress(root, { templates, store, win, onChange = () => {}
           <div class="stat"><dt>Average</dt><dd>${k.overall.percent}%</dd></div>
           <div class="stat"><dt>Time spent</dt><dd>${hours(k.overall.seconds)}</dd></div>
         </dl>
+        <div class="charts">
+          ${standing(k)}
+          ${trend(history)}
+          ${gains(k, esc, topicNames)}
+          <div class="chart-column">${paces(k)}
+          ${days(history, win.Date.now())}
+        <div class="chart progress-advice">
+          <h2>What to study next</h2>
+          ${k.recommendations.length
+            ? `<ul data-role="advice">${k.recommendations.map((r) => `<li>${esc(r.text)}${topicNames.has(r.topicId) ? ` <span class="advice-links"><button type="button" class="link-btn" data-topic="${r.topicId}" aria-label="Read the lecture on ${esc(topicNames.get(r.topicId))}">Read the lecture</button> <button type="button" class="link-btn" data-practise="${r.topicId}" aria-label="Practise ${esc(topicNames.get(r.topicId))}">Practise it</button></span>` : ''}</li>`).join('')}</ul>`
+            : `<p>Nothing flagged yet. A topic is judged after ${MIN_ITEMS_FOR_ADVICE} answered items.</p>`}
+        </div></div>
+        </div>
+        <details class="solution-fold progress-numbers">
+          <summary>See every number in tables</summary>
         <table class="topic-table" data-role="subject-table">
           <caption>By subject</caption>
           <thead><tr><th scope="col">Subject</th><th scope="col">Sets</th><th scope="col">Correct</th><th scope="col">Min per item (board)</th><th scope="col">To fix</th></tr></thead>
@@ -56,12 +73,7 @@ export function mountProgress(root, { templates, store, win, onChange = () => {}
           <tbody>${k.byTopic.map((t) => `<tr><th scope="row">${topicNames.has(t.id) ? `<button type="button" class="link-btn" data-topic="${t.id}">${esc(t.name)}</button>` : esc(t.name)}</th><td>${t.subject}</td><td>${t.correct} / ${t.total} (${t.percent}%)</td></tr>`).join('')}</tbody>
         </table>` : ''}
         ${untagged ? `<p class="practice-info practice-later">${plural(untagged, 'earlier set')} saved before topics were recorded ${untagged === 1 ? 'is' : 'are'} counted in the totals but not in the topic table.</p>` : ''}
-        <div class="progress-advice">
-          <h3>What to study next</h3>
-          ${k.recommendations.length
-            ? `<ul data-role="advice">${k.recommendations.map((r) => `<li>${esc(r.text)}${topicNames.has(r.topicId) ? ` <span class="advice-links"><button type="button" class="link-btn" data-topic="${r.topicId}" aria-label="Read the lecture on ${esc(topicNames.get(r.topicId))}">Read the lecture</button> <button type="button" class="link-btn" data-practise="${r.topicId}" aria-label="Practise ${esc(topicNames.get(r.topicId))}">Practise it</button></span>` : ''}</li>`).join('')}</ul>`
-            : `<p>Nothing flagged yet. A topic is judged after ${MIN_ITEMS_FOR_ADVICE} answered items.</p>`}
-        </div>`;
+        </details>`;
 
     const confirm = confirming === 'reset' ? `
         <div class="practice-confirm" role="alertdialog" aria-label="Reset KPIs?">
@@ -94,6 +106,13 @@ export function mountProgress(root, { templates, store, win, onChange = () => {}
 
     for (const b of root.querySelectorAll('[data-topic]')) b.addEventListener('click', () => onLecture(b.dataset.topic));
     for (const b of root.querySelectorAll('[data-practise]')) b.addEventListener('click', () => onPractise(subjectOf.get(b.dataset.practise), b.dataset.practise));
+    const chart = root.querySelector('[data-role="trend"]');
+    const read = (e) => {
+      const b = chart.getBoundingClientRect(); const i = nearestSet(history, (e.clientX - b.left) / b.width);
+      for (const dot of chart.querySelectorAll('[data-set]')) dot.classList.toggle('is-read', Number(dot.dataset.set) === i);
+      root.querySelector('[data-role="trend-now"]').textContent = setSays(scoreTrend(history)[i]);
+    };
+    if (chart) for (const type of ['pointermove', 'pointerdown']) chart.addEventListener(type, read);
     on('export', exportBackup);
     on('import', () => root.querySelector('[data-role="file"]').click());
     on('reset', () => { confirming = 'reset'; message = ''; render(); focusRole('confirm-no'); });

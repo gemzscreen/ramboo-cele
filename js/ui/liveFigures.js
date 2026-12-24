@@ -3,6 +3,8 @@
 // js/live/figures.js and js/live/context.js; the questions come from js/live/explore.js.
 import { LIVE_FIGURES } from '../live/figures.js';
 import { LIVE_CONTEXT } from '../live/context.js';
+import { LIVE_VERDICTS, LEVELS } from '../live/verdicts.js';
+import { icon } from './icons.js';
 import { settle, sweep, movingResults, numbersOf, makeChallenge, makePrediction, meets } from '../live/explore.js';
 import { figLiveChart, chartValue } from '../figures/liveChart.js';
 import { SUBJECTS } from '../engine/exam.js';
@@ -33,10 +35,22 @@ function gesture(box, begin, grab, move) {
 }
 const handleOf = (e) => e.target.closest?.('[data-drag]')?.dataset.drag ?? null;
 
-// One figure with its handles and one line of results, for the Home page.
+// What the result means in the real world: a mark, a headline and a sentence. When it turns to a failure, the drawing gives a jolt.
+export function paintVerdict(line, stage, def, vars, r) {
+  const [level, head, text] = LIVE_VERDICTS[def.id](vars, r);
+  if (level === 'fail' && line.dataset.level && line.dataset.level !== 'fail') { stage.classList.remove('is-failing'); void stage.offsetWidth; stage.classList.add('is-failing'); }
+  line.dataset.level = level; line.className = `verdict is-${level}`;
+  if (!line.firstChild) line.innerHTML = '<p class="verdict-head"><span class="verdict-mark"></span><span><span class="visually-hidden" data-role="verdict-level"></span><strong role="status"></strong></span></p><p class="verdict-text"></p>';
+  const [mark, word, title, body] = ['.verdict-mark', '[data-role="verdict-level"]', 'strong', '.verdict-text'].map((q) => line.querySelector(q));
+  if (mark.dataset.level !== level) { mark.dataset.level = level; mark.innerHTML = icon(level); word.textContent = `${LEVELS[level]}: `; }
+  if (title.textContent !== head) title.textContent = head;
+  if (body.textContent !== text) body.textContent = text;
+}
+
+// One figure with its handles and its verdict, for the Home page.
 export function mountLiveTeaser(box, line, id) {
   const def = LIVE_FIGURES.find((d) => d.id === id); let vars = { ...def.start };
-  const draw = () => { const r = def.solve(vars); box.innerHTML = def.figure(vars, r); line.innerHTML = def.look(vars, r); };
+  const draw = () => { const r = def.solve(vars); box.innerHTML = def.figure(vars, r); paintVerdict(line, box, def, vars, r); };
   gesture(box, () => {}, handleOf, (name, x, y, start) => { if (!start) { vars = settle(def, { ...vars, ...def.drag[name](x, y, vars, def.solve(vars)) }); draw(); } });
   draw();
 }
@@ -104,7 +118,9 @@ export function mountLiveFigures(root, { onPractise, storage = null, seed = rand
   // ---------- The figure ----------
   function render() {
     const r = def.solve(vars);
-    el('figure').innerHTML = def.figure(vars, r);
+    const box = el('figure'); box.innerHTML = def.figure(vars, r);
+    const [, , w, h] = box.firstElementChild.getAttribute('viewBox').split(' '); box.style.setProperty('--fit', (w / h).toFixed(3));
+    paintVerdict(el('verdict'), box, def, vars, r);
     for (const [key, v] of Object.entries(def.vars)) {
       const input = root.querySelector(`#live-${key}`);
       input.value = String(vars[key]);
@@ -200,7 +216,7 @@ export function mountLiveFigures(root, { onPractise, storage = null, seed = rand
       <div class="live-stage">
         <div class="live-canvas">
           <p class="live-hint">${def.hint}</p>
-          <div class="live-figure paper" data-role="figure"></div>
+          <div class="live-view"><div class="live-figure paper" data-role="figure"></div><div class="verdict" data-role="verdict"></div></div>
           <dl class="stat-row live-stats">${'<div class="stat"></div>'.repeat(4)}</dl>
         </div>
         <div class="live-side">

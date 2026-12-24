@@ -1,6 +1,15 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.71.0', date: '2026-12-24', title: 'Figures that tell you what would really happen', points: [
+    'All 102 live figures now say what the result means in the real world: the bridge collapses, the typhoon blows the tank over, the inspector rejects the fill.',
+    'On a phone the drawing stays on the screen while you move the sliders.',
+    'The truss now carries a truck: two wheel loads, 4.3 m apart, that move together.',
+    'Progress is shown in charts: where you stand, your scores set by set, the topics that give the most points, your speed, and your last four weeks.',
+    'Home and the tabs have a new look, and the sample figure on Home has its own title.',
+    'The Auto theme is day from sunrise to sunset, and changes by itself.',
+    'The version history is folded behind one button.',
+  ] },
   { version: '1.70.0', date: '2026-12-24', title: 'Six more situations', points: [
     'Mechanics and materials: a patrol car that gives chase, a girder with unequal flanges and a bending test of concrete.',
     'Water and soil: the model of a valve, clay that goes on settling and the fire flow of a town.',

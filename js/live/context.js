@@ -26,8 +26,8 @@ export const LIVE_CONTEXT = {
     rules: ['Highest ordinate for the moment: ab/L, with b = L − a', 'Effect of a load = load × ordinate'],
   },
   truss: {
-    seen: 'Roof trusses of gyms and warehouses, and steel truss bridges. Long compression members need bracing, and tension members can be slender rods.',
-    rules: ['Joints: ΣF<sub>x</sub> = 0 and ΣF<sub>y</sub> = 0', 'Sections, parallel chords: chord force = M/h, with M taken at the joint opposite the chord'],
+    seen: 'Steel truss bridges that carry trucks, and roof trusses of gyms and warehouses. Long compression members need bracing, and tension members can be slender rods.',
+    rules: ['Joints: ΣF<sub>x</sub> = 0 and ΣF<sub>y</sub> = 0', 'Sections, parallel chords: chord force = M/h, with M taken at the joint opposite the chord', 'Two moving loads: find the effect of each one from the influence line, then add'],
   },
   mohr: {
     seen: 'Finding why a concrete beam cracks at a slant near its supports: the crack runs at right angles to the largest tension.',

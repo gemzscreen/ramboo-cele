@@ -2,6 +2,7 @@
 // come from js/engine/kpi.js; this file only draws them.
 import { computeKpis } from '../engine/kpi.js';
 import { mountLiveTeaser } from './liveFigures.js';
+import { icon } from './icons.js';
 import { outstandingMistakes, poolFor, SUBJECTS } from '../engine/exam.js';
 
 const NAMES = {
@@ -83,17 +84,19 @@ export function mountHome(root, { storage = null, templates, terms, lectures, li
         </div>`; }).join('')}
       </div>
         </div>
-        <div class="home-beam">
+        <section class="home-beam" aria-labelledby="home-beam-title">
+          <div class="home-beam-head">${icon('live')}<h2 id="home-beam-title">Try a live figure</h2><p>Floor beam with one load</p></div>
           <div class="live-figure paper" data-role="home-beam"></div>
-          <p><strong>Drag the load.</strong> <span data-role="home-beam-look"></span> <a href="#view-live" data-go>Open all ${liveCount} live figures</a></p>
-        </div>
+          <div data-role="home-beam-look"></div>
+          <p class="home-beam-foot"><strong>Drag the load</strong> and see what happens. <a href="#view-live" data-go>Open all ${liveCount} live figures</a></p>
+        </section>
       </div>
       <h2 class="home-heading">Study</h2>
       <div class="home-grid home-links">
-        <a class="card" href="#part-problems" data-go><strong>Exams and mock sets</strong><span>Choose the size, topics and mode</span></a>
-        <a class="card" href="#part-lectures" data-go><strong>Lectures</strong><span>${lectures.length} topics with formulas and examples</span></a>
-        <a class="card" href="#view-live" data-go><strong>Live figures</strong><span>${liveCount} figures to drag and change</span></a>
-        <a class="card" href="#part-terms" data-go><strong>Terms</strong><span>${missedTerms() ? `${plural(missedTerms(), 'missed term')} to review` : `${terms.length} definitions`}</span></a>
+        <a class="card" href="#part-problems" data-go>${icon('test')}<strong>Exams and mock sets</strong><span>Choose the size, topics and mode</span></a>
+        <a class="card" href="#part-lectures" data-go>${icon('explore')}<strong>Lectures</strong><span>${lectures.length} topics with formulas and examples</span></a>
+        <a class="card" href="#view-live" data-go>${icon('live')}<strong>Live figures</strong><span>${liveCount} figures to drag and change</span></a>
+        <a class="card" href="#part-terms" data-go>${icon('terms')}<strong>Terms</strong><span>${missedTerms() ? `${plural(missedTerms(), 'missed term')} to review` : `${terms.length} definitions`}</span></a>
       </div>
       <p class="home-release">New in v${release.version}: ${release.title}. <a href="#version-history" data-go>Version history</a></p>`;
 
