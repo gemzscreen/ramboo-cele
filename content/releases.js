@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.88.0', date: '2026-12-24', title: 'Eight new situations in PSAD', points: [
+    'Structures and mechanics: a timber beam with a king post, a braced frame, a band brake, and a glued joint that slants.',
+    'Design: the flange plates of a moment connection, a corbel, a precast plank with a topping, and a tower footing that is pulled up.',
+  ] },
   { version: '1.87.0', date: '2026-12-24', title: 'Six more live figures, 126 in all', points: [
     'Raise the water until a buried tank floats, move a mark through the focal point of a lens, and find the best height for a lamp.',
     'Roll a wheel over a buried pipe, share a load between two beams that cross, and see the work of a winch as an area.',

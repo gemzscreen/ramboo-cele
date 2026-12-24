@@ -709,6 +709,14 @@ import msteCalcChain001 from '../../content/templates/mste/MSTE-CALC-CHAIN-001.j
 import msteCalcLogbeam001 from '../../content/templates/mste/MSTE-CALC-LOGBEAM-001.js';
 import msteEdaControlchart001 from '../../content/templates/mste/MSTE-EDA-CONTROLCHART-001.js';
 import msteTransBusfleet001 from '../../content/templates/mste/MSTE-TRANS-BUSFLEET-001.js';
+import psadTosKingpost001 from '../../content/templates/psad/PSAD-TOS-KINGPOST-001.js';
+import psadTosBracedframe001 from '../../content/templates/psad/PSAD-TOS-BRACEDFRAME-001.js';
+import psadEmBandbrake001 from '../../content/templates/psad/PSAD-EM-BANDBRAKE-001.js';
+import psadSomGluejoint001 from '../../content/templates/psad/PSAD-SOM-GLUEJOINT-001.js';
+import psadSteelFlangeplate001 from '../../content/templates/psad/PSAD-STEEL-FLANGEPLATE-001.js';
+import psadRcCorbel001 from '../../content/templates/psad/PSAD-RC-CORBEL-001.js';
+import psadPscTopping001 from '../../content/templates/psad/PSAD-PSC-TOPPING-001.js';
+import psadFtgUplift001 from '../../content/templates/psad/PSAD-FTG-UPLIFT-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1352,6 +1360,14 @@ export const TEMPLATES = [
   msteCalcLogbeam001,
   msteEdaControlchart001,
   msteTransBusfleet001,
+  psadTosKingpost001,
+  psadTosBracedframe001,
+  psadEmBandbrake001,
+  psadSomGluejoint001,
+  psadSteelFlangeplate001,
+  psadRcCorbel001,
+  psadPscTopping001,
+  psadFtgUplift001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

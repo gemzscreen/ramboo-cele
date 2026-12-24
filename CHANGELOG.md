@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.88.0 — 2026-12-24
+
+Eight new situations in PSAD, 714 computed problem types in all. An independent examiner solved 72 questions blind and all 72 answers agree. After the check, two figures and the wording of four problems were made sharper.
+
+- Structures: timber beam with a king post and rods, frame with one brace
+- Mechanics and strength of materials: band brake, slanting glued joint
+- Design: flange plates of a moment connection, corbel, plank with a topping, footing in uplift
+
 ## v1.87.0 — 2026-12-24
 
 Six more live figures, 126 in all. An independent examiner recomputed 96 numbers and all 96 agree. Ten sentences were made sharper after the check.
