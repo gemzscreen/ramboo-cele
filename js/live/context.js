@@ -385,4 +385,28 @@ export const LIVE_CONTEXT = {
     seen: 'Road embankments, strip footings, and new houses whose load reaches below the ones next door.',
     rules: ['Δσ = (q/π)[α + sin α cos(α + 2δ)]', '2:1 method: Δσ = qB/(B + z)'],
   },
+  camera: {
+    seen: 'Cameras that track a launch, a crane operator who looks up at a load, and radar on a ship.',
+    rules: ['tan θ = h/d', 'dθ/dt = vd/(d² + h²)'],
+  },
+  pulley: {
+    seen: 'Elevators with a counterweight, and material hoists on small building sites.',
+    rules: ['a = (m<sub>1</sub> − m<sub>2</sub>)g/(m<sub>1</sub> + m<sub>2</sub> + M/2)', 'T<sub>1</sub> − T<sub>2</sub> = Ma/2'],
+  },
+  roads: {
+    seen: 'A bypass beside a highway, a skyway above a free road, and what a phone map does to side streets.',
+    rules: ['Drivers settle where the trip times are equal', 'Least total time where the added delays are equal'],
+  },
+  skid: {
+    seen: 'Police reports after a road crash, and the long dark marks before a sharp mountain curve.',
+    rules: ['V<sub>1</sub>² = V<sub>2</sub>² + 254s(f + G), in km/h and m', 'Skid to a stop: V² = 254s(f + G)'],
+  },
+  chord: {
+    seen: 'Equations with no direct solution: normal depth, pipe friction and the rate of return.',
+    rules: ['x = [a f(b) − b f(a)]/[f(b) − f(a)]', 'Keep the two points where the signs differ'],
+  },
+  ttest: {
+    seen: 'Comparing two cements, two suppliers or two curing methods from a few cylinders.',
+    rules: ['t = (x̄<sub>1</sub> − x̄<sub>2</sub>)/[s<sub>p</sub>√(1/n<sub>1</sub> + 1/n<sub>2</sub>)]', 'Degrees of freedom: n<sub>1</sub> + n<sub>2</sub> − 2'],
+  },
 };

@@ -4,6 +4,18 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.69.0 — 2026-12-24
+
+Six more live figures for MSTE, 102 in all:
+- camera that follows a hoist (related rates)
+- two loads over a heavy pulley, with a bar that shows where the energy goes
+- two roads to the city: drag the split of the cars until nobody wants to change
+- skid before a crash, with the speed along the marks
+- chords toward a root (false position)
+- t test: are two concrete mixes really different?
+
+One new solver (`tChance`) with checks against t-table values and closed forms. Every figure was viewed at its limits on phone and desktop sizes, and every challenge can be met.
+
 ## v1.68.0 — 2026-12-24
 
 Ten more MSTE problems. Every answer comes from a solver, and an independent auditor solved twenty versions of them blind (20 of 20 agree).
