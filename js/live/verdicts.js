@@ -496,6 +496,31 @@ export const LIVE_VERDICTS = {
       : +r.FS.toPrecision(3) < 1.5 ? ['warn', 'Below the usual safety', `The safety is ${n3(r.FS)}, and 1.5 is wanted. A slope of 1 to ${n3(r.nn)} would do.`]
         : r.FS > 3 ? ['note', 'Flatter than the seam needs', `The safety is ${n3(r.FS)}. A steeper side would save land and fill, but the sand itself needs more than 1 to 1.6.`]
           : ['ok', 'The embankment stands', `The safety against sliding on the seam is ${n3(r.FS)}.`]),
+  spans: (v, r) => (r.A < 0 ? ['warn', 'The beam lifts off its end supports', `The center span pulls the ends up with ${n3(-r.A)} kN. The beam must be tied down at A and D, and the numbers here assume that it is.`]
+    : r.mid < 0 ? ['note', 'The center span bends upward', 'Its top is in tension from end to end, so it needs steel at the top there too.']
+      : v.L < 5 ? ['note', 'A short center span', `The largest moment is the ${n3(r.M)} kN·m over B and C. The center span has only ${n3(r.mid)} kN·m in its middle.`]
+        : v.L > 10 ? ['note', 'A long center span', `The moment over B is ${n3(r.M)} kN·m. A shorter center span would make it smaller, and a deeper beam there would carry it better.`]
+          : ['ok', 'The spans help each other', `The center span has ${n3(r.mid)} kN·m in its middle. As a separate beam it would have ${n3(r.M + r.mid)} kN·m.`]),
+  crank: (v, r) => (+r.mean.toPrecision(3) > 4 ? ['warn', 'Too fast for a small compressor', `The mean speed of the piston is ${n3(r.mean)} m/s, and about 4 m/s is taken as the limit here. The rings would wear out quickly.`]
+    : v.q % 180 === 0 ? ['note', 'The piston stands still', 'It turns back here. A push on the piston cannot turn the crank from this position.']
+      : Math.abs(r.v) > 0.995 * r.top ? ['note', 'The piston runs at its fastest', 'Near this angle the crank and the rod stand almost square to each other.']
+        : ['ok', 'The piston speed is within the limit', `Its mean speed is ${n3(r.mean)} m/s, and about 4 m/s is taken as the limit here.`]),
+  circle: (v, r) => (+r.x.toPrecision(3) > 1 ? ['fail', 'The queue grows without end', `${v.ve} vehicles want to enter in an hour, and only ${n3(r.c)} can. Each hour adds ${n3(v.ve - r.c)} to the queue.`]
+    : +r.x.toPrecision(3) > 0.85 ? ['warn', 'Close to its limit', `The entry uses ${n3(100 * r.x)}% of its capacity, and a driver waits ${n3(r.d)} s on average. A second lane should be studied.`]
+      : r.d > 25 ? ['note', 'Room left, but long waits', `The entry is not above 85% of its capacity, but a driver still waits ${n3(r.d)} s on average.`]
+        : r.d > 15 ? ['note', 'Drivers wait a little', `The mean delay is ${n3(r.d)} s.`]
+          : ['ok', 'The entry flows well', `The mean delay is only ${n3(r.d)} s.`]),
+  fin: (v, r) => (+r.qe.toPrecision(3) > 60 ? ['warn', 'The free end is too hot to touch', `It is ${n3(r.qe)}°C hotter than the air. A longer or thinner handle would be cooler.`]
+    : v.m * v.L > 2.5 ? ['note', 'Longer than it needs to be', `The rod already gives off ${r.share >= 99.95 ? 'almost all' : `${n3(r.share)}%`} of the heat of an endless one. Its far end hardly helps.`]
+      : ['ok', 'The rod does its work', `It gives off ${n3(r.share)}% of the heat of an endless rod, and its end is ${n3(r.qe)}°C hotter than the air. That can still burn a hand.`]),
+  pushed: (v, r) => (+r.FS.toPrecision(3) < 1 ? ['fail', 'The pile is pushed over', `The sand can hold ${n3(r.H)} kN, and the push is ${v.P} kN.`]
+    : +r.FS.toPrecision(3) < 3 ? ['warn', 'Below the usual safety', `The safety is ${n3(r.FS)}, and 3 is wanted here. The pile should be ${n3(r.Ln)} m deep.`]
+      : r.FS > 8 ? ['note', 'Deeper than it needs to be', `The safety is ${n3(r.FS)}. For this push alone, a depth of ${n3(r.Ln)} m would give a safety of 3.`]
+        : ['ok', 'The pile stands', `The safety is ${n3(r.FS)}, and 3 is wanted here.`]),
+  barge: (v, r) => (r.low < 0 ? ['fail', 'The deck goes under water', 'Water runs over the low side, and the barge may turn over. Bring the boom in at once.']
+    : +r.q.toPrecision(3) > 5 ? ['warn', 'Too much heel for the crane', `The heel is ${n3(r.q)}°, and 5° is taken as the limit here. A leaning crane can lose its load or its boom.`]
+      : r.q > 3 ? ['note', 'A clear lean', `The heel is ${n3(r.q)}°. Loose things on the deck must be tied down.`]
+        : ['ok', 'The barge stays nearly level', `The heel is ${n3(r.q)}°, and the low edge of the deck is ${n3(r.low)} m above the water.`]),
   boat: (v, r) => { const d = Math.abs(r.d); return d <= 10 ? ['ok', 'The boat lands at the pier', `It crosses in ${n3(r.t)} s. The pier is 20 m long, so the boat may land up to 10 m to either side of its middle.`]
     : d <= 60 ? ['warn', 'The boat misses the pier', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'} and must work its way back along the bank.`]
       : ['fail', 'The boat lands far away', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'}. ${r.best === null ? 'The current is too fast for this boat. Wait until the river is calmer.' : 'Rocks or a bridge there could be dangerous. Aim better before you leave.'}`]; },
