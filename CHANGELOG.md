@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.126.0 — 2026-12-24
+
+Sixteen new MSTE problems, 1022 computed problem types in all. An independent examiner solved 48 instances blind and all 48 agree. Their corrections to wording, ranges and wrong choices are in.
+
+- Mathematics: two boats on crossing courses, rain that becomes weaker, a rate that goes with the square, fall with air drag, repeated substitution, bolts that must all pass
+- Physics and economics: collision at a right angle, chimney draft, interest taken off in advance, loan with a large last payment
+- Surveying, roads and construction: curve past an old tree, fare rise, curling of a pavement, crack depth by sound, pond from contours, swing fall
+
 ## v1.125.0 — 2026-12-24
 
 Eight new HGE situations, 1006 computed problem types in all. An independent examiner solved 72 questions blind and all 72 agree. Their corrections to wording and assumptions are in.
