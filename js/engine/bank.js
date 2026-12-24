@@ -969,6 +969,14 @@ import psadSteelTeehanger001 from '../../content/templates/psad/PSAD-STEEL-TEEHA
 import psadCodeDiaphragm001 from '../../content/templates/psad/PSAD-CODE-DIAPHRAGM-001.js';
 import psadFtgPlainfooting001 from '../../content/templates/psad/PSAD-FTG-PLAINFOOTING-001.js';
 import psadPscWebshear001 from '../../content/templates/psad/PSAD-PSC-WEBSHEAR-001.js';
+import hgeFlowCanalbend001 from '../../content/templates/hge/HGE-FLOW-CANALBEND-001.js';
+import hgeDynHangingplate001 from '../../content/templates/hge/HGE-DYN-HANGINGPLATE-001.js';
+import hgeHydroWindow001 from '../../content/templates/hge/HGE-HYDRO-WINDOW-001.js';
+import hgeBearLeaningload001 from '../../content/templates/hge/HGE-BEAR-LEANINGLOAD-001.js';
+import hgeLepNarrowfill001 from '../../content/templates/hge/HGE-LEP-NARROWFILL-001.js';
+import hgePermClayliner001 from '../../content/templates/hge/HGE-PERM-CLAYLINER-001.js';
+import hgeWsPressuretank001 from '../../content/templates/hge/HGE-WS-PRESSURETANK-001.js';
+import hgeFpMountain001 from '../../content/templates/hge/HGE-FP-MOUNTAIN-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1872,6 +1880,14 @@ export const TEMPLATES = [
   psadCodeDiaphragm001,
   psadFtgPlainfooting001,
   psadPscWebshear001,
+  hgeFlowCanalbend001,
+  hgeDynHangingplate001,
+  hgeHydroWindow001,
+  hgeBearLeaningload001,
+  hgeLepNarrowfill001,
+  hgePermClayliner001,
+  hgeWsPressuretank001,
+  hgeFpMountain001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
