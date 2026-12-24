@@ -865,6 +865,14 @@ import msteQsRiprap001 from '../../content/templates/mste/MSTE-QS-RIPRAP-001.js'
 import msteCmRaindays001 from '../../content/templates/mste/MSTE-CM-RAINDAYS-001.js';
 import msteSafeExittime001 from '../../content/templates/mste/MSTE-SAFE-EXITTIME-001.js';
 import msteHwyNightsag001 from '../../content/templates/mste/MSTE-HWY-NIGHTSAG-001.js';
+import psadTosVierendeel001 from '../../content/templates/psad/PSAD-TOS-VIERENDEEL-001.js';
+import psadSomTaperrod001 from '../../content/templates/psad/PSAD-SOM-TAPERROD-001.js';
+import psadEmGatehinges001 from '../../content/templates/psad/PSAD-EM-GATEHINGES-001.js';
+import psadEmRollercurb001 from '../../content/templates/psad/PSAD-EM-ROLLERCURB-001.js';
+import psadSteelRunway001 from '../../content/templates/psad/PSAD-STEEL-RUNWAY-001.js';
+import psadRcStair001 from '../../content/templates/psad/PSAD-RC-STAIR-001.js';
+import psadPscRingwires001 from '../../content/templates/psad/PSAD-PSC-RINGWIRES-001.js';
+import psadTosWarmtop001 from '../../content/templates/psad/PSAD-TOS-WARMTOP-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1664,6 +1672,14 @@ export const TEMPLATES = [
   msteCmRaindays001,
   msteSafeExittime001,
   msteHwyNightsag001,
+  psadTosVierendeel001,
+  psadSomTaperrod001,
+  psadEmGatehinges001,
+  psadEmRollercurb001,
+  psadSteelRunway001,
+  psadRcStair001,
+  psadPscRingwires001,
+  psadTosWarmtop001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

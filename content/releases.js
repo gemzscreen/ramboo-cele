@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.108.0', date: '2026-12-24', title: 'Eight new structural situations', points: [
+    'Girder without diagonals, sun-warmed bridge, tapered rod, gate hinges and a roller at a step.',
+    'Crane runway beam, concrete stair and a water tank with wound wires.',
+  ] },
   { version: '1.107.0', date: '2026-12-24', title: 'Six more live figures', points: [
     'Beam with a late prop, road sign in the wind and a gabion wall.',
     'Two wells near each other, headlights in a dip at night and the risk of a budget.',
