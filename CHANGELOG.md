@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.114.0 — 2026-12-24
+
+Sixteen new MSTE problems, 926 computed problem types in all. An independent examiner solved 48 instances blind and all 48 agree. Their corrections to wording, wrong choices and rounding are in.
+
+- Mathematics: storm volume, oil film, sandbag with drag, two basins in a row, test holes, log-normal floods, depth by turns
+- Physics and surveying: solar lamps, screw jack, old map that has shrunk, city train between stations
+- Construction: fly ash, roofing sheets, contractor paid a month late, best pipe diameter, two solvent vapors
+
 ## v1.113.0 — 2026-12-24
 
 Eight new HGE situations, 910 computed problem types in all. An independent examiner solved 72 items blind and all 72 agree. Their corrections are in.

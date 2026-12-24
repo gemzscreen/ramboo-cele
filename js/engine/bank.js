@@ -913,6 +913,22 @@ import hgeHydroBallplug001 from '../../content/templates/hge/HGE-HYDRO-BALLPLUG-
 import hgeWsSandfilter001 from '../../content/templates/hge/HGE-WS-SANDFILTER-001.js';
 import hgeDynPropeller001 from '../../content/templates/hge/HGE-DYN-PROPELLER-001.js';
 import hgeFlowCanalend001 from '../../content/templates/hge/HGE-FLOW-CANALEND-001.js';
+import msteCalcStormvolume001 from '../../content/templates/mste/MSTE-CALC-STORMVOLUME-001.js';
+import msteCalcOilfilm001 from '../../content/templates/mste/MSTE-CALC-OILFILM-001.js';
+import msteDeSandbag001 from '../../content/templates/mste/MSTE-DE-SANDBAG-001.js';
+import msteDeTwobasins001 from '../../content/templates/mste/MSTE-DE-TWOBASINS-001.js';
+import msteEdaFirstfind001 from '../../content/templates/mste/MSTE-EDA-FIRSTFIND-001.js';
+import msteEdaLogflood001 from '../../content/templates/mste/MSTE-EDA-LOGFLOOD-001.js';
+import msteNmDepthturns001 from '../../content/templates/mste/MSTE-NM-DEPTHTURNS-001.js';
+import mstePhysSolarlamp001 from '../../content/templates/mste/MSTE-PHYS-SOLARLAMP-001.js';
+import mstePhysScrewjack001 from '../../content/templates/mste/MSTE-PHYS-SCREWJACK-001.js';
+import msteSurvOldmap001 from '../../content/templates/mste/MSTE-SURV-OLDMAP-001.js';
+import msteTransStationhop001 from '../../content/templates/mste/MSTE-TRANS-STATIONHOP-001.js';
+import msteMatFlyash001 from '../../content/templates/mste/MSTE-MAT-FLYASH-001.js';
+import msteQsRoofsheets001 from '../../content/templates/mste/MSTE-QS-ROOFSHEETS-001.js';
+import msteCmCashgap001 from '../../content/templates/mste/MSTE-CM-CASHGAP-001.js';
+import msteEconBestpipe001 from '../../content/templates/mste/MSTE-ECON-BESTPIPE-001.js';
+import msteSafeVapors001 from '../../content/templates/mste/MSTE-SAFE-VAPORS-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1760,6 +1776,22 @@ export const TEMPLATES = [
   hgeWsSandfilter001,
   hgeDynPropeller001,
   hgeFlowCanalend001,
+  msteCalcStormvolume001,
+  msteCalcOilfilm001,
+  msteDeSandbag001,
+  msteDeTwobasins001,
+  msteEdaFirstfind001,
+  msteEdaLogflood001,
+  msteNmDepthturns001,
+  mstePhysSolarlamp001,
+  mstePhysScrewjack001,
+  msteSurvOldmap001,
+  msteTransStationhop001,
+  msteMatFlyash001,
+  msteQsRoofsheets001,
+  msteCmCashgap001,
+  msteEconBestpipe001,
+  msteSafeVapors001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
