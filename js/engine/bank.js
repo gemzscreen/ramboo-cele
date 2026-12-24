@@ -881,6 +881,22 @@ import hgeWsTownpump001 from '../../content/templates/hge/HGE-WS-TOWNPUMP-001.js
 import hgeConsTwofoot001 from '../../content/templates/hge/HGE-CONS-TWOFOOT-001.js';
 import hgeDynJetpump001 from '../../content/templates/hge/HGE-DYN-JETPUMP-001.js';
 import hgeLepBasekey001 from '../../content/templates/hge/HGE-LEP-BASEKEY-001.js';
+import msteCalcPipemean001 from '../../content/templates/mste/MSTE-CALC-PIPEMEAN-001.js';
+import msteCalcErrorsum001 from '../../content/templates/mste/MSTE-CALC-ERRORSUM-001.js';
+import msteDeLightwater001 from '../../content/templates/mste/MSTE-DE-LIGHTWATER-001.js';
+import msteDeChainslide001 from '../../content/templates/mste/MSTE-DE-CHAINSLIDE-001.js';
+import msteEdaWeibull001 from '../../content/templates/mste/MSTE-EDA-WEIBULL-001.js';
+import msteEdaProportion001 from '../../content/templates/mste/MSTE-EDA-PROPORTION-001.js';
+import msteNmMidpoint001 from '../../content/templates/mste/MSTE-NM-MIDPOINT-001.js';
+import mstePhysGaugebridge001 from '../../content/templates/mste/MSTE-PHYS-GAUGEBRIDGE-001.js';
+import mstePhysTransformer001 from '../../content/templates/mste/MSTE-PHYS-TRANSFORMER-001.js';
+import msteSurvChordoffset001 from '../../content/templates/mste/MSTE-SURV-CHORDOFFSET-001.js';
+import msteTransCrawl001 from '../../content/templates/mste/MSTE-TRANS-CRAWL-001.js';
+import msteEconWorthprice001 from '../../content/templates/mste/MSTE-ECON-WORTHPRICE-001.js';
+import msteQsPipebed001 from '../../content/templates/mste/MSTE-QS-PIPEBED-001.js';
+import msteQsLapbars001 from '../../content/templates/mste/MSTE-QS-LAPBARS-001.js';
+import msteCmPaver001 from '../../content/templates/mste/MSTE-CM-PAVER-001.js';
+import msteSafeVibration001 from '../../content/templates/mste/MSTE-SAFE-VIBRATION-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1696,6 +1712,22 @@ export const TEMPLATES = [
   hgeConsTwofoot001,
   hgeDynJetpump001,
   hgeLepBasekey001,
+  msteCalcPipemean001,
+  msteCalcErrorsum001,
+  msteDeLightwater001,
+  msteDeChainslide001,
+  msteEdaWeibull001,
+  msteEdaProportion001,
+  msteNmMidpoint001,
+  mstePhysGaugebridge001,
+  mstePhysTransformer001,
+  msteSurvChordoffset001,
+  msteTransCrawl001,
+  msteEconWorthprice001,
+  msteQsPipebed001,
+  msteQsLapbars001,
+  msteCmPaver001,
+  msteSafeVibration001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
