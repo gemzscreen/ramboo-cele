@@ -1025,6 +1025,14 @@ import msteHwyCurl001 from '../../content/templates/mste/MSTE-HWY-CURL-001.js';
 import msteMatCrackpulse001 from '../../content/templates/mste/MSTE-MAT-CRACKPULSE-001.js';
 import msteQsContourpond001 from '../../content/templates/mste/MSTE-QS-CONTOURPOND-001.js';
 import msteSafeSwingfall001 from '../../content/templates/mste/MSTE-SAFE-SWINGFALL-001.js';
+import psadSomBoltedlid001 from '../../content/templates/psad/PSAD-SOM-BOLTEDLID-001.js';
+import psadSomLeafspring001 from '../../content/templates/psad/PSAD-SOM-LEAFSPRING-001.js';
+import psadSomRailbed001 from '../../content/templates/psad/PSAD-SOM-RAILBED-001.js';
+import psadEmAxleshift001 from '../../content/templates/psad/PSAD-EM-AXLESHIFT-001.js';
+import psadSteelCastellated001 from '../../content/templates/psad/PSAD-STEEL-CASTELLATED-001.js';
+import psadRcCoupling001 from '../../content/templates/psad/PSAD-RC-COUPLING-001.js';
+import psadCodeAnchor001 from '../../content/templates/psad/PSAD-CODE-ANCHOR-001.js';
+import psadPscLiftpile001 from '../../content/templates/psad/PSAD-PSC-LIFTPILE-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -1984,6 +1992,14 @@ export const TEMPLATES = [
   msteMatCrackpulse001,
   msteQsContourpond001,
   msteSafeSwingfall001,
+  psadSomBoltedlid001,
+  psadSomLeafspring001,
+  psadSomRailbed001,
+  psadEmAxleshift001,
+  psadSteelCastellated001,
+  psadRcCoupling001,
+  psadCodeAnchor001,
+  psadPscLiftpile001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

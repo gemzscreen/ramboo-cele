@@ -4,6 +4,13 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.128.0 — 2026-12-24
+
+Eight new PSAD situations, 1030 computed problem types in all. An independent examiner solved 72 instances blind and all 72 agree. Their corrections to wording and solutions are in.
+
+- Strength of materials and mechanics: bolts of a tank lid, a leaf spring, a rail on ballast and a truck that brakes
+- Steel, concrete and codes: a castellated beam, a short beam between shear walls, a headed bolt near an edge and a prestressed pile in slings
+
 ## v1.127.0 — 2026-12-24
 
 Six new live figures, 186 in all. An independent examiner recomputed 169 numbers from their text and all 169 agree. Their corrections to the comments are in.
