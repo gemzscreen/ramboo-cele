@@ -1095,6 +1095,14 @@ const LABELS = {
   'PSAD-STEEL-BASEMOMENT-001': 'Load|Moment|Length of the plate|Width of the plate|Pressure on the concrete',
   'PSAD-FTG-SIDEPUSH-001': 'Load|Push|Side|Depth of the bottom|Friction factor',
   'PSAD-CMT-LOADRATE-001': 'Diameter|Rate of stress|Strength|Capacity of the machine',
+  'HGE-REL-BUCKET-001': 'Radius of the water surface|Depth of the water|Speed',
+  'HGE-HYDRO-STOPLOGS-001': 'Width of the opening|Depth of the water|Height of a log|Friction factor|Weight of all logs',
+  'HGE-FLOW-PIPELEAK-001': 'Hole|Pressure|Discharge coefficient|Wanted reduction',
+  'HGE-BUOY-BAMBOORAFT-001': 'Length|Diameter|Mass of bamboo|Poles|Load',
+  'HGE-SOIL-DREDGE-001': 'Density of the mix|Specific gravity|Dry density of the fill|Volume of the fill|Pump',
+  'HGE-SOIL-LINERSLIP-001': 'Normal stress|Shear stress|Slope of the side|Wanted safety',
+  'HGE-STRESS-CRANEPAD-001': 'Load|Side of the mat|Gravel|Pressure that the clay can take',
+  'HGE-CONSOL-ROOTTIME-001': 'Height of the sample|Time to 90%|Volume compressibility|Thickness of the layer',
 };
 
 // { L: 'Span', a: 'Distance of load from A', … } for one template.

@@ -4,6 +4,13 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.137.0 — 2026-12-25
+
+Eight new HGE situations, 1102 computed problem types in all. An independent examiner solved 72 instances blind and all 72 agree. Their corrections to wording, solutions, drawings and value ranges are in.
+
+- Water: a bucket swung in an upright circle, logs in slots, the leak of a main and a bamboo raft
+- Soil: sand pumped as fill, friction on a plastic sheet, a crane foot on gravel over clay and a consolidation test read with the square root of time
+
 ## v1.136.0 — 2026-12-25
 
 Eight new PSAD situations, 1094 computed problem types in all. An independent examiner solved 72 instances blind and all 72 agree. Their corrections to wording, solutions, drawings and value ranges are in.

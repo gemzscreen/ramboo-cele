@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.137.0', date: '2026-12-25', title: 'Eight new water and soil situations', points: [
+    'A bucket swung in a circle, an opening closed with timber logs, a leak in a water main and a raft of bamboo.',
+    'Sand pumped as fill, a sand cover on a plastic sheet, a crane foot on gravel and a consolidation test with the root of time.',
+  ] },
   { version: '1.136.0', date: '2026-12-25', title: 'Eight new structural situations', points: [
     'A chain hoist, a bar with a hole, a joint where three members meet and a column bent about both axes.',
     'A prestressed tie, a base plate with a large moment, a footing pushed sideways and the loading rate of cylinder tests.',
