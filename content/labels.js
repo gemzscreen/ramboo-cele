@@ -1119,6 +1119,14 @@ const LABELS = {
   'MSTE-TRANS-TURNBAY-001': 'Left-turning vehicles|Cycle|Share of trucks',
   'MSTE-QS-OWNSOIL-001': 'Length|Width|Fall along the length|Fill from one cubic meter',
   'MSTE-CM-LONGERDAYS-001': 'Working days|Days used|Share done',
+  'PSAD-EM-GEARWINCH-001': 'Speed of the motor|Teeth of the first gear|Teeth of the second gear|Teeth of the third gear|Teeth of the fourth gear|Diameter of the drum|Load|Efficiency',
+  'PSAD-SOM-SIDEBEAMS-001': 'Modulus of the timber|Width of the timber|Height of the timber|Inertia of the steel beam|Span|Load on both beams',
+  'PSAD-TOS-LATTICETOWER-001': 'Wind force|Height of the tower|Distance of the legs|Height of a panel|Weight of the tower|Safety against uplift',
+  'PSAD-RC-BARCUT-001': 'Span|Factored load|Strength of the bars that go through|Effective depth|Bar diameter',
+  'PSAD-PSC-MIXEDSTEEL-001': 'Width|Depth of the strands|Area of the strands|Stress in the strands|Area of the bars|Strength of the concrete',
+  'PSAD-STEEL-RINGWELD-001': 'Diameter of the pipe|Load|Distance of the load|Safe stress on the throat',
+  'PSAD-FTG-GUYBLOCK-001': 'Pull of the wire|Angle of the wire|Side of the block|Thickness of the block|Friction factor',
+  'PSAD-CMT-REBOUND-001': 'Slope of the curve|Constant of the curve|First reading|First core|Second reading|Second core|Third reading|Wanted strength',
 };
 
 // { L: 'Span', a: 'Distance of load from A', … } for one template.
