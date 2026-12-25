@@ -1122,6 +1122,14 @@ import psadPscTensiontie001 from '../../content/templates/psad/PSAD-PSC-TENSIONT
 import psadSteelBasemoment001 from '../../content/templates/psad/PSAD-STEEL-BASEMOMENT-001.js';
 import psadFtgSidepush001 from '../../content/templates/psad/PSAD-FTG-SIDEPUSH-001.js';
 import psadCmtLoadrate001 from '../../content/templates/psad/PSAD-CMT-LOADRATE-001.js';
+import hgeRelBucket001 from '../../content/templates/hge/HGE-REL-BUCKET-001.js';
+import hgeHydroStoplogs001 from '../../content/templates/hge/HGE-HYDRO-STOPLOGS-001.js';
+import hgeFlowPipeleak001 from '../../content/templates/hge/HGE-FLOW-PIPELEAK-001.js';
+import hgeBuoyBambooraft001 from '../../content/templates/hge/HGE-BUOY-BAMBOORAFT-001.js';
+import hgeSoilDredge001 from '../../content/templates/hge/HGE-SOIL-DREDGE-001.js';
+import hgeSoilLinerslip001 from '../../content/templates/hge/HGE-SOIL-LINERSLIP-001.js';
+import hgeStressCranepad001 from '../../content/templates/hge/HGE-STRESS-CRANEPAD-001.js';
+import hgeConsolRoottime001 from '../../content/templates/hge/HGE-CONSOL-ROOTTIME-001.js';
 
 export const TEMPLATES = [
   psadBeamSs001, psadBeamSs002, psadTosPropped001, psadSteelCol001, psadSomTorsion001, psadRcBeam001,
@@ -2128,6 +2136,14 @@ export const TEMPLATES = [
   psadSteelBasemoment001,
   psadFtgSidepush001,
   psadCmtLoadrate001,
+  hgeRelBucket001,
+  hgeHydroStoplogs001,
+  hgeFlowPipeleak001,
+  hgeBuoyBambooraft001,
+  hgeSoilDredge001,
+  hgeSoilLinerslip001,
+  hgeStressCranepad001,
+  hgeConsolRoottime001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
