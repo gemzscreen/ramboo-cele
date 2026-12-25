@@ -1103,6 +1103,22 @@ const LABELS = {
   'HGE-SOIL-LINERSLIP-001': 'Normal stress|Shear stress|Slope of the side|Wanted safety',
   'HGE-STRESS-CRANEPAD-001': 'Load|Side of the mat|Gravel|Pressure that the clay can take',
   'HGE-CONSOL-ROOTTIME-001': 'Height of the sample|Time to 90%|Volume compressibility|Thickness of the layer',
+  'MSTE-CALC-BALLTANK-001': 'Diameter|Depth|Flow',
+  'MSTE-CALC-BOUNCES-001': 'First height|Share reached again',
+  'MSTE-DE-FILLINGTANK-001': 'Water at the start|Salt at the start|Inflow|Outflow|Time',
+  'MSTE-DE-FLOORSHAKE-001': 'Natural frequency|Frequency of the machine|Damping ratio|Movement under a slow force',
+  'MSTE-EDA-TWOSHARES-001': 'Tested from plant A|Weak from plant A|Tested from plant B|Weak from plant B',
+  'MSTE-NM-AITKEN-001': 'First result|First step|Second step',
+  'MSTE-NM-NINEDEPTHS-001': 'Length|Width|Depth at the corners|Depth at the middle of the sides|Depth at the center',
+  'MSTE-PHYS-WELLTONE-001': 'Temperature|Rise of the frequency',
+  'MSTE-ECON-EQUALPARTS-001': 'Loan|Number of parts|Interest per month|Month',
+  'MSTE-SURV-TOWERTOP-001': 'Distance moved|First angle|Second angle|Height of the instrument',
+  'MSTE-MAT-ABRAMS-001': 'Ratio of the first trial|Strength of the first trial|Ratio of the second trial|Strength of the second trial|Third ratio',
+  'MSTE-HWY-MERGELANE-001': 'First speed|Last speed|Acceleration on level road|Upgrade|Time to find a gap',
+  'MSTE-SAFE-GONDOLA-001': 'Load of the rope|Rope outside the support|Counterweight behind the support',
+  'MSTE-TRANS-TURNBAY-001': 'Left-turning vehicles|Cycle|Share of trucks',
+  'MSTE-QS-OWNSOIL-001': 'Length|Width|Fall along the length|Fill from one cubic meter',
+  'MSTE-CM-LONGERDAYS-001': 'Working days|Days used|Share done',
 };
 
 // { L: 'Span', a: 'Distance of load from A', … } for one template.
