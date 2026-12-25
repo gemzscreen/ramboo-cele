@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.134.0', date: '2026-12-25', title: 'Sixteen new MSTE problems', points: [
+    'Volume of a tent from its cuts, a parabola-shaped plate, a bridge pushed at its own frequency and a sign that swings.',
+    'Passing a slow truck, gaps for a truck at a side road, bids judged by quality and price, damp sand and two safety problems.',
+  ] },
   { version: '1.133.0', date: '2026-12-25', title: 'Eight new water and soil situations', points: [
     'A whirl over an outlet, a dam in an earthquake, a block that holds a bend and a buoy on a chain.',
     'A falling weight that packs sand, silt that collapses when wet, sand in an earthquake and a pit kept dry by wells.',
