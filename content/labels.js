@@ -1087,6 +1087,14 @@ const LABELS = {
   'MSTE-TRANS-GAPS-001': 'Cars in an hour|Gap needed',
   'MSTE-QS-BOREDPILES-001': 'Number of piles|Diameter|Finished length|Extra height|Extra volume of the holes',
   'MSTE-CM-BIDSCORE-001': 'Weight of quality|Quality of A|Quality of B|Price of A',
+  'PSAD-EM-CHAINHOIST-001': 'Large wheel|Small wheel|Load|Lift|Pull in the test',
+  'PSAD-SOM-HOLESTRESS-001': 'Width|Hole|Thickness|Stress factor|Pull',
+  'PSAD-TOS-JOINTSHARE-001': 'Beam AB|Beam BC|Column|EI of the column over EI of a beam|Moment on the joint|EI of a beam',
+  'PSAD-RC-BIAXIAL-001': 'Side|Steel|Concrete strength|Strength with x alone|Strength with y alone|Factored load',
+  'PSAD-PSC-TENSIONTIE-001': 'Strands|Stress in the strands|Side|Pull|Tension at cracking',
+  'PSAD-STEEL-BASEMOMENT-001': 'Load|Moment|Length of the plate|Width of the plate|Pressure on the concrete',
+  'PSAD-FTG-SIDEPUSH-001': 'Load|Push|Side|Depth of the bottom|Friction factor',
+  'PSAD-CMT-LOADRATE-001': 'Diameter|Rate of stress|Strength|Capacity of the machine',
 };
 
 // { L: 'Span', a: 'Distance of load from A', … } for one template.

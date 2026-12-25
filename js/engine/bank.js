@@ -1114,6 +1114,14 @@ import msteSafeOxygen001 from '../../content/templates/mste/MSTE-SAFE-OXYGEN-001
 import msteTransGaps001 from '../../content/templates/mste/MSTE-TRANS-GAPS-001.js';
 import msteQsBoredpiles001 from '../../content/templates/mste/MSTE-QS-BOREDPILES-001.js';
 import msteCmBidscore001 from '../../content/templates/mste/MSTE-CM-BIDSCORE-001.js';
+import psadEmChainhoist001 from '../../content/templates/psad/PSAD-EM-CHAINHOIST-001.js';
+import psadSomHolestress001 from '../../content/templates/psad/PSAD-SOM-HOLESTRESS-001.js';
+import psadTosJointshare001 from '../../content/templates/psad/PSAD-TOS-JOINTSHARE-001.js';
+import psadRcBiaxial001 from '../../content/templates/psad/PSAD-RC-BIAXIAL-001.js';
+import psadPscTensiontie001 from '../../content/templates/psad/PSAD-PSC-TENSIONTIE-001.js';
+import psadSteelBasemoment001 from '../../content/templates/psad/PSAD-STEEL-BASEMOMENT-001.js';
+import psadFtgSidepush001 from '../../content/templates/psad/PSAD-FTG-SIDEPUSH-001.js';
+import psadCmtLoadrate001 from '../../content/templates/psad/PSAD-CMT-LOADRATE-001.js';
 
 export const TEMPLATES = [
   psadBeamSs001, psadBeamSs002, psadTosPropped001, psadSteelCol001, psadSomTorsion001, psadRcBeam001,
@@ -2112,6 +2120,14 @@ export const TEMPLATES = [
   msteTransGaps001,
   msteQsBoredpiles001,
   msteCmBidscore001,
+  psadEmChainhoist001,
+  psadSomHolestress001,
+  psadTosJointshare001,
+  psadRcBiaxial001,
+  psadPscTensiontie001,
+  psadSteelBasemoment001,
+  psadFtgSidepush001,
+  psadCmtLoadrate001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.136.0', date: '2026-12-25', title: 'Eight new structural situations', points: [
+    'A chain hoist, a bar with a hole, a joint where three members meet and a column bent about both axes.',
+    'A prestressed tie, a base plate with a large moment, a footing pushed sideways and the loading rate of cylinder tests.',
+  ] },
   { version: '1.135.0', date: '2026-12-25', title: 'Six new live figures', points: [
     'The band brake of a winch, a post that only a spring holds and a footbridge pushed in step.',
     'A whirl over an outlet, a buoy on a chain when the tide rises and a horizontal lifeline that stops a fall.',
