@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.138.0', date: '2026-12-25', title: 'Sixteen new mathematics, surveying and transportation problems', points: [
+    'A ball that bounces lower each time, a round tank that fills, a floor that shakes under a machine and a pit with nine measured depths.',
+    'A tower behind a fence, a left-turn lane, a counterweight on a roof and a sloping lot made level with its own soil.',
+  ] },
   { version: '1.137.0', date: '2026-12-25', title: 'Eight new water and soil situations', points: [
     'A bucket swung in a circle, an opening closed with timber logs, a leak in a water main and a raft of bamboo.',
     'Sand pumped as fill, a sand cover on a plastic sheet, a crane foot on gravel and a consolidation test with the root of time.',

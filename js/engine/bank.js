@@ -1130,6 +1130,22 @@ import hgeSoilDredge001 from '../../content/templates/hge/HGE-SOIL-DREDGE-001.js
 import hgeSoilLinerslip001 from '../../content/templates/hge/HGE-SOIL-LINERSLIP-001.js';
 import hgeStressCranepad001 from '../../content/templates/hge/HGE-STRESS-CRANEPAD-001.js';
 import hgeConsolRoottime001 from '../../content/templates/hge/HGE-CONSOL-ROOTTIME-001.js';
+import msteCalcBalltank001 from '../../content/templates/mste/MSTE-CALC-BALLTANK-001.js';
+import msteCalcBounces001 from '../../content/templates/mste/MSTE-CALC-BOUNCES-001.js';
+import msteDeFillingtank001 from '../../content/templates/mste/MSTE-DE-FILLINGTANK-001.js';
+import msteDeFloorshake001 from '../../content/templates/mste/MSTE-DE-FLOORSHAKE-001.js';
+import msteEdaTwoshares001 from '../../content/templates/mste/MSTE-EDA-TWOSHARES-001.js';
+import msteNmAitken001 from '../../content/templates/mste/MSTE-NM-AITKEN-001.js';
+import msteNmNinedepths001 from '../../content/templates/mste/MSTE-NM-NINEDEPTHS-001.js';
+import mstePhysWelltone001 from '../../content/templates/mste/MSTE-PHYS-WELLTONE-001.js';
+import msteEconEqualparts001 from '../../content/templates/mste/MSTE-ECON-EQUALPARTS-001.js';
+import msteSurvTowertop001 from '../../content/templates/mste/MSTE-SURV-TOWERTOP-001.js';
+import msteMatAbrams001 from '../../content/templates/mste/MSTE-MAT-ABRAMS-001.js';
+import msteHwyMergelane001 from '../../content/templates/mste/MSTE-HWY-MERGELANE-001.js';
+import msteSafeGondola001 from '../../content/templates/mste/MSTE-SAFE-GONDOLA-001.js';
+import msteTransTurnbay001 from '../../content/templates/mste/MSTE-TRANS-TURNBAY-001.js';
+import msteQsOwnsoil001 from '../../content/templates/mste/MSTE-QS-OWNSOIL-001.js';
+import msteCmLongerdays001 from '../../content/templates/mste/MSTE-CM-LONGERDAYS-001.js';
 
 export const TEMPLATES = [
   psadBeamSs001, psadBeamSs002, psadTosPropped001, psadSteelCol001, psadSomTorsion001, psadRcBeam001,
@@ -2144,6 +2160,22 @@ export const TEMPLATES = [
   hgeSoilLinerslip001,
   hgeStressCranepad001,
   hgeConsolRoottime001,
+  msteCalcBalltank001,
+  msteCalcBounces001,
+  msteDeFillingtank001,
+  msteDeFloorshake001,
+  msteEdaTwoshares001,
+  msteNmAitken001,
+  msteNmNinedepths001,
+  mstePhysWelltone001,
+  msteEconEqualparts001,
+  msteSurvTowertop001,
+  msteMatAbrams001,
+  msteHwyMergelane001,
+  msteSafeGondola001,
+  msteTransTurnbay001,
+  msteQsOwnsoil001,
+  msteCmLongerdays001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

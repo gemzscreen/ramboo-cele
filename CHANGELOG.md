@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.138.0 — 2026-12-25
+
+Sixteen new MSTE problems, 1118 computed problem types in all. An independent examiner solved 48 instances blind and all 48 agree. Their corrections to wording, solutions and value ranges are in.
+
+- Mathematics: water that rises in a ball-shaped tank, a bouncing ball, a salt tank that fills, forced vibration with damping, the difference of two shares, Aitken’s method and Simpson’s rule in both directions
+- Physics, economics, surveying and materials: the tones of a deep casing, a loan in equal parts, a tower whose foot cannot be reached and Abrams’ law
+- Roads, safety, transportation, quantities and management: a merging lane on a climb, a hanging platform, a left-turn lane, a lot levelled with its own soil and a job that runs late
+
 ## v1.137.0 — 2026-12-25
 
 Eight new HGE situations, 1102 computed problem types in all. An independent examiner solved 72 instances blind and all 72 agree. Their corrections to wording, solutions, drawings and value ranges are in.
