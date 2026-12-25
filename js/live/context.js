@@ -769,4 +769,28 @@ export const LIVE_CONTEXT = {
     seen: 'Lamps along tunnels, corridors, parking areas and footpaths, where the space between two lamps must not be too dark.',
     rules: ['E = I/x² from each lamp', 'x/(d − x) = ∛(I<sub>1</sub>/I<sub>2</sub>)', 'Least light: (∛I<sub>1</sub> + ∛I<sub>2</sub>)³/d²'],
   },
+  brake: {
+    seen: 'Winches, hoists and old jeepney hand brakes. The same rule holds a ship with a few turns of rope around a post.',
+    rules: ['T<sub>1</sub>/T<sub>2</sub> = e<sup>μβ</sup>, β in radians', '(T<sub>1</sub> − T<sub>2</sub>)D/2 = Wr', 'Lever: PL = T<sub>2</sub>a'],
+  },
+  springpost: {
+    seen: 'Props and formwork posts that only a brace holds, and frames whose columns lean on stiffer walls.',
+    rules: ['P<sub>c</sub> = kh', 'Δ = Δ₀/(1 − P/P<sub>c</sub>)', 'Spring force: k(Δ − Δ₀)'],
+  },
+  whirl: {
+    seen: 'Sinks, intakes of pumps and hydroelectric plants, and tanks that are almost empty.',
+    rules: ['V·r = constant', 'Drop of the surface: V²/(2g)', 'Core: r = Vr/√(2gd)'],
+  },
+  buoy: {
+    seen: 'Mooring buoys, channel markers and floating fish cages in places with a large tide.',
+    rules: ['Loose chain: ρAd = m', 'Tight chain: P = ρgA × rise', 'Largest pull: (ρAH − m)g'],
+  },
+  lifeline: {
+    seen: 'Roof edges, bridge girders and precast floors, where workers hook on and walk along the line.',
+    rules: ['2T(s/l) = F', 'l = √(L²/4 + s²)', 'Level part: H = FL/(4s)'],
+  },
+  instep: {
+    seen: 'Light footbridges, long floors of gyms and stands of stadiums, when a crowd walks or jumps in time.',
+    rules: ['x = Ft/(2mω), no damping', 'With damping: x = F/(2ζk) · (1 − e<sup>−ζωt</sup>)', 'Acceleration: ω²x'],
+  },
 };

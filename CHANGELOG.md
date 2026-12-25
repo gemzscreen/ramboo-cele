@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.135.0 — 2026-12-25
+
+Six new live figures, 198 in all. An independent examiner recomputed 120 shown results and all 120 agree. Their corrections to the drawings, limits and explanations are in.
+
+- PSAD: the band brake of a winch and a post held by a spring
+- HGE: a whirl over an outlet and a buoy on a chain
+- MSTE: a horizontal lifeline and a footbridge pushed in step
+
 ## v1.134.0 — 2026-12-25
 
 Sixteen new MSTE problems, 1086 computed problem types in all. An independent examiner solved 48 instances blind and all 48 agree. Their corrections to wording, solutions and value ranges are in.

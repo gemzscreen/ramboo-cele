@@ -597,6 +597,28 @@ export const LIVE_VERDICTS = {
     : +r.E.toPrecision(3) < 5 ? ['warn', 'Too dark for a path', `The darkest point gets ${n3(r.E)} lx, and 5 lx is taken as the limit here. A distance of up to ${n3((r.a + r.b) ** 1.5 / Math.sqrt(5))} m would be enough.`]
       : +r.E.toPrecision(3) > 50 ? ['note', 'Brighter than a path needs', `Even the darkest point gets ${n3(r.E)} lx. The lamps could stand farther apart.`]
         : ['ok', 'Bright enough everywhere', `The darkest point gets ${n3(r.E)} lx. At least 5 lx is wanted here.`]),
+  brake: (v, r) => (+r.P.toPrecision(3) > 400 ? ['fail', 'The load runs down', `The lever needs ${n3(r.P)} N, and one person can push with about 400 N at most. The drum slips and the load falls.`]
+    : +r.P.toPrecision(3) > 200 ? ['warn', 'Hard to hold for long', `The lever needs ${n3(r.P)} N. An arm gets tired at more than about 200 N, and a wet band may slip.`]
+      : +r.P.toPrecision(3) < 30 ? ['note', 'The brake grabs', `Only ${n3(r.P)} N are needed, so a small push more stops the drum with a jerk.`]
+        : ['ok', 'One hand holds the load', `The lever needs ${n3(r.P)} N, and the friction of the band does the rest.`]),
+  springpost: (v, r) => (r.falls ? ['fail', 'The post falls', `The spring can only hold less than ${n3(r.Pc)} kN on this post, and the load is ${v.P} kN.`]
+    : r.Pc / v.P < 1.5 ? ['fail', 'It would not pass the check', `It still stands, but the load is ${n3((100 * v.P) / r.Pc)}% of the toppling load. A little more load makes the lean much larger.`]
+      : r.Pc / v.P < 2.5 || r.D > 10 * v.h ? ['warn', 'The brace is weak', `The top leans ${n3(r.D)} mm, and the toppling load is ${n3(r.Pc / v.P)} times the load. A factor of 2.5 and a lean of up to ${n3(10 * v.h)} mm are wanted here.`]
+        : ['ok', 'The post stands safely', `The toppling load is ${n3(r.Pc / v.P)} times the load, and the top leans ${n3(r.D)} mm.`]),
+  whirl: (v, r) => (+r.part.toPrecision(3) >= 25 ? ['fail', 'The pump swallows air', `Air takes ${n3(r.part)}% of the outlet. The flow drops, and a pump shakes and wears out.`]
+    : +r.part.toPrecision(3) >= 5 ? ['warn', 'Air reaches the outlet', `The core takes ${n3(r.part)}% of the outlet. Put a plate over the outlet or keep the water deeper.`]
+      : ['ok', 'Only a thin thread of air', `The core is ${n3(r.core)} mm wide in an outlet of 200 mm.`]),
+  buoy: (v, r) => (+r.P.toPrecision(3) > 40 ? ['fail', 'The chain breaks', `It pulls with ${n3(r.P)} kN, and 40 kN is taken as its safe pull here. The buoy drifts away and ships lose their mark.`]
+    : r.P > 0 && r.dry < 0.005 ? ['fail', 'The buoy is under water', 'The chain holds, but no ship can see the buoy, and one may run into it.']
+      : r.P > 30 ? ['warn', 'Close to the limit of the chain', `It pulls with ${n3(r.P)} kN of the 40 kN taken as safe here. A wave could add the rest.`]
+        : r.P > 0 ? ['ok', 'The tight chain holds', `It pulls with ${n3(r.P)} kN, and it can take 40 kN here. The sea may come ${n3(Math.min(r.x, r.free) - v.u)} m higher before the chain is overloaded or the buoy is covered.`]
+          : ['ok', 'The buoy follows the tide', 'The chain is loose, so it only keeps the buoy from drifting away.']),
+  lifeline: (v, r) => { const T = +r.T.toPrecision(3); return T > 22 ? ['fail', 'The line or a post gives way', `The pull is ${n3(r.T)} kN, and 22 kN is taken as the strength of the anchors here. The worker falls on.`]
+    : T > 11 ? ['warn', 'Less than twice the pull', `The pull is ${n3(r.T)} kN. The anchors hold 22 kN here, and they should hold twice the pull. Let the line sag more.`]
+      : ['ok', 'The line holds the worker', `The pull is ${n3(r.T)} kN, less than half of the 22 kN that the anchors hold. Check that nothing is in the way of the fall.`]; },
+  instep: (v, r) => { const a = +r.acc.toPrecision(3); return a > 2.5 ? ['fail', 'People stop and hold the rail', `The acceleration is ${n3(r.acc)} m/s². Nobody walks on with more than about 2.5 m/s², so the bridge must be closed or changed.`]
+    : a > 0.7 ? ['warn', 'The bridge feels unsafe', `The acceleration is ${n3(r.acc)} m/s², and 0.7 m/s² is a common limit of comfort. Many people feel uneasy, though the steel may be far from its strength.`]
+      : ['ok', 'Within the comfort limit', `After ${v.t} s the acceleration is ${n3(r.acc)} m/s², and 0.7 m/s² is a common limit of comfort.`]; },
   boat: (v, r) => { const d = Math.abs(r.d); return d <= 10 ? ['ok', 'The boat lands at the pier', `It crosses in ${n3(r.t)} s. The pier is 20 m long, so the boat may land up to 10 m to either side of its middle.`]
     : d <= 60 ? ['warn', 'The boat misses the pier', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'} and must work its way back along the bank.`]
       : ['fail', 'The boat lands far away', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'}. ${r.best === null ? 'The current is too fast for this boat. Wait until the river is calmer.' : 'Rocks or a bridge there could be dangerous. Aim better before you leave.'}`]; },
