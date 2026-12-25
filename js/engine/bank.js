@@ -1057,6 +1057,14 @@ import msteHwyFilm001 from '../../content/templates/mste/MSTE-HWY-FILM-001.js';
 import msteQsOverlay001 from '../../content/templates/mste/MSTE-QS-OVERLAY-001.js';
 import msteCmCrewlag001 from '../../content/templates/mste/MSTE-CM-CREWLAG-001.js';
 import msteSafeGroundfault001 from '../../content/templates/mste/MSTE-SAFE-GROUNDFAULT-001.js';
+import psadFtgRingwall001 from '../../content/templates/psad/PSAD-FTG-RINGWALL-001.js';
+import psadCodeSolarwind001 from '../../content/templates/psad/PSAD-CODE-SOLARWIND-001.js';
+import psadSteelTiebeam001 from '../../content/templates/psad/PSAD-STEEL-TIEBEAM-001.js';
+import psadEmDiskbrake001 from '../../content/templates/psad/PSAD-EM-DISKBRAKE-001.js';
+import psadTosCambertruss001 from '../../content/templates/psad/PSAD-TOS-CAMBERTRUSS-001.js';
+import psadRcWebopening001 from '../../content/templates/psad/PSAD-RC-WEBOPENING-001.js';
+import psadSomTwoaxes001 from '../../content/templates/psad/PSAD-SOM-TWOAXES-001.js';
+import psadFtgTilt001 from '../../content/templates/psad/PSAD-FTG-TILT-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -2048,6 +2056,14 @@ export const TEMPLATES = [
   msteQsOverlay001,
   msteCmCrewlag001,
   msteSafeGroundfault001,
+  psadFtgRingwall001,
+  psadCodeSolarwind001,
+  psadSteelTiebeam001,
+  psadEmDiskbrake001,
+  psadTosCambertruss001,
+  psadRcWebopening001,
+  psadSomTwoaxes001,
+  psadFtgTilt001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
