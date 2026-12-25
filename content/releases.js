@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.141.0', date: '2026-12-25', title: 'Eight new water and soil situations', points: [
+    'A flood barrier held down by the water, a shaft spillway, a dam with a clay core and a pipe spun in its form.',
+    'A triaxial sample checked for air, a pile with a rock socket, a footing above two clays and a bank when a lake drops fast.',
+  ] },
   { version: '1.140.0', date: '2026-12-25', title: 'Eight new structural situations', points: [
     'A winch with two pairs of gears, a steel beam beside an old timber beam, a lattice tower in the wind and bars that stop early in a beam.',
     'A prestressed beam with ordinary bars, a pipe welded all around, the block of a guy wire and a rebound hammer corrected with cores.',
