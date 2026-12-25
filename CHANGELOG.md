@@ -4,6 +4,13 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.133.0 — 2026-12-25
+
+Eight new HGE situations, 1070 computed problem types in all. An independent examiner solved 72 instances and all 72 agree. Their corrections to wording, solutions and value ranges are in.
+
+- Hydraulics: a whirl over the outlet of a tank, water behind a dam in an earthquake, a concrete block at a bend of a water main and a buoy on a chain when the tide rises
+- Geotechnical engineering: loose sand packed by a falling weight, dry silt that collapses when it gets wet, liquefaction of sand and a pit kept dry by a ring of wells
+
 ## v1.132.0 — 2026-12-24
 
 Eight new PSAD situations, 1062 computed problem types in all. An independent examiner solved 72 instances blind. 66 agreed at once, and the other six agreed after the examiner corrected a slip of their own. Their corrections to wording, drawings and value ranges are in.
