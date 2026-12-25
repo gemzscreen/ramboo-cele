@@ -570,6 +570,33 @@ export const LIVE_VERDICTS = {
     : +r.a.toPrecision(3) > 30 ? ['warn', 'Too far to the side', `The line stands ${n3(r.a)}° from the vertical, and 30° is a common limit. The worker would swing at ${n3(r.v)} m/s${+r.left.toPrecision(3) < 1 ? `, with only ${n3(r.left)} m left under the feet` : ''}.`]
       : +r.left.toPrecision(3) < 1 ? ['warn', 'Little space under the feet', `Only ${n3(r.left)} m would be left, and 1 m is wanted here. The line also stretches.`]
         : ['ok', 'A small swing', `The line stands ${n3(r.a)}° from the vertical. The worker would drop ${n3(r.y)} m and reach ${n3(r.v)} m/s.`]),
+  track: (v, r) => (+r.p.toPrecision(3) > 450 ? ['fail', 'The ballast is crushed', `The pressure under the sleeper is ${n3(r.p)} kPa, and 450 kPa is taken as the limit of good ballast here.`]
+    : +r.y.toPrecision(3) > 6 ? ['warn', 'The track is too soft', `The rail goes down ${n3(r.y)} mm under each wheel, and 6 mm is taken as the limit here. Such a track loses its level soon.`]
+      : +r.p.toPrecision(3) > 350 ? ['warn', 'High pressure on the ballast', `The sleeper presses with ${n3(r.p)} kPa. Above 350 kPa the stones wear faster.`]
+        : +r.y.toPrecision(3) < 1 ? ['note', 'The rail hardly moves', `The rail goes down only ${n3(r.y)} mm, because the bed is stiff or the wheel is light. On a very stiff bed, shocks from the wheels go straight into the sleepers.`]
+          : ['ok', 'The track works well', `The rail goes down ${n3(r.y)} mm, and the ballast carries ${n3(r.p)} kPa.`]),
+  leaves: (v, r) => (+r.s.toPrecision(3) > 900 ? ['fail', 'The leaves stay bent', `The bending stress is ${n3(r.s)} MPa, and 900 MPa is taken as the limit of the spring steel here. Past this limit the formulas no longer hold.`]
+    : +r.y.toPrecision(3) > 90 ? ['warn', 'Bent past flat', `The spring goes down ${n3(r.y)} mm, more than its first rise of 90 mm. The axle could hit the frame on a rough road.`]
+      : +r.s.toPrecision(3) > 500 ? ['warn', 'High stress for many cycles', `The leaves carry ${n3(r.s)} MPa. Bumps add more, and a leaf could break by fatigue.`]
+        : +r.y.toPrecision(3) < 15 ? ['note', 'A very hard ride', `The spring goes down only ${n3(r.y)} mm, so it is too stiff for this load and passes most bumps on.`]
+          : ['ok', 'The spring works well', `It goes down ${n3(r.y)} mm, and the leaves carry ${n3(r.s)} MPa. The limit for many cycles is taken as 500 MPa here.`]),
+  coast: (v, r) => (r.first <= 0 ? ['fail', 'The well ends in salt water', `Even without pumping, the salt water starts ${n3(r.z)} m below the sea level, and the well goes down ${v.b} m.`]
+    : r.left <= 0 ? ['fail', 'The well turns salty', `Pumping lifts the salt water to ${n3(r.zw)} m below the sea level, and the well goes down ${v.b} m.`]
+      : +r.rise.toPrecision(3) > +(r.first / 3).toPrecision(3) ? ['warn', 'The salt water may break through', `It rises ${n3(r.rise)} m of the ${n3(r.first)} m up to the well. One third, ${n3(r.first / 3)} m, is a common limit.`]
+        : +r.left.toPrecision(3) < 10 ? ['warn', 'Little fresh water below the well', `Only ${n3(r.left)} m are left, and 10 m is wanted here.`]
+          : ['ok', 'The well stays fresh', `The salt water rises ${n3(r.rise)} m and stays ${n3(r.left)} m below the well.`]),
+  stones: (v, r) => (+r.sk.toPrecision(3) > 400 ? ['fail', 'The columns bulge', `Each column would carry ${n3(r.sk)} kPa. In very soft clay a column swells sideways near 400 kPa, taken as the limit here.`]
+    : +r.S.toPrecision(3) > 200 ? ['warn', 'The fill settles too much', `It settles ${n3(r.S)} mm, and 200 mm is taken as the limit here. Put the columns closer together or make them wider.`]
+      : +r.pc.toPrecision(3) > 35 ? ['note', 'Very many columns', `They take ${n3(r.pc)}% of the ground. At more than about 35%, replacing the clay may cost less.`]
+        : ['ok', 'The settlement is small enough', `It settles ${n3(r.S)} mm instead of 300 mm.`]),
+  platform: (v, r) => (+r.g.toPrecision(3) > 0.5 ? ['fail', 'The person slips outward', `The shoes would need a friction factor of ${n3(r.g)}, and 0.5 is taken as the most they can give here.`]
+    : +r.g.toPrecision(3) > 0.3 ? ['warn', 'Hard to keep standing', `The shoes need a friction factor of ${n3(r.g)}. The person must lean toward the center.`]
+      : v.b >= 2.25 ? ['note', 'The person is still at the edge', `Walk toward the center: the speed can grow from ${n3(r.n2)} to about ${n3((v.n * r.I1) / r.I)} rpm.`]
+        : ['ok', 'Easy to stand', `The platform turns at ${n3(r.n2)} rpm, ${n3(r.n2 / v.n)} times the speed at the start. The shoes need a friction factor of only ${n3(r.g)}.`]),
+  darkest: (v, r) => (+r.E.toPrecision(3) < 1 ? ['fail', 'Too dark to walk', `The darkest point gets only ${n3(r.E)} lx. Even emergency lighting should give about 1 lx.`]
+    : +r.E.toPrecision(3) < 5 ? ['warn', 'Too dark for a path', `The darkest point gets ${n3(r.E)} lx, and 5 lx is taken as the limit here. A distance of up to ${n3((r.a + r.b) ** 1.5 / Math.sqrt(5))} m would be enough.`]
+      : +r.E.toPrecision(3) > 50 ? ['note', 'Brighter than a path needs', `Even the darkest point gets ${n3(r.E)} lx. The lamps could stand farther apart.`]
+        : ['ok', 'Bright enough everywhere', `The darkest point gets ${n3(r.E)} lx. At least 5 lx is wanted here.`]),
   boat: (v, r) => { const d = Math.abs(r.d); return d <= 10 ? ['ok', 'The boat lands at the pier', `It crosses in ${n3(r.t)} s. The pier is 20 m long, so the boat may land up to 10 m to either side of its middle.`]
     : d <= 60 ? ['warn', 'The boat misses the pier', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'} and must work its way back along the bank.`]
       : ['fail', 'The boat lands far away', `It lands ${n3(d)} m ${r.d < 0 ? 'upstream' : 'downstream'}. ${r.best === null ? 'The current is too fast for this boat. Wait until the river is calmer.' : 'Rocks or a bridge there could be dangerous. Aim better before you leave.'}`]; },
