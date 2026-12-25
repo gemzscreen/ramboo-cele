@@ -769,6 +769,30 @@ export const LIVE_CONTEXT = {
     seen: 'Lamps along tunnels, corridors, parking areas and footpaths, where the space between two lamps must not be too dark.',
     rules: ['E = I/x² from each lamp', 'x/(d − x) = ∛(I<sub>1</sub>/I<sub>2</sub>)', 'Least light: (∛I<sub>1</sub> + ∛I<sub>2</sub>)³/d²'],
   },
+  chainhoist: {
+    seen: 'Car workshops, pump houses and small sites, where one person lifts an engine or a pump.',
+    rules: ['Chain over lift: 2R/(R − r)', 'P = W(R − r)/(2R), no friction', 'Real pull: P/efficiency'],
+  },
+  platehole: {
+    seen: 'Bolted joints, hangers and web openings of steel beams. Fatigue cracks often start at a hole.',
+    rules: ['Mean: P/[(b − d)t]', 'Largest: K × mean', 'K = 2 + (1 − d/b)³'],
+  },
+  swungbucket: {
+    seen: 'Salad spinners, washing machines, and concrete pipes and piles that are spun in their forms.',
+    rules: ['Turning: ρω²(R₂² − R₁²)/2', 'Weight: γh cos θ', 'Least speed: ω² = g/R₁'],
+  },
+  cranepad: {
+    seen: 'Mobile cranes, concrete pumps and drilling rigs that stand on soft ground.',
+    rules: ['Mat: P/a²', 'Clay: P/(a + t)²', 'Gravel needed: √(P/q) − a'],
+  },
+  bounce: {
+    seen: 'Tests of sports floors and of rubber. The same series gives the worth of payments that shrink by a fixed share.',
+    rules: ['Whole way: H(1 + r)/(1 − r)', 'Whole time: t₁(1 + √r)/(1 − √r), t₁ = √(2H/g)', 'Height after n hits: Hrⁿ'],
+  },
+  ownlot: {
+    seen: 'House lots on a slope, sports grounds and rice terraces, where trucks of soil cost more than digging.',
+    rules: ['Cut: LBx²/(2D), x = depth at the high end', 'Fill: LBy²/(2D), y = D − x', 'Balance: x = D/(1 + √s)'],
+  },
   brake: {
     seen: 'Winches, hoists and old jeepney hand brakes. The same rule holds a ship with a few turns of rope around a post.',
     rules: ['T<sub>1</sub>/T<sub>2</sub> = e<sup>μβ</sup>, β in radians', '(T<sub>1</sub> − T<sub>2</sub>)D/2 = Wr', 'Lever: PL = T<sub>2</sub>a'],

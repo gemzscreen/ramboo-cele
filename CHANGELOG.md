@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.139.0 — 2026-12-25
+
+Six new live figures, 204 in all. An independent examiner recomputed 120 shown results and all 120 agree. Their corrections to the drawings, limits and explanations are in.
+
+- PSAD: a chain hoist with two wheels and a hole in a pulled plate
+- HGE: a bucket swung in an upright circle and a crane foot on gravel over clay
+- MSTE: a bouncing ball and a lot made level with its own soil
+
 ## v1.138.0 — 2026-12-25
 
 Sixteen new MSTE problems, 1118 computed problem types in all. An independent examiner solved 48 instances blind and all 48 agree. Their corrections to wording, solutions and value ranges are in.

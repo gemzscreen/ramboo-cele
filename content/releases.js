@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.139.0', date: '2026-12-25', title: 'Six new live figures', points: [
+    'A chain hoist with two wheels, a hole in a pulled plate and a bucket swung in a circle.',
+    'A crane foot on gravel, a ball that bounces lower each time and a sloping lot made level with its own soil.',
+  ] },
   { version: '1.138.0', date: '2026-12-25', title: 'Sixteen new mathematics, surveying and transportation problems', points: [
     'A ball that bounces lower each time, a round tank that fills, a floor that shakes under a machine and a pit with nine measured depths.',
     'A tower behind a fence, a left-turn lane, a counterweight on a roof and a sloping lot made level with its own soil.',
