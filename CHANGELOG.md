@@ -4,6 +4,13 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.141.0 — 2026-12-25
+
+Eight new HGE situations, 1134 computed problem types in all. An independent examiner solved 72 instances blind and all 72 agree. Their corrections to wording, solutions, drawings and value ranges are in.
+
+- Water: a flood barrier, a shaft spillway and a concrete pipe spun in a form
+- Soil: pore pressure coefficients in a triaxial test, a pile with a rock socket, settlement of two clay layers, seepage through a clay core and a bank after a sudden drawdown
+
 ## v1.140.0 — 2026-12-25
 
 Eight new PSAD situations, 1126 computed problem types in all. An independent examiner solved 72 instances blind and all 72 agree. Their corrections to wording, solutions, drawings and value ranges are in.

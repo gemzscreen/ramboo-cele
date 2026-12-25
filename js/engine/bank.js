@@ -1154,6 +1154,14 @@ import psadPscMixedsteel001 from '../../content/templates/psad/PSAD-PSC-MIXEDSTE
 import psadSteelRingweld001 from '../../content/templates/psad/PSAD-STEEL-RINGWELD-001.js';
 import psadFtgGuyblock001 from '../../content/templates/psad/PSAD-FTG-GUYBLOCK-001.js';
 import psadCmtRebound001 from '../../content/templates/psad/PSAD-CMT-REBOUND-001.js';
+import hgeHydroFloodpanel001 from '../../content/templates/hge/HGE-HYDRO-FLOODPANEL-001.js';
+import hgeFlowShaftspill001 from '../../content/templates/hge/HGE-FLOW-SHAFTSPILL-001.js';
+import hgeSoilSkempton001 from '../../content/templates/hge/HGE-SOIL-SKEMPTON-001.js';
+import hgeBearRocksocket001 from '../../content/templates/hge/HGE-BEAR-ROCKSOCKET-001.js';
+import hgeConsolTwoclays001 from '../../content/templates/hge/HGE-CONSOL-TWOCLAYS-001.js';
+import hgePermClaycore001 from '../../content/templates/hge/HGE-PERM-CLAYCORE-001.js';
+import hgeSlopeDrawdown001 from '../../content/templates/hge/HGE-SLOPE-DRAWDOWN-001.js';
+import hgeRelSpunpipe001 from '../../content/templates/hge/HGE-REL-SPUNPIPE-001.js';
 
 export const TEMPLATES = [
   psadBeamSs001, psadBeamSs002, psadTosPropped001, psadSteelCol001, psadSomTorsion001, psadRcBeam001,
@@ -2192,6 +2200,14 @@ export const TEMPLATES = [
   psadSteelRingweld001,
   psadFtgGuyblock001,
   psadCmtRebound001,
+  hgeHydroFloodpanel001,
+  hgeFlowShaftspill001,
+  hgeSoilSkempton001,
+  hgeBearRocksocket001,
+  hgeConsolTwoclays001,
+  hgePermClaycore001,
+  hgeSlopeDrawdown001,
+  hgeRelSpunpipe001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

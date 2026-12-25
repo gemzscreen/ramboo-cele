@@ -1127,6 +1127,14 @@ const LABELS = {
   'PSAD-STEEL-RINGWELD-001': 'Diameter of the pipe|Load|Distance of the load|Safe stress on the throat',
   'PSAD-FTG-GUYBLOCK-001': 'Pull of the wire|Angle of the wire|Side of the block|Thickness of the block|Friction factor',
   'PSAD-CMT-REBOUND-001': 'Slope of the curve|Constant of the curve|First reading|First core|Second reading|Second core|Third reading|Wanted strength',
+  'HGE-HYDRO-FLOODPANEL-001': 'Depth of the water|Length of the base|Weight of the barrier|Friction factor',
+  'HGE-FLOW-SHAFTSPILL-001': 'Diameter of the rim|Water above the rim|Weir coefficient|Diameter of the throat|Depth of the throat|Discharge coefficient',
+  'HGE-SOIL-SKEMPTON-001': 'Rise of the cell pressure|Rise of the pore pressure|First cell pressure|Deviator stress|Coefficient A',
+  'HGE-BEAR-ROCKSOCKET-001': 'Load|Diameter|Depth of the socket|Side resistance',
+  'HGE-CONSOL-TWOCLAYS-001': 'Load|Side of the footing|Sand|Upper clay|Lower clay|Compressibility of the upper clay|Compressibility of the lower clay',
+  'HGE-PERM-CLAYCORE-001': 'Water on the high side|Water on the low side|Thickness of the core|Permeability|Length of the dam|Wanted loss',
+  'HGE-SLOPE-DRAWDOWN-001': 'Saturated unit weight|Thickness of the soil|Slope|Friction angle|Cohesion',
+  'HGE-REL-SPUNPIPE-001': 'Inside diameter of the form|Thickness of the concrete|Speed|Thickness of the form',
 };
 
 // { L: 'Span', a: 'Distance of load from A', … } for one template.
