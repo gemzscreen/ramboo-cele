@@ -1090,6 +1090,14 @@ import psadCodeQ from '../../content/templates/psad/PSAD-CODE-THEORY-001.js';
 import psadPscQ from '../../content/templates/psad/PSAD-PSC-THEORY-001.js';
 import hgeCompQ from '../../content/templates/hge/HGE-COMP-THEORY-001.js';
 import hgeConsQ from '../../content/templates/hge/HGE-CONS-THEORY-001.js';
+import hgeFlowWhirl001 from '../../content/templates/hge/HGE-FLOW-WHIRL-001.js';
+import hgeHydroDamquake001 from '../../content/templates/hge/HGE-HYDRO-DAMQUAKE-001.js';
+import hgeDynThrustblock001 from '../../content/templates/hge/HGE-DYN-THRUSTBLOCK-001.js';
+import hgeBuoyTidebuoy001 from '../../content/templates/hge/HGE-BUOY-TIDEBUOY-001.js';
+import hgeCompDropweight001 from '../../content/templates/hge/HGE-COMP-DROPWEIGHT-001.js';
+import hgeConsolWetcollapse001 from '../../content/templates/hge/HGE-CONSOL-WETCOLLAPSE-001.js';
+import hgeSoilLiquefy001 from '../../content/templates/hge/HGE-SOIL-LIQUEFY-001.js';
+import hgePermDrypit001 from '../../content/templates/hge/HGE-PERM-DRYPIT-001.js';
 
 export const TEMPLATES = [
   psadBeamSs001, psadBeamSs002, psadTosPropped001, psadSteelCol001, psadSomTorsion001, psadRcBeam001,
@@ -2064,6 +2072,14 @@ export const TEMPLATES = [
   psadRcWebopening001,
   psadSomTwoaxes001,
   psadFtgTilt001,
+  hgeFlowWhirl001,
+  hgeHydroDamquake001,
+  hgeDynThrustblock001,
+  hgeBuoyTidebuoy001,
+  hgeCompDropweight001,
+  hgeConsolWetcollapse001,
+  hgeSoilLiquefy001,
+  hgePermDrypit001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

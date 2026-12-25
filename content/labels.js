@@ -1063,6 +1063,14 @@ const LABELS = {
   'MSTE-MAT-BRINELL-001': 'Test load|Diameter of the dent',
   'MSTE-MAT-AIR-001': 'Cement|Water|Sand|Gravel|Measured density',
   'MSTE-MAT-LUMBER-001': 'Number of pieces|Thickness|Width|Length|Price per board foot',
+  'HGE-FLOW-WHIRL-001': 'Far distance|Speed there|Near distance|Outlet below the surface',
+  'HGE-HYDRO-DAMQUAKE-001': 'Depth of the water|Earthquake coefficient|Depth of the point',
+  'HGE-DYN-THRUSTBLOCK-001': 'Pipe|Test pressure|Bend|Soil at the side|Friction factor',
+  'HGE-BUOY-TIDEBUOY-001': 'Diameter|Height|Mass|Rise after the chain is tight|Safe pull of the chain',
+  'HGE-COMP-DROPWEIGHT-001': 'Falling weight|Depth to improve|Factor of the sand|Spacing|Drops at a point|Hole',
+  'HGE-CONSOL-WETCOLLAPSE-001': 'Sample|Shortening when dry|Shortening with water|Silt below the footings|Settlement allowed',
+  'HGE-SOIL-LIQUEFY-001': 'Depth|Water table|Unit weight above the water|Unit weight below the water|Peak acceleration|Cyclic resistance ratio|Safety wanted',
+  'HGE-PERM-DRYPIT-001': 'Length|Width|Permeability|Water before|Water at the pit|Reach of the pumping|Distance of the house',
 };
 
 // { L: 'Span', a: 'Distance of load from A', … } for one template.
