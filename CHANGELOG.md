@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.136.0 — 2026-12-25
+
+Eight new PSAD situations, 1094 computed problem types in all. An independent examiner solved 72 instances blind and all 72 agree. Their corrections to wording, solutions, drawings and value ranges are in.
+
+- Mechanics, materials and structures: a chain hoist with two wheels, stress beside a hole and a moment shared by three members
+- Concrete, steel and footings: a column bent about both axes, a prestressed tie, a base plate with a large moment and a footing pushed sideways
+- Testing: the loading rate of a concrete cylinder
+
 ## v1.135.0 — 2026-12-25
 
 Six new live figures, 198 in all. An independent examiner recomputed 120 shown results and all 120 agree. Their corrections to the drawings, limits and explanations are in.
