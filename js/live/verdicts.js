@@ -597,6 +597,26 @@ export const LIVE_VERDICTS = {
     : +r.E.toPrecision(3) < 5 ? ['warn', 'Too dark for a path', `The darkest point gets ${n3(r.E)} lx, and 5 lx is taken as the limit here. A distance of up to ${n3((r.a + r.b) ** 1.5 / Math.sqrt(5))} m would be enough.`]
       : +r.E.toPrecision(3) > 50 ? ['note', 'Brighter than a path needs', `Even the darkest point gets ${n3(r.E)} lx. The lamps could stand farther apart.`]
         : ['ok', 'Bright enough everywhere', `The darkest point gets ${n3(r.E)} lx. At least 5 lx is wanted here.`]),
+  chainhoist: (v, r) => { const F = +r.F.toPrecision(3); return F > 400 ? ['fail', 'Too heavy for one person', `The chain needs a pull of ${n3(r.F)} N, and about 400 N is taken here as the limit for one person. Take wheels that are closer in size, larger wheels or a lighter load.`]
+    : F > 250 ? ['warn', 'Hard work for a long lift', `The pull is ${n3(r.F)} N. A person can do this for a short lift only.`]
+      : r.n > 50 ? ['warn', 'Easy to pull, but very slow', `The pull is only ${n3(r.F)} N, but ${n3(r.n)} m of chain must be pulled for each meter of lift.`]
+        : ['ok', 'One person lifts the load', `A pull of ${n3(r.F)} N lifts ${n3(9.81 * v.W)} kN. The hand pulls ${n3(r.n)} m of chain for each meter of lift.`]; },
+  platehole: (v, r) => { const [m, s] = [+r.m.toPrecision(3), +r.s.toPrecision(3)]; return m > 248 ? ['fail', 'The whole section yields', `The mean stress beside the hole is ${n3(r.m)} MPa, above the 248 MPa at which this steel yields. The plate stretches for good and may break.`]
+    : s > 248 ? ['warn', 'The steel yields beside the hole', `Hooke’s law gives ${n3(r.s)} MPa at the hole. Under a steady load the stress evens out. Under a changing load, a crack can start here.`]
+      : ['ok', 'No steel yields', `The largest stress is ${n3(r.s)} MPa, below 248 MPa. The first yielding comes at ${n3(r.Y)} kN.`]; },
+  swungbucket: (v, r) => (!r.holds ? ['fail', 'The water falls out at the top', `The speed is ${v.n} rpm, and the water needs at least ${n3(r.m)} rpm to stay in at the highest point.`]
+    : v.n < 1.1 * r.m ? ['warn', 'The water only just stays in', `At ${v.n} rpm the speed is less than 10% above the least speed of ${n3(r.m)} rpm. A tired arm spills the water.`]
+      : ['ok', 'The water stays in the bucket', `The speed of ${v.n} rpm is above the ${n3(r.m)} rpm that the highest point needs.`]),
+  cranepad: (v, r) => { const c = +r.c.toPrecision(3); return c > v.q ? ['fail', 'The foot can sink and the crane can tip', `The clay gets ${n3(r.c)} kPa and can take ${v.q} kPa. The gravel must be ${n3(r.x)} m thick, or the mat must be larger.`]
+    : c > 0.85 * v.q ? ['warn', 'Little is left for a mistake', `The clay gets ${n3(r.c)} kPa of the ${v.q} kPa that it can take. Rain or a heavier lift could be too much.`]
+      : ['ok', 'The clay carries the foot', `The clay gets ${n3(r.c)} kPa, and it can take ${v.q} kPa.`]; },
+  bounce: (v, r) => (r.hits === Infinity ? ['ok', 'The ball is at rest', `It has travelled ${n3(r.s)} m in ${n3(r.T)} s, with hits without end in this model.`]
+    : r.s - r.way < 0.005 ? ['note', 'Almost at rest', `After ${n3(r.t)} s almost the whole way is done. All later bounces add less than 1 cm.`]
+    : r.way >= 0.9 * r.s ? ['note', 'Most of the way is done', `After ${n3(r.t)} s the ball has done ${n3((100 * r.way) / r.s)}% of its whole way. All later bounces add only ${n3(r.s - r.way)} m.`]
+      : ['note', 'The ball is on its way', `After ${n3(r.t)} s it has travelled ${n3(r.way)} m, and ${n3(r.s - r.way)} m are still to come.`]),
+  ownlot: (v, r) => (Math.abs(r.rest) < 0.05 * r.fill ? ['ok', 'The soil of the lot is enough', `The cut gives ${n3(r.got)} m³ of fill, and ${n3(r.fill)} m³ are needed. No truck has to come.`]
+    : r.rest > 0 ? ['warn', 'Soil is left over', `The cut gives ${n3(r.rest)} m³ of fill more than the low part needs. It must be hauled away, or the level can be higher.`]
+      : ['warn', 'Soil is missing', `The low part needs ${n3(-r.rest)} m³ of fill more than the cut gives. It must be bought, or the level must be lower.`]),
   brake: (v, r) => (+r.P.toPrecision(3) > 400 ? ['fail', 'The load runs down', `The lever needs ${n3(r.P)} N, and one person can push with about 400 N at most. The drum slips and the load falls.`]
     : +r.P.toPrecision(3) > 200 ? ['warn', 'Hard to hold for long', `The lever needs ${n3(r.P)} N. An arm gets tired at more than about 200 N, and a wet band may slip.`]
       : +r.P.toPrecision(3) < 30 ? ['note', 'The brake grabs', `Only ${n3(r.P)} N are needed, so a small push more stops the drum with a jerk.`]
