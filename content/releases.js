@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.135.0', date: '2026-12-25', title: 'Six new live figures', points: [
+    'The band brake of a winch, a post that only a spring holds and a footbridge pushed in step.',
+    'A whirl over an outlet, a buoy on a chain when the tide rises and a horizontal lifeline that stops a fall.',
+  ] },
   { version: '1.134.0', date: '2026-12-25', title: 'Sixteen new MSTE problems', points: [
     'Volume of a tent from its cuts, a parabola-shaped plate, a bridge pushed at its own frequency and a sign that swings.',
     'Passing a slow truck, gaps for a truck at a side road, bids judged by quality and price, damp sand and two safety problems.',
