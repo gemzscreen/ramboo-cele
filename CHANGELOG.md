@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.140.0 — 2026-12-25
+
+Eight new PSAD situations, 1126 computed problem types in all. An independent examiner solved 72 instances blind and all 72 agree. Their corrections to wording, solutions, drawings and value ranges are in.
+
+- Mechanics and structures: a winch with gears, two beams side by side and a lattice tower
+- Concrete, steel and footings: bars that stop early, a prestressed beam with ordinary bars, a ring weld and the block of a guy wire
+- Testing: a rebound hammer corrected with two cores
+
 ## v1.139.0 — 2026-12-25
 
 Six new live figures, 204 in all. An independent examiner recomputed 120 shown results and all 120 agree. Their corrections to the drawings, limits and explanations are in.

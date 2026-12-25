@@ -1146,6 +1146,14 @@ import msteSafeGondola001 from '../../content/templates/mste/MSTE-SAFE-GONDOLA-0
 import msteTransTurnbay001 from '../../content/templates/mste/MSTE-TRANS-TURNBAY-001.js';
 import msteQsOwnsoil001 from '../../content/templates/mste/MSTE-QS-OWNSOIL-001.js';
 import msteCmLongerdays001 from '../../content/templates/mste/MSTE-CM-LONGERDAYS-001.js';
+import psadEmGearwinch001 from '../../content/templates/psad/PSAD-EM-GEARWINCH-001.js';
+import psadSomSidebeams001 from '../../content/templates/psad/PSAD-SOM-SIDEBEAMS-001.js';
+import psadTosLatticetower001 from '../../content/templates/psad/PSAD-TOS-LATTICETOWER-001.js';
+import psadRcBarcut001 from '../../content/templates/psad/PSAD-RC-BARCUT-001.js';
+import psadPscMixedsteel001 from '../../content/templates/psad/PSAD-PSC-MIXEDSTEEL-001.js';
+import psadSteelRingweld001 from '../../content/templates/psad/PSAD-STEEL-RINGWELD-001.js';
+import psadFtgGuyblock001 from '../../content/templates/psad/PSAD-FTG-GUYBLOCK-001.js';
+import psadCmtRebound001 from '../../content/templates/psad/PSAD-CMT-REBOUND-001.js';
 
 export const TEMPLATES = [
   psadBeamSs001, psadBeamSs002, psadTosPropped001, psadSteelCol001, psadSomTorsion001, psadRcBeam001,
@@ -2176,6 +2184,14 @@ export const TEMPLATES = [
   msteTransTurnbay001,
   msteQsOwnsoil001,
   msteCmLongerdays001,
+  psadEmGearwinch001,
+  psadSomSidebeams001,
+  psadTosLatticetower001,
+  psadRcBarcut001,
+  psadPscMixedsteel001,
+  psadSteelRingweld001,
+  psadFtgGuyblock001,
+  psadCmtRebound001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
