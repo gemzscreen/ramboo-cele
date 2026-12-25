@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.134.0 — 2026-12-25
+
+Sixteen new MSTE problems, 1086 computed problem types in all. An independent examiner solved 48 instances blind and all 48 agree. Their corrections to wording, solutions and value ranges are in.
+
+- Mathematics and data: a tent on a round floor, a plate under a parabola, an equation in the ratio y/x, resonance, strength and load that both vary and the two-step method of Adams and Bashforth
+- Physics, economy, surveying and highways: a sign that swings below its hinges, two debts settled with one payment, a post set out with two tapes and passing on a two-lane road
+- Materials, safety, transportation, quantities and construction management: bulking of sand, a horizontal lifeline, argon that leaks into a tank, gaps for a truck, bored piles and bids judged by quality and price
+
 ## v1.133.0 — 2026-12-25
 
 Eight new HGE situations, 1070 computed problem types in all. An independent examiner solved 72 instances and all 72 agree. Their corrections to wording, solutions and value ranges are in.

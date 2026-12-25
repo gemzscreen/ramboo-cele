@@ -1071,6 +1071,22 @@ const LABELS = {
   'HGE-CONSOL-WETCOLLAPSE-001': 'Sample|Shortening when dry|Shortening with water|Silt below the footings|Settlement allowed',
   'HGE-SOIL-LIQUEFY-001': 'Depth|Water table|Unit weight above the water|Unit weight below the water|Peak acceleration|Cyclic resistance ratio|Safety wanted',
   'HGE-PERM-DRYPIT-001': 'Length|Width|Permeability|Water before|Water at the pit|Reach of the pumping|Distance of the house',
+  'MSTE-CALC-SLICES-001': 'Radius of the floor|Height divided by base',
+  'MSTE-CALC-PARAPLATE-001': 'Length of the base|Height at the middle',
+  'MSTE-DE-HOMOG-001': 'Factor in the equation|Value at x = 1|Place wanted',
+  'MSTE-DE-RESONANCE-001': 'Mass|Push|Frequency|Time',
+  'MSTE-EDA-OVERLOAD-001': 'Mean strength|Deviation of the strength|Mean load|Deviation of the load',
+  'MSTE-NM-TWOSTEP-001': 'Factor in the equation|Depth at the start|Time step',
+  'MSTE-PHYS-SIGNSWING-001': 'Height of the sign|Hinge above the sign',
+  'MSTE-ECON-ONEPAYMENT-001': 'First debt|Second debt|First due date|Date of the one payment|Second due date|Yearly rate',
+  'MSTE-SURV-TWOTAPES-001': 'Distance of the pegs|Tape from A|Tape from B',
+  'MSTE-MAT-BULKING-001': 'Depth of the damp sand|Depth after flooding|Dry sand for a batch',
+  'MSTE-HWY-OVERTAKE-001': 'Passing speed|Truck slower by|Time of the first part|Gain of speed|Time in the left lane|Clearance',
+  'MSTE-SAFE-LIFELINE-001': 'Distance of the posts|Drop of the middle|Force of the lanyard',
+  'MSTE-SAFE-OXYGEN-001': 'Volume of the tank|Leak',
+  'MSTE-TRANS-GAPS-001': 'Cars in an hour|Gap needed',
+  'MSTE-QS-BOREDPILES-001': 'Number of piles|Diameter|Finished length|Extra height|Extra volume of the holes',
+  'MSTE-CM-BIDSCORE-001': 'Weight of quality|Quality of A|Quality of B|Price of A',
 };
 
 // { L: 'Span', a: 'Distance of load from A', … } for one template.

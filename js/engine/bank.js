@@ -1098,6 +1098,22 @@ import hgeCompDropweight001 from '../../content/templates/hge/HGE-COMP-DROPWEIGH
 import hgeConsolWetcollapse001 from '../../content/templates/hge/HGE-CONSOL-WETCOLLAPSE-001.js';
 import hgeSoilLiquefy001 from '../../content/templates/hge/HGE-SOIL-LIQUEFY-001.js';
 import hgePermDrypit001 from '../../content/templates/hge/HGE-PERM-DRYPIT-001.js';
+import msteCalcSlices001 from '../../content/templates/mste/MSTE-CALC-SLICES-001.js';
+import msteCalcParaplate001 from '../../content/templates/mste/MSTE-CALC-PARAPLATE-001.js';
+import msteDeHomog001 from '../../content/templates/mste/MSTE-DE-HOMOG-001.js';
+import msteDeResonance001 from '../../content/templates/mste/MSTE-DE-RESONANCE-001.js';
+import msteEdaOverload001 from '../../content/templates/mste/MSTE-EDA-OVERLOAD-001.js';
+import msteNmTwostep001 from '../../content/templates/mste/MSTE-NM-TWOSTEP-001.js';
+import mstePhysSignswing001 from '../../content/templates/mste/MSTE-PHYS-SIGNSWING-001.js';
+import msteEconOnepayment001 from '../../content/templates/mste/MSTE-ECON-ONEPAYMENT-001.js';
+import msteSurvTwotapes001 from '../../content/templates/mste/MSTE-SURV-TWOTAPES-001.js';
+import msteMatBulking001 from '../../content/templates/mste/MSTE-MAT-BULKING-001.js';
+import msteHwyOvertake001 from '../../content/templates/mste/MSTE-HWY-OVERTAKE-001.js';
+import msteSafeLifeline001 from '../../content/templates/mste/MSTE-SAFE-LIFELINE-001.js';
+import msteSafeOxygen001 from '../../content/templates/mste/MSTE-SAFE-OXYGEN-001.js';
+import msteTransGaps001 from '../../content/templates/mste/MSTE-TRANS-GAPS-001.js';
+import msteQsBoredpiles001 from '../../content/templates/mste/MSTE-QS-BOREDPILES-001.js';
+import msteCmBidscore001 from '../../content/templates/mste/MSTE-CM-BIDSCORE-001.js';
 
 export const TEMPLATES = [
   psadBeamSs001, psadBeamSs002, psadTosPropped001, psadSteelCol001, psadSomTorsion001, psadRcBeam001,
@@ -2080,6 +2096,22 @@ export const TEMPLATES = [
   hgeConsolWetcollapse001,
   hgeSoilLiquefy001,
   hgePermDrypit001,
+  msteCalcSlices001,
+  msteCalcParaplate001,
+  msteDeHomog001,
+  msteDeResonance001,
+  msteEdaOverload001,
+  msteNmTwostep001,
+  mstePhysSignswing001,
+  msteEconOnepayment001,
+  msteSurvTwotapes001,
+  msteMatBulking001,
+  msteHwyOvertake001,
+  msteSafeLifeline001,
+  msteSafeOxygen001,
+  msteTransGaps001,
+  msteQsBoredpiles001,
+  msteCmBidscore001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
