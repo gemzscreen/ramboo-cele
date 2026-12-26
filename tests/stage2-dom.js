@@ -708,6 +708,11 @@ function liveFlow(doc, handles) {
       if (JSON.stringify(live.getVars()) !== JSON.stringify(def.start)) problems.push(`live ${def.id}: reset does not bring back the first values`);
     } catch (err) { problems.push(`live ${def.id}: ${err.message}`); }
   }
+  // The gallery says that the mark is the visitor's own progress, with the right count.
+  root.querySelector('[data-role="live-all"]').click();
+  const score = root.querySelector('[data-role="live-score"]').textContent;
+  if (!score.includes(`${live.solved.size} of ${LIVE_FIGURES.length}`) || !/does not mean that the figure is verified/.test(score)) problems.push(`live: the note on the solved mark reads "${score}"`);
+  if (root.querySelectorAll('.live-card.is-solved').length !== live.solved.size) problems.push('live: the solved marks do not match the challenges solved');
   return problems.slice(0, 12);
 }
 
