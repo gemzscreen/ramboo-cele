@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.141.1', date: '2026-12-26', title: 'A clearer mark on the live figures', points: [
+    'The green mark on a card now reads Solved: it means that you solved the challenge of that figure.',
+    'A note above the cards says that every figure passes the same tests, with or without the mark.',
+  ] },
   { version: '1.141.0', date: '2026-12-25', title: 'Eight new water and soil situations', points: [
     'A flood barrier held down by the water, a shaft spillway, a dam with a clay core and a pipe spun in its form.',
     'A triaxial sample checked for air, a pile with a rock socket, a footing above two clays and a bank when a lake drops fast.',

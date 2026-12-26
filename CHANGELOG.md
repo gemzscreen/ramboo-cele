@@ -4,6 +4,13 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.141.1 — 2026-12-26
+
+The green mark on a live figure card is explained, after Gemz read it as "this figure is verified".
+
+- The mark now reads "✓ Solved" instead of a bare check
+- The note above the cards says that the mark is the visitor's own progress, that it does not mean the figure is verified, and that every figure passes the same automatic tests
+
 ## v1.141.0 — 2026-12-25
 
 Eight new HGE situations, 1134 computed problem types in all. An independent examiner solved 72 instances blind and all 72 agree. Their corrections to wording, solutions, drawings and value ranges are in.

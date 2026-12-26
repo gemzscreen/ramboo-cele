@@ -84,7 +84,7 @@ export function mountLiveFigures(root, { onPractise, storage = null, seed = rand
       if (!b.hidden && !thumb.firstChild) thumb.innerHTML = d.figure(d.start, d.solve(d.start)).replace(/data-drag="[^"]*"/g, '').replace('role="img"', '');
     }
     for (const b of root.querySelectorAll('[data-live-subject]')) b.setAttribute('aria-pressed', String(b.dataset.liveSubject === subject));
-    el('live-score').textContent = solved.size ? `Challenges solved on ${solved.size} of ${LIVE_FIGURES.length} figures. A green mark shows the ones you have done.` : 'Each figure has a challenge. Solve it to earn a green mark.';
+    el('live-score').innerHTML = `<strong>Challenges you have solved: ${solved.size} of ${LIVE_FIGURES.length}.</strong> <span class="live-mark">✓ Solved</span> on a card means that you solved the challenge of that figure. It does not mean that the figure is verified. Every figure passes the same automatic tests before it is published, with or without the mark.`;
     el('live-gallery').hidden = false; el('live-body').hidden = true;
   }
 
