@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.142.0', date: '2026-12-28', title: 'Plumbing, a new tab of live figures', points: [
+    'Fourteen figures with water that moves: tanks and pumps, deep and artesian wells, Bernoulli, water hammer, a pressure tank and a roof tank.',
+    'P-trap, S-trap, soil stack, sloping drain, toilet tank and septic tank. The tab is beside HGE on the Live page.',
+  ] },
   { version: '1.141.1', date: '2026-12-26', title: 'A clearer mark on the live figures', points: [
     'The green mark on a card now reads Solved: it means that you solved the challenge of that figure.',
     'A note above the cards says that every figure passes the same tests, with or without the mark.',

@@ -817,4 +817,61 @@ export const LIVE_CONTEXT = {
     seen: 'Light footbridges, long floors of gyms and stands of stadiums, when a crowd walks or jumps in time.',
     rules: ['x = Ft/(2mω), no damping', 'With damping: x = F/(2ζk) · (1 − e<sup>−ζωt</sup>)', 'Acceleration: ω²x'],
   },
+  // Plumbing
+  daytanks: {
+    seen: 'Houses, schools and offices where the street supply is weak or stops for hours. The float switches, the check valve after the pump and the overflow of both tanks are what a plumber checks first.',
+    rules: ['Change of the water in a tank = (flow in − flow out) · time', 'Use of a day = persons · 150 L', 'Pump power P = γQH/η'],
+  },
+  suctionlift: {
+    seen: 'Booster pumps beside a ground tank and pumps on a riverbank. A pump that rattles as if it held gravel is short of suction head, and its wheel is soon full of pits.',
+    rules: ['NPSH available = (p<sub>air</sub> − p<sub>vapor</sub>)/γ − z − h<sub>f</sub>', 'h<sub>f</sub> = (fL/D + ΣK)V²/2g, with f = 0.025 and ΣK = 4', 'NPSH available must stay above NPSH required'],
+  },
+  throat: {
+    seen: 'Venturi meters in water plants, chlorine and fertilizer injectors, and one way that dirty water is drawn into a line. A hose left in a pail is mostly sucked back when the main loses its pressure.',
+    rules: ['Q = A₁V₁ = A₂V₂', 'p₁/γ + V₁²/2g = p₂/γ + V₂²/2g, level pipe without loss'],
+  },
+  submersible: {
+    seen: 'Wells of subdivisions, farms and barangays. The driller pumps the well for a day or more, reads the levels, and from them chooses the pump and the depth to hang it.',
+    rules: ['s = Q ln(R/r)/(2πT), confined aquifer (Thiem)', 'Pumping level = level at rest + s', 'P = γQH/η'],
+  },
+  artesian: {
+    seen: 'Flowing wells at the foot of hills and mountains, and valleys where the wells stopped flowing after too many were drilled. The upper part of the casing is sealed with grout so that dirty water cannot run down beside it.',
+    rules: ['Water level in the well = level in the hills − i · x', 'Pressure at the ground p = γ(level − ground)', 'Free aquifer: the well shows the water table'],
+  },
+  arrester: {
+    seen: 'Washing machines, dishwashers and flush valves, whose valves shut in a blink. The pipes knock in the wall, and in time the joints leak. The arrester goes as near as possible to the valve that shuts fast.',
+    rules: ['Δp = ρaV, faucet shut at once', 'Wave cycle = 4L/a', '½ρALV² = p₀C₀(ln r − 1 + 1/r), with r = p<sub>max</sub>/p₀, absolute pressures'],
+  },
+  pressuretank: {
+    seen: 'Houses with a well or a booster pump and no roof tank. When the air is lost the pump starts at every opening of a tap and burns out. Knock on the tank: it should sound hollow at the top.',
+    rules: ['p₁V₁ = p₂V₂ for the air, absolute pressures', 'Starts in an hour = 60/(t<sub>down</sub> + t<sub>up</sub>)', 'Most starts when the use is half of the pump flow'],
+  },
+  roofpressure: {
+    seen: 'Condominiums and hotels: the penthouse complains of a weak shower while the valves of the lowest floors wear out. Tall buildings are split into zones, each with its own tank or regulator.',
+    rules: ['p = γh', 'h<sub>f</sub> = 10.67LQ<sup>1.852</sup>/(C<sup>1.852</sup>D<sup>4.87</sup>), with C = 130', 'Pressure at a tap = γ(h − h<sub>f</sub>)'],
+  },
+  ptrap: {
+    seen: 'Under every lavatory, sink and floor drain. The bad smell in a guest bathroom that nobody uses is often just a dry floor drain, and a pail of water cures it.',
+    rules: ['Difference of the two levels = pressure in the drain, in mm of water', 'Full trap: greatest suction = H, greatest push = 2H', 'After suction s the seal is H − s/2'],
+  },
+  strap: {
+    seen: 'Old lavatories with the drain through the floor. A loud gurgle at the end of the draining is the sound of a trap that loses its water.',
+    rules: ['Flow Q = CA√(2gh), C = 0.5, with the drop added when the pipe is full', 'Pull on the trap = the drop that hangs below it', 'Seal after the pull = H − h/2, and nothing when h reaches H'],
+  },
+  stack: {
+    seen: 'The main soil pipe of any building with toilets on several floors. Too much water in it blows the traps of the lower floors and empties those of the upper ones.',
+    rules: ['v = 10.07(Q/D)<sup>0.4</sup>, with Q in L/s and D in mm', 'L = 0.17v², fall to reach that speed, in m', 'Water share r = Q/(vA), kept to about 1/4 to 1/3'],
+  },
+  drainslope: {
+    seen: 'Building drains under the ground floor and the line to the septic tank or the sewer. A plumber sets the slope with a level and a shim, and cleans the clogs where the slope was lost.',
+    rules: ['V = R<sup>2/3</sup>S<sup>1/2</sup>/n', 'V of about 0.6 m/s or more keeps the solids moving', 'Drag on the bottom τ = γRS'],
+  },
+  toilettank: {
+    seen: 'Every tank toilet. A flapper that does not seal lets water run to the bowl day and night, and the fill valve that opens by itself gives the leak away. Drops of color in the tank show it.',
+    rules: ['Q = CA√(2gy) through the flush valve, C = 0.6', 'Time to fill = V/q', 'Tank level falls by V/A, with A = 0.06 m²'],
+  },
+  septic: {
+    seen: 'Houses and schools without a sewer line. A truck must be able to reach the manholes, and the tank must be pumped on schedule and not when it backs up into the bathroom.',
+    rules: ['Sludge and scum = 0.04 m³ · persons · years', 'Time of stay = (V − sludge and scum)/Q', 'Empty it when about half is taken, or before'],
+  },
 };

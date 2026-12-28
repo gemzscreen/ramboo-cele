@@ -11,6 +11,8 @@ import { SUBJECTS } from '../engine/exam.js';
 import { createRng, randomSeed } from '../engine/rng.js';
 
 export { settle };
+// The three board subjects, then Plumbing: figures only, with no problems behind them.
+export const LIVE_SUBJECTS = [...SUBJECTS, 'Plumbing'];
 export const LIVE_KEY = 'ramboo-cele.live';
 const decimals = (step) => (String(step).split('.')[1] || '').length;
 const shown = (value, { step, unit }) => `${value.toFixed(decimals(step)).replace('-', '−')}${unit && unit !== '°' && unit !== '%' ? ' ' : ''}${unit}`;
@@ -59,7 +61,7 @@ export function mountLiveFigures(root, { onPractise, storage = null, seed = rand
   const win = root.ownerDocument.defaultView;
   const rng = createRng(seed);
   let def = null; let vars; let first; let subject = SUBJECTS[0];
-  let chart; let challenge; let guess; let streak = 0; let motion = null;
+  let chart; let challenge; let guess; let streak = 0; let motion = null; let paused = false;
   const el = (role) => root.querySelector(`[data-role="${role}"]`);
   const known = new Set(LIVE_FIGURES.map((d) => d.id));
   const solved = new Set((() => { try { return JSON.parse(storage?.getItem(LIVE_KEY) || '[]').filter((id) => known.has(id)); } catch { return []; } })());
@@ -67,7 +69,7 @@ export function mountLiveFigures(root, { onPractise, storage = null, seed = rand
 
   root.innerHTML = `
     <div data-role="live-gallery">
-      <div class="live-subjects" role="group" aria-label="Subject">${SUBJECTS.map((s) => `<button type="button" data-live-subject="${s}">${s}<small>${LIVE_FIGURES.filter((d) => d.subject === s).length}</small></button>`).join('')}</div>
+      <div class="live-subjects" role="group" aria-label="Subject">${LIVE_SUBJECTS.map((s) => `<button type="button" data-live-subject="${s}">${s}<small>${LIVE_FIGURES.filter((d) => d.subject === s).length}</small></button>`).join('')}</div>
       <p class="live-score" data-role="live-score"></p>
       <div class="live-gallery">${LIVE_FIGURES.map((d) => `<button type="button" class="live-card" data-live="${d.id}"><span class="live-thumb paper" aria-hidden="true"></span><span class="live-name">${d.name}</span></button>`).join('')}</div>
     </div>
@@ -119,6 +121,8 @@ export function mountLiveFigures(root, { onPractise, storage = null, seed = rand
   function render() {
     const r = def.solve(vars);
     const box = el('figure'); box.innerHTML = def.figure(vars, r);
+    box.style.setProperty('--now', `-${((win.performance?.now() ?? 0) / 1000).toFixed(3)}s`); // moving water goes on where it was
+    const beads = Boolean(box.querySelector('.fig-flow, .fig-spin, .fig-drift')); const halt = el('live-pause'); halt.hidden = !beads && !paused; box.classList.toggle('is-paused', paused);
     const [, , w, h] = box.firstElementChild.getAttribute('viewBox').split(' '); box.style.setProperty('--fit', (w / h).toFixed(3));
     paintVerdict(el('verdict'), box, def, vars, r);
     for (const [key, v] of Object.entries(def.vars)) {
@@ -229,7 +233,8 @@ export function mountLiveFigures(root, { onPractise, storage = null, seed = rand
           <p class="live-look" data-role="look"></p>
           <div class="live-actions">
             <button type="button" class="btn" data-role="live-reset">Reset</button>
-            <button type="button" class="btn" data-role="live-practise">Practise this topic</button>
+            <button type="button" class="btn" data-role="live-pause" aria-pressed="${paused}" hidden>${paused ? 'Move the water' : 'Stop the water'}</button>
+            ${def.topic ? '<button type="button" class="btn" data-role="live-practise">Practise this topic</button>' : ''}
           </div>
         </div>
       </div>
@@ -249,7 +254,8 @@ export function mountLiveFigures(root, { onPractise, storage = null, seed = rand
     for (const b of root.querySelectorAll('[data-step]')) b.addEventListener('click', () => { const step = b.dataset.step; show(near(Number(step)).id); root.querySelector(`[data-step="${step}"]`).focus(); });
     el('live-all').addEventListener('click', () => { const id = def.id; gallery(); root.querySelector(`[data-live="${id}"]`).focus(); });
     el('live-reset').addEventListener('click', () => { stop(); vars = { ...def.start }; render(); });
-    el('live-practise').addEventListener('click', () => { stop(); onPractise(def.subject, def.topic); });
+    el('live-pause').addEventListener('click', (e) => { paused = !paused; e.currentTarget.setAttribute('aria-pressed', String(paused)); e.currentTarget.textContent = paused ? 'Move the water' : 'Stop the water'; render(); });
+    el('live-practise')?.addEventListener('click', () => { stop(); onPractise(def.subject, def.topic); });
     el('chart-stat').addEventListener('change', (e) => { chart.stat = Number(e.target.value); renderChart(); });
     el('chart-key').addEventListener('change', (e) => { chart.key = e.target.value; renderChart(); });
 
