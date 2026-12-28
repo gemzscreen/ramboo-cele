@@ -783,4 +783,63 @@ export const LIVE_VERDICTS = {
     ['The slope slides', 'It turns along a curved surface. The road at the top drops, and the ground at the foot swells up.'],
     ['Not safe enough for houses', `The worst circle has ${n3(r.worst.FS)} and engineers ask for about 1.5. Loading the top with a building or cutting the foot for a road could start the slide.`],
     ['The slope is safe to build near', `Even the worst circle has ${n3(r.worst.FS)}.`]),
+  // Plumbing
+  daytanks: (v, r) => (r.short > 0.5 ? ['fail', 'The taps run dry', `${n0(r.short)} L were missed since midnight. ${v.c * 1440 < v.n * 150 ? `The street gives ${n0(1440 * v.c)} L a day and the house needs ${n0(150 * v.n)} L.` : 'The pump or the tanks are too small for the busy hours.'}`]
+    : r.day.short > 0.5 ? ['warn', 'The taps will run dry later today', v.c * 1440 < v.n * 150 ? `The street gives ${n0(1440 * v.c)} L a day and the house needs ${n0(150 * v.n)} L. The tanks only hide this for some hours.` : 'The pump cannot follow the busy hours. A larger pump or roof tank would carry the house through.']
+      : 1440 * v.c < 150 * v.n ? ['warn', 'It lives on the ground tank', `The street gives ${n0(1440 * v.c)} L a day and the house needs ${n0(150 * v.n)} L. Today the tank covers the rest, but it ends the day lower than it began.`]
+        : r.day.starts > 24 ? ['warn', 'The pump starts too often', `It starts ${r.day.starts} times a day. Each start heats the motor. A larger roof tank gives it longer rests.`]
+          : ['ok', 'Water all day', `The pump starts ${r.day.starts === 1 ? 'once' : `${r.day.starts} times`} a day. If the power fails now, the roof tank still holds ${n0(r.roof)} L.`]),
+  suctionlift: (v, r) => (r.NPSHa <= 0 ? ['fail', 'No water comes up', 'The water in the suction pipe turns to vapor and the column breaks. The pump spins dry and burns its seal.']
+    : r.NPSHa < r.NPSHr ? ['fail', 'The pump rattles', `It is short of suction by ${n3(r.NPSHr - r.NPSHa)} m. Bubbles form and burst on the wheel and eat holes in it, and the flow drops.`]
+      : r.NPSHa < r.NPSHr + 1 ? ['warn', 'Little to spare', `Only ${n3(r.NPSHa - r.NPSHr)} m are left. A dirty strainer or a lower tank is enough to start the rattling. Keep about 1 m in hand.`]
+        : v.z <= 0 ? ['ok', 'The pump is flooded', 'The water runs to the pump by itself, so it never has to be filled by hand. This is the best place for it.']
+          : ['ok', 'The pump draws well', `There are ${n3(r.NPSHa - r.NPSHr)} m to spare. A foot valve must keep the pipe full, or the pump must be primed at each start, unless it primes itself.`]),
+  throat: (v, r) => (r.p2 < 0 ? ['warn', 'The throat sucks', `The pressure is ${n3(-r.p2)} kPa below that of the air. A small hole there would draw air or dirty water in. Injectors for chlorine use this on purpose.`]
+    : v.D2 > 95 ? ['note', 'Hardly a throat', `The pressure drops by only ${n3(v.p1 - r.p2)} kPa. That is hard to read, so it would make a poor flow meter.`]
+      : ['note', 'Faster water, less pressure', `The pressure falls from ${v.p1} to ${n3(r.p2)} kPa in the throat and mostly comes back behind it. The drop tells the flow.`]),
+  submersible: (v, r) => (r.over <= 0 ? ['fail', 'The pump runs dry', `The water would have to fall to ${n3(r.level)} m, below the pump at ${v.d} m. It sucks air, overheats and burns within minutes. Hang it deeper or pump less.`]
+    : r.over < 5 ? ['warn', 'The water is close to the pump', `Only ${n3(r.over)} m stand above it. In a dry summer the level falls more and the pump sucks air. Keep 5 m or more.`]
+      : v.Q > 10 ? ['ok', 'The well gives the water', `At 16 hours of pumping a day it serves about ${people((v.Q * 2) / 3)} people. All wells within 300 m stand a little lower because of it.`]
+        : ['ok', 'The well gives the water', `At 16 hours of pumping a day it serves about ${people((v.Q * 2) / 3)} people, and ${n3(r.over)} m of water stay above the pump.`]),
+  artesian: (v, r) => (r.over > 30 ? ['warn', 'It flows with force', `The water pushes with ${n3(r.p)} kPa at the ground. The driller needs heavy mud, a grouted casing and a valve, or the well cannot be closed.`]
+    : r.over > 0 ? ['ok', 'Water without a pump', `It would rise ${n3(r.over)} m above the ground. Grout the casing and fit a valve. If many wells are left open, the pressure falls and some stop flowing.`]
+      : -r.over > 60 ? ['warn', 'A long lift', `The water stands ${n3(-r.over)} m down. A pump must hang below that, and the electricity costs more than the well in a few years.`]
+        : ['note', 'This well needs a pump', `The water stands ${n3(-r.over)} m below the ground. Farther down the valley the same aquifer may flow by itself.`]),
+  arrester: (v, r) => (r.peak > 1000 ? ['fail', 'The chamber is too small', `The pressure still climbs to ${n0(r.peak)} kPa, and common house pipe is made for 1,000. Give it more air, or slow the water with a wider pipe.`]
+    : r.peak > 600 ? ['warn', 'Softer, but still a knock', `The peak is ${n0(r.peak)} kPa instead of ${n0(300 + r.bang)}. The pipe holds, but hoses and washers wear out sooner.`]
+      : ['ok', 'No more banging', `The air holds the peak at ${n0(r.peak)} kPa. Without it the pipe would see ${n0(300 + r.bang)} kPa for a moment.`]),
+  pressuretank: (v, r) => (r.starts > 40 ? ['fail', 'The pump burns out', `It starts ${n0(r.starts)} times an hour, far more than a small motor stands. The same happens when a tank has lost its air.`]
+    : r.starts > 12 ? ['warn', 'Many starts', `The pump starts ${n0(r.starts)} times an hour. Check the limit of the motor maker: well pumps often allow far fewer. A larger tank helps.`]
+      : ['ok', 'The pump can rest', `It starts ${n3(r.starts)} times an hour while water is used at this rate. Well pumps also have a limit for a whole day, given by the maker.`]),
+  roofpressure: (v, r) => (r.top < 20 ? ['fail', 'Nothing but a drip upstairs', `The top tap has ${n3(r.top)} kPa while water runs. The heater will not light and the shower does not work.`]
+    : r.low0 > 550 ? ['fail', 'Too much pressure downstairs', `The lowest tap has ${n0(r.low0)} kPa, above the usual limit of 550. Hoses burst and valves hammer. The lower floors need a regulator.`]
+      : r.top < 55 ? ['warn', 'A weak shower upstairs', `The top tap has ${n3(r.top)} kPa, and even a plain faucet wants about 55. The floors below have more.`]
+        : r.top < 103 ? ['note', 'Enough for a plain faucet', `The top tap has ${n3(r.top)} kPa while water runs. Flush valves, heaters and many showers want about 103 kPa (15 psi), and so do codes that follow the UPC.`]
+        : ['ok', 'Good pressure on every floor', `From ${n3(r.top)} kPa at the top to ${n0(r.low0)} kPa at the bottom, without a pump running.`]),
+  ptrap: (v, r) => (r.a >= v.H ? ['fail', 'The trap is dry', `After ${v.days} days without use the water is gone, and the gas of the sewer comes into the room. Pour in a pail of water.`]
+    : r.open && v.s > 0 ? ['fail', 'The trap is sucked empty', `The suction of ${v.s} mm is more than the ${n3(r.suck)} mm it can take. The basin gurgles and then the smell comes. The drain needs a vent.`]
+      : r.open ? ['fail', 'Gas bubbles through the water', `A push of ${-v.s} mm forces its way through the trap, and it can hold ${n3(r.push)} mm. This happens near the foot of a stack without a relief vent.`]
+        : r.left < 25 ? ['warn', 'A weak seal', `Only ${n3(r.left)} mm will be left. One more pull like the common 25 mm and the trap is open.`]
+          : ['ok', 'The trap holds', `${n3(r.left)} mm of water stay in it. Vents are sized so that the pressure stays within about 25 mm either way.`]),
+  strap: (v, r) => (v.vent ? ['note', 'The vent keeps the seal here', `All ${v.H} mm stay, but plumbing codes still forbid the S-trap, and a vent this close to the trap clogs. Use a P-trap with a vented arm.`]
+    : r.left === 0 ? ['fail', 'The trap empties itself', `The hanging water pulls with up to ${v.h} mm, and the seal is ${v.H} mm. Each use of the basin opens the way for the smell and the insects.`]
+      : r.left < v.H - 0.01 ? ['warn', 'Part of the seal is lost', `${n3(r.left)} mm of ${v.H} stay after each use. Drying and the pull of other fixtures take the rest.`]
+        : ['ok', 'Nothing pulls on the trap', `Without a drop behind it the trap keeps its ${v.H} mm, but the pressure in the stack can still reach it.`]),
+  stack: (v, r) => (r.r > 1 / 3 ? ['fail', 'The stack is overloaded', `Water takes ${n3(100 * r.r)}% of the pipe and closes the air core. Below, toilets bubble and spit. Above, the traps are sucked dry.`]
+    : r.r > 7 / 24 ? ['warn', 'The air core starts to close', `Water takes ${n3(100 * r.r)}% of the pipe, and 7/24 or 29% is the usual limit. The pressure begins to swing.`]
+      : ['ok', 'The air passes freely', `Water takes ${n3(100 * r.r)}% of the pipe. The traps stay quiet if the branches are vented and none joins close to the foot of the stack.`]),
+  drainslope: (v, r) => (r.full ? ['fail', 'The pipe runs full', `It can carry ${n3(r.Qf)} L/s at this slope. The water backs up and comes out of the lowest floor drain.`]
+    : r.V < 0.6 ? ['fail', 'The solids stay behind', `At ${n3(r.V)} m/s the water runs off and leaves the solids in the pipe. In weeks they become a clog.`]
+      : r.y > 0.5 ? ['warn', 'More than half full', `The water is ${n3(100 * r.y)}% of the pipe deep. Little room is left for air, and the next flush can fill it.`]
+        : v.S < 2 && v.D < 100 ? ['warn', 'A flat slope for a small pipe', `It cleans itself at this flow, but a smaller flush will not. Codes ask for 2% in pipes this small.`]
+          : ['ok', 'The pipe cleans itself', `At ${n3(r.V)} m/s the solids move along, and air can pass above.${v.S < 2 ? ' Still, codes ask for 2%, and allow 1% only from 100 mm up and with approval.' : ''}`]),
+  toilettank: (v, r) => (v.V > 6 ? ['warn', 'It uses a lot of water', `Five people who flush five times each send ${n0(25 * v.V)} L a day down this toilet. Modern bowls do the same work with 6 L or less.`]
+    : r.ready > 90 ? ['warn', 'A long wait for the next flush', `The tank needs ${n0(r.ready)} s to fill. In a busy toilet the next person flushes a tank that is half full.`]
+      : v.V < 4 ? ['note', 'A small flush', `${v.V.toFixed(1)} L are enough for a bowl made for it. In an old bowl the siphon does not start and people flush twice.`]
+        : ['ok', 'A good flush', `${v.V.toFixed(1)} L clear the bowl in about ${n3(r.td)} s, and the tank is ready again after ${n0(r.ready)} s.`]),
+  septic: (v, r) => (r.clear < 0.005 * v.V ? ['fail', 'The tank is full of sludge', 'Solids go straight through, clog the soil and come up in the yard or in the bathroom. It should have been emptied long ago.']
+    : r.hours < 24 ? ['fail', 'The water does not rest', `It stays ${n3(r.hours)} hours, and the solids need about a day to sink. They leave with the water and clog the soil outside. ${v.yr > 0.05 && 24 * v.V >= 24 * r.day ? 'Empty the tank.' : 'The tank is too small.'}`]
+      : v.yr >= r.half ? ['warn', 'Time to empty it', 'Sludge and scum fill half of the tank or more. Call the truck before the solids reach the outlet.']
+        : v.yr > 5 ? ['warn', 'Have it checked', `By this estimate there is room for ${n3(r.half - v.yr)} more years, but most rules ask for emptying every 3 to 5 years.`]
+          : ['ok', 'The tank does its work', `The water rests for ${n3(r.hours)} hours. ${r.half > 5 ? 'Look into it each year, and empty it every 3 to 5 years even if it is not half full.' : `Half of the tank will be taken after ${n3(r.half)} years. Empty it by then.`}`]),
 };

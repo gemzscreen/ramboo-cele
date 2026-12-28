@@ -68,3 +68,30 @@
 .fig-dot-shear { fill: var(--shear); }
 .fig-dot-moment { fill: var(--moment); }
 .fig-open { fill: none; }
+
+/* Plumbing: pipes, waste water, and beads that show which way the water runs. --now keeps the beads in step when the drawing is redrawn. */
+.fig-pipe-wall, .fig-pipe-in, .fig-pipe-wet, .fig-pipe-waste, .fig-flow { fill: none; stroke-linejoin: round; }
+.fig-pipe-wall { stroke: var(--ink); }
+.fig-pipe-in { stroke: var(--paper); }
+.fig-pipe-wet { stroke: var(--water-fill); }
+.fig-pipe-waste { stroke: var(--waste-fill); }
+.fig-pipe-fill { fill: var(--water-fill); }
+.fig-waste, .fig-waste-ring { fill: var(--waste-fill); }
+.fig-waste-ring { stroke: var(--ink); stroke-width: var(--stroke); }
+.fig-solid { fill: var(--waste); }
+.fig-on-solid { fill: var(--paper); }
+.fig-scum { fill: var(--waste); opacity: 0.55; }
+.fig-load-ball { fill: var(--load-fill); stroke: var(--ink); stroke-width: var(--stroke); }
+.fig-flow { stroke: var(--water); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0.1 15.9; }
+.fig-flow.is-waste { stroke: var(--waste); }
+.fig-flow.is-gas { stroke: var(--moment); }
+.fig-flow.is-air { stroke: var(--ink-soft); stroke-width: 2.5; }
+@media (prefers-reduced-motion: no-preference) {
+  .fig-flow { animation: fig-flow var(--pace, 0.4s) linear infinite; animation-delay: var(--now, 0s); }
+  .fig-spin { animation: fig-spin 1.2s linear infinite; animation-delay: var(--now, 0s); }
+  .fig-drift { animation: fig-drift var(--pace, 3s) linear infinite; animation-delay: var(--now, 0s); }
+  .live-thumb :is(.fig-flow, .fig-spin, .fig-drift), .is-paused :is(.fig-flow, .fig-spin, .fig-drift) { animation: none; }
+}
+@keyframes fig-flow { to { stroke-dashoffset: -16; } }
+@keyframes fig-spin { to { transform: rotate(360deg); } }
+@keyframes fig-drift { to { transform: translate(var(--dx), var(--dy)); } }

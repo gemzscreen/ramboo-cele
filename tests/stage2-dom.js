@@ -658,7 +658,7 @@ function liveFlow(doc, handles) {
   for (const def of LIVE_FIGURES) {
     try {
       root.querySelector(`[data-live="${def.id}"]`).click();
-      if (!topics.has(`${def.subject} ${def.topic}`)) problems.push(`live ${def.id}: topic ${def.topic} is not in the bank`);
+      if (def.subject === 'Plumbing' ? def.topic !== null || root.querySelector('[data-role="live-practise"]') : !topics.has(`${def.subject} ${def.topic}`)) problems.push(`live ${def.id}: topic ${def.topic} is not in the bank`);
       if (JSON.stringify(settle(def, def.start)) !== JSON.stringify(def.start)) problems.push(`live ${def.id}: the first values are not on the sliders`);
       const keys = Object.keys(def.vars);
       let sets = [{}];
@@ -708,6 +708,13 @@ function liveFlow(doc, handles) {
       if (JSON.stringify(live.getVars()) !== JSON.stringify(def.start)) problems.push(`live ${def.id}: reset does not bring back the first values`);
     } catch (err) { problems.push(`live ${def.id}: ${err.message}`); }
   }
+  // Plumbing sits right after HGE and shows its own figures. Its water moves, and can be stopped.
+  root.querySelector('[data-role="live-all"]').click();
+  const tabs = [...root.querySelectorAll('[data-live-subject]')]; if (tabs.map((b) => b.dataset.liveSubject).join() !== 'PSAD,MSTE,HGE,Plumbing') problems.push('live: the subjects are not PSAD, MSTE, HGE, Plumbing');
+  tabs[3].click(); const cards = [...root.querySelectorAll('.live-card:not([hidden])')];
+  if (!cards.length || cards.some((b) => LIVE_FIGURES.find((d) => d.id === b.dataset.live).subject !== 'Plumbing')) problems.push('live: the Plumbing tab does not show the plumbing figures');
+  cards[0].click(); const halt = root.querySelector('[data-role="live-pause"]'); if (halt.hidden || !root.querySelector('.fig-flow')) problems.push('live: no moving water in Plumbing');
+  halt.click(); if (!root.querySelector('[data-role="figure"].is-paused')) problems.push('live: the water cannot be stopped'); halt.click();
   // The gallery says that the mark is the visitor's own progress, with the right count.
   root.querySelector('[data-role="live-all"]').click();
   const score = root.querySelector('[data-role="live-score"]').textContent;

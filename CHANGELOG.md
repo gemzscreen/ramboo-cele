@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.142.0 — 2026-12-28
+
+A Plumbing tab on the Live page, next to HGE, asked for by Gemz. Figures only: it has no problems in the bank or the tests.
+
+- Water supply: ground tank, pump and roof tank through a day; roof tank and the pressure on each floor; pressure tank with its air; pump above a tank (suction lift and NPSH); deep well with its pump; aquifers and artesian wells; Bernoulli in a pipe; water hammer with an air chamber
+- Drainage: toilet tank and flush, P-trap and its seal, S-trap that empties itself, soil stack, slope of a soil pipe, septic tank through the years
+- The water in these figures moves by itself. "Stop the water" halts it, and it stays still for visitors who ask their device for less motion
+- Every figure has its own solver with hand-worked checks, 218 live figures in all
+
 ## v1.141.1 — 2026-12-26
 
 The green mark on a live figure card is explained, after Gemz read it as "this figure is verified".
