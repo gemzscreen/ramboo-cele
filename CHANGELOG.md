@@ -4,6 +4,11 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.143.0 — 2026-12-29
+
+- **Nine more plumbing figures** on the Plumbing tab: a gutter with its downspout, a flat roof with a clogged drain and a scupper, a sewage lift pit, a drain field, a hose that sucks dirty water back into the main, a grease trap, a water heater with an expansion tank, a well near a septic tank, and faucets used at the same time. 23 plumbing figures and 227 live figures in all.
+- Each one moves, explains the result, and warns when the setup would fail in real life. An independent check recomputed 140 results and its corrections to the wording are included.
+
 ## v1.142.0 — 2026-12-28
 
 A Plumbing tab on the Live page, next to HGE, asked for by Gemz. Figures only: it has no problems in the bank or the tests.

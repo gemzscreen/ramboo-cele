@@ -874,4 +874,40 @@ export const LIVE_CONTEXT = {
     seen: 'Houses and schools without a sewer line. A truck must be able to reach the manholes, and the tank must be pumped on schedule and not when it backs up into the bathroom.',
     rules: ['Sludge and scum = 0.04 m³ · persons · years', 'Time of stay = (V − sludge and scum)/Q', 'Empty it when about half is taken, or before'],
   },
+  liftpit: {
+    seen: 'Basements with toilets, malls, and houses that lie lower than the street. When the power fails the pit fills, so hospitals and hotels put these pumps on the generator.',
+    rules: ['Time to fill = V/q<sub>in</sub>', 'Time to empty = V/(q<sub>pump</sub> − q<sub>in</sub>)', 'Most starts when q<sub>in</sub> = q<sub>pump</sub>/2'],
+  },
+  drainfield: {
+    seen: 'Houses, resorts and farms without a sewer. A strip of greener grass, soft ground or a smell over the trench is the first sign that it no longer takes the water.',
+    rules: ['Bottom area = Q/s', 'With standing water: Q = s · L · (B + 2h)', 's from the percolation test, for septic tank water'],
+  },
+  backflow: {
+    seen: 'Garden hoses in pails and pools, hand showers that lie in the tub, and hoses that mix pesticides. Laboratories, hospitals and car washes usually need a backflow preventer.',
+    rules: ['Water runs back when p is below γ · (height of the water in the pail)', 'H = (1 + fL/D)V²/2g, with f = 0.03', 'Air gap: about 2 times the outlet width, above the rim of the pail'],
+  },
+  greasetrap: {
+    seen: 'Kitchens of restaurants, canteens and food courts. The trap must be skimmed often, every week in a busy kitchen: once the grease layer is thick, everything passes and the building drain clogs.',
+    rules: ['v = gΔρd²/(18μ), Stokes, with Δρ = 100 kg/m³', 'Share caught = v/(Q/A), at most 1 (Hazen)', 'Time of stay = volume/Q'],
+  },
+  heater: {
+    seen: 'Storage heaters in houses and hotels. A relief valve that drips each time the heater runs is often a sign that a check valve or a pressure regulator has closed the line and an expansion tank is missing. A worn valve drips too.',
+    rules: ['ΔV = V(ρ<sub>20</sub>/ρ<sub>T</sub> − 1)', 'p₀C = p(C − ΔV) for the air, absolute pressures', 'Relief valve: 1,000 kPa and about 99 °C'],
+  },
+  downspout: {
+    seen: 'Every house in the rainy season. Water that runs over the inner edge of a gutter goes into the ceiling and the wall, so the outer edge is set a little lower.',
+    rules: ['Q = iA/3600, L/s from mm/h and m²', 'Shallow: Q = 1.7πDh<sup>1.5</sup>, weir', 'Deep: Q = 0.6A√(2gh), orifice'],
+  },
+  flatroof: {
+    seen: 'Roof decks of schools, malls and warehouses after a typhoon, when leaves and plastic bags cover the drains. Look for the scuppers before the rainy season, and clean the strainers.',
+    rules: ['Rise of the water = rain − outflow/A', 'Load = γy: 0.98 kPa for 100 mm', 'Scupper: Q = 1.7by<sup>1.5</sup>, y above its sill'],
+  },
+  wellplume: {
+    seen: 'Subdivisions and villages where each lot has its own well and its own septic tank. When people fall sick after heavy rain, the shallow well is tested first.',
+    rules: ['v = Ki/n, with porosity n = 0.25', 'Time to the well = x/v', 'Alive after t days: 10<sup>−t/10</sup>'],
+  },
+  fixtures: {
+    seen: 'Sizing the riser of a condominium, the booster pump of a hotel and the water meter of an office. Counting every faucet as open gives pipes that are far too large, with old, still water in them.',
+    rules: ['p = t/T, the share of the time that one faucet runs', 'P(m) = C(n, m) p<sup>m</sup>(1 − p)<sup>n − m</sup>', 'Design m: more run less than 1% of the time'],
+  },
 };

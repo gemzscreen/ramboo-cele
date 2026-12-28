@@ -95,3 +95,6 @@
 @keyframes fig-flow { to { stroke-dashoffset: -16; } }
 @keyframes fig-spin { to { transform: rotate(360deg); } }
 @keyframes fig-drift { to { transform: translate(var(--dx), var(--dy)); } }
+.fig-stone { fill: var(--grid-major); stroke: var(--ink-soft); stroke-width: 1; }
+.fig-plume { fill: var(--waste); }
+.fig-leaf { fill: var(--waste); stroke: var(--ink); stroke-width: 1; }
