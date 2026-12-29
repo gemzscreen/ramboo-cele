@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.143.0', date: '2026-12-29', title: 'More plumbing, with roof drainage', points: [
+    'Nine more figures on the Plumbing tab: gutter and downspout, flat roof with a clogged drain, lift pit, drain field and grease trap.',
+    'Also a hose that sucks dirty water back, a water heater with an expansion tank, a well near a septic tank, and faucets used together.',
+  ] },
   { version: '1.142.0', date: '2026-12-28', title: 'Plumbing, a new tab of live figures', points: [
     'Fourteen figures with water that moves: tanks and pumps, deep and artesian wells, Bernoulli, water hammer, a pressure tank and a roof tank.',
     'P-trap, S-trap, soil stack, sloping drain, toilet tank and septic tank. The tab is beside HGE on the Live page.',
