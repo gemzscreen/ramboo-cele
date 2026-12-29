@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.144.0', date: '2026-12-29', title: 'Live figures sorted by topic', points: [
+    'Each subject has topic buttons, and each topic is split into subtopics: slabs, beams, columns, welds, bolts, torsion, gates, walls and so on.',
+    'Fifteen figures from real buildings and jobs: slabs, floor beam, column, stair, steel beam, weld, bridge girder, roof in a typhoon, street canal, building on clay, concrete pour.',
+  ] },
   { version: '1.143.0', date: '2026-12-29', title: 'More plumbing, with roof drainage', points: [
     'Nine more figures on the Plumbing tab: gutter and downspout, flat roof with a clogged drain, lift pit, drain field and grease trap.',
     'Also a hose that sucks dirty water back, a water heater with an expansion tank, a well near a septic tank, and faucets used together.',

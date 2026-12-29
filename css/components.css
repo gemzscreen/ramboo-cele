@@ -658,7 +658,18 @@ button.item-nav-btn:hover { border-color: var(--line); }
 .live-subjects button { flex: 1; min-height: var(--touch); border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-soft); font-family: var(--font-display); font-size: var(--text-md); font-weight: 700; cursor: pointer; }
 .live-subjects button[aria-pressed="true"] { background: var(--shear); color: var(--paper); }
 .live-subjects small { margin-left: var(--s1); font-family: var(--font-ui); font-size: var(--text-xs); font-weight: 400; }
-.live-score { margin: 0; padding: var(--s3) var(--s4) 0; font-size: var(--text-sm); color: var(--ink-soft); }
+.live-topics { display: flex; flex-wrap: wrap; gap: var(--s2); padding: var(--s3) var(--s4); border-bottom: var(--border); }
+.live-topics[hidden], .live-topic[hidden] { display: none; }
+.live-topics button { min-height: var(--touch); padding: 0 var(--s3); border: 1px solid var(--line); border-radius: var(--radius); background: none; color: var(--ink); font: inherit; font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
+.live-topics button:hover { border-color: var(--shear); }
+.live-topics button[aria-pressed="true"] { border-color: var(--shear); background: var(--shear-fill); }
+.live-topics small { margin-left: var(--s2); font-size: var(--text-xs); font-weight: 400; color: var(--ink-soft); }
+.live-topic { border-bottom: var(--border); }
+.live-topic h2 { margin: 0; padding: var(--s4) var(--s4) 0; font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; line-height: 1.2; }
+.live-part h3 { margin: 0; padding: var(--s3) var(--s4) 0; font-family: var(--font-ui); font-size: var(--text-sm); font-weight: 600; color: var(--ink-soft); }
+.live-part .live-gallery { padding-top: var(--s2); }
+.live-path { grid-column: 1 / -1; margin: 0; font-size: var(--text-xs); color: var(--ink-soft); }
+.live-score { margin: 0; padding: var(--s3) var(--s4); font-size: var(--text-sm); color: var(--ink-soft); }
 .live-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.75rem), 1fr)); gap: var(--s3); padding: var(--s3) var(--s4) var(--s4); }
 .live-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .live-card[hidden] { display: none; }
@@ -739,13 +750,20 @@ button.item-nav-btn:hover { border-color: var(--line); }
 .live-chart svg { display: block; width: 100%; height: auto; }
 
 @media (max-width: 480px) {
+  .live-topics { display: grid; grid-template-columns: 1fr 1fr; padding: var(--s3); }
+  .live-topics button { display: flex; justify-content: space-between; align-items: center; padding: var(--s1) var(--s2); line-height: 1.2; text-align: left; }
+  .live-topic h2, .live-part h3 { padding-left: var(--s3); padding-right: var(--s3); }
   .live-gallery { grid-template-columns: 1fr 1fr; gap: var(--s2); padding-left: var(--s3); padding-right: var(--s3); }
   .control.has-play { grid-template-columns: 1fr auto var(--touch); gap: 0 var(--s2); }
   .control.has-play input { grid-column: 1 / -1; grid-row: 2; }
   .control.has-play .play { grid-column: 3; grid-row: 1; }
 }
 @media (min-width: 900px) {
-  .live-gallery { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  /* Short subtopics share a row: five columns, and each part is as wide as its cards. */
+  .live-parts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s3); padding: var(--s3) var(--s4) var(--s4); }
+  .live-part { grid-column: span var(--n); border-top: 1px solid var(--line); }
+  .live-part h3 { padding: var(--s2) 0 0; }
+  .live-part .live-gallery { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding: var(--s2) 0 var(--s2); }
   .live-stage { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(20rem, 1fr); }
   .live-side { border-left: var(--border); }
   .live-side .live-controls { border-top: 0; padding: var(--s4); }

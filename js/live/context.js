@@ -910,4 +910,65 @@ export const LIVE_CONTEXT = {
     seen: 'Sizing the riser of a condominium, the booster pump of a hotel and the water meter of an office. Counting every faucet as open gives pipes that are far too large, with old, still water in them.',
     rules: ['p = t/T, the share of the time that one faucet runs', 'P(m) = C(n, m) p<sup>m</sup>(1 − p)<sup>n − m</sup>', 'Design m: more run less than 1% of the time'],
   },
+  // Building parts and site scenes
+  oneway: {
+    seen: 'Floors of houses, schools and offices where beams run close together in one direction. Look under a school building: the beams are 3 to 4 m apart and the slab between them is about 100 to 125 mm.',
+    rules: ['w<sub>u</sub> = 1.2D + 1.6L', 'Over the beams: w<sub>u</sub>l²/11; at midspan: w<sub>u</sub>l²/16', 'Stiffness: h ≥ l/28, both ends continuous'],
+  },
+  twoway: {
+    seen: 'The usual floor between four columns with a beam on each side, as in most three-storey houses and town halls. The shorter bars lie nearer to the face, because they work harder.',
+    rules: ['Share of the short way: b⁴/(a⁴ + b⁴)', 'Over the beams: w l²/12 in each direction', 'b/a ≥ 2: one-way slab', 'Stiff beams: h ≥ l<sub>n</sub>(0.8 + f<sub>y</sub>/1400)/(36 + 9β)'],
+  },
+  floorbeam: {
+    seen: 'Any concrete frame before the ceiling is closed. On site, check that the extra top bars run past the column to about a third of the span, and that workers do not step them down.',
+    rules: ['w<sub>u</sub> = 1.2w<sub>D</sub> + 1.6w<sub>L</sub>, load of a strip as wide as the spacing', '−M = w<sub>u</sub>l²/11, +M = w<sub>u</sub>l²/16', 'φA<sub>s</sub>f<sub>y</sub>(d − a/2) = M<sub>u</sub>', 'Stiffness: h ≥ l/21'],
+  },
+  doubly: {
+    seen: 'Beams under a low ceiling, over a garage door, or beside columns in an earthquake zone. The architect fixes the depth, so the engineer adds steel at the top and at the bottom.',
+    rules: ['Limit: c = 0.375d, steel strain 0.005', 'M<sub>u2</sub> = M<sub>u</sub> − φM<sub>n1</sub>', 'f′<sub>s</sub> = 600(c − d′)/c, at most f<sub>y</sub>', 'A′<sub>s</sub> = M<sub>u2</sub>/[φf′<sub>s</sub>(d − d′)]'],
+  },
+  bldgcolumn: {
+    seen: 'The ground floor of any building: the inner columns are the largest, and they get smaller toward the roof. Adding a floor to an old house loads columns that were never made for it.',
+    rules: ['P<sub>u</sub> = (1.2D + 1.6L)·floors·bay²', 'L = L<sub>o</sub>(0.25 + 4.57/√A<sub>I</sub>), with A<sub>I</sub> = 4A<sub>t</sub>; at least 0.40L<sub>o</sub>, or 0.50L<sub>o</sub> for one floor', 'φP<sub>n</sub> = 0.65·0.80[0.85f′<sub>c</sub>(A<sub>g</sub> − A<sub>st</sub>) + f<sub>y</sub>A<sub>st</sub>]'],
+  },
+  flatplate: {
+    seen: 'Condominiums and parking floors with a flat ceiling. Look for drop panels or wide column heads: they are there to stop the column from punching through.',
+    rules: ['b<sub>o</sub> = 4(c + d)', 'V<sub>u</sub> = w<sub>u</sub>[l² − (c + d)²]', 'φV<sub>c</sub> = 0.75·0.33√f′<sub>c</sub>·b<sub>o</sub>d for a small square column', 'Stiffness: h ≥ l<sub>n</sub>/33'],
+  },
+  stair: {
+    seen: 'The stairs of every school, office and house. Measure one: two risers and a tread should come close to 630 mm. A riser that differs from the others makes people trip.',
+    rules: ['Level span L = n·T', 'Slab on the level: 24t·√(R² + T²)/T; steps: 24R/2', 'M<sub>u</sub> = w<sub>u</sub>L²/8', 'Comfort: 2R + T of about 600 to 650 mm'],
+  },
+  steelbeam: {
+    seen: 'Mezzanines, warehouses and office towers. Bouncy steel floors are strong enough but too shallow: the sag, not the strength, decides many of them.',
+    rules: ['M<sub>u</sub> = w<sub>u</sub>L²/8', 'φM<sub>p</sub> = 0.90F<sub>y</sub>Z<sub>x</sub>, top flange held', 'Sag = 5wL⁴/(384EI), at most L/360 under the live load'],
+  },
+  weld: {
+    seen: 'Brackets for crane rails, signs, canopies and water tanks. Inspectors measure the leg with a small gauge and look for cracks at the ends of the weld.',
+    rules: ['Direct: P/ΣL<sub>w</sub>', 'Turning: f<sub>x</sub> = Ty/I<sub>p</sub>, f<sub>y</sub> = Tx/I<sub>p</sub>', 'f = √[f<sub>x</sub>² + (f<sub>d</sub> + f<sub>y</sub>)²]', 'Weld: 0.75·0.60·482·0.707w, in N/mm'],
+  },
+  girder: {
+    seen: 'Girders on trailers at night, on the way to a flyover. In the yard they bow upward by some centimeters, because the strands are low and the deck is not there yet.',
+    rules: ['f = P/A ± Pe·y/I ∓ M·y/I', 'Yard: P at first and own weight only', 'Traffic: P less the losses, and all loads'],
+  },
+  roof: {
+    seen: 'Every strong typhoon in the Philippines: sheets peel first at the eaves, corners and ridge. Closer screws and purlins along the edges cost little, and shutters keep the windows whole.',
+    rules: ['q = 0.613K<sub>z</sub>K<sub>d</sub>V², V in m/s', 'Lift = q(GC<sub>p</sub> + GC<sub>pi</sub>) − 0.9 of the sheet', 'Pull on a screw = lift × purlin spacing × screw spacing'],
+  },
+  canal: {
+    seen: 'Canals beside the streets of a town in the rainy season. When they overflow, check first for garbage, then for new roofs and parking lots upstream that send more water at once.',
+    rules: ['Q = CiA/360, with C = 0.80', 'V = R<sup>2/3</sup>S<sup>1/2</sup>/n, n = 0.015', 'Full: Q = bH·V'],
+  },
+  clay: {
+    seen: 'Towns on river deltas and old rice land. Doors that jam, a ground floor that is now below the street and pipes that shear off at the wall all tell that a building has gone down more than the ground around it.',
+    rules: ['Net pressure = q − γD', 'Δσ = q<sub>net</sub>BL/[(B + z)(L + z)]', 'S = C<sub>c</sub>H/(1 + e₀)·log[(σ′₀ + Δσ)/σ′₀]', 'It floats when γ<sub>w</sub>D &gt; q'],
+  },
+  pour: {
+    seen: 'The morning of a big pour: the pump is ready, two trucks are stuck in traffic, and the foreman watches the edge of the slab. Good planners call the plant for the distance and the number of trucks.',
+    rules: ['V = 1.05At', 'Time to unload u = 6/pump rate', 'Trucks = (trip + u)/u, rounded up', 'Waiting = (trip + u)/N − u'],
+  },
+  height: {
+    seen: 'Checking the height of a tower near an airport, of a chimney, or of the building next door before a crane is set up. The same sights show if a wall leans.',
+    rules: ['h = D(tan a + tan b)', 'Error: D·δa/cos²a, δa in radians'],
+  },
 };

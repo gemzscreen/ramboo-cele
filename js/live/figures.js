@@ -1,5 +1,5 @@
 // The Live Figures: what each one shows, its sliders, what can be dragged, and
-// the numbers under it. A figure without a board topic (Plumbing) has topic null. All values come from the solvers in js/models/.
+// the numbers under it. The order on the page is in groups.js. A figure without a board topic (Plumbing) has topic null. All values come from the solvers in js/models/.
 //   vars   { key: { label, min, max, step, unit } }    start  first values
 //   solve(v)  result     figure(v, r)  SVG     stats(v, r)  four [label, text, kind]
 //   drag   { name: (x, y, v, r) => changed values }, for the handle data-drag="name"
@@ -52,6 +52,8 @@ import { brake, springpost, vortex, buoy, lifeline, instep } from './brakesAndBu
 import { daytanks, suctionlift, throat, submersible, artesian, arrester, pressuretank, roofpressure } from './plumbingSupply.js';
 import { ptrap, strap, stack, drainslope, toilettank, septic } from './plumbingDrain.js';
 import { liftpit, drainfield, backflow, greasetrap, heater, downspout, flatroof, wellplume, fixtures } from './plumbingMore.js';
+import { oneway, twoway, floorbeam, doubly, bldgcolumn, flatplate, stair } from './buildingParts.js';
+import { steelbeam, weld, girder, roof, canal, clay, pour, height } from './siteScenes.js';
 import { chainhoist, platehole, swungbucket, cranepad, bounce, ownlot } from './hoistsAndHoles.js';
 
 const TOS = 'psad.theory-of-structures';
@@ -170,4 +172,5 @@ const shot = {
 };
 
 export const LIVE_FIGURES = [point, overhang, cantilever, twoSpan, spans, shore, truck, influence, truss, frame, portal, joints, hinge, cross, kingpost, guy, cable, arch, mohr, curved, track, hook, gauge, coil, leaves, torsion, twist, rods, platehole, thick, heat, tee, bend, section, stirrups, interaction, prestress, tendon, footing, sign, corner, plan, piles, column, brace, grain, springpost, bolts, drift, tank, sway, floors, haul, lift, ladder, brake, chainhoist, steps, tower, crate, forklift, bin, tongs, ring, wedge, lot, ownlot, curve, tree, bank, drone, hill, sag, lights, uneven, level, stopping, skid, overload, train, traffic, queue, circle, roads, fare, wave, crane, crank, shot, swing, carts, boat, pulley, rope, slide, box, prop, path, normal, sample, fit, spline, tangent, camera, bounce, instep, plot, integral, fin, oxygen, winch, newton, chord, eigen, platform, fall, lifeline, shake, basins, horn, lens, lamp, darkest, dive, loan, book, costs, price, risk, orders, bell, ttest, blocks, gate, tipgate, sector, lock, jack, plug, dam, archdam, hull, post, barge, buoy, tilt, caisson, sunk, spin, swungbucket, spill, jet, vortex, flap, siphon, pipe, surge, hammer, reservoirs, channel, bendflow, narrows, flood, sewer, energy, jump, sluice, notch, pump, twopumps, town, night, rain, well, coast, pair, ditch, phase, jar, stress, pushed, bulb, cranepad, wheel, seepage, creep, compaction, consolidation, drains, stones, strength, wall, gabion, strips, quake, stability, slurry, cut, bearing, slope, rock, wet, seam, slip,
-  daytanks, roofpressure, pressuretank, suctionlift, submersible, artesian, wellplume, throat, arrester, backflow, heater, fixtures, toilettank, ptrap, strap, stack, drainslope, greasetrap, liftpit, septic, drainfield, downspout, flatroof];
+  daytanks, roofpressure, pressuretank, suctionlift, submersible, artesian, wellplume, throat, arrester, backflow, heater, fixtures, toilettank, ptrap, strap, stack, drainslope, greasetrap, liftpit, septic, drainfield, downspout, flatroof,
+  oneway, twoway, floorbeam, doubly, bldgcolumn, flatplate, stair, steelbeam, weld, girder, roof, canal, clay, pour, height];
