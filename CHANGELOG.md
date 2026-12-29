@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.144.0 — 2026-12-29
+
+The Live page is sorted by topic, asked for by Gemz.
+
+- Each subject has topic buttons (PSAD: Reinforced concrete, Steel and timber, Prestressed concrete, Mechanics of materials, Theory of structures, Statics and dynamics, Wind and earthquake), and each topic has subtopics. "All topics" shows the whole subject. An open figure says where it belongs, previous and next follow the same order, and "All figures" goes back to its topic
+- Fifteen figures of real buildings and jobs, 242 in all: one-way slab, two-way slab, floor beam, doubly reinforced beam, column of a building, flat slab on a column, stair, steel I beam, welded bracket, bridge girder, roof in a typhoon, street canal in heavy rain, building on soft clay, pouring a floor, height of a building
+- An independent check recomputed 420 displayed results and all agree; its corrections to code limits and wording are in
+- One of two figures with the same name is now "Tall or short post on a spring"
+
 ## v1.143.0 — 2026-12-29
 
 - **Nine more plumbing figures** on the Plumbing tab: a gutter with its downspout, a flat roof with a clogged drain and a scupper, a sewage lift pit, a drain field, a hose that sucks dirty water back into the main, a grease trap, a water heater with an expansion tank, a well near a septic tank, and faucets used at the same time. 23 plumbing figures and 227 live figures in all.

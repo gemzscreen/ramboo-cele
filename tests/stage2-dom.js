@@ -8,6 +8,7 @@ import { JSDOM } from 'jsdom';
 import { LIVE_FIGURES } from '../js/live/figures.js';
 import { settle, numbersOf, meets } from '../js/live/explore.js';
 import { LIVE_CONTEXT } from '../js/live/context.js';
+import { LIVE_GROUPS } from '../js/live/groups.js';
 import { LIVE_VERDICTS, LEVELS } from '../js/live/verdicts.js';
 import { TEMPLATES as BANK } from '../js/engine/bank.js';
 import { sunIsUp, placeOf, placeHere, nextChange, PLACES } from '../js/engine/sun.js';
@@ -711,6 +712,18 @@ function liveFlow(doc, handles) {
   // Plumbing sits right after HGE and shows its own figures. Its water moves, and can be stopped.
   root.querySelector('[data-role="live-all"]').click();
   const tabs = [...root.querySelectorAll('[data-live-subject]')]; if (tabs.map((b) => b.dataset.liveSubject).join() !== 'PSAD,MSTE,HGE,Plumbing') problems.push('live: the subjects are not PSAD, MSTE, HGE, Plumbing');
+  // The page is sorted: every figure once, under its own subject, and a topic button shows the figures of that topic only.
+  for (const [subject, topics] of Object.entries(LIVE_GROUPS)) {
+    const want = LIVE_FIGURES.filter((d) => d.subject === subject).map((d) => d.id).sort().join(); const have = topics.flatMap((t) => t.ids).sort().join();
+    if (want !== have) problems.push(`live: the topics of ${subject} do not hold each of its figures once`);
+    tabs.find((b) => b.dataset.liveSubject === subject).click();
+    for (const t of topics) { root.querySelector(`[data-topics-of="${subject}"] [data-live-topic="${t.name}"]`).click(); const now = [...root.querySelectorAll('.live-card:not([hidden])')].map((b) => b.dataset.live).join(); if (now !== t.ids.join()) problems.push(`live: the topic ${t.name} shows ${now}`); }
+    [...root.querySelectorAll(`[data-topics-of="${subject}"] button`)].at(-1).click();
+    if (root.querySelectorAll('.live-card:not([hidden])').length !== want.split(',').length) problems.push(`live: All topics does not show all of ${subject}`);
+    root.querySelector(`[data-topics-of="${subject}"] button`).click();
+  }
+  live.show('twist'); if (!/Mechanics of materials/.test(root.querySelector('.live-path').textContent)) problems.push('live: a figure does not say where it belongs');
+  root.querySelector('[data-role="live-all"]').click(); if (root.querySelector('[data-topics-of="PSAD"] [aria-pressed="true"]').dataset.liveTopic !== 'Mechanics of materials') problems.push('live: the way back does not open the topic of the figure');
   tabs[3].click(); const cards = [...root.querySelectorAll('.live-card:not([hidden])')];
   if (!cards.length || cards.some((b) => LIVE_FIGURES.find((d) => d.id === b.dataset.live).subject !== 'Plumbing')) problems.push('live: the Plumbing tab does not show the plumbing figures');
   cards[0].click(); const halt = root.querySelector('[data-role="live-pause"]'); if (halt.hidden || !root.querySelector('.fig-flow')) problems.push('live: no moving water in Plumbing');

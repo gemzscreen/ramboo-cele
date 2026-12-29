@@ -21,7 +21,7 @@ export const brake = {
 };
 
 export const springpost = {
-  id: 'springpost', name: 'Post held by a spring', subject: 'PSAD', topic: 'psad.strength-of-materials',
+  id: 'springpost', name: 'Tall or short post on a spring', subject: 'PSAD', topic: 'psad.strength-of-materials',
   hint: 'Drag the load up. Watch the lean of the post near the red line.',
   vars: { h: range('Height', 1.5, 4, 0.1, 'm'), k: range('Spring', 10, 60, 1, 'kN/m'), P: range('Load', 5, 150, 1, 'kN'), d0: range('Lean at the start', 2, 30, 1, 'mm') },
   start: { h: 2.5, k: 30, P: 35, d0: 10 },

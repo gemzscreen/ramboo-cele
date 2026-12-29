@@ -884,4 +884,72 @@ export const LIVE_VERDICTS = {
   fixtures: (v, r) => (r.on.filter(Boolean).length > r.m ? ['warn', 'More than planned, for a moment', `${r.on.filter(Boolean).length} run and the pipe is made for ${r.m}. The flow weakens a little for some seconds. The rule allows this 1% of the time.`]
     : r.m >= 0.7 * v.n ? ['note', 'Nearly all of them count', `The pipe must feed ${r.m} of ${v.n} faucets. With few fixtures, or in a rush, chance gives little saving.`]
       : ['ok', 'A smaller pipe is enough', `It is made for ${n3(r.design)} L/s instead of ${n3(r.every)}, and that covers 99% of the time.`]),
+  // Building parts and site scenes
+  oneway: (v, r) => (r.gap === null ? ['fail', 'The slab is too thin', 'So much steel would be needed that the concrete crushes first. Make it thicker or put the beams closer.']
+    : v.h < r.least ? ['warn', 'Strong enough, but it may sag', `The code asks for ${n0(r.least)} mm unless the sag is computed. A thin floor bounces, and tiles and walls on it crack.`]
+      : r.gap < 100 ? ['warn', 'The bars are crowded', `Bars every ${n0(r.gap)} mm leave little room for the gravel. A thicker slab or larger bars would be easier to pour.`]
+        : ['ok', 'The floor holds', `Bars of 12 mm every ${n0(r.gap)} mm at the top over the beams, and every ${n0(r.gapMid)} mm at the bottom.`]),
+  twoway: (v, r) => (v.h < 0.75 * r.least ? ['fail', 'Far too thin for this panel', `It needs about ${n0(r.least)} mm to stay stiff. This floor would sag in the middle and shake when people walk.`]
+    : v.h < r.least ? ['warn', 'Thinner than the code asks', `The least is ${n0(r.least)} mm unless the sag is computed. Expect cracked tiles and doors that jam.`]
+      : r.ratio >= 2 ? ['note', 'It works as a one-way slab', `The panel is ${n3(r.ratio)} times as long as wide. Main bars go the short way, and the long way gets only the least steel.`]
+        : ['ok', 'The floor holds its shape', `${v.h} mm is enough for stiffness. The bars of the short way go in the outer layer.`]),
+  floorbeam: (v, r) => (r.n === null ? ['fail', 'Tension steel alone is not enough', `The moment is ${n0(r.Mn)} kN·m and this beam takes ${n0(r.top)}. Make it deeper, or add steel in the pressed side.`]
+    : v.h < r.least ? ['warn', 'Strong enough, but it may sag', `The code asks for a depth of ${n0(r.least)} mm unless the sag is computed. Partitions on this beam would crack.`]
+      : r.n > 8 ? ['warn', 'Too many bars for this width', `${r.n} bars of 20 mm need more than two layers in a beam 300 mm wide. Use larger bars or a deeper beam.`]
+        : ['ok', 'The beam holds the floor', `${r.n} bars of 20 mm at the top beside the columns and ${r.low} at the bottom at midspan.${r.n > 4 ? ' The top bars need two layers, which makes d a little smaller.' : ''}`]),
+  doubly: (v, r) => (r.share > 0.06 ? ['fail', 'This beam cannot be built', `Steel would fill ${n3(100 * r.share)}% of the section, and concrete could not flow between the bars. Make the beam deeper or wider.`]
+    : r.share > 0.03 ? ['warn', 'Crowded with steel', `Steel fills ${n3(100 * r.share)}% of the section. It can be done with care, but a deeper beam is cheaper.`]
+      : r.Ap > 0 ? ['ok', 'Doubly reinforced', `${n0(r.Ap)} mm² at the top help the concrete to push. They also make the beam sag less over the years.`]
+        : ['ok', 'Singly reinforced is enough', `The beam uses ${n0((100 * v.Mu) / r.alone)}% of what tension steel alone can give at this size.`]),
+  bldgcolumn: (v, r) => (r.used > 1 ? ['fail', 'The column is overloaded', `It is loaded to ${n0(100 * r.used)}% of its design strength. One inner column that fails can bring down all the floors above it.`]
+    : r.used > 0.6 ? ['warn', 'Little is left for an earthquake', `${n0(100 * r.used)}% is used by weight alone. An earthquake bends the column as well, so designers want more in hand.`]
+      : ['ok', 'The column carries the building', `${n0(100 * r.used)}% is used by weight. The rest is there for the bending in an earthquake.`]),
+  flatplate: (v, r) => (r.used > 1 ? ['fail', 'The column punches through', 'The slab drops around the column with little warning, and its weight can break the floor below. Whole buildings have come down this way.']
+    : v.h < r.least ? ['warn', 'It holds, but it is too thin', `An inner panel needs ${n0(r.least)} mm unless the sag is computed. The middle of the panel would hang down.`]
+      : r.used > 0.7 ? ['warn', 'Little to spare', `${n0(100 * r.used)}% is used before the moment between slab and column is counted. A drop panel or shear studs would help.`]
+        : ['ok', 'The slab stays on its column', `${n0(100 * r.used)}% is used. Bottom bars must still pass through the column, to catch the slab if it ever punches.`]),
+  stair: (v, r) => (r.gap === null ? ['fail', 'The slab is too thin', 'It would need more steel than the concrete can work with. Make the slab thicker or put a beam at mid height.']
+    : v.R > 200 || v.T < 250 ? ['fail', v.R > 200 ? 'Too steep for a building' : 'The treads are too narrow', `The National Building Code allows risers up to 200 mm and treads from 250 mm. People fall on stairs like this, mostly on the way down.`]
+      : v.t < r.least ? ['warn', 'The flight may shake', `The slab should be ${n0(r.least)} mm for this span unless the sag is computed.`]
+        : r.comfort < 580 || r.comfort > 670 ? ['warn', 'It does not fit the human step', `Two risers and a tread make ${n0(r.comfort)} mm. Between 600 and 650 people walk without thinking.`]
+          : ['ok', 'Safe and easy to climb', `12 mm bars every ${n0(r.gap)} mm along the bottom, and ${v.n + 1} equal risers of ${v.R} mm.`]),
+  steelbeam: (v, r) => (r.used > 1 ? ['fail', 'The beam bends for good', `The moment is ${n0(100 * r.used)}% of what it can take. The steel yields at midspan and the floor hangs down.`]
+    : r.sag > r.allow ? ['fail', 'Strong, but it sags too much', `It goes down ${n3(r.sag)} mm under people and the limit is ${n3(r.allow)}. Ceilings crack and the floor feels like a trampoline. Take a deeper beam.`]
+      : r.used > 0.9 || r.sag > 0.9 * r.allow ? ['warn', 'Just enough', 'It passes, with little left for a heavier machine or a new wall. The next deeper beam often weighs hardly more.']
+        : ['ok', 'The floor is firm', `${n0(100 * r.used)}% of the strength and ${n0((100 * r.sag) / r.allow)}% of the allowed sag are used. The end connections need their own check.`]),
+  weld: (v, r) => (r.used > 1 ? ['fail', 'The weld tears open', `It starts at a corner beside the load and runs along the weld like a zipper. The weld could hold ${n0(r.most)} kN at this place.`]
+    : r.used > 0.85 ? ['warn', 'Little to spare', `${n0(100 * r.used)}% is used. A weld with a short gap or a thin spot would already be too weak.`]
+      : ['ok', 'The weld holds', `${n0(100 * r.used)}% is used. It could take ${n0(r.most)} kN at this place. Thick plates may need a larger leg than the load alone asks for.`]),
+  girder: (v, r) => {
+    const low = Math.min(r.b1, r.t1); const high = Math.max(r.b1, r.t1); const top = r.t1 < r.b1;
+    if (high > 18) return ['fail', 'Pressed too hard in the yard', `The young concrete is pressed with ${n3(high)} MPa and about 18 is allowed. Pull less, or wait until the concrete is stronger.`];
+    if (low < -3.4) return ['fail', 'It cracks in the yard', `The ${top ? 'top' : 'bottom'} is pulled with ${n3(-low)} MPa before it ever leaves for the bridge. ${top ? 'Raise the strands, or pull less.' : 'Its own weight is enough to crack it: pull more, or lower the strands.'}`];
+    const later = girder(r.t2, r.b2); if (later[0] === 'fail') return later;
+    if (low < -1.37) return ['warn', 'It needs bars in the yard', `The ${top ? 'top' : 'bottom'} is pulled with ${n3(-low)} MPa at midspan. Above about 1.4 the code asks for bonded bars to take this tension.`];
+    return later[0] === 'ok' ? ['ok', 'It passes in the yard and under traffic', 'Nothing is pulled hard enough to crack, on the day the strands are cut or years later with trucks on the deck.'] : later;
+  },
+  roof: (v, r) => (r.used > 1 ? ['fail', 'The roof flies off', `Each screw is pulled with ${n3(r.pull)} kN and lets go at 1.2. The sheet flaps, tears, and becomes a blade in the street. Rain ruins the house.`]
+    : r.used > 0.75 ? ['warn', 'It hangs on by little', `The screws let go at ${n0(r.limit)} km/h. Rust or a loose purlin brings that closer. Put the screws nearer to each other.`]
+      : r.up <= 0 ? ['ok', 'The sheet stays by its own weight', 'The wind is too weak to lift it here.']
+        : ['ok', 'The roof stays on', `The screws would let go at ${n0(r.limit)} km/h. ${v.zone === 1 ? 'Now check the edges and the corners, where the wind pulls harder.' : 'The purlins and the frame must be tied down as well.'}`]),
+  canal: (v, r) => (r.over > 0 ? ['fail', 'The street is flooded', `${n3(r.over)} m³/s do not fit. In ten minutes that is ${n0(r.over * 600)} m³ of dirty water on the road and in the houses.`]
+    : r.y > 0.85 * v.H ? ['warn', 'Almost to the brim', `Only ${n0(1000 * (v.H - r.y))} mm are left. One plastic bag in a culvert is enough to send the water over.`]
+      : r.v > 4 ? ['warn', 'Very fast water', `At ${n3(r.v)} m/s the water wears the lining and can sweep a person away. Cover the canal.`]
+        : r.v < 0.6 ? ['warn', 'So slow that mud settles', `At ${n3(r.v)} m/s sand and mud stay on the bed, and the canal loses its depth in a few rains.`]
+          : ['ok', 'The canal takes the rain', `${n0(1000 * (v.H - r.y))} mm are free above the water.`]),
+  clay: (v, r) => (r.lift ? ['fail', 'The building floats up', `The water pushes with ${n3(r.uplift)} kPa and the building weighs ${n3(r.q)}. Keep pumping until enough floors are built, or tie it down with piles.`]
+    : r.uplift > r.q / 1.1 ? ['warn', 'It almost floats', `The water pushes with ${n3(r.uplift)} kPa and the building weighs ${n3(r.q)}. Designers want at least 10% to spare.`]
+    : r.S > 200 ? ['fail', 'It sinks too much', `${n0(r.S)} mm is more than pipes, stairs and walls can follow. Use piles down to firm ground, or a deeper basement.`]
+      : r.S > 65 ? ['warn', 'It will settle, and may lean', `${n0(r.S)} mm in the coming years. It is seldom even, and a lean cracks the walls. A raft on clay is often held to about 65 to 100 mm.`]
+        : r.net < 0 ? ['ok', 'Lighter than the soil that was there', `The basement takes away ${n3(-r.net)} kPa more than the building brings. The clay may even swell a little during the digging.`]
+          : ['ok', 'The building stays level', `${n0(r.S)} mm is little for a building on a raft.`]),
+  pour: (v, r) => (r.gap > 60 ? ['fail', 'Cold joints in the slab', `The crew waits ${n0(r.gap)} min for each truck. On a hot day the edge has set by then, and the slab leaks and is weak there.`]
+    : r.gap > 25 ? ['warn', 'Long waits between trucks', `${n0(r.gap)} min each time. Shade the edge, vibrate the new concrete into the old, or call one more truck.`]
+      : r.T > 10 ? ['warn', 'A very long day', `The pour takes ${n3(r.T)} h. Plan two crews and lights, or stop at a proper construction joint.`]
+        : r.gap > 0.01 ? ['ok', 'Short waits only', `The pump rests ${n3(r.gap)} min between trucks. Fresh concrete still joins with the last load.`]
+          : v.N > r.need ? ['note', 'More trucks than the pump can empty', `${r.need} are enough. The others queue with concrete that grows old: the usual limit is 90 minutes from mixing.`]
+            : ['ok', 'The pump never waits', `${v.N === 1 ? 'One truck keeps' : `${v.N} trucks keep`} it busy for ${n3(r.T)} h.`]),
+  height: (v, r) => (r.off > 100 ? ['warn', 'Not good enough for a survey', `The height may be off by ${n0(r.off)} mm. Read the angle more carefully${v.a > 45 ? ', or stand farther back so that the line is flatter' : ', or repeat it and take the mean'}.`]
+    : v.a > 45 ? ['warn', 'Too close to the building', 'The line is steep, so each small error of the angle counts double or more, and the telescope is hard to look through.']
+      : ['ok', 'A good sight', `The height is known within ${n0(r.off)} mm for this error of the angle. A second sight from another place would prove it.`]),
 };

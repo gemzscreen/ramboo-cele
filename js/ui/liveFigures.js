@@ -2,6 +2,7 @@
 // result changes, a challenge, a prediction and where the thing is met in practice. What each figure shows is in
 // js/live/figures.js and js/live/context.js; the questions come from js/live/explore.js.
 import { LIVE_FIGURES } from '../live/figures.js';
+import { LIVE_GROUPS, placeOf } from '../live/groups.js';
 import { LIVE_CONTEXT } from '../live/context.js';
 import { LIVE_VERDICTS, LEVELS } from '../live/verdicts.js';
 import { icon } from './icons.js';
@@ -13,6 +14,7 @@ import { createRng, randomSeed } from '../engine/rng.js';
 export { settle };
 // The three board subjects, then Plumbing: figures only, with no problems behind them.
 export const LIVE_SUBJECTS = [...SUBJECTS, 'Plumbing'];
+const ALL = 'All topics';
 export const LIVE_KEY = 'ramboo-cele.live';
 const decimals = (step) => (String(step).split('.')[1] || '').length;
 const shown = (value, { step, unit }) => `${value.toFixed(decimals(step)).replace('-', '−')}${unit && unit !== '°' && unit !== '%' ? ' ' : ''}${unit}`;
@@ -60,6 +62,10 @@ export function mountLiveTeaser(box, line, id) {
 export function mountLiveFigures(root, { onPractise, storage = null, seed = randomSeed() }) {
   const win = root.ownerDocument.defaultView;
   const rng = createRng(seed);
+  const byId = new Map(LIVE_FIGURES.map((d) => [d.id, d]));
+  const card = (id) => `<button type="button" class="live-card" data-live="${id}"><span class="live-thumb paper" aria-hidden="true"></span><span class="live-name">${byId.get(id).name}</span></button>`;
+  // The topic that is open in each subject; it stays when a figure is closed or the subject is changed.
+  const topics = Object.fromEntries(LIVE_SUBJECTS.map((s) => [s, LIVE_GROUPS[s][0].name]));
   let def = null; let vars; let first; let subject = SUBJECTS[0];
   let chart; let challenge; let guess; let streak = 0; let motion = null; let paused = false;
   const el = (role) => root.querySelector(`[data-role="${role}"]`);
@@ -70,17 +76,21 @@ export function mountLiveFigures(root, { onPractise, storage = null, seed = rand
   root.innerHTML = `
     <div data-role="live-gallery">
       <div class="live-subjects" role="group" aria-label="Subject">${LIVE_SUBJECTS.map((s) => `<button type="button" data-live-subject="${s}">${s}<small>${LIVE_FIGURES.filter((d) => d.subject === s).length}</small></button>`).join('')}</div>
+      ${LIVE_SUBJECTS.map((s) => `<div class="live-topics" role="group" aria-label="Topic in ${s}" data-topics-of="${s}">${[...LIVE_GROUPS[s], { name: ALL, ids: LIVE_FIGURES.filter((d) => d.subject === s) }].map((t) => `<button type="button" data-live-topic="${t.name}">${t.name}<small>${t.ids.length}</small></button>`).join('')}</div>`).join('')}
+      ${LIVE_SUBJECTS.map((s) => LIVE_GROUPS[s].map((t) => `<section class="live-topic" data-topic-of="${s}" data-topic="${t.name}"><h2>${t.name}</h2><div class="live-parts">${t.parts.map((p) => `<div class="live-part" style="--n:${Math.min(5, p.ids.length)}"><h3>${p.name}</h3><div class="live-gallery">${p.ids.map(card).join('')}</div></div>`).join('')}</div></section>`).join('')).join('')}
       <p class="live-score" data-role="live-score"></p>
-      <div class="live-gallery">${LIVE_FIGURES.map((d) => `<button type="button" class="live-card" data-live="${d.id}"><span class="live-thumb paper" aria-hidden="true"></span><span class="live-name">${d.name}</span></button>`).join('')}</div>
     </div>
     <div data-role="live-body" hidden></div>`;
 
   // ---------- Gallery ----------
   function gallery(name = subject) {
     stop(); subject = name;
+    const topic = topics[subject];
+    for (const box of root.querySelectorAll('[data-topics-of]')) { box.hidden = box.dataset.topicsOf !== subject; for (const b of box.children) b.setAttribute('aria-pressed', String(b.dataset.liveTopic === topics[box.dataset.topicsOf])); }
+    for (const box of root.querySelectorAll('[data-topic-of]')) box.hidden = box.dataset.topicOf !== subject || (topic !== ALL && box.dataset.topic !== topic);
     for (const b of root.querySelectorAll('[data-live]')) {
-      const d = LIVE_FIGURES.find((x) => x.id === b.dataset.live);
-      b.hidden = d.subject !== subject;
+      const d = byId.get(b.dataset.live);
+      b.hidden = b.closest('[data-topic-of]').hidden;
       b.classList.toggle('is-solved', solved.has(d.id));
       const thumb = b.firstElementChild;
       if (!b.hidden && !thumb.firstChild) thumb.innerHTML = d.figure(d.start, d.solve(d.start)).replace(/data-drag="[^"]*"/g, '').replace('role="img"', '');
@@ -203,16 +213,19 @@ export function mountLiveFigures(root, { onPractise, storage = null, seed = rand
   // ---------- Opening a figure ----------
   function show(id) {
     stop();
-    def = LIVE_FIGURES.find((d) => d.id === id) || LIVE_FIGURES[0];
+    def = byId.get(id) || LIVE_FIGURES[0];
     subject = def.subject; vars = { ...def.start }; first = def.stats(vars, def.solve(vars)); streak = 0;
     const moving = movingResults(def, vars); const keys = Object.keys(def.vars); const stats = moving.length ? moving : [0];
     chart = { key: keys[0], stat: stats[0] };
     // Open the chart on a pair that moves.
     outer: for (const key of keys) for (const stat of stats) { const ys = sweep(def, vars, key, stat, 6).map((p) => p[1]); if (new Set(ys).size > 2) { chart = { key, stat }; break outer; } }
-    const mates = LIVE_FIGURES.filter((d) => d.subject === subject); const at = mates.indexOf(def); const context = LIVE_CONTEXT[def.id];
+    // Previous and next follow the order of the page. The topic of the figure is the one that is open on the way back.
+    const place = placeOf(def.id); if (topics[subject] !== ALL) topics[subject] = place.topic;
+    const mates = LIVE_GROUPS[subject].flatMap((t) => t.ids).map((x) => byId.get(x)); const at = mates.indexOf(def); const context = LIVE_CONTEXT[def.id];
     const near = (step) => mates[(at + step + mates.length) % mates.length];
     el('live-body').innerHTML = `
       <div class="live-top">
+        <p class="live-path">${place.topic} › ${place.part}</p>
         <button type="button" class="btn btn-small" data-role="live-all">All figures</button>
         <h2 class="live-title" tabindex="-1" data-role="live-title">${def.name}</h2>
         <span class="live-step"><button type="button" class="btn btn-small" data-step="-1" aria-label="Previous figure: ${near(-1).name}">‹</button><button type="button" class="btn btn-small" data-step="1" aria-label="Next figure: ${near(1).name}">›</button></span>
@@ -268,6 +281,7 @@ export function mountLiveFigures(root, { onPractise, storage = null, seed = rand
 
   for (const b of root.querySelectorAll('[data-live]')) b.addEventListener('click', () => open(b.dataset.live));
   for (const b of root.querySelectorAll('[data-live-subject]')) b.addEventListener('click', () => gallery(b.dataset.liveSubject));
+  for (const b of root.querySelectorAll('[data-live-topic]')) b.addEventListener('click', () => { topics[subject] = b.dataset.liveTopic; gallery(); });
   gallery();
   return { show, change, gallery, stop, solved, get id() { return def && def.id; }, getVars: () => ({ ...vars }), getChallenge: () => challenge, getGuess: () => guess };
 }
