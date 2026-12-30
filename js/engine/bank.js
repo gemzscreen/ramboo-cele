@@ -1137,6 +1137,14 @@ import msteSafeFumefan001 from '../../content/templates/mste/MSTE-SAFE-FUMEFAN-0
 import msteSafeBlastshake001 from '../../content/templates/mste/MSTE-SAFE-BLASTSHAKE-001.js';
 import msteSafeFreewall001 from '../../content/templates/mste/MSTE-SAFE-FREEWALL-001.js';
 import msteEconSolarroof001 from '../../content/templates/mste/MSTE-ECON-SOLARROOF-001.js';
+import psadTosLiftpoints001 from '../../content/templates/psad/PSAD-TOS-LIFTPOINTS-001.js';
+import psadTosShortcolumn001 from '../../content/templates/psad/PSAD-TOS-SHORTCOLUMN-001.js';
+import psadTosLongload001 from '../../content/templates/psad/PSAD-TOS-LONGLOAD-001.js';
+import psadTosOffcenter001 from '../../content/templates/psad/PSAD-TOS-OFFCENTER-001.js';
+import psadTosTwohingearch001 from '../../content/templates/psad/PSAD-TOS-TWOHINGEARCH-001.js';
+import psadSteelSheartab001 from '../../content/templates/psad/PSAD-STEEL-SHEARTAB-001.js';
+import psadSteelMomentshape001 from '../../content/templates/psad/PSAD-STEEL-MOMENTSHAPE-001.js';
+import psadSteelBoxcolumn001 from '../../content/templates/psad/PSAD-STEEL-BOXCOLUMN-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -2352,6 +2360,14 @@ export const TEMPLATES = [
   msteSafeBlastshake001,
   msteSafeFreewall001,
   msteEconSolarroof001,
+  psadTosLiftpoints001,
+  psadTosShortcolumn001,
+  psadTosLongload001,
+  psadTosOffcenter001,
+  psadTosTwohingearch001,
+  psadSteelSheartab001,
+  psadSteelMomentshape001,
+  psadSteelBoxcolumn001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

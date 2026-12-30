@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.153.0 — 2026-12-30
+
+Eight new PSAD situations with 24 questions for the two topics that lead the count of 12 sittings, theory of structures and steel. 1214 computed problem types in all.
+
+- Theory of structures: a precast beam on two slings, a floor on long columns and a short one, a long movable load, a fixed beam with an off-center load, and a two-hinged arch
+- Steel: a shear plate with one row of bolts, an unbraced beam with a moment at one end, and a box column of four plates
+- An independent examiner solved 72 instances blind and all 72 agree. The corrections are in: one wrong word in a solution, a figure that gave an answer away, bolt sizes that fit the hole rule, and clearer wording
+
 ## v1.152.0 — 2026-12-30
 
 Sixteen new MSTE problems, most of them in construction management, physics and safety. 1206 computed problem types in all.
