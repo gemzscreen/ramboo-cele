@@ -1145,6 +1145,14 @@ import psadTosTwohingearch001 from '../../content/templates/psad/PSAD-TOS-TWOHIN
 import psadSteelSheartab001 from '../../content/templates/psad/PSAD-STEEL-SHEARTAB-001.js';
 import psadSteelMomentshape001 from '../../content/templates/psad/PSAD-STEEL-MOMENTSHAPE-001.js';
 import psadSteelBoxcolumn001 from '../../content/templates/psad/PSAD-STEEL-BOXCOLUMN-001.js';
+import hgeHydroConetank001 from '../../content/templates/hge/HGE-HYDRO-CONETANK-001.js';
+import hgeHydroWeightflap001 from '../../content/templates/hge/HGE-HYDRO-WEIGHTFLAP-001.js';
+import hgeHydroTunnelplug001 from '../../content/templates/hge/HGE-HYDRO-TUNNELPLUG-001.js';
+import hgeHydroButtressdam001 from '../../content/templates/hge/HGE-HYDRO-BUTTRESSDAM-001.js';
+import hgeFlowPipetochoose001 from '../../content/templates/hge/HGE-FLOW-PIPETOCHOOSE-001.js';
+import hgeFlowRiser001 from '../../content/templates/hge/HGE-FLOW-RISER-001.js';
+import hgeSoilCloseddrain001 from '../../content/templates/hge/HGE-SOIL-CLOSEDDRAIN-001.js';
+import hgeSoilMixsoils001 from '../../content/templates/hge/HGE-SOIL-MIXSOILS-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -2368,6 +2376,14 @@ export const TEMPLATES = [
   psadSteelSheartab001,
   psadSteelMomentshape001,
   psadSteelBoxcolumn001,
+  hgeHydroConetank001,
+  hgeHydroWeightflap001,
+  hgeHydroTunnelplug001,
+  hgeHydroButtressdam001,
+  hgeFlowPipetochoose001,
+  hgeFlowRiser001,
+  hgeSoilCloseddrain001,
+  hgeSoilMixsoils001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
