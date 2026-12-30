@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.147.0 — 2026-12-30
+
+Sixteen new MSTE problems for the topics that the boards ask more often than the bank covers. 1158 computed problem types in all.
+
+- Construction management: PERT chance of finishing on time, crews that overlap with lags, a tractor on a grade, truckloads limited by space or payload, workers added to a late job, slipforming a silo, head-office overhead for a delay, the progress curve, days of a pile rig, and the job length of least cost
+- Safety: work needed to earn back an accident, chance of a period without injuries, and the base of a mobile scaffold
+- Economics: hours of use at which a better motor pays, life at which a dearer paint pays, and the yearly money for a bond issue
+- An independent examiner solved 48 instances blind and all 48 agree. Nine types were made clearer or more realistic after the review; the number of truckloads is now rounded up
+
 ## v1.146.0 — 2026-12-30
 
 The topic ranking now uses more past boards, and eight new HGE situations go to the topics that the boards ask most and the bank covered least. 1142 computed problem types in all.

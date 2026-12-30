@@ -1073,6 +1073,22 @@ import hgeSoilTwoweights001 from '../../content/templates/hge/HGE-SOIL-TWOWEIGHT
 import hgeSoilLiquidity001 from '../../content/templates/hge/HGE-SOIL-LIQUIDITY-001.js';
 import hgeSoilCellpress001 from '../../content/templates/hge/HGE-SOIL-CELLPRESS-001.js';
 import hgeStressLayeredpoint001 from '../../content/templates/hge/HGE-STRESS-LAYEREDPOINT-001.js';
+import msteCmPathodds001 from '../../content/templates/mste/MSTE-CM-PATHODDS-001.js';
+import msteCmLinkedwork001 from '../../content/templates/mste/MSTE-CM-LINKEDWORK-001.js';
+import msteCmWheelgrip001 from '../../content/templates/mste/MSTE-CM-WHEELGRIP-001.js';
+import msteCmTrucklimits001 from '../../content/templates/mste/MSTE-CM-TRUCKLIMITS-001.js';
+import msteCmAddedworkers001 from '../../content/templates/mste/MSTE-CM-ADDEDWORKERS-001.js';
+import msteCmSlipform001 from '../../content/templates/mste/MSTE-CM-SLIPFORM-001.js';
+import msteCmHeadoffice001 from '../../content/templates/mste/MSTE-CM-HEADOFFICE-001.js';
+import msteCmWorkcurve001 from '../../content/templates/mste/MSTE-CM-WORKCURVE-001.js';
+import msteCmPiledays001 from '../../content/templates/mste/MSTE-CM-PILEDAYS-001.js';
+import msteCmBesttime001 from '../../content/templates/mste/MSTE-CM-BESTTIME-001.js';
+import msteSafeAccidentcost001 from '../../content/templates/mste/MSTE-SAFE-ACCIDENTCOST-001.js';
+import msteSafeQuietmonths001 from '../../content/templates/mste/MSTE-SAFE-QUIETMONTHS-001.js';
+import msteSafeRollingtower001 from '../../content/templates/mste/MSTE-SAFE-ROLLINGTOWER-001.js';
+import msteEconMotorhours001 from '../../content/templates/mste/MSTE-ECON-MOTORHOURS-001.js';
+import msteEconCoatlife001 from '../../content/templates/mste/MSTE-ECON-COATLIFE-001.js';
+import msteEconBondissue001 from '../../content/templates/mste/MSTE-ECON-BONDISSUE-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -2224,6 +2240,22 @@ export const TEMPLATES = [
   hgeSoilLiquidity001,
   hgeSoilCellpress001,
   hgeStressLayeredpoint001,
+  msteCmPathodds001,
+  msteCmLinkedwork001,
+  msteCmWheelgrip001,
+  msteCmTrucklimits001,
+  msteCmAddedworkers001,
+  msteCmSlipform001,
+  msteCmHeadoffice001,
+  msteCmWorkcurve001,
+  msteCmPiledays001,
+  msteCmBesttime001,
+  msteSafeAccidentcost001,
+  msteSafeQuietmonths001,
+  msteSafeRollingtower001,
+  msteEconMotorhours001,
+  msteEconCoatlife001,
+  msteEconBondissue001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
