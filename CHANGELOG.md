@@ -4,6 +4,23 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.154.0 — 2026-12-30
+
+Eight new HGE situations with 24 questions for the topics that come up often on the boards but have few problem types. 1222 computed problem types in all.
+
+- Hydrostatics: a tank with a conical bottom, a sloping gate held shut by its weight, a concrete plug in a tunnel, and a dam of a sloping slab on buttresses
+- Fluid flow: choosing a pipe between two tanks, and an upright pipe that narrows
+- Soil: a clay sheared with its drain closed, and wet clay mixed with sand
+- An independent examiner solved 72 instances blind and all 72 agree. The corrections are in: the water in one figure stood on the wrong side of the gate, one tank drawing did not match the text, and several questions are worded more clearly
+
+## v1.153.0 — 2026-12-30
+
+Eight new PSAD situations with 24 questions for the two topics that lead the count of 12 sittings, theory of structures and steel. 1214 computed problem types in all.
+
+- Theory of structures: a precast beam on two slings, a floor on long columns and a short one, a long movable load, a fixed beam with an off-center load, and a two-hinged arch
+- Steel: a shear plate with one row of bolts, an unbraced beam with a moment at one end, and a box column of four plates
+- An independent examiner solved 72 instances blind and all 72 agree. The corrections are in: one wrong word in a solution, a figure that gave an answer away, bolt sizes that fit the hole rule, and clearer wording
+
 ## v1.152.0 — 2026-12-30
 
 Sixteen new MSTE problems, most of them in construction management, physics and safety. 1206 computed problem types in all.

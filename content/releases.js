@@ -1,6 +1,14 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.154.0', date: '2026-12-30', title: 'Eight new HGE situations: hydrostatics, flow and soil', points: [
+    'Hydrostatics: a tank with a conical bottom, a gate shut by its weight, a tunnel plug and a dam on buttresses.',
+    'Fluid flow and soil: choosing a pipe, a narrowing riser, a closed-drain test and wet clay mixed with sand.',
+  ] },
+  { version: '1.153.0', date: '2026-12-30', title: 'Eight new PSAD situations: structures and steel, second set', points: [
+    'Theory of structures: a beam on slings, a short column, a long movable load, a fixed beam and a two-hinged arch.',
+    'Steel: a shear plate with bolts, an unbraced beam with an end moment and a box column.',
+  ] },
   { version: '1.152.0', date: '2026-12-30', title: 'Sixteen new MSTE problems', points: [
     'Construction management: float, reused forms, maturity, a concrete pump, a busy hoist and the labor peak.',
     'Physics, safety and economy: buffers, generators, steam, radar, motors, a forklift, tunnel air, blasting, a new wall and a solar roof.',
