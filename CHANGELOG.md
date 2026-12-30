@@ -14,6 +14,10 @@ The topic ranking now uses more past boards, and eight new HGE situations go to 
 - An independent examiner solved 72 instances blind and all 72 agree. The corrections to wording, value ranges and drawings are in
 - Stage 3 now recomputes every average share from the counts
 
+## v1.145.0 — 2026-12-30
+
+- **Donation QR code** in the About page, under Support: an InstaPay code for GCash, Maya and bank apps, next to the Ko-fi link, with a button that saves it for visitors on a phone. Only the code itself is in the repo, not the screenshot it came from. It is also kept for offline use
+
 ## v1.144.0 — 2026-12-29
 
 The Live page is sorted by topic, asked for by Gemz.
