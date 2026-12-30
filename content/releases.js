@@ -57,6 +57,12 @@ export const RELEASES = [
     'Board trend sets for PSAD now follow 12 past sittings, May 2019 to March 2026, by our own count. MSTE and HGE follow 7.',
     'A gate on a cable, a canal end plate, a dam with uplift, a barometer on a mountain, two soil samples, a triaxial test and a load on layered ground.',
   ] },
+  { version: '1.145.1', date: '2026-12-30', title: 'Corrections from the code check', points: [
+    'Notched timber joist: the notch factor is now squared, as in the 2015 American wood standard. The old formula gave too much strength. The wood chapter of NSCP 2015 was not read for this fix.',
+    'Five section and table numbers corrected in the earthquake, wind and wall problems.',
+    'Drain field: it now fails with less than 1.2 m of soil above the ground water, as the rules of the Sanitation Code ask. Before, it only warned.',
+    'Septic tank: look inside at least once a year. Water heater: the result now mentions a mixing valve from 49 °C.',
+  ] },
   { version: '1.145.0', date: '2026-12-30', title: 'Donate with GCash or Maya', points: [
     'The About page has a QR code for donations from GCash, Maya or a bank app, beside the Ko-fi link.',
     'A button saves the code, for visitors who read the page on the same phone. Donations stay optional and unlock nothing.',

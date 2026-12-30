@@ -84,7 +84,7 @@ export default {
     `Set the strength equal to the load: 1 − (0.8ℓ<sub>c</sub>/32h)² = ${v.Pu}/${g(r.P0)} = ${g(v.Pu / r.P0)}. So ℓ<sub>c</sub> = [32(${v.h})/0.8]√(1 − ${g(v.Pu / r.P0)})/1000 = ${say(r.Hm)} m. If the wall is longer than it is high, the code also limits its height to 25 times its thickness, here ${g(0.025 * v.h)} m.`,
   ],
 
-  refs: ['NSCP 2015, Section 414.5: simplified design method for walls'],
+  refs: ['NSCP 2015, Section 411.5.3: simplified design method for walls'],
 
   // Hand-solved: 0.3575(28)(200) = 2002 kN; ratio 0.45: 1596.6; ratio 0.5625: 1368.6; 1000 kN: 8 sqrt(1 - 0.4995) = 5.6596.
   reference_instance: { vars: { h: 200, H: 3.6, fc: 28, Pu: 1000 }, answers: ['1600', '1370', '5.66'] },

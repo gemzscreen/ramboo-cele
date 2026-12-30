@@ -1,4 +1,4 @@
-// Base shear spread over equal floors, NSCP 2015 Section 208.5.5, concrete moment frame.
+// Base shear spread over equal floors, NSCP 2015 Section 208.5.2.3, concrete moment frame.
 //   n  floors, h  height of each, m;  w  weight of each floor, kN;  q  base shear, % of the whole weight;  B  width of the building, m
 // Pure function. T, period, s;  V, kN;  Ft, extra force at the top;  F, forces from the first floor up (Ft in the last), kN;  M, overturning moment, kN m;  safe, half of the weight times the width over M.
 export function floorForces({ n, h, w, q, B }) {
