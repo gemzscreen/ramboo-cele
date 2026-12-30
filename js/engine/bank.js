@@ -1201,6 +1201,14 @@ import hgeHydroTidegate001 from '../../content/templates/hge/HGE-HYDRO-TIDEGATE-
 import hgeFlowConedrain001 from '../../content/templates/hge/HGE-FLOW-CONEDRAIN-001.js';
 import hgeFlowSuddenwide001 from '../../content/templates/hge/HGE-FLOW-SUDDENWIDE-001.js';
 import hgeFlowPondpipe001 from '../../content/templates/hge/HGE-FLOW-PONDPIPE-001.js';
+import psadTosHunggirder001 from '../../content/templates/psad/PSAD-TOS-HUNGGIRDER-001.js';
+import psadTosCrosspanel001 from '../../content/templates/psad/PSAD-TOS-CROSSPANEL-001.js';
+import psadTosTankwall001 from '../../content/templates/psad/PSAD-TOS-TANKWALL-001.js';
+import psadSteelBeamspacing001 from '../../content/templates/psad/PSAD-STEEL-BEAMSPACING-001.js';
+import psadSteelPlugwelds001 from '../../content/templates/psad/PSAD-STEEL-PLUGWELDS-001.js';
+import psadSomRubberpad001 from '../../content/templates/psad/PSAD-SOM-RUBBERPAD-001.js';
+import psadSomDrumstrip001 from '../../content/templates/psad/PSAD-SOM-DRUMSTRIP-001.js';
+import psadRcDuctilebeam001 from '../../content/templates/psad/PSAD-RC-DUCTILEBEAM-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -2481,6 +2489,14 @@ export const TEMPLATES = [
   hgeFlowConedrain001,
   hgeFlowSuddenwide001,
   hgeFlowPondpipe001,
+  psadTosHunggirder001,
+  psadTosCrosspanel001,
+  psadTosTankwall001,
+  psadSteelBeamspacing001,
+  psadSteelPlugwelds001,
+  psadSomRubberpad001,
+  psadSomDrumstrip001,
+  psadRcDuctilebeam001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

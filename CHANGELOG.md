@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.160.0 — 2026-12-30
+
+Eight new PSAD situations on theory of structures, steel, strength of materials and concrete. 1278 computed problem types in all. The corrections of v1.145.1 are included.
+
+- Theory of structures: a cable with a stiffening girder, a truss with crossed diagonals, and a tank wall held by its roof
+- Steel: the widest spacing of floor beams, and a short lap with side welds and plug welds
+- Strength of materials: a rubber pad below a bridge girder, and a steel strip wound on a drum
+- Reinforced concrete: the ductility of a beam
+- An independent examiner solved 72 instances blind and all 72 agree. The corrections to the wording and two figures are in
+
 ## v1.159.0 — 2026-12-30
 
 Eight new HGE situations on hydrostatics and fluid flow, the two topics that lag most behind the boards. 1270 computed problem types in all.

@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.160.0', date: '2026-12-30', title: 'Eight new PSAD situations, fifth set by board trend', points: [
+    'Structures and steel: a cable with a girder, crossed diagonals, a tank wall, floor beams and plug welds.',
+    'Strength and concrete: a rubber pad, a strip on a drum and the ductility of a beam.',
+  ] },
   { version: '1.159.0', date: '2026-12-30', title: 'Eight new HGE situations, seventh set by board trend', points: [
     'Hydrostatics: a gauge above its pipe, a box with a riser, a dam with drains, crest boards and a tide gate.',
     'Fluid flow: a conical tank, a sudden widening and a pond that empties through a pipe.',
