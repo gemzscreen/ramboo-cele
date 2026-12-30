@@ -4,6 +4,10 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.145.0 — 2026-12-30
+
+- **Donation QR code** in the About page, under Support: an InstaPay code for GCash, Maya and bank apps, next to the Ko-fi link, with a button that saves it for visitors on a phone. Only the code itself is in the repo, not the screenshot it came from. It is also kept for offline use
+
 ## v1.144.0 — 2026-12-29
 
 The Live page is sorted by topic, asked for by Gemz.
