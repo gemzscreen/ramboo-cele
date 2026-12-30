@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.148.0 — 2026-12-30
+
+Eight new PSAD situations with 24 questions for the two topics that lead the count of 12 sittings, theory of structures and steel. 1166 computed problem types in all.
+
+- Theory of structures: a six-panel truss with a sloping top chord, a wheel that rolls over two equal spans, a stair stringer with a landing, and a shed bent with knee braces
+- Steel: an angle welded along one leg, a column under three beams with the interaction equation, a beam with bolt holes in its tension flange, and a bay braced by crossing rods
+- An independent examiner solved 72 instances blind and all 72 agree. The corrections are in: hole sizes that belong to real bolts, clearer wording of the weld question, and clearer figures
+
 ## v1.147.0 — 2026-12-30
 
 Sixteen new MSTE problems for the topics that the boards ask more often than the bank covers. 1158 computed problem types in all.

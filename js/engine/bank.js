@@ -1089,6 +1089,14 @@ import msteSafeRollingtower001 from '../../content/templates/mste/MSTE-SAFE-ROLL
 import msteEconMotorhours001 from '../../content/templates/mste/MSTE-ECON-MOTORHOURS-001.js';
 import msteEconCoatlife001 from '../../content/templates/mste/MSTE-ECON-COATLIFE-001.js';
 import msteEconBondissue001 from '../../content/templates/mste/MSTE-ECON-BONDISSUE-001.js';
+import psadTosParker001 from '../../content/templates/psad/PSAD-TOS-PARKER-001.js';
+import psadTosContline001 from '../../content/templates/psad/PSAD-TOS-CONTLINE-001.js';
+import psadTosStringer001 from '../../content/templates/psad/PSAD-TOS-STRINGER-001.js';
+import psadTosKneebent001 from '../../content/templates/psad/PSAD-TOS-KNEEBENT-001.js';
+import psadSteelWeldedangle001 from '../../content/templates/psad/PSAD-STEEL-WELDEDANGLE-001.js';
+import psadSteelThreebeams001 from '../../content/templates/psad/PSAD-STEEL-THREEBEAMS-001.js';
+import psadSteelFlangeholes001 from '../../content/templates/psad/PSAD-STEEL-FLANGEHOLES-001.js';
+import psadSteelRodbay001 from '../../content/templates/psad/PSAD-STEEL-RODBAY-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -2256,6 +2264,14 @@ export const TEMPLATES = [
   msteEconMotorhours001,
   msteEconCoatlife001,
   msteEconBondissue001,
+  psadTosParker001,
+  psadTosContline001,
+  psadTosStringer001,
+  psadTosKneebent001,
+  psadSteelWeldedangle001,
+  psadSteelThreebeams001,
+  psadSteelFlangeholes001,
+  psadSteelRodbay001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
