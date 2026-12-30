@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.150.0', date: '2026-12-30', title: 'Eight new PSAD situations: concrete and strength of materials', points: [
+    'Reinforced concrete: compression steel, punching of a flat slab, a column to be sized, a trapezoidal beam and sloping stirrups.',
+    'Strength of materials: stresses where web meets flange, a shaft with two gears and a beam with a loaded overhang.',
+  ] },
   { version: '1.149.0', date: '2026-12-30', title: 'Eight new HGE situations: flow and soil', points: [
     'Fluid flow: a pipeline over a hill, a V-shaped road ditch and the jet from a hole in a tank.',
     'Soils: three triaxial test situations, a clay core that dries, and clay between two water levels.',

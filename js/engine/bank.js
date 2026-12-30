@@ -1105,6 +1105,14 @@ import hgeSoilFailureline001 from '../../content/templates/hge/HGE-SOIL-FAILUREL
 import hgeSoilShortersample001 from '../../content/templates/hge/HGE-SOIL-SHORTERSAMPLE-001.js';
 import hgeSoilDryingcore001 from '../../content/templates/hge/HGE-SOIL-DRYINGCORE-001.js';
 import hgeStressTwowaters001 from '../../content/templates/hge/HGE-STRESS-TWOWATERS-001.js';
+import psadRcTwosteels001 from '../../content/templates/psad/PSAD-RC-TWOSTEELS-001.js';
+import psadRcSlabpunch001 from '../../content/templates/psad/PSAD-RC-SLABPUNCH-001.js';
+import psadRcColumnsize001 from '../../content/templates/psad/PSAD-RC-COLUMNSIZE-001.js';
+import psadRcTrapbeam001 from '../../content/templates/psad/PSAD-RC-TRAPBEAM-001.js';
+import psadRcSlopedstirrups001 from '../../content/templates/psad/PSAD-RC-SLOPEDSTIRRUPS-001.js';
+import psadSomWebjunction001 from '../../content/templates/psad/PSAD-SOM-WEBJUNCTION-001.js';
+import psadSomGearshaft001 from '../../content/templates/psad/PSAD-SOM-GEARSHAFT-001.js';
+import psadSomOverhangtip001 from '../../content/templates/psad/PSAD-SOM-OVERHANGTIP-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -2288,6 +2296,14 @@ export const TEMPLATES = [
   hgeSoilShortersample001,
   hgeSoilDryingcore001,
   hgeStressTwowaters001,
+  psadRcTwosteels001,
+  psadRcSlabpunch001,
+  psadRcColumnsize001,
+  psadRcTrapbeam001,
+  psadRcSlopedstirrups001,
+  psadSomWebjunction001,
+  psadSomGearshaft001,
+  psadSomOverhangtip001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

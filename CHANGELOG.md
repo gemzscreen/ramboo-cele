@@ -4,6 +4,14 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.150.0 — 2026-12-30
+
+Eight new PSAD situations with 24 questions for two topics that the count of 12 sittings shows as thin, reinforced concrete and strength of materials. 1182 computed problem types in all.
+
+- Reinforced concrete: a beam of limited depth with compression steel, punching of a flat slab at an inner column, a square tied column to be sized, a beam with a trapezoidal section, and stirrups that slope
+- Strength of materials: principal stress at the top of the web of an I-beam, a stepped shaft with two gears, and a beam with a loaded overhang
+- An independent examiner solved 72 instances and all 72 agree. The corrections are in: clearer wording of four questions, realistic web stresses, and the slab bars drawn at the top over the column
+
 ## v1.149.0 — 2026-12-30
 
 Eight new HGE situations with 24 questions for the topics that the count shows as thin, fluid flow, soil strength, soil properties and stresses in soil. 1174 computed problem types in all.
