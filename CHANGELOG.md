@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.152.0 — 2026-12-30
+
+Sixteen new MSTE problems, most of them in construction management, physics and safety. 1206 computed problem types in all.
+
+- Construction management: lost float, cost of reused forms, maturity of concrete, pressure of a concrete pump, the morning rush at a hoist, and the labor peak factor
+- Physics: a spring buffer, fuel of a generator, steam curing, a road radar, and the temperature of a motor winding
+- Safety and economy: a forklift with a long load, fresh air in a tunnel, blasting near a house, a new wall in the wind, and a solar roof with growing savings
+- An independent examiner solved 48 instances blind. 45 agreed at once. The other three were one question about the payback years that could be read in two ways, and its wording now says which value is asked. Six other wordings were made clearer
+
 ## v1.151.0 — 2026-12-30
 
 Eight new HGE situations with 24 questions for the topics where the bank is still far below the share of the board, hydrostatics, soil properties and stresses in soil. 1190 computed problem types in all.

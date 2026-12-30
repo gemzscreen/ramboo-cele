@@ -1121,6 +1121,22 @@ import hgeSoilAddwater001 from '../../content/templates/hge/HGE-SOIL-ADDWATER-00
 import hgeSoilDryweights001 from '../../content/templates/hge/HGE-SOIL-DRYWEIGHTS-001.js';
 import hgeStressDugsand001 from '../../content/templates/hge/HGE-STRESS-DUGSAND-001.js';
 import hgeStressLongdike001 from '../../content/templates/hge/HGE-STRESS-LONGDIKE-001.js';
+import msteCmFloateater001 from '../../content/templates/mste/MSTE-CM-FLOATEATER-001.js';
+import msteCmFormreuse001 from '../../content/templates/mste/MSTE-CM-FORMREUSE-001.js';
+import msteCmCoolnights001 from '../../content/templates/mste/MSTE-CM-COOLNIGHTS-001.js';
+import msteCmPumpline001 from '../../content/templates/mste/MSTE-CM-PUMPLINE-001.js';
+import msteCmHoistrush001 from '../../content/templates/mste/MSTE-CM-HOISTRUSH-001.js';
+import msteCmLaborpeak001 from '../../content/templates/mste/MSTE-CM-LABORPEAK-001.js';
+import mstePhysBufferdrop001 from '../../content/templates/mste/MSTE-PHYS-BUFFERDROP-001.js';
+import mstePhysGensetfuel001 from '../../content/templates/mste/MSTE-PHYS-GENSETFUEL-001.js';
+import mstePhysSteamcure001 from '../../content/templates/mste/MSTE-PHYS-STEAMCURE-001.js';
+import mstePhysRadartrap001 from '../../content/templates/mste/MSTE-PHYS-RADARTRAP-001.js';
+import mstePhysHotwinding001 from '../../content/templates/mste/MSTE-PHYS-HOTWINDING-001.js';
+import msteSafeForklift001 from '../../content/templates/mste/MSTE-SAFE-FORKLIFT-001.js';
+import msteSafeFumefan001 from '../../content/templates/mste/MSTE-SAFE-FUMEFAN-001.js';
+import msteSafeBlastshake001 from '../../content/templates/mste/MSTE-SAFE-BLASTSHAKE-001.js';
+import msteSafeFreewall001 from '../../content/templates/mste/MSTE-SAFE-FREEWALL-001.js';
+import msteEconSolarroof001 from '../../content/templates/mste/MSTE-ECON-SOLARROOF-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -2320,6 +2336,22 @@ export const TEMPLATES = [
   hgeSoilDryweights001,
   hgeStressDugsand001,
   hgeStressLongdike001,
+  msteCmFloateater001,
+  msteCmFormreuse001,
+  msteCmCoolnights001,
+  msteCmPumpline001,
+  msteCmHoistrush001,
+  msteCmLaborpeak001,
+  mstePhysBufferdrop001,
+  mstePhysGensetfuel001,
+  mstePhysSteamcure001,
+  mstePhysRadartrap001,
+  mstePhysHotwinding001,
+  msteSafeForklift001,
+  msteSafeFumefan001,
+  msteSafeBlastshake001,
+  msteSafeFreewall001,
+  msteEconSolarroof001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
