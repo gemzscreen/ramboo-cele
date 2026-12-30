@@ -1153,6 +1153,14 @@ import hgeFlowPipetochoose001 from '../../content/templates/hge/HGE-FLOW-PIPETOC
 import hgeFlowRiser001 from '../../content/templates/hge/HGE-FLOW-RISER-001.js';
 import hgeSoilCloseddrain001 from '../../content/templates/hge/HGE-SOIL-CLOSEDDRAIN-001.js';
 import hgeSoilMixsoils001 from '../../content/templates/hge/HGE-SOIL-MIXSOILS-001.js';
+import psadTosKtruss001 from '../../content/templates/psad/PSAD-TOS-KTRUSS-001.js';
+import psadTosHingedrop001 from '../../content/templates/psad/PSAD-TOS-HINGEDROP-001.js';
+import psadTosProppedpoint001 from '../../content/templates/psad/PSAD-TOS-PROPPEDPOINT-001.js';
+import psadTosUnevencable001 from '../../content/templates/psad/PSAD-TOS-UNEVENCABLE-001.js';
+import psadSteelLoadstiffeners001 from '../../content/templates/psad/PSAD-STEEL-LOADSTIFFENERS-001.js';
+import psadSteelBoltring001 from '../../content/templates/psad/PSAD-STEEL-BOLTRING-001.js';
+import psadSteelWeldthreesides001 from '../../content/templates/psad/PSAD-STEEL-WELDTHREESIDES-001.js';
+import psadRcConcretehanger001 from '../../content/templates/psad/PSAD-RC-CONCRETEHANGER-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -2384,6 +2392,14 @@ export const TEMPLATES = [
   hgeFlowRiser001,
   hgeSoilCloseddrain001,
   hgeSoilMixsoils001,
+  psadTosKtruss001,
+  psadTosHingedrop001,
+  psadTosProppedpoint001,
+  psadTosUnevencable001,
+  psadSteelLoadstiffeners001,
+  psadSteelBoltring001,
+  psadSteelWeldthreesides001,
+  psadRcConcretehanger001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

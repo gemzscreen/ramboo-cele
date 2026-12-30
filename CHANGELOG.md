@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.155.0 — 2026-12-30
+
+Eight new PSAD situations with 24 questions for the topics that lead the count of 12 sittings. 1230 computed problem types in all.
+
+- Theory of structures: a K-truss, a beam with a hinge that sinks, a propped cantilever with one load anywhere, and a cable with supports at different heights
+- Steel: stiffeners under a heavy load, a pole on a ring of anchor bolts, and a flat bar welded on three sides
+- Reinforced concrete: a concrete hanger in pure tension
+- An independent examiner solved 72 instances blind and all 72 agree. The corrections are in: clearer wording of the K-truss, the stiffeners and the weld length, and three better figures
+
 ## v1.154.0 — 2026-12-30
 
 Eight new HGE situations with 24 questions for the topics that come up often on the boards but have few problem types. 1222 computed problem types in all.
