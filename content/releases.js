@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.148.0', date: '2026-12-30', title: 'Eight new PSAD situations: structures and steel', points: [
+    'Theory of structures: a truss with a sloping top chord, a wheel on a two-span beam, a stair stringer and a shed with knee braces.',
+    'Steel: a welded angle, a column with beams on three sides, a beam with bolt holes and a bay braced by rods.',
+  ] },
   { version: '1.147.0', date: '2026-12-30', title: 'Sixteen new MSTE problems by board share', points: [
     'Construction management: chance to finish on time, crews that overlap, truckloads, wheel grip, slipforming, pile rigs, progress curves and more.',
     'Safety and economics: the hidden cost of an accident, a scaffold on wheels, a better motor, two paints and a bond issue.',
