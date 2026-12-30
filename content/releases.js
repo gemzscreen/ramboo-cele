@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.152.0', date: '2026-12-30', title: 'Sixteen new MSTE problems', points: [
+    'Construction management: float, reused forms, maturity, a concrete pump, a busy hoist and the labor peak.',
+    'Physics, safety and economy: buffers, generators, steam, radar, motors, a forklift, tunnel air, blasting, a new wall and a solar roof.',
+  ] },
   { version: '1.151.0', date: '2026-12-30', title: 'Eight new HGE situations: hydrostatics and soil', points: [
     'Hydrostatics: a parabolic dam face, a V-shaped trough with ties, a gauge with two liquids and a half-round plate.',
     'Soils: a fill after rain, relative density from dry unit weights, sand after digging and a long dike on clay.',
