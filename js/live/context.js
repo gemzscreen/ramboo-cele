@@ -872,7 +872,7 @@ export const LIVE_CONTEXT = {
   },
   septic: {
     seen: 'Houses and schools without a sewer line. A truck must be able to reach the manholes, and the tank must be pumped on schedule and not when it backs up into the bathroom.',
-    rules: ['Sludge and scum = 0.04 m³ · persons · years', 'Time of stay = (V − sludge and scum)/Q', 'Empty it when about half is taken, or before'],
+    rules: ['Sludge and scum = 0.04 m³ · persons · years', 'Time of stay = (V − sludge and scum)/Q', 'Empty it when half is taken, or when the scum is within 7.5 cm of the bottom of the outlet tee (Sanitation Code rules, Chapter XVII)'],
   },
   liftpit: {
     seen: 'Basements with toilets, malls, and houses that lie lower than the street. When the power fails the pit fills, so hospitals and hotels put these pumps on the generator.',
@@ -880,7 +880,7 @@ export const LIVE_CONTEXT = {
   },
   drainfield: {
     seen: 'Houses, resorts and farms without a sewer. A strip of greener grass, soft ground or a smell over the trench is the first sign that it no longer takes the water.',
-    rules: ['Bottom area = Q/s', 'With standing water: Q = s · L · (B + 2h)', 's from the percolation test, for septic tank water'],
+    rules: ['Bottom area = Q/s', 'With standing water: Q = s · L · (B + 2h)', 'At least 1.2 m from the bottom of the trench to the ground water (Sanitation Code rules, Chapter XVII)', 's from the percolation test, for septic tank water'],
   },
   backflow: {
     seen: 'Garden hoses in pails and pools, hand showers that lie in the tub, and hoses that mix pesticides. Laboratories, hospitals and car washes usually need a backflow preventer.',

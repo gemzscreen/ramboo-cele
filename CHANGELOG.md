@@ -4,6 +4,17 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.145.1 — 2026-12-30
+
+Corrections from the code check asked for by Gemz.
+
+- Drain field: fails when less than 1.2 m of soil is left between the trench and the ground water (rules of the Sanitation Code, PD 856, Chapter XVII, Sections 3.2.3(c) and 4.2.1(e)(iii)). It failed only below 0.6 m and warned up to 1.2 m
+- Septic tank: "every 3 to 5 years" had no source. It now says to look inside at least once a year and to empty it when half is taken or the scum comes near the outlet (Sections 4.1.6(b) and 4.1.7(b))
+- Notched timber joist (`PSAD-CODE-NOTCH-001`): the notch factor is squared, (2/3)F_v·b·d′(d′/d)², as in NDS 2015 Section 3.4.3.2(a), the American standard behind the wood chapter. The old form without the square gave 11 to 33% more strength. The three answers, the wrong choices, the solution and the hand check are new. The wood chapter of NSCP 2015 itself was not read
+- Section numbers: vertical distribution of the earthquake force is 208.5.2.3 (was 208.5.5) and the near-source factors are in Tables 208-5 and 208-6 (was 208-4 and 208-5), read in NSCP 2015; the solid sign is in 207D (was 207E); the simplified wall method is in 411.5.3 (was 414.5)
+- Water pressure: names the 103 kPa of Section 607.1 of the plumbing code
+- Water heater: the result agrees with the text of the figure, which says that water above about 49 °C can scald
+
 ## v1.145.0 — 2026-12-30
 
 - **Donation QR code** in the About page, under Support: an InstaPay code for GCash, Maya and bank apps, next to the Ko-fi link, with a button that saves it for visitors on a phone. Only the code itself is in the repo, not the screenshot it came from. It is also kept for offline use
