@@ -814,7 +814,7 @@ export const LIVE_VERDICTS = {
   roofpressure: (v, r) => (r.top < 20 ? ['fail', 'Nothing but a drip upstairs', `The top tap has ${n3(r.top)} kPa while water runs. The heater will not light and the shower does not work.`]
     : r.low0 > 550 ? ['fail', 'Too much pressure downstairs', `The lowest tap has ${n0(r.low0)} kPa, above the usual limit of 550. Hoses burst and valves hammer. The lower floors need a regulator.`]
       : r.top < 55 ? ['warn', 'A weak shower upstairs', `The top tap has ${n3(r.top)} kPa, and even a plain faucet wants about 55. The floors below have more.`]
-        : r.top < 103 ? ['note', 'Enough for a plain faucet', `The top tap has ${n3(r.top)} kPa while water runs. Flush valves, heaters and many showers want about 103 kPa (15 psi), and so do codes that follow the UPC.`]
+        : r.top < 103 ? ['note', 'Enough for a plain faucet', `The top tap has ${n3(r.top)} kPa while water runs. The plumbing code asks for at least 103 kPa (15 psi) after losses, or else a tank and booster pump (Section 607.1).`]
         : ['ok', 'Good pressure on every floor', `From ${n3(r.top)} kPa at the top to ${n0(r.low0)} kPa at the bottom, without a pump running.`]),
   ptrap: (v, r) => (r.a >= v.H ? ['fail', 'The trap is dry', `After ${v.days} days without use the water is gone, and the gas of the sewer comes into the room. Pour in a pail of water.`]
     : r.open && v.s > 0 ? ['fail', 'The trap is sucked empty', `The suction of ${v.s} mm is more than the ${n3(r.suck)} mm it can take. The basin gurgles and then the smell comes. The drain needs a vent.`]
@@ -840,8 +840,8 @@ export const LIVE_VERDICTS = {
   septic: (v, r) => (r.clear < 0.005 * v.V ? ['fail', 'The tank is full of sludge', 'Solids go straight through, clog the soil and come up in the yard or in the bathroom. It should have been emptied long ago.']
     : r.hours < 24 ? ['fail', 'The water does not rest', `It stays ${n3(r.hours)} hours, and the solids need about a day to sink. They leave with the water and clog the soil outside. ${v.yr > 0.05 && 24 * v.V >= 24 * r.day ? 'Empty the tank.' : 'The tank is too small.'}`]
       : v.yr >= r.half ? ['warn', 'Time to empty it', 'Sludge and scum fill half of the tank or more. Call the truck before the solids reach the outlet.']
-        : v.yr > 5 ? ['warn', 'Have it checked', `By this estimate there is room for ${n3(r.half - v.yr)} more years, but most rules ask for emptying every 3 to 5 years.`]
-          : ['ok', 'The tank does its work', `The water rests for ${n3(r.hours)} hours. ${r.half > 5 ? 'Look into it each year, and empty it every 3 to 5 years even if it is not half full.' : `Half of the tank will be taken after ${n3(r.half)} years. Empty it by then.`}`]),
+        : v.yr > 5 ? ['warn', 'Have it checked', `By this estimate there is room for ${n3(r.half - v.yr)} more years. Do not trust the estimate alone: the rules of the Sanitation Code ask for a look inside at least once a year.`]
+          : ['ok', 'The tank does its work', `The water rests for ${n3(r.hours)} hours. ${r.half > 5 ? 'Look into it at least once a year, and empty it when half is taken or when the scum comes near the outlet.' : `Half of the tank will be taken after ${n3(r.half)} years. Empty it by then.`}`]),
   liftpit: (v, r) => (r.over > 0.5 ? ['fail', 'The pit runs over', `Waste water comes out of the lowest toilets and floor drains. The pump lifts ${v.qp.toFixed(1)} L/s and ${v.qi.toFixed(1)} L/s come in.`]
     : r.te === null ? ['fail', 'The pump cannot keep up', `${v.qi.toFixed(1)} L/s come in and it lifts ${v.qp.toFixed(1)}. After the upper float the level keeps rising until the pit runs over.`]
       : r.starts > 12 ? ['warn', 'The pump starts too often', `It starts ${n3(r.starts)} times an hour, once every ${n3(60 / r.starts)} min. The motor has no time to cool. Set the floats farther apart.`]
@@ -849,11 +849,10 @@ export const LIVE_VERDICTS = {
           : r.tf > 60 ? ['warn', 'The waste water gets old', `It waits up to ${n0(r.tf)} min. It starts to rot, smells and eats the concrete. Set the upper float lower.`]
             : ['ok', 'The pump keeps up', `The pump starts ${n3(r.starts)} times an hour and runs ${n3(r.te)} min each time.`]),
   drainfield: (v, r) => (r.h > 0.45 ? ['fail', 'The water comes up in the yard', `The trench would need ${n3(r.h)} m of standing water, more than its gravel can hold. It takes ${n0(r.need)} m in all, split into several trenches.`]
-    : v.g < 0.6 ? ['fail', 'Germs reach the ground water', `Only ${v.g.toFixed(1)} m of soil are left above the ground water. The water arrives there almost as it left the tank. Build a raised bed or treat it first.`]
+    : v.g < 1.2 ? ['fail', v.g < 0.6 ? 'Germs reach the ground water' : 'Too close to the ground water', `${v.g < 0.05 ? 'No soil is' : `Only ${v.g.toFixed(1)} m of soil are`} left above the ground water. The rules of the Sanitation Code ask for at least 1.2 m below the trench. ${v.g < 0.6 ? 'The water arrives there almost as it left the tank.' : 'In the wet season the ground water rises still more.'} Find a higher place or treat the water first.`]
       : r.h > 0 ? ['warn', 'The trench is too short', `Water stands ${n3(r.h)} m deep all the time. The soil clogs faster, and in a few years it comes up. Give it ${n0(r.need)} m.`]
-        : v.g < 1.2 ? ['warn', 'Little soil to clean the water', `The trench is long enough, but ${v.g.toFixed(1)} m of soil is thin. In the wet season the ground water rises still more.`]
-          : r.wet > 0.85 ? ['warn', 'Just enough, nothing in reserve', `${n0(100 * r.wet)}% of the bottom is in use from the first day. The soil takes less as the years pass, so make the trench longer.`]
-            : ['ok', 'The soil does the cleaning', `${n0(100 * r.wet)}% of the bottom is in use, and the water passes ${v.g.toFixed(1)} m of soil before it meets the ground water.`]),
+        : r.wet > 0.85 ? ['warn', 'Just enough, nothing in reserve', `${n0(100 * r.wet)}% of the bottom is in use from the first day. The soil takes less as the years pass, so make the trench longer.`]
+          : ['ok', 'The soil does the cleaning', `${n0(100 * r.wet)}% of the bottom is in use, and the water passes ${v.g.toFixed(1)} m of soil before it meets the ground water.`]),
   backflow: (v, r) => (r.air ? ['ok', 'The breaker saves the main', 'Air comes in at the faucet and the siphon breaks. The dirty water stays in the pail.']
     : r.Q < 0 ? ['fail', 'Dirty water enters the main', `${n3(-r.Q)} L a minute go from the pail into the pipe. The neighbors may drink it when the pressure comes back.`]
       : v.b ? ['ok', 'Protected', 'Clean water runs out. If the main fails, the vacuum breaker lets in air and nothing comes back.']
@@ -866,8 +865,8 @@ export const LIVE_VERDICTS = {
   heater: (v, r) => (r.lost > 0 ? ['fail', v.C ? 'The expansion tank is too small' : 'The relief valve opens', `${n3(r.lost)} L go out through the valve at each heating. If the valve were stuck, the heater could burst. ${v.C ? 'Give it' : 'Fit an expansion tank of'} ${n3(r.need)} L.`]
     : r.p > 550 ? ['warn', 'High pressure at each heating', `The gauge climbs from ${v.p0} to ${n0(r.p)} kPa. About 550 kPa is a common limit for faucets. Use a larger tank${v.p0 > 400 ? ' and a pressure regulator' : ''}.`]
       : v.T > 60 ? ['warn', 'The water can scald', `At ${v.T} °C skin burns in a few seconds or less. The pressure is fine, but a mixing valve is needed before the taps.`]
-        : v.T < 50 ? ['note', 'Lukewarm water', `The pressure is fine at ${n0(r.p)} kPa. For long storage, 60 °C is the usual advice, since Legionella bacteria can grow in water below about 50 °C.`]
-          : ['ok', 'The tank takes the growth', `The gauge moves only from ${v.p0} to ${n0(r.p)} kPa, and the relief valve stays shut.`]),
+        : v.T < 50 ? ['note', 'Lukewarm water', `The pressure is fine at ${n0(r.p)} kPa. For long storage, 60 °C is the usual advice, since Legionella bacteria can grow in water below about 50 °C.${v.T >= 49 ? ' It can already scald, so fit a mixing valve before the taps.' : ''}`]
+          : ['ok', 'The tank takes the growth', `The gauge moves only from ${v.p0} to ${n0(r.p)} kPa, and the relief valve stays shut.${v.T >= 49 ? ' Fit a mixing valve before the taps: water this hot can scald.' : ''}`]),
   downspout: (v, r) => (r.h > v.G ? ['fail', 'The gutter runs over', `The outlet can take ${n3(r.Qmax)} L/s and ${n3(r.Q)} L/s come in. The rest falls on the wall and into the ceiling. Use a wider outlet or a second one.`]
     : r.Q > r.Qmax / 2 ? ['warn', 'Little room for leaves', `The water is ${n3(r.h)} mm deep in a gutter of ${v.G} mm. Leaves over half of the outlet, or rain above ${n0(r.imax)} mm/h, make it run over.`]
       : ['ok', 'The gutter keeps up', `It would take rain of ${n0(r.imax)} mm/h to fill it. Ten minutes of this rain give ${n3((v.i * v.A) / 6000)} m³ for the tank.`]),

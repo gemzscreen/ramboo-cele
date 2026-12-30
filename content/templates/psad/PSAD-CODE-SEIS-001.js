@@ -29,7 +29,7 @@ export default {
   },
   constraints: [
     { rule: 'Cv = 0.64 Nv, as in Table 208-8 for soil profile SD', test: (v) => Math.abs(v.Cv - 0.64 * v.Nv) < 1e-6 },
-    { rule: 'Ca = 0.44 Na, with Na and Nv from the same source type and distance (Tables 208-4 and 208-5)', test: (v) => Math.abs(v.Ca - 0.44 * { 1: 1, 1.2: 1, 1.4: 1.1, 1.6: 1.2 }[v.Nv]) < 1e-6 },
+    { rule: 'Ca = 0.44 Na, with Na and Nv from the same source type and distance (Tables 208-5 and 208-6)', test: (v) => Math.abs(v.Ca - 0.44 * { 1: 1, 1.2: 1, 1.4: 1.1, 1.6: 1.2 }[v.Nv]) < 1e-6 },
     { rule: 'period not over 0.7 s, so there is no top force', test: (v) => model(v).T <= 0.69 },
     { rule: 'the two base shear expressions differ by at least 5%', test: (v) => { const r = model(v); return Math.abs(r.V1 / r.Vmax - 1) >= 0.05; } },
   ],
@@ -86,7 +86,7 @@ export default {
     `With equal weights and equal storeys the shares are ${Array.from({ length: v.n }, (_, i) => i + 1).join(', ')} from the bottom up, so the roof takes ${v.n}/${(v.n * (v.n + 1)) / 2} of V: ${g(r.V)}(${v.n})/${(v.n * (v.n + 1)) / 2} = ${f(r.roof)} kN.`,
   ],
 
-  refs: ['NSCP 2015 Section 208.5.2: static force procedure, base shear and period (Method A)', 'NSCP 2015 Section 208.5.5: vertical distribution of force'],
+  refs: ['NSCP 2015 Section 208.5.2: static force procedure, base shear and period (Method A)', 'NSCP 2015 Section 208.5.2.3: vertical distribution of force'],
 
   // Hand-solved: T = 0.0731(12^0.75 = 6.44742) = 0.47131 s; V1 = 7680/(8.5 x 0.47131) = 1917.1; limit 2.5(0.44)(12000)/8.5 = 1552.9 governs; roof 1552.9(4/10) = 621.2.
   reference_instance: { vars: { n: 4, h: 3, W: 12000, Ca: 0.44, Nv: 1, Cv: 0.64 }, answers: ['0.471', '1550', '621'] },

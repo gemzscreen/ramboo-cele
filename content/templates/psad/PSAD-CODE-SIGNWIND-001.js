@@ -81,7 +81,7 @@ export default {
     `φF<sub>y</sub>Z = M: Z = ${g(r.M)}(10⁶)/[0.90(${v.Fy})] = ${say(r.Z)} × 10³ mm³.`,
   ],
 
-  refs: ['NSCP 2015 Section 207E: solid freestanding signs, F = qGC_fA', 'NSCP 2015 Section 506.2: flexure, yielding'],
+  refs: ['NSCP 2015 Section 207D: solid freestanding signs, F = qGC_fA', 'NSCP 2015 Section 506.2: flexure, yielding'],
 
   // Hand-solved: 1.8(0.85)(1.8)(32) = 88.13; 44.06(7) = 308.4; 308.4/0.2232 = 1382.
   reference_instance: { vars: { b: 8, h: 4, c: 5, q: 1.8, Cf: 1.8, Fy: 248 }, answers: ['88.1', '308', '1380'] },

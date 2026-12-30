@@ -85,7 +85,7 @@ export default {
     `Overturning: ${g(r.F1)}(${g(r.H[0])}) + ${g(r.F2)}(${g(r.H[1])}) + ${g(r.F3)}(${g(r.H[2])}) = ${say(r.M)} kN·m.`,
   ],
 
-  refs: ['NSCP 2015 Section 208.5.5: vertical distribution of force'],
+  refs: ['NSCP 2015 Section 208.5.2.3: vertical distribution of force'],
 
   // Hand-solved: 4000 + 7000 + 5000 = 16,000; 620(5/16) = 193.75; 271.25 + 193.75 = 465; 155(4) + 271.25(7) + 193.75(10) = 4456.
   reference_instance: { vars: { V: 620, w: 1000, wr: 500, h1: 4, h: 3, T: 0.5 }, answers: ['194', '465', '4460'] },
