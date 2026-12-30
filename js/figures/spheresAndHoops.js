@@ -1,4 +1,4 @@
-// Exam figures: tank of two half-spheres, tank walls held by rods, pipe of wood with hoops, sandbag dike, orifice plate in a pipe, two pipes in a row, cone test for the liquid limit, stressed element below a slope. Givens only.
+// Exam figures: tank of two half-spheres, tank walls held by rods, sandbag dike, orifice plate in a pipe, two pipes in a row, cone test for the liquid limit, stressed element below a slope. Givens only.
 import { metres as m, svgFigure, verticalDimension, dimensionLine, dimText, inkText, line, rect, loadArrow } from './parts.js';
 
 const n = (x) => x.toFixed(1);
@@ -16,12 +16,6 @@ export function figTankRods({ H, l, u }) {
   const [a, b, t, f] = [120, 330, 40, 220]; const k = (f - t) / H; const [yl, yu] = [R(f - l * k), R(f - u * k)];
   return svgFigure({ height: 252, label: `Section through a long tank full of water, ${m(H)} m deep. Two rows of steel rods tie the walls together, ${m(l)} m and ${m(u)} m above the floor.`,
     body: rect('fig-water', a, t, b - a, f - t) + rect('fig-member', a - 8, t - 12, 8, f - t + 12) + rect('fig-member', b, t - 12, 8, f - t + 12) + rect('fig-wall', a - 30, f, b - a + 60, 12) + line('fig-ink', a, t, b, t) + line('fig-line-ink', a - 14, yl, b + 14, yl) + line('fig-line-ink', a - 14, yu, b + 14, yu) + dimText((a + b) / 2, yu - 8, 'upper rods', 'middle') + dimText((a + b) / 2, yl - 8, 'lower rods', 'middle') + verticalDimension({ x: 76, ys: [t, f], labels: [''] }) + dimText(66, (t + f) / 2 + 5, `${m(H)} m`, 'end') + verticalDimension({ x: 366, ys: [yl, f], labels: [`${m(l)} m`] }) + verticalDimension({ x: 440, ys: [yu, f], labels: [''] }) + dimText(432, yu - 8, `${m(u)} m`, 'middle') });
-}
-
-export function figWoodPipe({ D, d }) {
-  const [x, y, h] = [40, 60, 100]; let s = ''; for (let i = 1; i < 5; i++) s += line('fig-ink', x, y + (h * i) / 5, x + 250, y + (h * i) / 5);
-  return svgFigure({ height: 226, label: `Pipe of wooden boards with an inside diameter of ${D} mm, held together by round steel hoops of ${d} mm.`,
-    body: rect('fig-member', x, y, 250, h) + s + [1, 2, 3, 4, 5].map((i) => rect('fig-ink-fill', x + i * 42 - 2, y - 4, 4, h + 8)).join('') + dimensionLine({ y: y + h + 30, xs: [x + 82, x + 124], above: [], below: 'spacing ?' }) + `<circle class="fig-member" cx="400" cy="${y + 50}" r="58"/><circle class="fig-water" cx="400" cy="${y + 50}" r="46"/><circle class="fig-hole-open" cx="400" cy="${y + 50}" r="46"/>` + dimensionLine({ y: y + 50, xs: [354, 446], above: [], below: `${D} mm` }) + dimText(x + 82, 40, `hoops, bar of ${d} mm`, 'middle') + dimText(400, y + 134, 'section', 'middle') });
 }
 
 export function figBagDike({ b, B, H, y }) {

@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.157.0 — 2026-12-30
+
+Nine new HGE situations with 27 questions, and one taken out again. 1246 computed problem types in all.
+
+- Stresses in soil: sand over clay with given voids, four columns on a square, damp soil above the water table, and two footings side by side
+- Soil properties and strength: mine waste in a pond, sand of two minerals, quick triaxial tests, and a sample with a measured slip plane
+- Hydrostatics: a loaded ram that stores pressure water. It replaces the wooden pipe with hoops of v1.156.0, which was too close to an older PSAD situation
+- An independent examiner solved the instances blind and all agree. The corrections are in: more realistic loads and strengths, clearer wording, and three better figures
+
 ## v1.156.0 — 2026-12-30
 
 Eight new HGE situations with 24 questions for the topics that come up often on the boards but have few problem types. 1238 computed problem types in all.

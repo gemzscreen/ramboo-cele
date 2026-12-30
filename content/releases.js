@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.157.0', date: '2026-12-30', title: 'Nine new HGE situations, mostly soil mechanics', points: [
+    'Stresses in soil: layers with given voids, four columns, damp soil and two footings side by side.',
+    'Soil and water: a tailings pond, sand of two minerals, quick tests, a slip plane and a loaded ram.',
+  ] },
   { version: '1.156.0', date: '2026-12-30', title: 'Eight new HGE situations: hydrostatics, flow and soil, second set', points: [
     'Hydrostatics: a tank of two half-spheres, a tank held by rods, a wooden pipe with hoops and a sandbag dike.',
     'Fluid flow and soil: an orifice plate, one pipe for two, the falling cone test and a stressed sand element.',

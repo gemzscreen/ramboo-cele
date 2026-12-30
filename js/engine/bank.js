@@ -1163,12 +1163,20 @@ import psadSteelWeldthreesides001 from '../../content/templates/psad/PSAD-STEEL-
 import psadRcConcretehanger001 from '../../content/templates/psad/PSAD-RC-CONCRETEHANGER-001.js';
 import hgeHydroTwohalves001 from '../../content/templates/hge/HGE-HYDRO-TWOHALVES-001.js';
 import hgeHydroTankrods001 from '../../content/templates/hge/HGE-HYDRO-TANKRODS-001.js';
-import hgeHydroWoodpipe001 from '../../content/templates/hge/HGE-HYDRO-WOODPIPE-001.js';
 import hgeHydroBagdike001 from '../../content/templates/hge/HGE-HYDRO-BAGDIKE-001.js';
 import hgeFlowPlatemeter001 from '../../content/templates/hge/HGE-FLOW-PLATEMETER-001.js';
 import hgeFlowOnepipefortwo001 from '../../content/templates/hge/HGE-FLOW-ONEPIPEFORTWO-001.js';
 import hgeSoilConetest001 from '../../content/templates/hge/HGE-SOIL-CONETEST-001.js';
 import hgeSoilSoilelement001 from '../../content/templates/hge/HGE-SOIL-SOILELEMENT-001.js';
+import hgeHydroRamstore001 from '../../content/templates/hge/HGE-HYDRO-RAMSTORE-001.js';
+import hgeStressVoidlayers001 from '../../content/templates/hge/HGE-STRESS-VOIDLAYERS-001.js';
+import hgeStressFourcolumns001 from '../../content/templates/hge/HGE-STRESS-FOURCOLUMNS-001.js';
+import hgeStressDampsoil001 from '../../content/templates/hge/HGE-STRESS-DAMPSOIL-001.js';
+import hgeStressSharedsoil001 from '../../content/templates/hge/HGE-STRESS-SHAREDSOIL-001.js';
+import hgeSoilTailingspond001 from '../../content/templates/hge/HGE-SOIL-TAILINGSPOND-001.js';
+import hgeSoilTwominerals001 from '../../content/templates/hge/HGE-SOIL-TWOMINERALS-001.js';
+import hgeSoilQuicktests001 from '../../content/templates/hge/HGE-SOIL-QUICKTESTS-001.js';
+import hgeSoilSlipplane001 from '../../content/templates/hge/HGE-SOIL-SLIPPLANE-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -2410,12 +2418,21 @@ export const TEMPLATES = [
   psadRcConcretehanger001,
   hgeHydroTwohalves001,
   hgeHydroTankrods001,
-  hgeHydroWoodpipe001,
+  
   hgeHydroBagdike001,
   hgeFlowPlatemeter001,
   hgeFlowOnepipefortwo001,
   hgeSoilConetest001,
   hgeSoilSoilelement001,
+  hgeHydroRamstore001,
+  hgeStressVoidlayers001,
+  hgeStressFourcolumns001,
+  hgeStressDampsoil001,
+  hgeStressSharedsoil001,
+  hgeSoilTailingspond001,
+  hgeSoilTwominerals001,
+  hgeSoilQuicktests001,
+  hgeSoilSlipplane001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
