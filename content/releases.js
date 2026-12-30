@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.155.0', date: '2026-12-30', title: 'Eight new PSAD situations: structures, steel and concrete', points: [
+    'Theory of structures: a K-truss, a hinge that sinks, a propped cantilever and a cable with uneven supports.',
+    'Steel and concrete: load stiffeners, a ring of anchor bolts, a weld on three sides and a concrete hanger.',
+  ] },
   { version: '1.154.0', date: '2026-12-30', title: 'Eight new HGE situations: hydrostatics, flow and soil', points: [
     'Hydrostatics: a tank with a conical bottom, a gate shut by its weight, a tunnel plug and a dam on buttresses.',
     'Fluid flow and soil: choosing a pipe, a narrowing riser, a closed-drain test and wet clay mixed with sand.',
