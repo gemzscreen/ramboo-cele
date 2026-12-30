@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.158.0', date: '2026-12-30', title: 'Sixteen new MSTE problems, third set by board trend', points: [
+    'Construction management: mixers, scrapers, crusher, compressed air, progress, posts, a casing and a bonus.',
+    'Economics, physics and safety: a scholarship fund, a toll, flat interest, a crest, beats, bags and an air cylinder.',
+  ] },
   { version: '1.157.0', date: '2026-12-30', title: 'Nine new HGE situations, mostly soil mechanics', points: [
     'Stresses in soil: layers with given voids, four columns, damp soil and two footings side by side.',
     'Soil and water: a tailings pond, sand of two minerals, quick tests, a slip plane and a loaded ram.',
