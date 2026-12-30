@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.149.0 — 2026-12-30
+
+Eight new HGE situations with 24 questions for the topics that the count shows as thin, fluid flow, soil strength, soil properties and stresses in soil. 1174 computed problem types in all.
+
+- Fluid flow: a pipeline over a hill between two reservoirs, a V-shaped road ditch with its critical slope, and a tank hole tested by the path of its jet
+- Soil strength: a drained triaxial test with back pressure, a failure line in the p-q plot, and a sample that gets shorter and loses water during the test
+- Soil properties and stresses: a clay core that dries and shrinks, and a clay layer between two water levels
+- An independent examiner solved 72 instances blind and all 72 agree. The corrections are in: realistic shrinkage of the core, clearer wording of the jet test, and two figures that now match their text
+
 ## v1.148.0 — 2026-12-30
 
 Eight new PSAD situations with 24 questions for the two topics that lead the count of 12 sittings, theory of structures and steel. 1166 computed problem types in all.
