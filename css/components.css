@@ -366,6 +366,11 @@ input[type="range"]::-moz-range-thumb {
 .prose { padding: var(--s4) var(--s5) var(--s5); font-size: var(--text-sm); }
 .prose p { margin: 0 0 var(--s3); }
 .prose h2 { margin: var(--s5) 0 var(--s1); font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600; }
+/* The donation code keeps its white ground at night, or scanners miss it. */
+.donate { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); margin: var(--s4) 0; break-inside: avoid; }
+.donate img { width: 220px; height: 220px; border: 1px solid var(--line); background: #fff; }
+.donate figcaption { flex: 1 1 200px; display: grid; gap: var(--s2); justify-items: start; font-size: var(--text-sm); }
+.donate .btn { min-height: var(--touch); display: inline-flex; align-items: center; text-decoration: none; }
 .about-version { margin-top: var(--s5); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .prose > :last-child { margin-bottom: 0; }
 
