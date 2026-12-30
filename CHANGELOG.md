@@ -4,6 +4,15 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.151.0 — 2026-12-30
+
+Eight new HGE situations with 24 questions for the topics where the bank is still far below the share of the board, hydrostatics, soil properties and stresses in soil. 1190 computed problem types in all.
+
+- Hydrostatics: a dam with a parabolic face, a V-shaped trough held by ties, a gauge with two liquids for small pressures, and a half-round plate with a hinge and a latch
+- Soil properties: a compacted fill that takes up rain water, and a sand fill judged by its dry unit weights
+- Stresses in soil: the horizontal stress left in sand after digging, and a long dike on clay
+- An independent examiner solved 72 instances blind and all 72 agree. The corrections are in: the unit weight of water is stated everywhere, clearer wording, realistic tie spacing, and choices that no longer repeat another answer
+
 ## v1.150.0 — 2026-12-30
 
 Eight new PSAD situations with 24 questions for two topics that the count of 12 sittings shows as thin, reinforced concrete and strength of materials. 1182 computed problem types in all.
