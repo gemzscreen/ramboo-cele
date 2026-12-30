@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.strength-of-materials.beam-stresses',
   archetype: 'Nailed timber box beam: moment of inertia, shear flow, nail spacing',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

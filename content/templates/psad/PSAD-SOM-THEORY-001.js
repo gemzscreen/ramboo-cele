@@ -9,7 +9,7 @@ export default conceptType({
   topic_id: 'psad.strength-of-materials',
   subtopic_id: 'psad.strength-of-materials.axial-stress-strain',
   archetype: 'Strength of materials: theory',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
 
   // [situation, three of [question, right answer, wrong answers, why]]
   situations: [

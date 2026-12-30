@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.application-of-governing-codes.concrete-steel-provisions',
   archetype: 'Beam in the transition zone: tensile strain, strength reduction factor, design moment',
   format: 'situation',
-  board_frequency: '1/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '3/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

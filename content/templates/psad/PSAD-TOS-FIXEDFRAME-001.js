@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.theory-of-structures.indeterminate-structures',
   archetype: 'Frame of one bay with fixed feet: moment at the knee, at the foot, at the middle of the beam',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

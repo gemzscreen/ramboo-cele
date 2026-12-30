@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.footings.wall-footings',
   archetype: 'Concrete ring under a steel tank: soil pressure, ring tension, steel',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

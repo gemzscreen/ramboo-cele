@@ -4,6 +4,16 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.146.0 — 2026-12-30
+
+The topic ranking now uses more past boards, and eight new HGE situations go to the topics that the boards ask most and the bank covered least. 1142 computed problem types in all.
+
+- PSAD is ranked over 12 sittings, May 2019 to March 2026, instead of 7. Reinforced Concrete moves up to fourth, above Engineering Mechanics, and Footings gains a point. Prestressed Concrete goes down. MSTE and HGE stay at 7 sittings because no older papers of theirs are on file, and each subject now states its own number of sittings
+- Hydrostatics: a gate held by a sloping cable, the end plate of a trapezoidal canal, the least base of a dam with uplift, and a barometer on a mountain
+- Soil: a sample weighed with full voids and dry, the liquidity index of a clay with coarse sand, a triaxial sample of a soil with cohesion, and a point load on layered ground (Westergaard)
+- An independent examiner solved 72 instances blind and all 72 agree. The corrections to wording, value ranges and drawings are in
+- Stage 3 now recomputes every average share from the counts
+
 ## v1.144.0 — 2026-12-29
 
 The Live page is sorted by topic, asked for by Gemz.

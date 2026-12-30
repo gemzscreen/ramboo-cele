@@ -15,7 +15,7 @@ export default {
   subtopic_id: 'psad.engineering-mechanics.kinetics',
   archetype: 'Vehicle on a banked curve: bank angle, speed at which it skids, friction needed at a given speed',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

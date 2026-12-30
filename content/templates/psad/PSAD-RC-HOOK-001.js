@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.reinforced-concrete-beams-and-columns.development-splices',
   archetype: 'Standard hook in an end column: development length, column depth, straight bar',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

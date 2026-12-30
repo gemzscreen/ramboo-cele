@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.strength-of-materials.pressure-vessels',
   archetype: 'Thick-walled pipe under high pressure: hoop stress at the inside and outside, least wall',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

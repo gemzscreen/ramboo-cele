@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.construction-materials-testing.concrete-testing',
   archetype: 'Three cores from doubtful concrete: strength of a core, mean strength, least load for the third core',
   format: 'situation',
-  board_frequency: '5/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '8/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

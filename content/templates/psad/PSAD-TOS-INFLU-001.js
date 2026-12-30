@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.theory-of-structures.influence-lines',
   archetype: 'Influence lines at a section: ordinate, largest shear and moment from movable loads',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

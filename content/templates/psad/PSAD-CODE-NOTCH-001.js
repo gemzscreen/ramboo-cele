@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.application-of-governing-codes.masonry-timber-provisions',
   archetype: 'Notched timber joist: safe reaction, safe uniform load, deepest notch',
   format: 'situation',
-  board_frequency: '1/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '3/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

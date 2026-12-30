@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.engineering-mechanics.force-systems-equilibrium',
   archetype: 'Forklift with a load: force on the rear wheels, load that tips it, braking that lifts the rear wheels',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

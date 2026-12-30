@@ -302,6 +302,9 @@ function practiceFlow(doc, handle, remount) {
     if (source('topics') || source('mistakes') || !source('trend')) problems.push('mock: only All and Board trend should be offered');
     source('trend').click();
     if (!/7 past sittings/.test($('[data-role="trend-note"]').textContent)) problems.push('trend: the note on where the frequencies come from is missing');
+    click('input[name="practice-subject"][value="PSAD"]');
+    if (!/12 past sittings, May 2019/.test($('[data-role="trend-note"]')?.textContent || '')) problems.push('trend: PSAD should say that it is counted over 12 sittings');
+    click('input[name="practice-subject"][value="HGE"]');
     click('[data-role="start"]');
     const mock = handle.getState().set;
     if (mock.questions.length !== 50 || root.querySelectorAll('[data-goto]').length !== 50) problems.push(`mock: HGE has ${mock.questions.length} items, expected 50`);

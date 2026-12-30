@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.steel-beams-columns-and-connections.tension-members',
   archetype: 'Pipe brace with a slotted end: net area, effective net area, design tensile strength',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

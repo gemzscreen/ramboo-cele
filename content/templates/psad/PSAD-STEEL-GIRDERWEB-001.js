@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.steel-beams-columns-and-connections.steel-beams',
   archetype: 'Slender web of a plate girder: shear strength without and with stiffeners, largest distance of the stiffeners',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

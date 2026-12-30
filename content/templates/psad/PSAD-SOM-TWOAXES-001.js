@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.strength-of-materials.column-buckling',
   archetype: 'Steel post that can buckle two ways: both loads, distance of the braces',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

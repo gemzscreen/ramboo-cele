@@ -16,7 +16,7 @@ export default {
   subtopic_id: 'psad.steel-beams-columns-and-connections.steel-beams',
   archetype: 'Compact, laterally braced steel beam: design moment, factored uniform load, live-load deflection',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

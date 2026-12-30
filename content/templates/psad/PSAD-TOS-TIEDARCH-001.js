@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.theory-of-structures.frames-arches-cables',
   archetype: 'Tied arch bridge: force in a hanger, pull in the tie, push in the arch at its end',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

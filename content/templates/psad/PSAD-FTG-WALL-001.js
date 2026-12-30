@@ -15,7 +15,7 @@ export default {
   subtopic_id: 'psad.footings.wall-footings',
   archetype: 'Strip footing below a concrete wall: width, factored moment at the wall, factored shear at d',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

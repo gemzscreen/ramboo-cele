@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.strength-of-materials.column-buckling',
   archetype: 'Stiff post held at its top by a spring: load that topples it, further lean, spring force',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

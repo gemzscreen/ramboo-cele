@@ -15,7 +15,7 @@ export default {
   subtopic_id: 'psad.footings.isolated-footings',
   archetype: 'Square isolated footing under a concentric column: factored net pressure, wide-beam shear, punching shear',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

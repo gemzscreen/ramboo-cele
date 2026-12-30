@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.strength-of-materials.beam-deflection',
   archetype: 'Cantilever loaded before its free end: two deflections, push that levels the end',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

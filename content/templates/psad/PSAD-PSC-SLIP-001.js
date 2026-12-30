@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.prestressed-concrete-beams.prestress-losses',
   archetype: 'Tendon whose wedges slip at the anchor: stretch at the jack, loss of stress, shortest tendon',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '9/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

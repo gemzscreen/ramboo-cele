@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.theory-of-structures.energy-deflections',
   archetype: 'Pinned frame with one brace: force in the brace, force in the far column, sideways movement',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

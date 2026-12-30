@@ -15,7 +15,7 @@ export default {
   subtopic_id: 'psad.strength-of-materials.beam-stresses',
   archetype: 'Rectangular simple beam under uniform load: bending stress, horizontal shear stress, deflection',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 1,
 
   vars: {

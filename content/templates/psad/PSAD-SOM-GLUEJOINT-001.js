@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.strength-of-materials.combined-stress',
   archetype: 'Glued joint that slants across a pulled timber: shear and tension on the joint, largest pull',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

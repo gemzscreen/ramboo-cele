@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.theory-of-structures.determinate-beams',
   archetype: 'Simple beam with a triangular load: reaction, place of the largest moment, largest moment',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

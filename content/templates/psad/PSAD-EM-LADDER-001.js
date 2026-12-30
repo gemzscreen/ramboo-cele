@@ -15,7 +15,7 @@ export default {
   subtopic_id: 'psad.engineering-mechanics.friction',
   archetype: 'Ladder on a smooth wall and a rough floor: wall force, floor reaction, least friction',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 1,
 
   vars: {

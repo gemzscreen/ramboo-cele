@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.146.0', date: '2026-12-30', title: 'More past boards counted, eight new HGE situations', points: [
+    'Board trend sets for PSAD now follow 12 past sittings, May 2019 to March 2026, by our own count. MSTE and HGE follow 7.',
+    'A gate on a cable, a canal end plate, a dam with uplift, a barometer on a mountain, two soil samples, a triaxial test and a load on layered ground.',
+  ] },
   { version: '1.144.0', date: '2026-12-29', title: 'Live figures sorted by topic', points: [
     'Each subject has topic buttons, and each topic is split into subtopics: slabs, beams, columns, welds, bolts, torsion, gates, walls and so on.',
     'Fifteen figures from real buildings and jobs: slabs, floor beam, column, stair, steel beam, weld, bridge girder, roof in a typhoon, street canal, building on clay, concrete pour.',

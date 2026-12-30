@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.footings.isolated-footings',
   archetype: 'Footing of a tower leg that is pulled up: weight of the concrete, safety, depth for a wanted safety',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

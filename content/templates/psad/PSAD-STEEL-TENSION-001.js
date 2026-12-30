@@ -18,7 +18,7 @@ export default {
   subtopic_id: 'psad.steel-beams-columns-and-connections.tension-members',
   archetype: 'Bolted flat bar in tension: net area, design strength in yielding and in rupture',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

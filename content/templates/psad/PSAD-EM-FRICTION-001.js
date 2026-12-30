@@ -17,7 +17,7 @@ export default {
   subtopic_id: 'psad.engineering-mechanics.friction',
   archetype: 'Block on a rough incline with a force parallel to the slope: force to start it up, force to hold it, angle of repose',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 1,
 
   vars: {

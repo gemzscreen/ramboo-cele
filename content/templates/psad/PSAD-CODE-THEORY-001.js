@@ -9,7 +9,7 @@ export default conceptType({
   topic_id: 'psad.application-of-governing-codes',
   subtopic_id: 'psad.application-of-governing-codes.design-loads',
   archetype: 'Governing codes: theory',
-  board_frequency: '1/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '3/12 sittings', // the topic's count in content/frequency.json
 
   // [situation, three of [question, right answer, wrong answers, why]]
   situations: [

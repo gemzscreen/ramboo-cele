@@ -15,7 +15,7 @@ export default {
   subtopic_id: 'psad.prestressed-concrete-beams.flexural-strength',
   archetype: 'Bonded prestressed beam at strength: tendon stress, depth of the stress block, design moment',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '9/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

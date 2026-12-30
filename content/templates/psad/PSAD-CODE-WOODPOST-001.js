@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.application-of-governing-codes.masonry-timber-provisions',
   archetype: 'Timber post: buckling stress, allowable stress with the column factor, safe load',
   format: 'situation',
-  board_frequency: '1/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '3/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

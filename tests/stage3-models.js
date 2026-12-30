@@ -197,9 +197,10 @@ function frequencyCheck(root, tax) {
   const isCount = (n) => Number.isInteger(n) && n >= 0;
   if (!isCount(doc.frequency_revision)) bad('frequency_revision must be a whole number');
   if (!Array.isArray(doc.sittings) || doc.sittings.length === 0) { bad('sittings must be a non-empty array'); return { problems, notes }; }
-  const sittingIds = doc.sittings.map((s) => s.id);
-  if (sittingIds.some((id) => !SITTING.test(id)) || new Set(sittingIds).size !== sittingIds.length) bad('sittings: ids must be unique YYYY-MM');
-  if (JSON.stringify([...sittingIds].sort()) !== JSON.stringify(sittingIds)) bad('sittings must be in date order');
+  const allIds = doc.sittings.map((s) => s.id);
+  if (allIds.some((id) => !SITTING.test(id)) || new Set(allIds).size !== allIds.length) bad('sittings: ids must be unique YYYY-MM');
+  if (JSON.stringify([...allIds].sort()) !== JSON.stringify(allIds)) bad('sittings must be in date order');
+  let sittingIds = []; // the sittings counted for the subject at hand
   const sumBy = (by) => Object.values(by).reduce((a, b) => a + b, 0);
   const byOk = (by, where) => {
     if (!by || JSON.stringify(Object.keys(by)) !== JSON.stringify(sittingIds) || !Object.values(by).every(isCount)) { bad(`${where}: by_sitting must hold a count for every sitting, in order`); return false; }
@@ -211,6 +212,9 @@ function frequencyCheck(root, tax) {
   for (const subj of SUBJECTS) {
     const s = doc.subjects[subj];
     const where = `subject ${subj}`;
+    sittingIds = s.sittings || [];
+    if (!sittingIds.length || JSON.stringify(allIds.filter((id) => sittingIds.includes(id))) !== JSON.stringify(sittingIds)) { bad(`${where}: sittings must list the sittings counted, in date order`); continue; }
+    if (JSON.stringify(Object.keys(s.per_sitting || {})) !== JSON.stringify(sittingIds)) bad(`${where}: per_sitting must hold the counted sittings`);
     const wanted = [...tax.topics].filter(([, t]) => t.subject === subj).map(([id]) => id);
     if (!Array.isArray(s.topics)) { bad(`${where}: topics must be an array`); continue; }
     const listed = s.topics.map((t) => t.id);
@@ -232,6 +236,8 @@ function frequencyCheck(root, tax) {
       if (prev && (t.mean_share_percent > prev.mean_share_percent)) bad(`${tw}: topics must be listed from most to least frequent`);
       if (prev && t.rank < prev.rank) bad(`${tw}: rank goes backwards`);
       if (t.items === 0 && t.rank !== s.topics.filter((x) => x.items > 0).length + 1) bad(`${tw}: topics with no items share the last rank`);
+      const mean = sittingIds.reduce((a, id) => a + (100 * t.by_sitting[id]) / s.per_sitting[id].items, 0) / sittingIds.length;
+      if (Math.abs(mean - t.mean_share_percent) > 0.0501) bad(`${tw}: mean_share_percent says ${t.mean_share_percent}, the counts give ${mean.toFixed(2)}`);
       prev = t;
       topicItems += t.items;
       for (const id of sittingIds) perSittingFromTopics[id] += t.by_sitting[id];
@@ -307,7 +313,9 @@ export async function run(root) {
   const table = JSON.parse(fs.readFileSync(path.join(root, 'content/frequency.json'), 'utf8'));
   const shares = Object.fromEntries(Object.values(table.subjects).flatMap((s) => s.topics.map((t) => [t.id, t.mean_share_percent])));
   if (JSON.stringify(shares) !== JSON.stringify(TREND_SHARE)) freq.problems.push('js/engine/trend.js: shares differ from content/frequency.json');
-  if (TREND_SITTINGS.count !== table.sittings.length || TREND_SITTINGS.from !== table.sittings[0].label || TREND_SITTINGS.to !== table.sittings.at(-1).label) freq.problems.push('js/engine/trend.js: sittings differ from content/frequency.json');
+  const label = (id) => table.sittings.find((x) => x.id === id).label;
+  const counted = Object.fromEntries(Object.entries(table.subjects).map(([subj, s]) => [subj, { count: s.sittings.length, from: label(s.sittings[0]), to: label(s.sittings.at(-1)) }]));
+  if (JSON.stringify(counted) !== JSON.stringify(TREND_SITTINGS)) freq.problems.push('js/engine/trend.js: sittings differ from content/frequency.json');
   const topicRows = Object.values(table.subjects).flatMap((s) => s.topics);
   for (const id of new Set(TEMPLATES.filter((t) => t.kind === 'concept').map((t) => t.topic_id))) if (!(id in TREND_DEFINITIONS)) freq.problems.push(`js/engine/trend.js: ${id} has concept types but no share of definitions`);
   for (const [id, share] of Object.entries(TREND_DEFINITIONS)) {

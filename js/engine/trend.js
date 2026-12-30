@@ -1,7 +1,12 @@
 // How often each topic appeared on past boards: its average share, in percent,
 // of a sitting. Copied from content/frequency.json so the app needs no extra
 // request; Stage 3 checks that the two agree.
-export const TREND_SITTINGS = { count: 7, from: 'Apr 2023', to: 'Mar 2026' };
+// PSAD has older papers on file than the other two subjects.
+export const TREND_SITTINGS = {
+  PSAD: { count: 12, from: 'May 2019', to: 'Mar 2026' },
+  MSTE: { count: 7, from: 'Apr 2023', to: 'Mar 2026' },
+  HGE: { count: 7, from: 'Apr 2023', to: 'Mar 2026' },
+};
 // Percent of a topic's past board items that are definitions, for the topics that
 // have concept types. Checked against the same file.
 export const TREND_DEFINITIONS = {
@@ -16,20 +21,20 @@ export const TREND_DEFINITIONS = {
   'hge.consolidation-and-settlement': 18,
   'mste.construction-surveying-and-layout': 19,
   'mste.highway-engineering': 25,
-  'psad.strength-of-materials': 11,
-  'psad.prestressed-concrete-beams': 13,
+  'psad.strength-of-materials': 14,
+  'psad.prestressed-concrete-beams': 10,
   'psad.application-of-governing-codes': 100,
 };
 export const TREND_SHARE = {
-  'psad.theory-of-structures': 21.9,
-  'psad.steel-beams-columns-and-connections': 18.2,
-  'psad.strength-of-materials': 16.4,
-  'psad.engineering-mechanics': 14.5,
-  'psad.reinforced-concrete-beams-and-columns': 13.9,
-  'psad.footings': 6.6,
-  'psad.prestressed-concrete-beams': 4.9,
-  'psad.construction-materials-testing': 3,
-  'psad.application-of-governing-codes': 0.6,
+  'psad.theory-of-structures': 22.7,
+  'psad.steel-beams-columns-and-connections': 17.7,
+  'psad.strength-of-materials': 17.4,
+  'psad.reinforced-concrete-beams-and-columns': 15.4,
+  'psad.engineering-mechanics': 11.5,
+  'psad.footings': 7.6,
+  'psad.prestressed-concrete-beams': 3.5,
+  'psad.construction-materials-testing': 3.1,
+  'psad.application-of-governing-codes': 1,
   'mste.construction-management-principles-and-methods': 12.3,
   'mste.physics-for-engineers': 10,
   'mste.calculus': 8.7,

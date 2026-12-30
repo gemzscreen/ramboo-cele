@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.engineering-mechanics.kinematics',
   archetype: 'Truck that lifts a load by a rope over a pulley: height, speed, pull in the rope',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

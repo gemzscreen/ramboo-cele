@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.strength-of-materials.axial-stress-strain',
   archetype: 'Bolt in a bronze sleeve: stresses after a part turn of the nut, stress after warming',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.application-of-governing-codes.design-loads',
   archetype: 'Railing of a balcony: moment at a post, bending stress in the pipe, tension in the anchor bolts',
   format: 'situation',
-  board_frequency: '1/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '3/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

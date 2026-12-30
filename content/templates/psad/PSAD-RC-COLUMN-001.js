@@ -17,7 +17,7 @@ export default {
   subtopic_id: 'psad.reinforced-concrete-beams-and-columns.short-columns',
   archetype: 'Short square tied column, concentric load: steel ratio, nominal axial strength, design axial strength',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 1,
 
   vars: {

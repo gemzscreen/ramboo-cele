@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.strength-of-materials.axial-stress-strain',
   archetype: 'Round rod with a uniform taper: largest stress, stretch, rod of constant diameter with the same stretch',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.theory-of-structures.energy-deflections',
   archetype: 'Cantilever with a heavier section near the wall: moment at the change, deflection and slope at the end',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

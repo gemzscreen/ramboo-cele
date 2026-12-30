@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.construction-materials-testing.steel-testing',
   archetype: 'Steel without a clear yield point: modulus, 0.2% offset strength, resilience',
   format: 'situation',
-  board_frequency: '5/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '8/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

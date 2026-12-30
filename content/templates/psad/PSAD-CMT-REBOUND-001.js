@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.construction-materials-testing.concrete-testing',
   archetype: 'Rebound hammer corrected with two cores: correction factor, strength of a wall, reading that shows a wanted strength',
   format: 'situation',
-  board_frequency: '5/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '8/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

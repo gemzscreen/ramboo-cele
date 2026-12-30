@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.construction-materials-testing.aggregate-cement-testing',
   archetype: 'Cement tests: density in a flask, mean strength of three cubes, spread of the results',
   format: 'situation',
-  board_frequency: '5/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '8/12 sittings', // the topic's count in content/frequency.json
   difficulty: 1,
 
   vars: {

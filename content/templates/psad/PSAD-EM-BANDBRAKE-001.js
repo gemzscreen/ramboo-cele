@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.engineering-mechanics.friction',
   archetype: 'Band brake: pull at the slack end, force on the lever, force when the drum turns the other way',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

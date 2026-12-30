@@ -15,7 +15,7 @@ export default {
   subtopic_id: 'psad.strength-of-materials.beam-deflection',
   archetype: 'Simple steel beam: deflection from a uniform load, total deflection, inertia for a limit of span over 360',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 1,
 
   vars: {
@@ -28,7 +28,7 @@ export default {
     { rule: 'total deflection between L/700 and L/250, and not near L/360', test: (v) => { const { total, limit } = beamDeflection(v); return total / limit >= 0.51 && total / limit <= 1.44 && Math.abs(total / limit - 1) >= 0.08; } },
   ],
 
-  stem: 'A rolled steel floor beam spans {L} m between two masonry walls that let its ends turn freely. It carries a uniform load of {w} kN/m, its own weight included, and a concentrated load of {P} kN at midspan. The moment of inertia of its section is {I}×10⁶ mm⁴, and E = 200 GPa. The total deflection is not to be more than 1/360 of the span.',
+  stem: 'A rolled steel floor beam spans {L} m between two masonry walls that let its ends turn freely. The floor puts {w} kN/m on its whole length, its own weight included, and a machine adds {P} kN at midspan. The moment of inertia of its section is {I}×10⁶ mm⁴, and E = 200 GPa. The total deflection is not to be more than 1/360 of the span.',
 
   figure: figDeflectedBeam,
   model: beamDeflection,

@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.footings.combined-footings',
   archetype: 'Strap footing at a lot line: soil force, length of the outer footing, side of the inner one',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

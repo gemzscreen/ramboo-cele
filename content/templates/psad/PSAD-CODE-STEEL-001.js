@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.application-of-governing-codes.concrete-steel-provisions',
   archetype: 'Limits on beam steel in NSCP 2015: least area, largest area, largest area for φ = 0.90',
   format: 'situation',
-  board_frequency: '1/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '3/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

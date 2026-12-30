@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.footings.eccentric-loading',
   archetype: 'Footing that settles and turns under load and moment: movement of the column top',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

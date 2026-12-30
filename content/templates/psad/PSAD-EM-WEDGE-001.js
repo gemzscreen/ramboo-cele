@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.engineering-mechanics.friction',
   archetype: 'Wedge under a load between guides: push to raise it, efficiency, pull to take the wedge out',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

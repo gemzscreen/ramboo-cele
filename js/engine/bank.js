@@ -1065,6 +1065,14 @@ import psadTosCambertruss001 from '../../content/templates/psad/PSAD-TOS-CAMBERT
 import psadRcWebopening001 from '../../content/templates/psad/PSAD-RC-WEBOPENING-001.js';
 import psadSomTwoaxes001 from '../../content/templates/psad/PSAD-SOM-TWOAXES-001.js';
 import psadFtgTilt001 from '../../content/templates/psad/PSAD-FTG-TILT-001.js';
+import hgeHydroCablegate001 from '../../content/templates/hge/HGE-HYDRO-CABLEGATE-001.js';
+import hgeHydroBulkhead001 from '../../content/templates/hge/HGE-HYDRO-BULKHEAD-001.js';
+import hgeHydroLeandam001 from '../../content/templates/hge/HGE-HYDRO-LEANDAM-001.js';
+import hgeHydroBarometer001 from '../../content/templates/hge/HGE-HYDRO-BAROMETER-001.js';
+import hgeSoilTwoweights001 from '../../content/templates/hge/HGE-SOIL-TWOWEIGHTS-001.js';
+import hgeSoilLiquidity001 from '../../content/templates/hge/HGE-SOIL-LIQUIDITY-001.js';
+import hgeSoilCellpress001 from '../../content/templates/hge/HGE-SOIL-CELLPRESS-001.js';
+import hgeStressLayeredpoint001 from '../../content/templates/hge/HGE-STRESS-LAYEREDPOINT-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -2208,6 +2216,14 @@ export const TEMPLATES = [
   hgePermClaycore001,
   hgeSlopeDrawdown001,
   hgeRelSpunpipe001,
+  hgeHydroCablegate001,
+  hgeHydroBulkhead001,
+  hgeHydroLeandam001,
+  hgeHydroBarometer001,
+  hgeSoilTwoweights001,
+  hgeSoilLiquidity001,
+  hgeSoilCellpress001,
+  hgeStressLayeredpoint001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
