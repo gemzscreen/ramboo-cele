@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.steel-beams-columns-and-connections.bolted-connections',
   archetype: 'Slip-critical bracket: strength of a bolt, number of bolts, strength left under a pull',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

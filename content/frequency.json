@@ -1,9 +1,29 @@
 {
-  "frequency_revision": 1,
-  "generated": "2026-11-15",
+  "frequency_revision": 2,
+  "generated": "2026-12-30",
   "taxonomy_revision": 2,
-  "source": "Counts of the private legacy 4.9.1 transcribed bank, taken 2026-11-15. Only numbers are kept here: no question text, figures, choices or solutions (ROADMAP §3).",
+  "source": "Counts of the private legacy 4.9.1 transcribed bank (7 sittings per subject, taken 2026-11-15) and of five older private PSAD papers read on 2026-12-30. Only numbers are kept here: no question text, figures, choices or solutions (ROADMAP §3).",
   "sittings": [
+    {
+      "id": "2019-05",
+      "label": "May 2019"
+    },
+    {
+      "id": "2019-11",
+      "label": "Nov 2019"
+    },
+    {
+      "id": "2021-11",
+      "label": "Nov 2021"
+    },
+    {
+      "id": "2022-05",
+      "label": "May 2022"
+    },
+    {
+      "id": "2022-11",
+      "label": "Nov 2022"
+    },
     {
       "id": "2023-04",
       "label": "Apr 2023"
@@ -41,26 +61,66 @@
   "method": [
     "Unit counted: one transcribed sub-item. A 'set' is one board situation (3 sub-items) or one standalone item, so for MSTE sets = items.",
     "Each set was assigned to exactly one taxonomy topic by reading its stem. The legacy bank's own topic field was too coarse to use (8 buckets per subject) and was not relied on. Sets that straddle two topics go to the topic that holds most of their sub-items.",
-    "mean_share_percent = the topic's share of the transcribed items in a sitting, averaged over the 7 sittings with equal weight. Ranking uses it so a sitting that was only partly transcribed does not count for less. Ties share a rank; topics with no hits share the last rank.",
-    "sittings_seen = how many of the 7 sittings had at least one item in the topic (use for the template field board_frequency).",
+    "mean_share_percent = the topic's share of the counted items in a sitting, averaged with equal weight over the sittings counted for that subject (subjects.<SUBJECT>.sittings). Ranking uses it so a sitting that was only partly transcribed does not count for less. Ties share a rank; topics with no hits share the last rank.",
+    "sittings_seen = how many of the subject's counted sittings had at least one item in the topic (use for the template field board_frequency).",
     "definition_items = items the legacy app flags as TERMS (concept or definition questions with no computation). They are included in items and sets."
   ],
   "notes": [
-    "The legacy bank holds 7 sittings (Apr 2023 to Mar 2026) per subject, not the 12 the roadmap mentions. Frequencies are 'x of 7 sittings'.",
+    "PSAD is counted over 12 sittings (May 2019 to Mar 2026). MSTE and HGE are counted over 7 (Apr 2023 to Mar 2026) because no older MSTE or HGE paper is on file: May 2019, Nov 2019, Nov 2021, May 2022 and Nov 2022 are missing for both. Shares are worked out inside each subject, so the longer PSAD count does not change the MSTE or HGE ranking.",
     "Transcription is incomplete for some sittings (see per_sitting.coverage_percent; MSTE Apr 2025 holds 21 of 75 items). Compare mean_share_percent, not raw items, across sittings.",
     "MSTE has 54 items on algebra, geometry, trigonometry, analytic geometry and similar that have no topic in the PRC list, plus 8 others outside the 13 MSTE topics. They sit under 'unmapped' rather than being forced into Calculus. Gemz decided on 2026-11-15 to leave them unmapped; the taxonomy stays at the PRC topics.",
     "Borderline placements: dam and wall overturning and sliding sets count under Engineering Mechanics; a cantilever deflection-by-superposition set counts under Strength of Materials; wide-flange beam stress sets count under Steel; water hammer and jet-trajectory items count under Fluid Flow; concrete mix proportioning counts under Construction Materials Testing; Application of the Governing Codes is mostly embedded in the RC and steel sets, so it shows almost nothing.",
-    "Several MSTE and HGE counts are small (1 to 5 items), so a rank difference between neighbours there is not meaningful."
+    "Several MSTE and HGE counts are small (1 to 5 items), so a rank difference between neighbours there is not meaningful.",
+    "The five older PSAD papers were read from review booklets, not from PRC. In them, determinate and indeterminate beam analysis with given diagrams counts under Theory of Structures, NSCP moment coefficients for concrete beams under Reinforced Concrete, eccentric load stresses in poles and tubes under Strength of Materials, columns with an allowable stress table under Steel, and earthquake terms under Application of the Governing Codes."
   ],
   "subjects": {
     "PSAD": {
+      "sittings": [
+        "2019-05",
+        "2019-11",
+        "2021-11",
+        "2022-05",
+        "2022-11",
+        "2023-04",
+        "2023-11",
+        "2024-04",
+        "2024-11",
+        "2025-04",
+        "2025-11",
+        "2026-03"
+      ],
       "transcribed": {
-        "items": 495,
-        "sets": 165,
-        "mapped_items": 495,
+        "items": 861,
+        "sets": 291,
+        "mapped_items": 861,
         "unmapped_items": 0
       },
       "per_sitting": {
+        "2019-05": {
+          "items": 69,
+          "sets": 25,
+          "coverage_percent": 92
+        },
+        "2019-11": {
+          "items": 75,
+          "sets": 27,
+          "coverage_percent": 100
+        },
+        "2021-11": {
+          "items": 75,
+          "sets": 25,
+          "coverage_percent": 100
+        },
+        "2022-05": {
+          "items": 72,
+          "sets": 24,
+          "coverage_percent": 96
+        },
+        "2022-11": {
+          "items": 75,
+          "sets": 25,
+          "coverage_percent": 100
+        },
         "2023-04": {
           "items": 72,
           "sets": 24,
@@ -101,13 +161,18 @@
         {
           "id": "psad.theory-of-structures",
           "rank": 1,
-          "items": 108,
-          "sets": 36,
+          "items": 195,
+          "sets": 65,
           "definition_items": 0,
-          "sittings_seen": 7,
-          "board_frequency": "7/7 sittings",
-          "mean_share_percent": 21.9,
+          "sittings_seen": 12,
+          "board_frequency": "12/12 sittings",
+          "mean_share_percent": 22.7,
           "by_sitting": {
+            "2019-05": 15,
+            "2019-11": 15,
+            "2021-11": 18,
+            "2022-05": 21,
+            "2022-11": 18,
             "2023-04": 24,
             "2023-11": 12,
             "2024-04": 18,
@@ -120,13 +185,18 @@
         {
           "id": "psad.steel-beams-columns-and-connections",
           "rank": 2,
-          "items": 90,
-          "sets": 30,
+          "items": 153,
+          "sets": 51,
           "definition_items": 0,
-          "sittings_seen": 7,
-          "board_frequency": "7/7 sittings",
-          "mean_share_percent": 18.2,
+          "sittings_seen": 12,
+          "board_frequency": "12/12 sittings",
+          "mean_share_percent": 17.7,
           "by_sitting": {
+            "2019-05": 9,
+            "2019-11": 21,
+            "2021-11": 9,
+            "2022-05": 9,
+            "2022-11": 15,
             "2023-04": 15,
             "2023-11": 9,
             "2024-04": 15,
@@ -139,13 +209,18 @@
         {
           "id": "psad.strength-of-materials",
           "rank": 3,
-          "items": 81,
-          "sets": 27,
-          "definition_items": 9,
-          "sittings_seen": 7,
-          "board_frequency": "7/7 sittings",
-          "mean_share_percent": 16.4,
+          "items": 149,
+          "sets": 51,
+          "definition_items": 21,
+          "sittings_seen": 12,
+          "board_frequency": "12/12 sittings",
+          "mean_share_percent": 17.4,
           "by_sitting": {
+            "2019-05": 16,
+            "2019-11": 10,
+            "2021-11": 18,
+            "2022-05": 12,
+            "2022-11": 12,
             "2023-04": 6,
             "2023-11": 15,
             "2024-04": 12,
@@ -156,34 +231,20 @@
           }
         },
         {
-          "id": "psad.engineering-mechanics",
-          "rank": 4,
-          "items": 72,
-          "sets": 24,
-          "definition_items": 0,
-          "sittings_seen": 7,
-          "board_frequency": "7/7 sittings",
-          "mean_share_percent": 14.5,
-          "by_sitting": {
-            "2023-04": 9,
-            "2023-11": 9,
-            "2024-04": 9,
-            "2024-11": 9,
-            "2025-04": 15,
-            "2025-11": 9,
-            "2026-03": 12
-          }
-        },
-        {
           "id": "psad.reinforced-concrete-beams-and-columns",
-          "rank": 5,
-          "items": 69,
-          "sets": 23,
+          "rank": 4,
+          "items": 133,
+          "sets": 47,
           "definition_items": 0,
-          "sittings_seen": 7,
-          "board_frequency": "7/7 sittings",
-          "mean_share_percent": 13.9,
+          "sittings_seen": 12,
+          "board_frequency": "12/12 sittings",
+          "mean_share_percent": 15.4,
           "by_sitting": {
+            "2019-05": 17,
+            "2019-11": 17,
+            "2021-11": 9,
+            "2022-05": 12,
+            "2022-11": 9,
             "2023-04": 6,
             "2023-11": 12,
             "2024-04": 9,
@@ -194,15 +255,44 @@
           }
         },
         {
+          "id": "psad.engineering-mechanics",
+          "rank": 5,
+          "items": 99,
+          "sets": 33,
+          "definition_items": 0,
+          "sittings_seen": 12,
+          "board_frequency": "12/12 sittings",
+          "mean_share_percent": 11.5,
+          "by_sitting": {
+            "2019-05": 3,
+            "2019-11": 3,
+            "2021-11": 9,
+            "2022-05": 6,
+            "2022-11": 6,
+            "2023-04": 9,
+            "2023-11": 9,
+            "2024-04": 9,
+            "2024-11": 9,
+            "2025-04": 15,
+            "2025-11": 9,
+            "2026-03": 12
+          }
+        },
+        {
           "id": "psad.footings",
           "rank": 6,
-          "items": 33,
-          "sets": 11,
+          "items": 66,
+          "sets": 22,
           "definition_items": 0,
-          "sittings_seen": 7,
-          "board_frequency": "7/7 sittings",
-          "mean_share_percent": 6.6,
+          "sittings_seen": 12,
+          "board_frequency": "12/12 sittings",
+          "mean_share_percent": 7.6,
           "by_sitting": {
+            "2019-05": 6,
+            "2019-11": 3,
+            "2021-11": 9,
+            "2022-05": 6,
+            "2022-11": 9,
             "2023-04": 6,
             "2023-11": 6,
             "2024-04": 3,
@@ -215,13 +305,18 @@
         {
           "id": "psad.prestressed-concrete-beams",
           "rank": 7,
-          "items": 24,
-          "sets": 8,
+          "items": 30,
+          "sets": 10,
           "definition_items": 3,
-          "sittings_seen": 7,
-          "board_frequency": "7/7 sittings",
-          "mean_share_percent": 4.9,
+          "sittings_seen": 9,
+          "board_frequency": "9/12 sittings",
+          "mean_share_percent": 3.5,
           "by_sitting": {
+            "2019-05": 0,
+            "2019-11": 0,
+            "2021-11": 0,
+            "2022-05": 3,
+            "2022-11": 3,
             "2023-04": 3,
             "2023-11": 3,
             "2024-04": 3,
@@ -234,13 +329,18 @@
         {
           "id": "psad.construction-materials-testing",
           "rank": 8,
-          "items": 15,
-          "sets": 5,
-          "definition_items": 0,
-          "sittings_seen": 5,
-          "board_frequency": "5/7 sittings",
-          "mean_share_percent": 3,
+          "items": 27,
+          "sets": 9,
+          "definition_items": 3,
+          "sittings_seen": 8,
+          "board_frequency": "8/12 sittings",
+          "mean_share_percent": 3.1,
           "by_sitting": {
+            "2019-05": 0,
+            "2019-11": 6,
+            "2021-11": 0,
+            "2022-05": 3,
+            "2022-11": 3,
             "2023-04": 3,
             "2023-11": 3,
             "2024-04": 3,
@@ -253,13 +353,18 @@
         {
           "id": "psad.application-of-governing-codes",
           "rank": 9,
-          "items": 3,
-          "sets": 1,
-          "definition_items": 3,
-          "sittings_seen": 1,
-          "board_frequency": "1/7 sittings",
-          "mean_share_percent": 0.6,
+          "items": 9,
+          "sets": 3,
+          "definition_items": 9,
+          "sittings_seen": 3,
+          "board_frequency": "3/12 sittings",
+          "mean_share_percent": 1,
           "by_sitting": {
+            "2019-05": 3,
+            "2019-11": 0,
+            "2021-11": 3,
+            "2022-05": 0,
+            "2022-11": 0,
             "2023-04": 0,
             "2023-11": 0,
             "2024-04": 0,
@@ -273,6 +378,15 @@
       "unmapped": []
     },
     "MSTE": {
+      "sittings": [
+        "2023-04",
+        "2023-11",
+        "2024-04",
+        "2024-11",
+        "2025-04",
+        "2025-11",
+        "2026-03"
+      ],
       "transcribed": {
         "items": 325,
         "sets": 325,
@@ -597,6 +711,15 @@
       ]
     },
     "HGE": {
+      "sittings": [
+        "2023-04",
+        "2023-11",
+        "2024-04",
+        "2024-11",
+        "2025-04",
+        "2025-11",
+        "2026-03"
+      ],
       "transcribed": {
         "items": 278,
         "sets": 204,

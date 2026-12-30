@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.engineering-mechanics.force-systems-equilibrium',
   archetype: 'Tongs that lift a concrete block: force in a chain, push of a jaw, friction needed',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

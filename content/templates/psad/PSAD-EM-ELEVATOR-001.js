@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.engineering-mechanics.kinetics',
   archetype: 'Elevator with a counterweight: rope force, torque on the drive wheel, motor power',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

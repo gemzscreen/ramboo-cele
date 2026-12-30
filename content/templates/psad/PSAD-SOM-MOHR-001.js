@@ -16,7 +16,7 @@ export default {
   subtopic_id: 'psad.strength-of-materials.combined-stress',
   archetype: 'Plane stress element: larger principal stress, maximum in-plane shear stress, principal angle',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

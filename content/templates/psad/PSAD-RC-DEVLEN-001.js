@@ -15,7 +15,7 @@ export default {
   subtopic_id: 'psad.reinforced-concrete-beams-and-columns.development-splices',
   archetype: 'Top bars in tension: confinement term, development length, Class B lap splice',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

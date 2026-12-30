@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.theory-of-structures.indeterminate-structures',
   archetype: 'Beam over three spans: moment over a support, outer reaction, center span with live load on it alone',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

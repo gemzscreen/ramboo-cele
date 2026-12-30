@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.footings.isolated-footings',
   archetype: 'Concrete block that holds a guy wire: safety against lifting, safety against sliding, side for a wanted safety',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.prestressed-concrete-beams.prestress-losses',
   archetype: 'Friction along a draped tendon: change of angle, stress at the far end, elongation',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '9/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

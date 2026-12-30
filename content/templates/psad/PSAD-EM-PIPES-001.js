@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.engineering-mechanics.force-systems-equilibrium',
   archetype: 'Two pipes in a bin: force between them, force on a wall, force on the floor',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

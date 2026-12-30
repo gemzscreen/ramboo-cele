@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.application-of-governing-codes.seismic-loads',
   archetype: 'Tank bolted to a building: earthquake force on a floor and on the roof, pull on a bolt',
   format: 'situation',
-  board_frequency: '1/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '3/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

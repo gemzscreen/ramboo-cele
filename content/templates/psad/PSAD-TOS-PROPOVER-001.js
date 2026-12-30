@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.theory-of-structures.indeterminate-structures',
   archetype: 'Beam fixed at one end with an overhang past the roller: fixed-end moment, reaction, largest sagging moment',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

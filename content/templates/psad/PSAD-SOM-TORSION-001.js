@@ -15,7 +15,7 @@ export default {
   subtopic_id: 'psad.strength-of-materials.torsion',
   archetype: 'Solid circular shaft under torque: maximum shear stress, angle of twist, power transmitted',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 1,
 
   vars: {

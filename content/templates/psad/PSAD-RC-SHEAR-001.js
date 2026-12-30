@@ -16,7 +16,7 @@ export default {
   subtopic_id: 'psad.reinforced-concrete-beams-and-columns.beam-shear',
   archetype: 'RC beam shear: design strength of concrete, shear for stirrups, stirrup spacing',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

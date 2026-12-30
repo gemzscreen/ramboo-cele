@@ -15,7 +15,7 @@ export default {
   subtopic_id: 'psad.theory-of-structures.trusses',
   archetype: 'Four-panel Pratt truss: bottom chord, top chord and diagonal by the method of sections',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.steel-beams-columns-and-connections.compression-members',
   archetype: 'Column of two channels: radius of gyration, backs in contact, gap for equal strength',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

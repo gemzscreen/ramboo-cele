@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.engineering-mechanics.kinematics',
   archetype: 'Crank and rod of an air compressor: speed of the crank pin, travel and speed of the piston',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

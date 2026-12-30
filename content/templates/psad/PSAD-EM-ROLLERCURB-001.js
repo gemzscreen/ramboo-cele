@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.engineering-mechanics.force-systems-equilibrium',
   archetype: 'Lawn roller at a step: horizontal force, least force and its direction',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

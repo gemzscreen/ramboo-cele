@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.construction-materials-testing.concrete-testing',
   archetype: 'Compression test of a concrete cylinder: rate of the load, time to the break, strongest concrete for the machine',
   format: 'situation',
-  board_frequency: '5/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '8/12 sittings', // the topic's count in content/frequency.json
   difficulty: 1,
 
   vars: {

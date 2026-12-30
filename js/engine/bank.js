@@ -1065,6 +1065,150 @@ import psadTosCambertruss001 from '../../content/templates/psad/PSAD-TOS-CAMBERT
 import psadRcWebopening001 from '../../content/templates/psad/PSAD-RC-WEBOPENING-001.js';
 import psadSomTwoaxes001 from '../../content/templates/psad/PSAD-SOM-TWOAXES-001.js';
 import psadFtgTilt001 from '../../content/templates/psad/PSAD-FTG-TILT-001.js';
+import hgeHydroCablegate001 from '../../content/templates/hge/HGE-HYDRO-CABLEGATE-001.js';
+import hgeHydroBulkhead001 from '../../content/templates/hge/HGE-HYDRO-BULKHEAD-001.js';
+import hgeHydroLeandam001 from '../../content/templates/hge/HGE-HYDRO-LEANDAM-001.js';
+import hgeHydroBarometer001 from '../../content/templates/hge/HGE-HYDRO-BAROMETER-001.js';
+import hgeSoilTwoweights001 from '../../content/templates/hge/HGE-SOIL-TWOWEIGHTS-001.js';
+import hgeSoilLiquidity001 from '../../content/templates/hge/HGE-SOIL-LIQUIDITY-001.js';
+import hgeSoilCellpress001 from '../../content/templates/hge/HGE-SOIL-CELLPRESS-001.js';
+import hgeStressLayeredpoint001 from '../../content/templates/hge/HGE-STRESS-LAYEREDPOINT-001.js';
+import msteCmPathodds001 from '../../content/templates/mste/MSTE-CM-PATHODDS-001.js';
+import msteCmLinkedwork001 from '../../content/templates/mste/MSTE-CM-LINKEDWORK-001.js';
+import msteCmWheelgrip001 from '../../content/templates/mste/MSTE-CM-WHEELGRIP-001.js';
+import msteCmTrucklimits001 from '../../content/templates/mste/MSTE-CM-TRUCKLIMITS-001.js';
+import msteCmAddedworkers001 from '../../content/templates/mste/MSTE-CM-ADDEDWORKERS-001.js';
+import msteCmSlipform001 from '../../content/templates/mste/MSTE-CM-SLIPFORM-001.js';
+import msteCmHeadoffice001 from '../../content/templates/mste/MSTE-CM-HEADOFFICE-001.js';
+import msteCmWorkcurve001 from '../../content/templates/mste/MSTE-CM-WORKCURVE-001.js';
+import msteCmPiledays001 from '../../content/templates/mste/MSTE-CM-PILEDAYS-001.js';
+import msteCmBesttime001 from '../../content/templates/mste/MSTE-CM-BESTTIME-001.js';
+import msteSafeAccidentcost001 from '../../content/templates/mste/MSTE-SAFE-ACCIDENTCOST-001.js';
+import msteSafeQuietmonths001 from '../../content/templates/mste/MSTE-SAFE-QUIETMONTHS-001.js';
+import msteSafeRollingtower001 from '../../content/templates/mste/MSTE-SAFE-ROLLINGTOWER-001.js';
+import msteEconMotorhours001 from '../../content/templates/mste/MSTE-ECON-MOTORHOURS-001.js';
+import msteEconCoatlife001 from '../../content/templates/mste/MSTE-ECON-COATLIFE-001.js';
+import msteEconBondissue001 from '../../content/templates/mste/MSTE-ECON-BONDISSUE-001.js';
+import psadTosParker001 from '../../content/templates/psad/PSAD-TOS-PARKER-001.js';
+import psadTosContline001 from '../../content/templates/psad/PSAD-TOS-CONTLINE-001.js';
+import psadTosStringer001 from '../../content/templates/psad/PSAD-TOS-STRINGER-001.js';
+import psadTosKneebent001 from '../../content/templates/psad/PSAD-TOS-KNEEBENT-001.js';
+import psadSteelWeldedangle001 from '../../content/templates/psad/PSAD-STEEL-WELDEDANGLE-001.js';
+import psadSteelThreebeams001 from '../../content/templates/psad/PSAD-STEEL-THREEBEAMS-001.js';
+import psadSteelFlangeholes001 from '../../content/templates/psad/PSAD-STEEL-FLANGEHOLES-001.js';
+import psadSteelRodbay001 from '../../content/templates/psad/PSAD-STEEL-RODBAY-001.js';
+import hgeFlowHillpipe001 from '../../content/templates/hge/HGE-FLOW-HILLPIPE-001.js';
+import hgeFlowVeeditch001 from '../../content/templates/hge/HGE-FLOW-VEEDITCH-001.js';
+import hgeFlowJethole001 from '../../content/templates/hge/HGE-FLOW-JETHOLE-001.js';
+import hgeSoilBackpressure001 from '../../content/templates/hge/HGE-SOIL-BACKPRESSURE-001.js';
+import hgeSoilFailureline001 from '../../content/templates/hge/HGE-SOIL-FAILURELINE-001.js';
+import hgeSoilShortersample001 from '../../content/templates/hge/HGE-SOIL-SHORTERSAMPLE-001.js';
+import hgeSoilDryingcore001 from '../../content/templates/hge/HGE-SOIL-DRYINGCORE-001.js';
+import hgeStressTwowaters001 from '../../content/templates/hge/HGE-STRESS-TWOWATERS-001.js';
+import psadRcTwosteels001 from '../../content/templates/psad/PSAD-RC-TWOSTEELS-001.js';
+import psadRcSlabpunch001 from '../../content/templates/psad/PSAD-RC-SLABPUNCH-001.js';
+import psadRcColumnsize001 from '../../content/templates/psad/PSAD-RC-COLUMNSIZE-001.js';
+import psadRcTrapbeam001 from '../../content/templates/psad/PSAD-RC-TRAPBEAM-001.js';
+import psadRcSlopedstirrups001 from '../../content/templates/psad/PSAD-RC-SLOPEDSTIRRUPS-001.js';
+import psadSomWebjunction001 from '../../content/templates/psad/PSAD-SOM-WEBJUNCTION-001.js';
+import psadSomGearshaft001 from '../../content/templates/psad/PSAD-SOM-GEARSHAFT-001.js';
+import psadSomOverhangtip001 from '../../content/templates/psad/PSAD-SOM-OVERHANGTIP-001.js';
+import hgeHydroParabola001 from '../../content/templates/hge/HGE-HYDRO-PARABOLA-001.js';
+import hgeHydroTroughties001 from '../../content/templates/hge/HGE-HYDRO-TROUGHTIES-001.js';
+import hgeHydroTwowells001 from '../../content/templates/hge/HGE-HYDRO-TWOWELLS-001.js';
+import hgeHydroHalfdisc001 from '../../content/templates/hge/HGE-HYDRO-HALFDISC-001.js';
+import hgeSoilAddwater001 from '../../content/templates/hge/HGE-SOIL-ADDWATER-001.js';
+import hgeSoilDryweights001 from '../../content/templates/hge/HGE-SOIL-DRYWEIGHTS-001.js';
+import hgeStressDugsand001 from '../../content/templates/hge/HGE-STRESS-DUGSAND-001.js';
+import hgeStressLongdike001 from '../../content/templates/hge/HGE-STRESS-LONGDIKE-001.js';
+import msteCmFloateater001 from '../../content/templates/mste/MSTE-CM-FLOATEATER-001.js';
+import msteCmFormreuse001 from '../../content/templates/mste/MSTE-CM-FORMREUSE-001.js';
+import msteCmCoolnights001 from '../../content/templates/mste/MSTE-CM-COOLNIGHTS-001.js';
+import msteCmPumpline001 from '../../content/templates/mste/MSTE-CM-PUMPLINE-001.js';
+import msteCmHoistrush001 from '../../content/templates/mste/MSTE-CM-HOISTRUSH-001.js';
+import msteCmLaborpeak001 from '../../content/templates/mste/MSTE-CM-LABORPEAK-001.js';
+import mstePhysBufferdrop001 from '../../content/templates/mste/MSTE-PHYS-BUFFERDROP-001.js';
+import mstePhysGensetfuel001 from '../../content/templates/mste/MSTE-PHYS-GENSETFUEL-001.js';
+import mstePhysSteamcure001 from '../../content/templates/mste/MSTE-PHYS-STEAMCURE-001.js';
+import mstePhysRadartrap001 from '../../content/templates/mste/MSTE-PHYS-RADARTRAP-001.js';
+import mstePhysHotwinding001 from '../../content/templates/mste/MSTE-PHYS-HOTWINDING-001.js';
+import msteSafeForklift001 from '../../content/templates/mste/MSTE-SAFE-FORKLIFT-001.js';
+import msteSafeFumefan001 from '../../content/templates/mste/MSTE-SAFE-FUMEFAN-001.js';
+import msteSafeBlastshake001 from '../../content/templates/mste/MSTE-SAFE-BLASTSHAKE-001.js';
+import msteSafeFreewall001 from '../../content/templates/mste/MSTE-SAFE-FREEWALL-001.js';
+import msteEconSolarroof001 from '../../content/templates/mste/MSTE-ECON-SOLARROOF-001.js';
+import psadTosLiftpoints001 from '../../content/templates/psad/PSAD-TOS-LIFTPOINTS-001.js';
+import psadTosShortcolumn001 from '../../content/templates/psad/PSAD-TOS-SHORTCOLUMN-001.js';
+import psadTosLongload001 from '../../content/templates/psad/PSAD-TOS-LONGLOAD-001.js';
+import psadTosOffcenter001 from '../../content/templates/psad/PSAD-TOS-OFFCENTER-001.js';
+import psadTosTwohingearch001 from '../../content/templates/psad/PSAD-TOS-TWOHINGEARCH-001.js';
+import psadSteelSheartab001 from '../../content/templates/psad/PSAD-STEEL-SHEARTAB-001.js';
+import psadSteelMomentshape001 from '../../content/templates/psad/PSAD-STEEL-MOMENTSHAPE-001.js';
+import psadSteelBoxcolumn001 from '../../content/templates/psad/PSAD-STEEL-BOXCOLUMN-001.js';
+import hgeHydroConetank001 from '../../content/templates/hge/HGE-HYDRO-CONETANK-001.js';
+import hgeHydroWeightflap001 from '../../content/templates/hge/HGE-HYDRO-WEIGHTFLAP-001.js';
+import hgeHydroTunnelplug001 from '../../content/templates/hge/HGE-HYDRO-TUNNELPLUG-001.js';
+import hgeHydroButtressdam001 from '../../content/templates/hge/HGE-HYDRO-BUTTRESSDAM-001.js';
+import hgeFlowPipetochoose001 from '../../content/templates/hge/HGE-FLOW-PIPETOCHOOSE-001.js';
+import hgeFlowRiser001 from '../../content/templates/hge/HGE-FLOW-RISER-001.js';
+import hgeSoilCloseddrain001 from '../../content/templates/hge/HGE-SOIL-CLOSEDDRAIN-001.js';
+import hgeSoilMixsoils001 from '../../content/templates/hge/HGE-SOIL-MIXSOILS-001.js';
+import psadTosKtruss001 from '../../content/templates/psad/PSAD-TOS-KTRUSS-001.js';
+import psadTosHingedrop001 from '../../content/templates/psad/PSAD-TOS-HINGEDROP-001.js';
+import psadTosProppedpoint001 from '../../content/templates/psad/PSAD-TOS-PROPPEDPOINT-001.js';
+import psadTosUnevencable001 from '../../content/templates/psad/PSAD-TOS-UNEVENCABLE-001.js';
+import psadSteelLoadstiffeners001 from '../../content/templates/psad/PSAD-STEEL-LOADSTIFFENERS-001.js';
+import psadSteelBoltring001 from '../../content/templates/psad/PSAD-STEEL-BOLTRING-001.js';
+import psadSteelWeldthreesides001 from '../../content/templates/psad/PSAD-STEEL-WELDTHREESIDES-001.js';
+import psadRcConcretehanger001 from '../../content/templates/psad/PSAD-RC-CONCRETEHANGER-001.js';
+import hgeHydroTwohalves001 from '../../content/templates/hge/HGE-HYDRO-TWOHALVES-001.js';
+import hgeHydroTankrods001 from '../../content/templates/hge/HGE-HYDRO-TANKRODS-001.js';
+import hgeHydroBagdike001 from '../../content/templates/hge/HGE-HYDRO-BAGDIKE-001.js';
+import hgeFlowPlatemeter001 from '../../content/templates/hge/HGE-FLOW-PLATEMETER-001.js';
+import hgeFlowOnepipefortwo001 from '../../content/templates/hge/HGE-FLOW-ONEPIPEFORTWO-001.js';
+import hgeSoilConetest001 from '../../content/templates/hge/HGE-SOIL-CONETEST-001.js';
+import hgeSoilSoilelement001 from '../../content/templates/hge/HGE-SOIL-SOILELEMENT-001.js';
+import hgeHydroRamstore001 from '../../content/templates/hge/HGE-HYDRO-RAMSTORE-001.js';
+import hgeStressVoidlayers001 from '../../content/templates/hge/HGE-STRESS-VOIDLAYERS-001.js';
+import hgeStressFourcolumns001 from '../../content/templates/hge/HGE-STRESS-FOURCOLUMNS-001.js';
+import hgeStressDampsoil001 from '../../content/templates/hge/HGE-STRESS-DAMPSOIL-001.js';
+import hgeStressSharedsoil001 from '../../content/templates/hge/HGE-STRESS-SHAREDSOIL-001.js';
+import hgeSoilTailingspond001 from '../../content/templates/hge/HGE-SOIL-TAILINGSPOND-001.js';
+import hgeSoilTwominerals001 from '../../content/templates/hge/HGE-SOIL-TWOMINERALS-001.js';
+import hgeSoilQuicktests001 from '../../content/templates/hge/HGE-SOIL-QUICKTESTS-001.js';
+import hgeSoilSlipplane001 from '../../content/templates/hge/HGE-SOIL-SLIPPLANE-001.js';
+import msteCmMixers001 from '../../content/templates/mste/MSTE-CM-MIXERS-001.js';
+import msteCmPushers001 from '../../content/templates/mste/MSTE-CM-PUSHERS-001.js';
+import msteCmCrusherloop001 from '../../content/templates/mste/MSTE-CM-CRUSHERLOOP-001.js';
+import msteCmAirdrills001 from '../../content/templates/mste/MSTE-CM-AIRDRILLS-001.js';
+import msteCmWeightprogress001 from '../../content/templates/mste/MSTE-CM-WEIGHTPROGRESS-001.js';
+import msteCmRestpace001 from '../../content/templates/mste/MSTE-CM-RESTPACE-001.js';
+import msteCmShoreposts001 from '../../content/templates/mste/MSTE-CM-SHOREPOSTS-001.js';
+import msteCmCasingpull001 from '../../content/templates/mste/MSTE-CM-CASINGPULL-001.js';
+import msteCmEarlybonus001 from '../../content/templates/mste/MSTE-CM-EARLYBONUS-001.js';
+import msteEconGiftfund001 from '../../content/templates/mste/MSTE-ECON-GIFTFUND-001.js';
+import msteEconBridgetoll001 from '../../content/templates/mste/MSTE-ECON-BRIDGETOLL-001.js';
+import msteEconFlatrate001 from '../../content/templates/mste/MSTE-ECON-FLATRATE-001.js';
+import mstePhysHillcrest001 from '../../content/templates/mste/MSTE-PHYS-HILLCREST-001.js';
+import mstePhysFanbeats001 from '../../content/templates/mste/MSTE-PHYS-FANBEATS-001.js';
+import msteSafeBagstack001 from '../../content/templates/mste/MSTE-SAFE-BAGSTACK-001.js';
+import msteSafeAircylinder001 from '../../content/templates/mste/MSTE-SAFE-AIRCYLINDER-001.js';
+import hgeHydroHighgauge001 from '../../content/templates/hge/HGE-HYDRO-HIGHGAUGE-001.js';
+import hgeHydroRiserbox001 from '../../content/templates/hge/HGE-HYDRO-RISERBOX-001.js';
+import hgeHydroDraineddam001 from '../../content/templates/hge/HGE-HYDRO-DRAINEDDAM-001.js';
+import hgeHydroCrestboards001 from '../../content/templates/hge/HGE-HYDRO-CRESTBOARDS-001.js';
+import hgeHydroTidegate001 from '../../content/templates/hge/HGE-HYDRO-TIDEGATE-001.js';
+import hgeFlowConedrain001 from '../../content/templates/hge/HGE-FLOW-CONEDRAIN-001.js';
+import hgeFlowSuddenwide001 from '../../content/templates/hge/HGE-FLOW-SUDDENWIDE-001.js';
+import hgeFlowPondpipe001 from '../../content/templates/hge/HGE-FLOW-PONDPIPE-001.js';
+import psadTosHunggirder001 from '../../content/templates/psad/PSAD-TOS-HUNGGIRDER-001.js';
+import psadTosCrosspanel001 from '../../content/templates/psad/PSAD-TOS-CROSSPANEL-001.js';
+import psadTosTankwall001 from '../../content/templates/psad/PSAD-TOS-TANKWALL-001.js';
+import psadSteelBeamspacing001 from '../../content/templates/psad/PSAD-STEEL-BEAMSPACING-001.js';
+import psadSteelPlugwelds001 from '../../content/templates/psad/PSAD-STEEL-PLUGWELDS-001.js';
+import psadSomRubberpad001 from '../../content/templates/psad/PSAD-SOM-RUBBERPAD-001.js';
+import psadSomDrumstrip001 from '../../content/templates/psad/PSAD-SOM-DRUMSTRIP-001.js';
+import psadRcDuctilebeam001 from '../../content/templates/psad/PSAD-RC-DUCTILEBEAM-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -2208,6 +2352,151 @@ export const TEMPLATES = [
   hgePermClaycore001,
   hgeSlopeDrawdown001,
   hgeRelSpunpipe001,
+  hgeHydroCablegate001,
+  hgeHydroBulkhead001,
+  hgeHydroLeandam001,
+  hgeHydroBarometer001,
+  hgeSoilTwoweights001,
+  hgeSoilLiquidity001,
+  hgeSoilCellpress001,
+  hgeStressLayeredpoint001,
+  msteCmPathodds001,
+  msteCmLinkedwork001,
+  msteCmWheelgrip001,
+  msteCmTrucklimits001,
+  msteCmAddedworkers001,
+  msteCmSlipform001,
+  msteCmHeadoffice001,
+  msteCmWorkcurve001,
+  msteCmPiledays001,
+  msteCmBesttime001,
+  msteSafeAccidentcost001,
+  msteSafeQuietmonths001,
+  msteSafeRollingtower001,
+  msteEconMotorhours001,
+  msteEconCoatlife001,
+  msteEconBondissue001,
+  psadTosParker001,
+  psadTosContline001,
+  psadTosStringer001,
+  psadTosKneebent001,
+  psadSteelWeldedangle001,
+  psadSteelThreebeams001,
+  psadSteelFlangeholes001,
+  psadSteelRodbay001,
+  hgeFlowHillpipe001,
+  hgeFlowVeeditch001,
+  hgeFlowJethole001,
+  hgeSoilBackpressure001,
+  hgeSoilFailureline001,
+  hgeSoilShortersample001,
+  hgeSoilDryingcore001,
+  hgeStressTwowaters001,
+  psadRcTwosteels001,
+  psadRcSlabpunch001,
+  psadRcColumnsize001,
+  psadRcTrapbeam001,
+  psadRcSlopedstirrups001,
+  psadSomWebjunction001,
+  psadSomGearshaft001,
+  psadSomOverhangtip001,
+  hgeHydroParabola001,
+  hgeHydroTroughties001,
+  hgeHydroTwowells001,
+  hgeHydroHalfdisc001,
+  hgeSoilAddwater001,
+  hgeSoilDryweights001,
+  hgeStressDugsand001,
+  hgeStressLongdike001,
+  msteCmFloateater001,
+  msteCmFormreuse001,
+  msteCmCoolnights001,
+  msteCmPumpline001,
+  msteCmHoistrush001,
+  msteCmLaborpeak001,
+  mstePhysBufferdrop001,
+  mstePhysGensetfuel001,
+  mstePhysSteamcure001,
+  mstePhysRadartrap001,
+  mstePhysHotwinding001,
+  msteSafeForklift001,
+  msteSafeFumefan001,
+  msteSafeBlastshake001,
+  msteSafeFreewall001,
+  msteEconSolarroof001,
+  psadTosLiftpoints001,
+  psadTosShortcolumn001,
+  psadTosLongload001,
+  psadTosOffcenter001,
+  psadTosTwohingearch001,
+  psadSteelSheartab001,
+  psadSteelMomentshape001,
+  psadSteelBoxcolumn001,
+  hgeHydroConetank001,
+  hgeHydroWeightflap001,
+  hgeHydroTunnelplug001,
+  hgeHydroButtressdam001,
+  hgeFlowPipetochoose001,
+  hgeFlowRiser001,
+  hgeSoilCloseddrain001,
+  hgeSoilMixsoils001,
+  psadTosKtruss001,
+  psadTosHingedrop001,
+  psadTosProppedpoint001,
+  psadTosUnevencable001,
+  psadSteelLoadstiffeners001,
+  psadSteelBoltring001,
+  psadSteelWeldthreesides001,
+  psadRcConcretehanger001,
+  hgeHydroTwohalves001,
+  hgeHydroTankrods001,
+  
+  hgeHydroBagdike001,
+  hgeFlowPlatemeter001,
+  hgeFlowOnepipefortwo001,
+  hgeSoilConetest001,
+  hgeSoilSoilelement001,
+  hgeHydroRamstore001,
+  hgeStressVoidlayers001,
+  hgeStressFourcolumns001,
+  hgeStressDampsoil001,
+  hgeStressSharedsoil001,
+  hgeSoilTailingspond001,
+  hgeSoilTwominerals001,
+  hgeSoilQuicktests001,
+  hgeSoilSlipplane001,
+  msteCmMixers001,
+  msteCmPushers001,
+  msteCmCrusherloop001,
+  msteCmAirdrills001,
+  msteCmWeightprogress001,
+  msteCmRestpace001,
+  msteCmShoreposts001,
+  msteCmCasingpull001,
+  msteCmEarlybonus001,
+  msteEconGiftfund001,
+  msteEconBridgetoll001,
+  msteEconFlatrate001,
+  mstePhysHillcrest001,
+  mstePhysFanbeats001,
+  msteSafeBagstack001,
+  msteSafeAircylinder001,
+  hgeHydroHighgauge001,
+  hgeHydroRiserbox001,
+  hgeHydroDraineddam001,
+  hgeHydroCrestboards001,
+  hgeHydroTidegate001,
+  hgeFlowConedrain001,
+  hgeFlowSuddenwide001,
+  hgeFlowPondpipe001,
+  psadTosHunggirder001,
+  psadTosCrosspanel001,
+  psadTosTankwall001,
+  psadSteelBeamspacing001,
+  psadSteelPlugwelds001,
+  psadSomRubberpad001,
+  psadSomDrumstrip001,
+  psadRcDuctilebeam001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

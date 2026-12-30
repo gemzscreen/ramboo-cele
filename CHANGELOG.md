@@ -4,6 +4,139 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.160.0 — 2026-12-30
+
+Eight new PSAD situations on theory of structures, steel, strength of materials and concrete. 1278 computed problem types in all. The corrections of v1.145.1 are included.
+
+- Theory of structures: a cable with a stiffening girder, a truss with crossed diagonals, and a tank wall held by its roof
+- Steel: the widest spacing of floor beams, and a short lap with side welds and plug welds
+- Strength of materials: a rubber pad below a bridge girder, and a steel strip wound on a drum
+- Reinforced concrete: the ductility of a beam
+- An independent examiner solved 72 instances blind and all 72 agree. The corrections to the wording and two figures are in
+
+## v1.159.0 — 2026-12-30
+
+Eight new HGE situations on hydrostatics and fluid flow, the two topics that lag most behind the boards. 1270 computed problem types in all.
+
+- Hydrostatics: a gauge above its pipe, a closed box with a thin riser, a dam with a line of drains, boards on a dam crest, and a tide gate with fresh and salt water
+- Fluid flow: a conical tank that drains, a pipe that widens suddenly, and a pond that empties through a long pipe
+- An independent examiner solved the instances blind and all agreed. Two questions were replaced after that check; an independent calculation in the harness covers them
+
+## v1.158.0 — 2026-12-30
+
+Sixteen new MSTE problems, most of them in construction management, the topic that comes up most in this subject. 1262 computed problem types in all.
+
+- Construction management: site mixers, scrapers and a pusher, a crusher with a screen, air for rock drills, progress of a whole project, the pace that the rest of a job needs, posts below a slab, a casing that is pulled out, and a bonus for an early finish
+- Economics: a scholarship fund, a toll bridge, and the true rate of a flat-rate loan
+- Physics and safety: a car on a crest, two fans that beat, cement bags on a floor, and a rescuer with an air cylinder
+- An independent examiner solved the instances blind and all agree. The corrections to the wording are in
+
+## v1.157.0 — 2026-12-30
+
+Nine new HGE situations with 27 questions, and one taken out again. 1246 computed problem types in all.
+
+- Stresses in soil: sand over clay with given voids, four columns on a square, damp soil above the water table, and two footings side by side
+- Soil properties and strength: mine waste in a pond, sand of two minerals, quick triaxial tests, and a sample with a measured slip plane
+- Hydrostatics: a loaded ram that stores pressure water. It replaces the wooden pipe with hoops of v1.156.0, which was too close to an older PSAD situation
+- An independent examiner solved the instances blind and all agree. The corrections are in: more realistic loads and strengths, clearer wording, and three better figures
+
+## v1.156.0 — 2026-12-30
+
+Eight new HGE situations with 24 questions for the topics that come up often on the boards but have few problem types. 1238 computed problem types in all.
+
+- Hydrostatics: a tank of two half-spheres, a tank held together by rods, a wooden pipe with steel hoops, and a dike of sandbags
+- Fluid flow: an orifice plate with a mercury gauge, and one pipe that replaces two
+- Soil: the liquid limit by the falling cone, and a sand element with shear on its faces
+- An independent examiner solved 72 instances blind and all 72 agree. The corrections to the wording are in
+
+## v1.155.0 — 2026-12-30
+
+Eight new PSAD situations with 24 questions for the topics that lead the count of 12 sittings. 1230 computed problem types in all.
+
+- Theory of structures: a K-truss, a beam with a hinge that sinks, a propped cantilever with one load anywhere, and a cable with supports at different heights
+- Steel: stiffeners under a heavy load, a pole on a ring of anchor bolts, and a flat bar welded on three sides
+- Reinforced concrete: a concrete hanger in pure tension
+- An independent examiner solved 72 instances blind and all 72 agree. The corrections are in: clearer wording of the K-truss, the stiffeners and the weld length, and three better figures
+
+## v1.154.0 — 2026-12-30
+
+Eight new HGE situations with 24 questions for the topics that come up often on the boards but have few problem types. 1222 computed problem types in all.
+
+- Hydrostatics: a tank with a conical bottom, a sloping gate held shut by its weight, a concrete plug in a tunnel, and a dam of a sloping slab on buttresses
+- Fluid flow: choosing a pipe between two tanks, and an upright pipe that narrows
+- Soil: a clay sheared with its drain closed, and wet clay mixed with sand
+- An independent examiner solved 72 instances blind and all 72 agree. The corrections are in: the water in one figure stood on the wrong side of the gate, one tank drawing did not match the text, and several questions are worded more clearly
+
+## v1.153.0 — 2026-12-30
+
+Eight new PSAD situations with 24 questions for the two topics that lead the count of 12 sittings, theory of structures and steel. 1214 computed problem types in all.
+
+- Theory of structures: a precast beam on two slings, a floor on long columns and a short one, a long movable load, a fixed beam with an off-center load, and a two-hinged arch
+- Steel: a shear plate with one row of bolts, an unbraced beam with a moment at one end, and a box column of four plates
+- An independent examiner solved 72 instances blind and all 72 agree. The corrections are in: one wrong word in a solution, a figure that gave an answer away, bolt sizes that fit the hole rule, and clearer wording
+
+## v1.152.0 — 2026-12-30
+
+Sixteen new MSTE problems, most of them in construction management, physics and safety. 1206 computed problem types in all.
+
+- Construction management: lost float, cost of reused forms, maturity of concrete, pressure of a concrete pump, the morning rush at a hoist, and the labor peak factor
+- Physics: a spring buffer, fuel of a generator, steam curing, a road radar, and the temperature of a motor winding
+- Safety and economy: a forklift with a long load, fresh air in a tunnel, blasting near a house, a new wall in the wind, and a solar roof with growing savings
+- An independent examiner solved 48 instances blind. 45 agreed at once. The other three were one question about the payback years that could be read in two ways, and its wording now says which value is asked. Six other wordings were made clearer
+
+## v1.151.0 — 2026-12-30
+
+Eight new HGE situations with 24 questions for the topics where the bank is still far below the share of the board, hydrostatics, soil properties and stresses in soil. 1190 computed problem types in all.
+
+- Hydrostatics: a dam with a parabolic face, a V-shaped trough held by ties, a gauge with two liquids for small pressures, and a half-round plate with a hinge and a latch
+- Soil properties: a compacted fill that takes up rain water, and a sand fill judged by its dry unit weights
+- Stresses in soil: the horizontal stress left in sand after digging, and a long dike on clay
+- An independent examiner solved 72 instances blind and all 72 agree. The corrections are in: the unit weight of water is stated everywhere, clearer wording, realistic tie spacing, and choices that no longer repeat another answer
+
+## v1.150.0 — 2026-12-30
+
+Eight new PSAD situations with 24 questions for two topics that the count of 12 sittings shows as thin, reinforced concrete and strength of materials. 1182 computed problem types in all.
+
+- Reinforced concrete: a beam of limited depth with compression steel, punching of a flat slab at an inner column, a square tied column to be sized, a beam with a trapezoidal section, and stirrups that slope
+- Strength of materials: principal stress at the top of the web of an I-beam, a stepped shaft with two gears, and a beam with a loaded overhang
+- An independent examiner solved 72 instances and all 72 agree. The corrections are in: clearer wording of four questions, realistic web stresses, and the slab bars drawn at the top over the column
+
+## v1.149.0 — 2026-12-30
+
+Eight new HGE situations with 24 questions for the topics that the count shows as thin, fluid flow, soil strength, soil properties and stresses in soil. 1174 computed problem types in all.
+
+- Fluid flow: a pipeline over a hill between two reservoirs, a V-shaped road ditch with its critical slope, and a tank hole tested by the path of its jet
+- Soil strength: a drained triaxial test with back pressure, a failure line in the p-q plot, and a sample that gets shorter and loses water during the test
+- Soil properties and stresses: a clay core that dries and shrinks, and a clay layer between two water levels
+- An independent examiner solved 72 instances blind and all 72 agree. The corrections are in: realistic shrinkage of the core, clearer wording of the jet test, and two figures that now match their text
+
+## v1.148.0 — 2026-12-30
+
+Eight new PSAD situations with 24 questions for the two topics that lead the count of 12 sittings, theory of structures and steel. 1166 computed problem types in all.
+
+- Theory of structures: a six-panel truss with a sloping top chord, a wheel that rolls over two equal spans, a stair stringer with a landing, and a shed bent with knee braces
+- Steel: an angle welded along one leg, a column under three beams with the interaction equation, a beam with bolt holes in its tension flange, and a bay braced by crossing rods
+- An independent examiner solved 72 instances blind and all 72 agree. The corrections are in: hole sizes that belong to real bolts, clearer wording of the weld question, and clearer figures
+
+## v1.147.0 — 2026-12-30
+
+Sixteen new MSTE problems for the topics that the boards ask more often than the bank covers. 1158 computed problem types in all.
+
+- Construction management: PERT chance of finishing on time, crews that overlap with lags, a tractor on a grade, truckloads limited by space or payload, workers added to a late job, slipforming a silo, head-office overhead for a delay, the progress curve, days of a pile rig, and the job length of least cost
+- Safety: work needed to earn back an accident, chance of a period without injuries, and the base of a mobile scaffold
+- Economics: hours of use at which a better motor pays, life at which a dearer paint pays, and the yearly money for a bond issue
+- An independent examiner solved 48 instances blind and all 48 agree. Nine types were made clearer or more realistic after the review; the number of truckloads is now rounded up
+
+## v1.146.0 — 2026-12-30
+
+The topic ranking now uses more past boards, and eight new HGE situations go to the topics that the boards ask most and the bank covered least. 1142 computed problem types in all.
+
+- PSAD is ranked over 12 sittings, May 2019 to March 2026, instead of 7. Reinforced Concrete moves up to fourth, above Engineering Mechanics, and Footings gains a point. Prestressed Concrete goes down. MSTE and HGE stay at 7 sittings because no older papers of theirs are on file, and each subject now states its own number of sittings
+- Hydrostatics: a gate held by a sloping cable, the end plate of a trapezoidal canal, the least base of a dam with uplift, and a barometer on a mountain
+- Soil: a sample weighed with full voids and dry, the liquidity index of a clay with coarse sand, a triaxial sample of a soil with cohesion, and a point load on layered ground (Westergaard)
+- An independent examiner solved 72 instances blind and all 72 agree. The corrections to wording, value ranges and drawings are in
+- Stage 3 now recomputes every average share from the counts
+
 ## v1.145.1 — 2026-12-30
 
 Corrections from the code check asked for by Gemz.

@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.footings.isolated-footings',
   archetype: 'Square footing of given depth: critical perimeter, punching strength, largest factored column load',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

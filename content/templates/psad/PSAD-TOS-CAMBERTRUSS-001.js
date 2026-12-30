@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.theory-of-structures.energy-deflections',
   archetype: 'Roof truss with top chords made too long on purpose: chord force, camber, deflection',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

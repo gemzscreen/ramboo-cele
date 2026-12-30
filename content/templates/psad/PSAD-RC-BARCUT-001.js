@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.reinforced-concrete-beams-and-columns.development-splices',
   archetype: 'Simple beam in which some bottom bars stop early: factored moment, point where they are no longer needed, their length',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

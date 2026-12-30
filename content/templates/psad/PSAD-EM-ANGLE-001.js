@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.engineering-mechanics.centroids-inertia',
   archetype: 'L-shaped area: centroid and moment of inertia',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.reinforced-concrete-beams-and-columns.development-splices',
   archetype: 'Column bars in compression: development into the footing, lap splice, depth of the footing',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

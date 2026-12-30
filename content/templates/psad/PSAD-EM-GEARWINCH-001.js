@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.engineering-mechanics.kinematics',
   archetype: 'Winch with two pairs of gears: turns of the drum, speed of the load, power of the motor',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

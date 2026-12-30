@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.strength-of-materials.axial-stress-strain',
   archetype: 'Strip of two metals that is warmed: radius of the curve, movement of the tip, force that holds it straight',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

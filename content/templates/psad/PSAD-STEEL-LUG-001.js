@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.steel-beams-columns-and-connections.tension-members',
   archetype: 'Lifting plate on one pin: rupture beside the hole, shearing out of the end, design strength',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

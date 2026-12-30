@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.engineering-mechanics.kinetics',
   archetype: 'Truck that brakes: rear axle at rest, front axle with all brakes, deceleration with the rear brakes alone',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.reinforced-concrete-beams-and-columns.beam-flexure',
   archetype: 'Interior panel of a flat plate: total moment, column strip, middle strips',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

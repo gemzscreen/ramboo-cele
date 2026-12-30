@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.construction-materials-testing.aggregate-cement-testing',
   archetype: 'Specific gravity and absorption of sand in a flask',
   format: 'situation',
-  board_frequency: '5/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '8/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

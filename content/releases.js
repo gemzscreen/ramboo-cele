@@ -1,6 +1,66 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.160.0', date: '2026-12-30', title: 'Eight new PSAD situations, fifth set by board trend', points: [
+    'Structures and steel: a cable with a girder, crossed diagonals, a tank wall, floor beams and plug welds.',
+    'Strength and concrete: a rubber pad, a strip on a drum and the ductility of a beam.',
+  ] },
+  { version: '1.159.0', date: '2026-12-30', title: 'Eight new HGE situations, seventh set by board trend', points: [
+    'Hydrostatics: a gauge above its pipe, a box with a riser, a dam with drains, crest boards and a tide gate.',
+    'Fluid flow: a conical tank, a sudden widening and a pond that empties through a pipe.',
+  ] },
+  { version: '1.158.0', date: '2026-12-30', title: 'Sixteen new MSTE problems, third set by board trend', points: [
+    'Construction management: mixers, scrapers, crusher, compressed air, progress, posts, a casing and a bonus.',
+    'Economics, physics and safety: a scholarship fund, a toll, flat interest, a crest, beats, bags and an air cylinder.',
+  ] },
+  { version: '1.157.0', date: '2026-12-30', title: 'Nine new HGE situations, mostly soil mechanics', points: [
+    'Stresses in soil: layers with given voids, four columns, damp soil and two footings side by side.',
+    'Soil and water: a tailings pond, sand of two minerals, quick tests, a slip plane and a loaded ram.',
+  ] },
+  { version: '1.156.0', date: '2026-12-30', title: 'Eight new HGE situations: hydrostatics, flow and soil, second set', points: [
+    'Hydrostatics: a tank of two half-spheres, a tank held by rods, a wooden pipe with hoops and a sandbag dike.',
+    'Fluid flow and soil: an orifice plate, one pipe for two, the falling cone test and a stressed sand element.',
+  ] },
+  { version: '1.155.0', date: '2026-12-30', title: 'Eight new PSAD situations: structures, steel and concrete', points: [
+    'Theory of structures: a K-truss, a hinge that sinks, a propped cantilever and a cable with uneven supports.',
+    'Steel and concrete: load stiffeners, a ring of anchor bolts, a weld on three sides and a concrete hanger.',
+  ] },
+  { version: '1.154.0', date: '2026-12-30', title: 'Eight new HGE situations: hydrostatics, flow and soil', points: [
+    'Hydrostatics: a tank with a conical bottom, a gate shut by its weight, a tunnel plug and a dam on buttresses.',
+    'Fluid flow and soil: choosing a pipe, a narrowing riser, a closed-drain test and wet clay mixed with sand.',
+  ] },
+  { version: '1.153.0', date: '2026-12-30', title: 'Eight new PSAD situations: structures and steel, second set', points: [
+    'Theory of structures: a beam on slings, a short column, a long movable load, a fixed beam and a two-hinged arch.',
+    'Steel: a shear plate with bolts, an unbraced beam with an end moment and a box column.',
+  ] },
+  { version: '1.152.0', date: '2026-12-30', title: 'Sixteen new MSTE problems', points: [
+    'Construction management: float, reused forms, maturity, a concrete pump, a busy hoist and the labor peak.',
+    'Physics, safety and economy: buffers, generators, steam, radar, motors, a forklift, tunnel air, blasting, a new wall and a solar roof.',
+  ] },
+  { version: '1.151.0', date: '2026-12-30', title: 'Eight new HGE situations: hydrostatics and soil', points: [
+    'Hydrostatics: a parabolic dam face, a V-shaped trough with ties, a gauge with two liquids and a half-round plate.',
+    'Soils: a fill after rain, relative density from dry unit weights, sand after digging and a long dike on clay.',
+  ] },
+  { version: '1.150.0', date: '2026-12-30', title: 'Eight new PSAD situations: concrete and strength of materials', points: [
+    'Reinforced concrete: compression steel, punching of a flat slab, a column to be sized, a trapezoidal beam and sloping stirrups.',
+    'Strength of materials: stresses where web meets flange, a shaft with two gears and a beam with a loaded overhang.',
+  ] },
+  { version: '1.149.0', date: '2026-12-30', title: 'Eight new HGE situations: flow and soil', points: [
+    'Fluid flow: a pipeline over a hill, a V-shaped road ditch and the jet from a hole in a tank.',
+    'Soils: three triaxial test situations, a clay core that dries, and clay between two water levels.',
+  ] },
+  { version: '1.148.0', date: '2026-12-30', title: 'Eight new PSAD situations: structures and steel', points: [
+    'Theory of structures: a truss with a sloping top chord, a wheel on a two-span beam, a stair stringer and a shed with knee braces.',
+    'Steel: a welded angle, a column with beams on three sides, a beam with bolt holes and a bay braced by rods.',
+  ] },
+  { version: '1.147.0', date: '2026-12-30', title: 'Sixteen new MSTE problems by board share', points: [
+    'Construction management: chance to finish on time, crews that overlap, truckloads, wheel grip, slipforming, pile rigs, progress curves and more.',
+    'Safety and economics: the hidden cost of an accident, a scaffold on wheels, a better motor, two paints and a bond issue.',
+  ] },
+  { version: '1.146.0', date: '2026-12-30', title: 'More past boards counted, eight new HGE situations', points: [
+    'Board trend sets for PSAD now follow 12 past sittings, May 2019 to March 2026, by our own count. MSTE and HGE follow 7.',
+    'A gate on a cable, a canal end plate, a dam with uplift, a barometer on a mountain, two soil samples, a triaxial test and a load on layered ground.',
+  ] },
   { version: '1.145.1', date: '2026-12-30', title: 'Corrections from the code check', points: [
     'Notched timber joist: the notch factor is now squared, as in the 2015 American wood standard. The old formula gave too much strength. The wood chapter of NSCP 2015 was not read for this fix.',
     'Five section and table numbers corrected in the earthquake, wind and wall problems.',

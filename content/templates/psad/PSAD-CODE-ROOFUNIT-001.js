@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.application-of-governing-codes.seismic-loads',
   archetype: 'Water chiller on an upper floor in an earthquake: force on it, pull in an anchor bolt, force at ground level',
   format: 'situation',
-  board_frequency: '1/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '3/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

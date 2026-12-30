@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.reinforced-concrete-beams-and-columns.serviceability',
   archetype: 'Least depth of beams when deflections are not computed: end span, balcony beam, inner span of lightweight concrete',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

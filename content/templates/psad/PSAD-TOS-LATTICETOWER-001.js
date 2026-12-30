@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.theory-of-structures.trusses',
   archetype: 'Square lattice tower pushed at its top: uplift of a leg, force in a diagonal, concrete to hold the leg down',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

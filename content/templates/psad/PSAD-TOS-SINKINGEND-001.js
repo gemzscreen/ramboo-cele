@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.theory-of-structures.indeterminate-structures',
   archetype: 'Fixed beam whose end sinks: moment from the sinking, end moment with the load, reaction',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

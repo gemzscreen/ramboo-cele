@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.theory-of-structures.indeterminate-structures',
   archetype: 'Timber beam held at its middle by a post on two rods: force in the post, pull in a rod, largest compression',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

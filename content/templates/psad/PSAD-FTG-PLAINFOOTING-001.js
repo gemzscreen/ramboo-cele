@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.footings.isolated-footings',
   archetype: 'Footing of plain concrete: factored pressure, moment at the column, least thickness',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

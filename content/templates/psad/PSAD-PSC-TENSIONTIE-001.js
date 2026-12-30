@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.prestressed-concrete-beams.service-stresses',
   archetype: 'Prestressed concrete tie: stress under a pull, pull that cracks it, strength of the strands over the cracking pull',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '9/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

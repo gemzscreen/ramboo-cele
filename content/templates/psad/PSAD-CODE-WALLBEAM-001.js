@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.application-of-governing-codes.design-loads',
   archetype: 'Interior beam under a floor and a masonry wall: dead load of the floor, load on the beam, factored load',
   format: 'situation',
-  board_frequency: '1/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '3/12 sittings', // the topic's count in content/frequency.json
   difficulty: 1,
 
   vars: {

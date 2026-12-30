@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.strength-of-materials.combined-stress',
   archetype: 'Pull bar that is bent around a pipe: largest tension, compression on the other side, largest pull',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

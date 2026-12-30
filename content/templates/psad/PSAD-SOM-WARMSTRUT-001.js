@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.strength-of-materials.column-buckling',
   archetype: 'Pipe strut between two walls: slenderness, buckling load, warming that buckles it',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

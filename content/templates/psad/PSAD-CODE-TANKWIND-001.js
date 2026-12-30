@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.application-of-governing-codes.wind-loads',
   archetype: 'Wind on a water tank on four posts: velocity pressure, wind force, uplift at the feet of the posts',
   format: 'situation',
-  board_frequency: '1/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '3/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

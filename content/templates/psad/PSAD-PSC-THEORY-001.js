@@ -9,7 +9,7 @@ export default conceptType({
   topic_id: 'psad.prestressed-concrete-beams',
   subtopic_id: 'psad.prestressed-concrete-beams.prestress-losses',
   archetype: 'Prestressed concrete: theory',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '9/12 sittings', // the topic's count in content/frequency.json
 
   // [situation, three of [question, right answer, wrong answers, why]]
   situations: [

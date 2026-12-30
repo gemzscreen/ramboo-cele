@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.engineering-mechanics.friction',
   archetype: 'Crate on a rough floor: push that slides it, highest push without tipping, place of the floor force',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 1,
 
   vars: {

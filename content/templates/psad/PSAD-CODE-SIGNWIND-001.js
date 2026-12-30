@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.application-of-governing-codes.wind-loads',
   archetype: 'Wind on a sign board on two posts: force, moment at the foot of a post, plastic modulus',
   format: 'situation',
-  board_frequency: '1/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '3/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

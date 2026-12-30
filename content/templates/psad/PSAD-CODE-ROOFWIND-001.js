@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.application-of-governing-codes.load-combinations',
   archetype: 'Roof beam with roof live load and wind: governing factored load, moment, net uplift',
   format: 'situation',
-  board_frequency: '1/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '3/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

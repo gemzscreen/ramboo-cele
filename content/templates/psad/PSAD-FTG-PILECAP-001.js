@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.footings.eccentric-loading',
   archetype: 'Cap on six piles with a moment: largest and least pile load, moment in the cap',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

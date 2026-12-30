@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.prestressed-concrete-beams.flexural-strength',
   archetype: 'Prestressed beam with ordinary bars too: stress block, design moment, design moment without the bars',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '9/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

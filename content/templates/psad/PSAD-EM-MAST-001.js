@@ -15,7 +15,7 @@ export default {
   subtopic_id: 'psad.engineering-mechanics.force-systems-equilibrium',
   archetype: 'Mast with a horizontal pull and two guy cables in space: cable tension, mast compression, angle between cables',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

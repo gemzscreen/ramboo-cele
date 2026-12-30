@@ -16,7 +16,7 @@ export default {
   subtopic_id: 'psad.steel-beams-columns-and-connections.welded-connections',
   archetype: 'Longitudinal fillet welds on a flat bar: strength per millimetre, weld length, yielding of the bar',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

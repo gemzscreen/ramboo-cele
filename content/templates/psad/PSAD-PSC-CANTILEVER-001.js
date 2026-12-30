@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.prestressed-concrete-beams.tendon-profiles',
   archetype: 'Prestressed cantilever: tendon force that balances the dead load, even stress, live load for zero stress at the top',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '9/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

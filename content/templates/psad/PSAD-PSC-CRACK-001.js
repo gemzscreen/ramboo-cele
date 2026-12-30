@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.prestressed-concrete-beams.flexural-strength',
   archetype: 'Prestressed beam: moment for zero bottom stress, cracking moment, load that cracks it',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '9/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

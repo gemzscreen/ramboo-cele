@@ -15,7 +15,7 @@ export default {
   subtopic_id: 'psad.strength-of-materials.column-buckling',
   archetype: 'Pinned column braced at midheight in one direction: critical load in each direction, safe load',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 1,
 
   vars: {

@@ -148,7 +148,7 @@ export function mountPractice(root, { templates, store, win, onSaved = () => {},
         <p class="practice-info">Board pace for ${state.subject}: ${(secondsPerItem(state.subject) / 60).toFixed(1)} min per item, so this set allows <strong>${duration(n * secondsPerItem(state.subject))}</strong>. ${isExam()
           ? 'You can move between items and change answers; the key and solutions appear after you submit.'
           : 'Each answer is checked as you go.'}</p>
-        ${source() === 'trend' ? `<p class="practice-info" data-role="trend-note">Topics come up about as often as they did in ${TREND_SITTINGS.count} past sittings, ${TREND_SITTINGS.from} to ${TREND_SITTINGS.to}, by our own count. The problems are our own, and this does not predict the next board exam.</p>` : ''}
+        ${source() === 'trend' ? `<p class="practice-info" data-role="trend-note">Topics come up about as often as they did in ${TREND_SITTINGS[state.subject].count} past sittings, ${TREND_SITTINGS[state.subject].from} to ${TREND_SITTINGS[state.subject].to}, by our own count. The problems are our own, and this does not predict the next board exam.</p>` : ''}
         ${mock
           ? `<p class="practice-info" data-role="mock-note">A full board-length set drawn from the whole of ${state.subject}. It is saved on this device as you go. If you close the page, the timer stops and you can resume later.${blocked ? ' Resume or discard your unfinished mock set before you start another.' : ''}</p>`
           : state.source === 'mistakes'

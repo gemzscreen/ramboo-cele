@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.footings.eccentric-loading',
   archetype: 'Round footing of a mast: largest pressure, least diameter with full contact, safety against overturning',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

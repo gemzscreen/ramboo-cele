@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.construction-materials-testing.masonry-testing',
   archetype: 'Masonry panel pressed on its diagonal: shear strength, shear strain, modulus of rigidity',
   format: 'situation',
-  board_frequency: '5/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '8/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

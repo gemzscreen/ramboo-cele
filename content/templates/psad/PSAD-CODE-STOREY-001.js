@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.application-of-governing-codes.seismic-loads',
   archetype: 'Base shear spread over three levels: force at the roof, storey shear, overturning',
   format: 'situation',
-  board_frequency: '1/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '3/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {

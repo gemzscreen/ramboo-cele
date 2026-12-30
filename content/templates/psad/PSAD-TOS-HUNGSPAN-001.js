@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.theory-of-structures.influence-lines',
   archetype: 'Beam with a hung span under live load: largest reaction, moment over the support, uplift',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '12/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.prestressed-concrete-beams.tendon-profiles',
   archetype: 'Tendon bent at midspan under a point load: push at the bend, shear, eccentricity for no net moment',
   format: 'situation',
-  board_frequency: '7/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '9/12 sittings', // the topic's count in content/frequency.json
   difficulty: 3,
 
   vars: {

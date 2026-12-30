@@ -14,7 +14,7 @@ export default {
   subtopic_id: 'psad.construction-materials-testing.timber-testing',
   archetype: 'Full-size joist loaded at the third points: modulus of rupture, modulus of elasticity, shear stress',
   format: 'situation',
-  board_frequency: '5/7 sittings', // the topic's count in content/frequency.json
+  board_frequency: '8/12 sittings', // the topic's count in content/frequency.json
   difficulty: 2,
 
   vars: {
