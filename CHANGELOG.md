@@ -4,6 +4,23 @@ All notable changes to the Ramboo CELE App. Versions follow SemVer from v0.0.0
 (ROADMAP §2); git tags match (`v0.0.1`). Roadmap-only changes are logged in
 `ROADMAP.md` §10.
 
+## v1.159.0 — 2026-12-30
+
+Eight new HGE situations on hydrostatics and fluid flow, the two topics that lag most behind the boards. 1270 computed problem types in all.
+
+- Hydrostatics: a gauge above its pipe, a closed box with a thin riser, a dam with a line of drains, boards on a dam crest, and a tide gate with fresh and salt water
+- Fluid flow: a conical tank that drains, a pipe that widens suddenly, and a pond that empties through a long pipe
+- An independent examiner solved the instances blind and all agreed. Two questions were replaced after that check; an independent calculation in the harness covers them
+
+## v1.158.0 — 2026-12-30
+
+Sixteen new MSTE problems, most of them in construction management, the topic that comes up most in this subject. 1262 computed problem types in all.
+
+- Construction management: site mixers, scrapers and a pusher, a crusher with a screen, air for rock drills, progress of a whole project, the pace that the rest of a job needs, posts below a slab, a casing that is pulled out, and a bonus for an early finish
+- Economics: a scholarship fund, a toll bridge, and the true rate of a flat-rate loan
+- Physics and safety: a car on a crest, two fans that beat, cement bags on a floor, and a rescuer with an air cylinder
+- An independent examiner solved the instances blind and all agree. The corrections to the wording are in
+
 ## v1.157.0 — 2026-12-30
 
 Nine new HGE situations with 27 questions, and one taken out again. 1246 computed problem types in all.
