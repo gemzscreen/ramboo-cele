@@ -1097,6 +1097,14 @@ import psadSteelWeldedangle001 from '../../content/templates/psad/PSAD-STEEL-WEL
 import psadSteelThreebeams001 from '../../content/templates/psad/PSAD-STEEL-THREEBEAMS-001.js';
 import psadSteelFlangeholes001 from '../../content/templates/psad/PSAD-STEEL-FLANGEHOLES-001.js';
 import psadSteelRodbay001 from '../../content/templates/psad/PSAD-STEEL-RODBAY-001.js';
+import hgeFlowHillpipe001 from '../../content/templates/hge/HGE-FLOW-HILLPIPE-001.js';
+import hgeFlowVeeditch001 from '../../content/templates/hge/HGE-FLOW-VEEDITCH-001.js';
+import hgeFlowJethole001 from '../../content/templates/hge/HGE-FLOW-JETHOLE-001.js';
+import hgeSoilBackpressure001 from '../../content/templates/hge/HGE-SOIL-BACKPRESSURE-001.js';
+import hgeSoilFailureline001 from '../../content/templates/hge/HGE-SOIL-FAILURELINE-001.js';
+import hgeSoilShortersample001 from '../../content/templates/hge/HGE-SOIL-SHORTERSAMPLE-001.js';
+import hgeSoilDryingcore001 from '../../content/templates/hge/HGE-SOIL-DRYINGCORE-001.js';
+import hgeStressTwowaters001 from '../../content/templates/hge/HGE-STRESS-TWOWATERS-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -2272,6 +2280,14 @@ export const TEMPLATES = [
   psadSteelThreebeams001,
   psadSteelFlangeholes001,
   psadSteelRodbay001,
+  hgeFlowHillpipe001,
+  hgeFlowVeeditch001,
+  hgeFlowJethole001,
+  hgeSoilBackpressure001,
+  hgeSoilFailureline001,
+  hgeSoilShortersample001,
+  hgeSoilDryingcore001,
+  hgeStressTwowaters001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
