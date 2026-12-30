@@ -1193,6 +1193,14 @@ import mstePhysHillcrest001 from '../../content/templates/mste/MSTE-PHYS-HILLCRE
 import mstePhysFanbeats001 from '../../content/templates/mste/MSTE-PHYS-FANBEATS-001.js';
 import msteSafeBagstack001 from '../../content/templates/mste/MSTE-SAFE-BAGSTACK-001.js';
 import msteSafeAircylinder001 from '../../content/templates/mste/MSTE-SAFE-AIRCYLINDER-001.js';
+import hgeHydroHighgauge001 from '../../content/templates/hge/HGE-HYDRO-HIGHGAUGE-001.js';
+import hgeHydroRiserbox001 from '../../content/templates/hge/HGE-HYDRO-RISERBOX-001.js';
+import hgeHydroDraineddam001 from '../../content/templates/hge/HGE-HYDRO-DRAINEDDAM-001.js';
+import hgeHydroCrestboards001 from '../../content/templates/hge/HGE-HYDRO-CRESTBOARDS-001.js';
+import hgeHydroTidegate001 from '../../content/templates/hge/HGE-HYDRO-TIDEGATE-001.js';
+import hgeFlowConedrain001 from '../../content/templates/hge/HGE-FLOW-CONEDRAIN-001.js';
+import hgeFlowSuddenwide001 from '../../content/templates/hge/HGE-FLOW-SUDDENWIDE-001.js';
+import hgeFlowPondpipe001 from '../../content/templates/hge/HGE-FLOW-PONDPIPE-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -2465,6 +2473,14 @@ export const TEMPLATES = [
   mstePhysFanbeats001,
   msteSafeBagstack001,
   msteSafeAircylinder001,
+  hgeHydroHighgauge001,
+  hgeHydroRiserbox001,
+  hgeHydroDraineddam001,
+  hgeHydroCrestboards001,
+  hgeHydroTidegate001,
+  hgeFlowConedrain001,
+  hgeFlowSuddenwide001,
+  hgeFlowPondpipe001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,

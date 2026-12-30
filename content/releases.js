@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.159.0', date: '2026-12-30', title: 'Eight new HGE situations, seventh set by board trend', points: [
+    'Hydrostatics: a gauge above its pipe, a box with a riser, a dam with drains, crest boards and a tide gate.',
+    'Fluid flow: a conical tank, a sudden widening and a pond that empties through a pipe.',
+  ] },
   { version: '1.158.0', date: '2026-12-30', title: 'Sixteen new MSTE problems, third set by board trend', points: [
     'Construction management: mixers, scrapers, crusher, compressed air, progress, posts, a casing and a bonus.',
     'Economics, physics and safety: a scholarship fund, a toll, flat interest, a crest, beats, bags and an air cylinder.',
