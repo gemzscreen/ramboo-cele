@@ -2,7 +2,7 @@
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
   { version: '1.145.1', date: '2026-12-30', title: 'Corrections from the code check', points: [
-    'Notched timber joist: the notch factor is now squared, as in the 2015 American wood standard. The old formula gave too much strength.',
+    'Notched timber joist: the notch factor is now squared, as in the 2015 American wood standard. The old formula gave too much strength. The wood chapter of NSCP 2015 was not read for this fix.',
     'Five section and table numbers corrected in the earthquake, wind and wall problems.',
     'Drain field: it now fails with less than 1.2 m of soil above the ground water, as the rules of the Sanitation Code ask. Before, it only warned.',
     'Septic tank: look inside at least once a year. Water heater: the result now mentions a mixing valve from 49 °C.',
