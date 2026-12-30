@@ -1,6 +1,10 @@
 // The version history shown on the About page, in plain words. CHANGELOG.md has the full notes.
 // Newest first. Stage 2 checks that every version from v0.1.0 on is here, with the date in CHANGELOG.md.
 export const RELEASES = [
+  { version: '1.151.0', date: '2026-12-30', title: 'Eight new HGE situations: hydrostatics and soil', points: [
+    'Hydrostatics: a parabolic dam face, a V-shaped trough with ties, a gauge with two liquids and a half-round plate.',
+    'Soils: a fill after rain, relative density from dry unit weights, sand after digging and a long dike on clay.',
+  ] },
   { version: '1.150.0', date: '2026-12-30', title: 'Eight new PSAD situations: concrete and strength of materials', points: [
     'Reinforced concrete: compression steel, punching of a flat slab, a column to be sized, a trapezoidal beam and sloping stirrups.',
     'Strength of materials: stresses where web meets flange, a shaft with two gears and a beam with a loaded overhang.',

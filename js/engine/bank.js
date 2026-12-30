@@ -1113,6 +1113,14 @@ import psadRcSlopedstirrups001 from '../../content/templates/psad/PSAD-RC-SLOPED
 import psadSomWebjunction001 from '../../content/templates/psad/PSAD-SOM-WEBJUNCTION-001.js';
 import psadSomGearshaft001 from '../../content/templates/psad/PSAD-SOM-GEARSHAFT-001.js';
 import psadSomOverhangtip001 from '../../content/templates/psad/PSAD-SOM-OVERHANGTIP-001.js';
+import hgeHydroParabola001 from '../../content/templates/hge/HGE-HYDRO-PARABOLA-001.js';
+import hgeHydroTroughties001 from '../../content/templates/hge/HGE-HYDRO-TROUGHTIES-001.js';
+import hgeHydroTwowells001 from '../../content/templates/hge/HGE-HYDRO-TWOWELLS-001.js';
+import hgeHydroHalfdisc001 from '../../content/templates/hge/HGE-HYDRO-HALFDISC-001.js';
+import hgeSoilAddwater001 from '../../content/templates/hge/HGE-SOIL-ADDWATER-001.js';
+import hgeSoilDryweights001 from '../../content/templates/hge/HGE-SOIL-DRYWEIGHTS-001.js';
+import hgeStressDugsand001 from '../../content/templates/hge/HGE-STRESS-DUGSAND-001.js';
+import hgeStressLongdike001 from '../../content/templates/hge/HGE-STRESS-LONGDIKE-001.js';
 import msteSafeLawQ from '../../content/templates/mste/MSTE-SAFE-LAW-001.js';
 import msteSafeControlQ from '../../content/templates/mste/MSTE-SAFE-CONTROL-001.js';
 import msteSafeHeightQ from '../../content/templates/mste/MSTE-SAFE-HEIGHT-001.js';
@@ -2304,6 +2312,14 @@ export const TEMPLATES = [
   psadSomWebjunction001,
   psadSomGearshaft001,
   psadSomOverhangtip001,
+  hgeHydroParabola001,
+  hgeHydroTroughties001,
+  hgeHydroTwowells001,
+  hgeHydroHalfdisc001,
+  hgeSoilAddwater001,
+  hgeSoilDryweights001,
+  hgeStressDugsand001,
+  hgeStressLongdike001,
   msteSafeLawQ, msteSafeControlQ, msteSafeHeightQ, msteSafeDigQ, msteSafeProgramQ,
   msteMatCementQ, msteMatConcreteQ, msteMatAggQ, msteMatSteelQ, msteMatWoodQ, msteMatAsphaltQ,
   msteCmContractQ, msteCmPlanQ, msteCmMethodsQ, hgeSoilQ, hgeStrengthQ, hgeFlowQ, hgeFluidQ,
